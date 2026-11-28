@@ -10096,10 +10096,6 @@ main details.mv > div > :is(.sc, .ps, .nb, .ec, .fm, .bo) {
     margin-top: 26px;
 }
 
-main details.mv > div > .nb + .nb {
-    margin-top: 48px;
-}
-
 main details.mv[class][class][class] details.cv-lt[class] > summary.ti-tr.cv {
     border-top: 0;
 }
@@ -12583,7 +12579,7 @@ details.tc .tc-sub {
 }
 
 .ec-tx {
-    margin: 13px 0 0;
+    margin: 18px 0 0;
     line-height: 2;
     letter-spacing: 0.06em;
     color: color-mix(in srgb, var(--black) 90%, transparent);
@@ -12607,6 +12603,17 @@ details.tc .tc-sub {
     font-family: var(--klee-font);
     font-size: 1.053em;
     letter-spacing: 0.007em;
+}
+
+.ec-tx > p.ec-by {
+    margin-top: 4px;
+    font: 300 0.69em/2 var(--en-font);
+    letter-spacing: 0.2em;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+.ec-tx > p.ec-by::before {
+    content: "— ";
 }
 
 .ec > details[open] .ec-hn {
@@ -13042,6 +13049,7 @@ details.tc .tc-sub {
     border: 1px solid oklch(80% 0.03 78);
     border-left: 0;
     border-radius: 0 4px 4px 0;
+    transition: border-radius 0s 0.6s;
     background:
         linear-gradient(90deg, oklch(40% 0.04 60 / 0.3), oklch(40% 0.04 60 / 0.08) 10px, transparent 26px),
         var(--pp);
@@ -13166,7 +13174,7 @@ details.tc .tc-sub {
 }
 
 .bo-tx {
-    margin: 13px 0 0;
+    margin: 18px 0 0;
     line-height: 2;
     letter-spacing: 0.06em;
     color: color-mix(in srgb, var(--gjo) 92%, var(--black));
@@ -13190,7 +13198,7 @@ details.tc .tc-sub {
 
 .bo > details[open] .bo-r {
     border-radius: 5px 2px 2px 5px;
-    transition: border-radius 0s 1.1s;
+    transition: border-radius 0s 0.15s;
 }
 
 .bo > details[open] .bo-bk {
@@ -13199,7 +13207,7 @@ details.tc .tc-sub {
 }
 
 .bo > details[open] .bo-rb {
-    transform: translateY(-16px);
+    transform: translateY(-13px);
     transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.7s;
 }
 
