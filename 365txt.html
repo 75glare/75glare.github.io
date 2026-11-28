@@ -2461,7 +2461,7 @@ label[for="cw-date"],
             <div class="tools"><button type="button" id="fm-insert">このフィルムを入れる</button></div>
         </div>
         <div id="bo-box">
-            <p class="hint">縦書きの本が開いていて、押すと閉じて表紙になり、しおりと一言が出るよ。右のページから読む。1 ページは 3 行、1 行 11 字くらいまで。</p>
+            <p class="hint">縦書きの本が開いていて、押すと閉じて表紙になり、しおりと一言が出るよ。右のページから読む。1 ページは 3 行、1 行 10 字くらいまで。</p>
             <div class="row">
                 <div><p>右のページ（改行で次の行へ）</p><textarea id="bo-r" class="short" placeholder="例：灯りを落とした部屋で、&#10;頁をめくる音だけが&#10;時間を数えている。"></textarea></div>
                 <div><p>左のページ（改行で次の行へ）</p><textarea id="bo-l" class="short" placeholder="例：誰かを待つことに、&#10;理由はいらない。"></textarea></div>
@@ -2478,7 +2478,7 @@ label[for="cw-date"],
                 <div><p>上の英文</p><input id="bo-hd" type="text" autocomplete="off" placeholder="A quiet reading"></div>
                 <div><p>最初の案内</p><input id="bo-hn" type="text" autocomplete="off" placeholder="Close the book"></div>
             </div>
-            <p class="hint">表紙の名前と英文は、空けておくと薄く出ている字のまま入るよ。左のページの番号は、右の次の数になる。しおりは言葉を書いた人の色。</p>
+            <p class="hint">ページ・題名・言葉を空けると例の言葉が、表紙の名前と英文を空けると薄く出ている字が入るよ。左のページの番号は、右の次の数になる。しおりは言葉を書いた人の色。</p>
             <div class="tools"><button type="button" id="bo-insert">この本を入れる</button></div>
         </div>
         </div>
@@ -2508,7 +2508,7 @@ label[for="cw-date"],
         const pg = (id, ex) => stLines(id, ex).map((l) => `<span>${l}</span>`).join('');
         const no = parseInt($('bo-no').value, 10) || 112;
         const tx = stLines('bo-tx', ['呼んだ？']).map((l) => `<p>${l}</p>`).join('');
-        return `<div class="bo ${stWho()}"><div class="bo-hd">${skyV('bo-hd')}</div><details class="bo-dt"><summary><span class="bo-bk"><i class="bo-rb"></i><span class="bo-r"><span class="bo-pg" data-no="${no}">${pg('bo-r', [])}</span></span><span class="bo-l"><span class="bo-fr"><span class="bo-pg" data-no="${no + 1}">${pg('bo-l', [])}</span></span><span class="bo-bc"><span class="bo-lb"><b>${safe($('bo-ti').value.trim()) || '夜の頁'}</b><i>${skyV('bo-au')}</i></span></span></span></span><span class="bo-hn">${skyV('bo-hn')}</span></summary><div class="bo-tx ${st.bw}">${tx}</div></details></div>`;
+        return `<div class="bo ${stWho()}"><div class="bo-hd">${skyV('bo-hd')}</div><details class="bo-dt"><summary><span class="bo-bk"><i class="bo-rb"></i><span class="bo-r"><span class="bo-pg" data-no="${no}">${pg('bo-r', ['灯りを落とした部屋で、', '頁をめくる音だけが', '時間を数えている。'])}</span></span><span class="bo-l"><span class="bo-fr"><span class="bo-pg" data-no="${no + 1}">${pg('bo-l', ['誰かを待つことに、', '理由はいらない。'])}</span></span><span class="bo-bc"><span class="bo-lb"><b>${safe($('bo-ti').value.trim()) || '夜の頁'}</b><i>${skyV('bo-au')}</i></span></span></span></span><span class="bo-hn">${skyV('bo-hn')}</span></summary><div class="bo-tx ${st.bw}">${tx}</div></details></div>`;
     }
 
     function showSt() {

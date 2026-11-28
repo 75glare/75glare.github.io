@@ -12421,7 +12421,7 @@ details.tc .tc-sub {
 }
 
 :is(.ec-hd, .fm-hd) {
-    margin: 0 0 18px;
+    margin: 0 0 26px;
     font: 300 0.69em/1 var(--en-font);
     letter-spacing: 0.4em;
     text-transform: uppercase;
@@ -12448,8 +12448,8 @@ details.tc .tc-sub {
 .ec-sk {
     position: relative;
     display: block;
-    width: 260px;
-    height: 160px;
+    width: min(100%, 300px);
+    aspect-ratio: 5 / 3;
     margin: 0 auto;
     overflow: hidden;
     border-radius: 12px;
@@ -12475,16 +12475,16 @@ details.tc .tc-sub {
     inset: 0;
     z-index: 2;
     background:
-        radial-gradient(circle 1.6px at 24px 30px, oklch(100% 0 0 / 0.9), transparent),
-        radial-gradient(circle 1.2px at 52px 118px, oklch(100% 0 0 / 0.75), transparent),
-        radial-gradient(circle 1px at 78px 62px, oklch(100% 0 0 / 0.6), transparent),
-        radial-gradient(circle 1.4px at 196px 26px, oklch(100% 0 0 / 0.85), transparent),
-        radial-gradient(circle 1px at 224px 92px, oklch(100% 0 0 / 0.6), transparent),
-        radial-gradient(circle 1.8px at 236px 136px, color-mix(in srgb, var(--c) 70%, white), transparent),
-        radial-gradient(circle 1px at 168px 142px, oklch(100% 0 0 / 0.55), transparent),
-        radial-gradient(circle 1.2px at 30px 146px, oklch(100% 0 0 / 0.7), transparent),
-        radial-gradient(circle 1px at 112px 18px, oklch(100% 0 0 / 0.6), transparent),
-        radial-gradient(circle 2px at 92px 40px, color-mix(in srgb, var(--c) 55%, white), transparent);
+        radial-gradient(circle 1.6px at 9.2% 18.8%, oklch(100% 0 0 / 0.9), transparent),
+        radial-gradient(circle 1.2px at 20.0% 73.8%, oklch(100% 0 0 / 0.75), transparent),
+        radial-gradient(circle 1px at 30.0% 38.8%, oklch(100% 0 0 / 0.6), transparent),
+        radial-gradient(circle 1.4px at 75.4% 16.2%, oklch(100% 0 0 / 0.85), transparent),
+        radial-gradient(circle 1px at 86.2% 57.5%, oklch(100% 0 0 / 0.6), transparent),
+        radial-gradient(circle 1.8px at 90.8% 85.0%, color-mix(in srgb, var(--c) 70%, white), transparent),
+        radial-gradient(circle 1px at 64.6% 88.8%, oklch(100% 0 0 / 0.55), transparent),
+        radial-gradient(circle 1.2px at 11.5% 91.2%, oklch(100% 0 0 / 0.7), transparent),
+        radial-gradient(circle 1px at 43.1% 11.2%, oklch(100% 0 0 / 0.6), transparent),
+        radial-gradient(circle 2px at 35.4% 25.0%, color-mix(in srgb, var(--c) 55%, white), transparent);
     opacity: 0.3;
     transition: opacity 1.2s ease;
 }
@@ -12532,7 +12532,7 @@ details.tc .tc-sub {
     margin: -33px 0 0 -33px;
     background: radial-gradient(circle at 42% 40%, oklch(15% 0.02 255), oklch(9% 0.018 258) 72%);
     box-shadow: inset -2px -2px 6px oklch(0% 0 0 / 0.5);
-    transform: translate(-175px, 34px);
+    transform: translate(-200px, 40px);
     transition: transform 1.3s cubic-bezier(0.5, 0, 0.75, 0);
 }
 
@@ -12693,8 +12693,8 @@ details.tc .tc-sub {
 
 .fm-wd {
     position: relative;
-    width: min(100%, 330px);
-    height: 166px;
+    width: min(100%, 300px);
+    aspect-ratio: 5 / 3;
     margin: 0 auto;
     overflow: hidden;
     border-radius: 6px;
@@ -12987,12 +12987,8 @@ details.tc .tc-sub {
     text-align: center;
 }
 
-.bo.g {
-    --c: var(--gjo);
-}
-
 .bo-hd {
-    margin: 0 0 30px;
+    margin: 0 0 26px;
     font: 300 0.69em/1 var(--en-font);
     letter-spacing: 0.4em;
     text-transform: uppercase;
@@ -13018,7 +13014,7 @@ details.tc .tc-sub {
     position: relative;
     display: block;
     width: min(100%, 300px);
-    aspect-ratio: 300 / 196;
+    aspect-ratio: 5 / 3;
     margin: 0 auto;
     perspective: 1100px;
     transition: transform 0.9s cubic-bezier(0.45, 0, 0.25, 1);
@@ -13111,7 +13107,11 @@ details.tc .tc-sub {
     background:
         linear-gradient(90deg, transparent calc(100% - 10px), oklch(0% 0 0 / 0.3)),
         var(--cv);
-    box-shadow: -3px 2px 0 -1px oklch(84% 0.025 80);
+    box-shadow:
+        -1px 0 0 -1px oklch(86% 0.022 82),
+        -2px 0 0 -1px oklch(66% 0.03 72),
+        -3px 0 0 -1px oklch(84% 0.022 82),
+        -4px 0 0 -1px oklch(60% 0.03 70);
     transform: rotateY(180deg);
 }
 
@@ -13192,7 +13192,7 @@ details.tc .tc-sub {
 }
 
 .bo > details[open] .bo-rb {
-    transform: translateY(-18px);
+    transform: translateY(-16px);
     transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.7s;
 }
 
