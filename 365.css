@@ -13625,8 +13625,9 @@ main:has(> .ck:only-child) {
 
 .ck-tx > p {
     display: grid;
-    grid-template-columns: auto auto auto 1fr auto;
+    grid-template-columns: auto auto max-content minmax(0, 1fr);
     align-items: center;
+    min-width: 0;
     column-gap: 0.75em;
     text-align: left;
 }
@@ -13659,7 +13660,7 @@ main:has(> .ck:only-child) {
     grid-column: 3;
     grid-row: 1;
     font-size: 0.8em;
-    line-height: 1.2;
+    line-height: 1.5;
     letter-spacing: 0.2em;
     white-space: nowrap;
     color: oklch(97% 0.008 250 / 0.88);
@@ -13673,15 +13674,22 @@ main:has(> .ck:only-child) {
     background: oklch(100% 0 0 / 0.14);
 }
 
-.ck-mt > em {
-    grid-column: 5;
-    grid-row: 1;
-    font: 400 0.64em/1 var(--en-font);
+.ck-mt > em,
+.ck-tx > p > small {
+    order: 2;
+    margin-top: 2.05em;
+    font: 400 0.6em/1 var(--en-font);
     font-style: normal;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.16em;
-    color: color-mix(in srgb, var(--black) 55%, transparent);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 50%, transparent);
 }
+
+.ck-mt > em {
+    grid-column: 1 / 4;
+}
+
 
 .ck-tx .ck-ln {
     grid-column: 1 / -1;
@@ -13699,15 +13707,10 @@ main:has(> .ck:only-child) {
 }
 
 .ck-tx > p > small {
-    grid-column: 1 / -1;
+    grid-column: 4;
     justify-self: end;
-    margin-top: 2.12em;
-    font: 400 0.58em/1 var(--en-font);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--black) 45%, transparent);
 }
+
 
 .ck-tx > p {
     position: relative;
@@ -15159,3 +15162,4 @@ body>span[style*="color"] {
         padding-inline: calc(12 * var(--nw));
     }
 }
+
