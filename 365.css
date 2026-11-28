@@ -12455,7 +12455,7 @@ details.tc .tc-sub {
     aspect-ratio: 5 / 3;
     margin: 0 auto;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 4px;
     background: var(--sky);
     box-shadow:
         0 0 0 1px color-mix(in srgb, var(--black) 30%, transparent),
@@ -12617,16 +12617,8 @@ details.tc .tc-sub {
 }
 
 .ec-tx.cd {
-    --cd: color-mix(in oklch, var(--c) 8%, oklch(14% 0.03 255));
     width: min(100%, 300px);
     margin: 18px auto 0;
-    padding: 20px 24px 16px;
-    box-sizing: border-box;
-    text-align: left;
-    background: var(--cd);
-    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-    border-radius: 2px;
-    box-shadow: inset 0 0 0 3px var(--cd), inset 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent);
 }
 
 .ec-tx > p.ec-to {
@@ -12638,7 +12630,7 @@ details.tc .tc-sub {
 
 .ec-tx > p.ec-fr {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: baseline;
     gap: 0.6em;
     margin-top: 1.2em;
