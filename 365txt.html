@@ -483,7 +483,7 @@ iframe {
     color: var(--sub);
 }
 
-.icons-body :is(.row, div:has(> p:first-child)) + div:has(> p:first-child):not(.row > div) {
+.icons-body :is(.row, .tools, div:has(> p:first-child)) + div:has(> p:first-child):not(.row > div) {
     margin-top: 14px;
 }
 
@@ -1829,7 +1829,7 @@ label[for="cw-date"],
             </div>
             <div class="tool-panel" data-panel="card">
                 <div class="icons-body" id="cards">
-                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="ps">早見盤</button><button type="button" data-kind="nb">ノート</button></div>
+                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="ps">早見盤</button><button type="button" data-kind="nb">ノート</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button></div>
                 </div>
             </div>
         </div>
@@ -2432,6 +2432,109 @@ label[for="cw-date"],
     $('ps-insert').addEventListener('click', () => insertAtCursor(planiHTML(), true));
     showSky();
 
+    // 日食・フィルム・本：押すと動く小さな場面
+    const st = { who: 'g', bw: 'g' };
+    $('sky-section').insertAdjacentHTML('afterend', `
+        <div id="st-section">
+        <div data-for="main box">
+        <p>書いた人</p>
+        <div class="tools" id="st-who"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
+        </div>
+        <div id="ec-box">
+            <p class="hint">太陽を押すと、月が重なって光の輪が出て、そのあとに言葉が出るよ。もう一度押すと元に戻る。光の輪には書いた人の色が混ざる。</p>
+            <div><p>言葉（改行で行が分かれる。2 行くらいまで）</p><textarea id="ec-text" class="short" placeholder="例：重なったときにしか見えない光がある。"></textarea></div>
+            <div class="row">
+                <div><p>上の英文</p><input id="ec-hd" type="text" autocomplete="off" placeholder="Total eclipse"></div>
+                <div><p>最初の案内</p><input id="ec-hn" type="text" autocomplete="off" placeholder="Touch the sun"></div>
+            </div>
+            <p class="hint">英文は空けておくと、薄く出ている字のまま入るよ。</p>
+            <div class="tools"><button type="button" id="ec-insert">この日食を入れる</button></div>
+        </div>
+        <div id="fm-box">
+            <p class="hint">01〜04 を押すと、フィルムが送られてコマが変わるよ。04 は光が焼き付いて「To be continued」と出る。1 コマは 2 行、1 行 9 字くらいまで。</p>
+            ${[1, 2, 3, 4].map((k) => `<div class="row"><div><p>${k} コマ目の 1 行目</p><input id="fm-${k}a" type="text" autocomplete="off" placeholder="${['例：金曜の夜、', '例：始まって十分で、', '例：エンドロールで、', '例：結末は明日、'][k - 1]}"></div><div><p>2 行目</p><input id="fm-${k}b" type="text" autocomplete="off" placeholder="${['例：映画を一本。', '例：肩が重くなった。', '例：やっと目を覚ました。', '例：二人でもう一度。'][k - 1]}"></div></div>`).join('')}
+            <div class="row">
+                <div><p>上の英文</p><input id="fm-hd" type="text" autocomplete="off" placeholder="Friday night feature"></div>
+                <div><p>最初の案内</p><input id="fm-hn" type="text" autocomplete="off" placeholder="Roll the film"></div>
+            </div>
+            <p class="hint">空けたコマは何も映らないよ。英文は空けておくと、薄く出ている字のまま入る。</p>
+            <div class="tools"><button type="button" id="fm-insert">このフィルムを入れる</button></div>
+        </div>
+        <div id="bo-box">
+            <p class="hint">縦書きの本が開いていて、押すと閉じて表紙になり、しおりと一言が出るよ。右のページから読む。1 ページは 3 行、1 行 11 字くらいまで。</p>
+            <div class="row">
+                <div><p>右のページ（改行で次の行へ）</p><textarea id="bo-r" class="short" placeholder="例：灯りを落とした部屋で、&#10;頁をめくる音だけが&#10;時間を数えている。"></textarea></div>
+                <div><p>左のページ（改行で次の行へ）</p><textarea id="bo-l" class="short" placeholder="例：誰かを待つことに、&#10;理由はいらない。"></textarea></div>
+            </div>
+            <div class="row">
+                <div><p>表紙の題名</p><input id="bo-ti" type="text" autocomplete="off" placeholder="例：夜の頁"></div>
+                <div><p>表紙の名前</p><input id="bo-au" type="text" autocomplete="off"></div>
+            </div>
+            <div><p>右のページの番号</p><input id="bo-no" type="text" autocomplete="off" inputmode="numeric" placeholder="112"></div>
+            <p>しおりのあとの言葉を書いた人</p>
+            <div class="tools" id="bo-bw"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
+            <div><p>しおりのあとの言葉（改行で行が分かれる）</p><textarea id="bo-tx" class="short" placeholder="例：呼んだ？&#10;本を閉じる音、ちゃんと聞こえたよ。"></textarea></div>
+            <div class="row">
+                <div><p>上の英文</p><input id="bo-hd" type="text" autocomplete="off" placeholder="A quiet reading"></div>
+                <div><p>最初の案内</p><input id="bo-hn" type="text" autocomplete="off" placeholder="Close the book"></div>
+            </div>
+            <p class="hint">表紙の名前と英文は、空けておくと薄く出ている字のまま入るよ。左のページの番号は、右の次の数になる。しおりは言葉を書いた人の色。</p>
+            <div class="tools"><button type="button" id="bo-insert">この本を入れる</button></div>
+        </div>
+        </div>
+    `);
+
+    const stWho = () => (state.mode === 'n_box' ? 'n' : state.mode === 'g_box' ? 'g' : st.who);
+    const stLines = (id, ex) => {
+        const l = flat($(id).value).split('\n').map((x) => safe(x.trim())).filter((x) => x);
+        return l.length ? l : ex;
+    };
+
+    function eclipseHTML() {
+        const tx = stLines('ec-text', ['重なったときにしか見えない光がある。']).map((l) => `<p>${l}</p>`).join('');
+        return `<div class="ec ${stWho()}"><div class="ec-hd">${skyV('ec-hd')}</div><details class="ec-dt"><summary><span class="ec-sk"><i class="ec-sn"></i><i class="ec-mn"></i><i class="ec-dm"></i></span><span class="ec-hn">${skyV('ec-hn')}</span></summary><div class="ec-tx">${tx}</div></details></div>`;
+    }
+
+    function filmHTML() {
+        const fr = [1, 2, 3, 4].map((k) => {
+            const a = safe($('fm-' + k + 'a').value.trim()), b = safe($('fm-' + k + 'b').value.trim());
+            return `<div>${a || b ? `<p>${a ? `<span>${a}</span>` : ''}${b ? `<span>${b}</span>` : ''}</p>` : ''}</div>`;
+        }).join('');
+        const bt = ['01', '02', '03', '04'].map((l) => `<details class="fm-n"><summary>${l}</summary></details>`).join('');
+        return `<div class="fm ${stWho()}"><div class="fm-hd">${skyV('fm-hd')}</div><div class="fm-wd"><div class="fm-rl"><div><span class="fm-ld"></span></div>${fr}</div></div><p class="fm-tx"><span>${skyV('fm-hn')}</span><span>Scene one</span><span>Scene two</span><span>Scene three</span><span>To be continued</span></p><div class="fm-bt">${bt}</div></div>`;
+    }
+
+    function bookHTML() {
+        const pg = (id, ex) => stLines(id, ex).map((l) => `<span>${l}</span>`).join('');
+        const no = parseInt($('bo-no').value, 10) || 112;
+        const tx = stLines('bo-tx', ['呼んだ？']).map((l) => `<p>${l}</p>`).join('');
+        return `<div class="bo ${stWho()}"><div class="bo-hd">${skyV('bo-hd')}</div><details class="bo-dt"><summary><span class="bo-bk"><i class="bo-rb"></i><span class="bo-r"><span class="bo-pg" data-no="${no}">${pg('bo-r', [])}</span></span><span class="bo-l"><span class="bo-fr"><span class="bo-pg" data-no="${no + 1}">${pg('bo-l', [])}</span></span><span class="bo-bc"><span class="bo-lb"><b>${safe($('bo-ti').value.trim()) || '夜の頁'}</b><i>${skyV('bo-au')}</i></span></span></span></span><span class="bo-hn">${skyV('bo-hn')}</span></summary><div class="bo-tx ${st.bw}">${tx}</div></details></div>`;
+    }
+
+    function showSt() {
+        document.querySelectorAll('#st-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === st.who));
+        document.querySelectorAll('#bo-bw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === st.bw));
+        $('bo-au').placeholder = stWho() === 'g' ? 'Satoru Gojo' : 'Kento Nanami';
+    }
+
+    $('st-who').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        st.who = b.dataset.who;
+        showSt();
+    });
+    $('bo-bw').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        st.bw = b.dataset.who;
+        showSt();
+    });
+    $('modes').addEventListener('click', () => setTimeout(showSt));
+    $('ec-insert').addEventListener('click', () => insertAtCursor(eclipseHTML(), true));
+    $('fm-insert').addEventListener('click', () => insertAtCursor(filmHTML(), true));
+    $('bo-insert').addEventListener('click', () => insertAtCursor(bookHTML(), true));
+    showSt();
+
     // ノート：右のタブ（日付など）を押すとページが横にすべる。紙・表紙・ページの中身を自由に決める。ひな形を選ぶと項目名などが入る
     const NB_PRESET = {
         ob: { paper: 'bk', hd: 'Field notes', name: '観察日記', quote: false, items: ['Weather', 'Mood'], line: '例：11.02', title: '例：今日の様子', sub: '', text: '例：気づいたこと', owner: 'n' },
@@ -2634,6 +2737,10 @@ label[for="cw-date"],
         $('sc-box').hidden = cardKind !== 'sc';
         $('ps-box').hidden = cardKind !== 'ps';
         $('nb-section').hidden = cardKind !== 'nb';
+        $('st-section').hidden = !['ec', 'fm', 'bo'].includes(cardKind);
+        $('ec-box').hidden = cardKind !== 'ec';
+        $('fm-box').hidden = cardKind !== 'fm';
+        $('bo-box').hidden = cardKind !== 'bo';
     }
     $('card-kinds').addEventListener('click', (ev) => {
         const b = ev.target.closest('button');
