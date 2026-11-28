@@ -2471,6 +2471,7 @@ label[for="cw-date"],
                 <div><p>右のページ（改行で次の行へ）</p><textarea id="bo-r" class="short" placeholder="例：同じ行を、&#10;もう三度読んでいる。&#10;隣からの視線が、&#10;うるさくて仕方がない。"></textarea></div>
                 <div><p>左のページ（改行で次の行へ）</p><textarea id="bo-l" class="short" placeholder="例：ここで本を閉じたら、&#10;私の負けだ。"></textarea></div>
             </div>
+ <p class="hint" id="bo-warn" hidden></p>
             <div class="row">
                 <div><p>表紙の題名</p><input id="bo-ti" type="text" autocomplete="off" placeholder="例：視線の先"></div>
                 <div><p>表紙の名前</p><input id="bo-au" type="text" autocomplete="off"></div>
@@ -2542,6 +2543,17 @@ label[for="cw-date"],
     $('ec-insert').addEventListener('click', () => insertAtCursor(eclipseHTML(), true));
     $('fm-insert').addEventListener('click', () => insertAtCursor(filmHTML(), true));
     $('bo-insert').addEventListener('click', () => insertAtCursor(bookHTML(), true));
+    const boCheck = () => {
+        const over = [['bo-r', '右'], ['bo-l', '左']].map(([id, n]) => {
+            const ls = $(id).value.split('\n').map((l) => l.trim()).filter((l) => l);
+            const long = ls.some((l) => [...l].length > 11);
+            return ls.length > 6 || long ? `${n}のページ` : '';
+        }).filter((x) => x);
+        $('bo-warn').hidden = !over.length;
+        $('bo-warn').textContent = over.length ? `${over.join('と')}の字が多いよ。1 ページ 6 行・1 行 11 字までにしないと、スマホでページからはみ出して見えなくなる。` : '';
+    };
+    $('bo-r').addEventListener('input', boCheck);
+    $('bo-l').addEventListener('input', boCheck);
     showSt();
 
     // ノート：右のタブ（日付など）を押すとページが横にすべる。紙・表紙・ページの中身を自由に決める。ひな形を選ぶと項目名などが入る
