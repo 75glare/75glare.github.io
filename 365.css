@@ -12053,7 +12053,8 @@ details.tc .tc-sub {
 ======================================= */
 .nb {
     --c: var(--nanami);
-    --pp: oklch(17% 0.028 252);
+    --cl: oklch(80% 0.085 98);
+    --pp: oklch(21% 0.036 252);
     --nf: var(--klee-font);
     --nfs: 1.053em;
     --nls: 0.007em;
@@ -12066,6 +12067,7 @@ details.tc .tc-sub {
 
 :is(.nb.g, .nb-st > div.g) {
     --c: var(--gjo);
+    --cl: oklch(80% 0.09 230);
     --nf: var(--en-font);
     --nfs: 1em;
     --nls: 0.06em;
@@ -12073,6 +12075,7 @@ details.tc .tc-sub {
 
 .nb-st > div.n {
     --c: var(--nanami);
+    --cl: oklch(80% 0.085 98);
     --nf: var(--klee-font);
     --nfs: 1.053em;
     --nls: 0.007em;
@@ -12109,11 +12112,11 @@ details.tc .tc-sub {
     padding: 0 9px 0 8px;
     list-style: none;
     cursor: pointer;
-    font: 300 0.65em/1 var(--en-font);
+    font: 300 0.7em/1 var(--en-font);
     letter-spacing: 0.12em;
     text-align: left;
-    color: color-mix(in srgb, var(--black) 65%, transparent);
-    background: color-mix(in oklch, var(--pp) 82%, black);
+    color: color-mix(in srgb, var(--black) 78%, transparent);
+    background: var(--pp);
     border: 1px solid color-mix(in srgb, var(--black) 16%, transparent);
     border-left: 0;
     border-radius: 0 5px 5px 0;
@@ -12147,8 +12150,8 @@ details.tc .tc-sub {
 
 .nb.bk .nb-pg {
     background:
-        linear-gradient(90deg, transparent 22px, color-mix(in srgb, var(--c) 30%, transparent) 22px 23px, transparent 23px),
-        repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--black) 9%, transparent) 25px 26px),
+        linear-gradient(90deg, transparent 22px, color-mix(in srgb, var(--c) 34%, transparent) 22px 23px, transparent 23px),
+        repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--black) 13%, transparent) 25px 26px),
         var(--pp);
 }
 
@@ -12183,6 +12186,7 @@ details.tc .tc-sub {
 
 .nb.bk .nb-st .nb-lb {
     translate: 11.5px 0;
+    margin-bottom: 91px;
 }
 
 .nb-st > div:first-child {
@@ -12194,7 +12198,7 @@ details.tc .tc-sub {
     display: block;
     font: 300 0.65em/1.6 var(--en-font);
     letter-spacing: 0.24em;
-    color: color-mix(in srgb, var(--black) 55%, transparent);
+    color: color-mix(in srgb, var(--black) 70%, transparent);
 }
 
 .nb-st b {
@@ -12226,7 +12230,7 @@ details.tc .tc-sub {
     font: 300 0.65em/2.9 var(--en-font);
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--c) 80%, transparent);
+    color: var(--cl);
 }
 
 .nb .nb-st dd {
@@ -12283,6 +12287,7 @@ details.tc .tc-sub {
     display: grid;
     justify-items: center;
     gap: 5px;
+    margin-bottom: 91px;
     padding: 16px 28px 13px;
     background: var(--pp);
     border: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
@@ -12308,7 +12313,8 @@ details.tc .tc-sub {
 
 .nb-st .nb-lb small {
     margin-top: 6px;
-    font-size: 0.6em;
+    font-size: 0.66em;
+    color: color-mix(in srgb, var(--black) 68%, transparent);
     letter-spacing: 0.24em;
     text-indent: 0.24em;
 }
@@ -12362,7 +12368,7 @@ details.tc .tc-sub {
 }
 
 .nb.ex .nb-st > div > small:first-child {
-    color: color-mix(in srgb, var(--c) 80%, transparent);
+    color: var(--cl);
 }
 
 .nb-bt > details.g > summary {
@@ -12374,11 +12380,11 @@ details.tc .tc-sub {
 }
 
 .nb-bt > details.g[open] > summary {
-    color: var(--gjo);
+    color: oklch(80% 0.09 230);
 }
 
 .nb-bt > details.n[open] > summary {
-    color: var(--nanami);
+    color: oklch(80% 0.085 98);
 }
 
 .nb:has(.nb-bt > details:nth-child(1)[open]) .nb-st {
@@ -12439,6 +12445,7 @@ details.tc .tc-sub {
     display: block;
     width: 100%;
     padding: 0;
+    perspective: 1000px;
 }
 
 :is(.g_box, .n_box, main) .ec > details > summary:not(.cl-sm)::before,
@@ -12454,15 +12461,28 @@ details.tc .tc-sub {
     width: min(100%, 300px);
     aspect-ratio: 5 / 3;
     margin: 0 auto;
+    outline: 1px solid color-mix(in srgb, var(--black) 26%, transparent);
+    outline-offset: 4px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+:is(.ec-fc, .ec-bk) {
+    position: absolute;
+    inset: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.ec-fc {
     overflow: hidden;
-    border-radius: 4px;
     background: var(--sky);
     box-shadow:
-        0 0 0 1px color-mix(in srgb, var(--black) 30%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--black) 26%, transparent),
         inset 0 0 26px oklch(0% 0 0 / 0.7);
 }
 
-.ec-sk::before {
+.ec-fc::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -12472,7 +12492,7 @@ details.tc .tc-sub {
     transition: opacity 1.2s ease;
 }
 
-.ec-sk::after {
+.ec-fc::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -12578,62 +12598,71 @@ details.tc .tc-sub {
     transition: opacity 0.9s ease 2.05s;
 }
 
-.ec-tx {
-    margin: 18px 0 0;
-    line-height: 2;
-    letter-spacing: 0.06em;
-    color: color-mix(in srgb, var(--black) 90%, transparent);
-}
-
-.ec-tx p,
-.ec-hn {
-    margin: 0;
+.ec-hd {
+    margin-bottom: 31px;
 }
 
 .ec-hn {
     display: block;
-    margin: 13px 0 0;
+    margin: 18px 0 0;
     font: 300 0.69em/2.9 var(--en-font);
     letter-spacing: 0.4em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--black) 55%, transparent);
+    transition: opacity 0.6s ease;
 }
 
-.ec.n .ec-tx {
+.ec-bk {
+    --cd: color-mix(in oklch, var(--c) 6%, oklch(17% 0.035 254));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    padding: 12px 26px;
+    overflow: hidden;
+    text-align: left;
+    line-height: 2;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--black) 90%, transparent);
+    background: var(--cd);
+    border: 1px solid color-mix(in srgb, var(--black) 26%, transparent);
+    box-shadow: inset 0 0 26px oklch(0% 0 0 / 0.45);
+    transform: rotateY(180deg);
+}
+
+.ec-bk > span {
+    display: block;
+}
+
+.ec.n .ec-bk .ec-ln {
     font-family: var(--klee-font);
     font-size: 1.053em;
     letter-spacing: 0.007em;
 }
 
-.ec-tx > p.ec-by {
-    margin-top: 4px;
+.ec-bk .ec-to {
+    margin-bottom: 0.8em;
+    font: 200 1.35em/1.5 "Playwrite DE LA", "Snell Roundhand", cursive;
+    letter-spacing: 0.02em;
+    color: color-mix(in oklch, var(--c) 85%, transparent);
+}
+
+.ec-bk .ec-by {
     font: 300 0.69em/2 var(--en-font);
     letter-spacing: 0.2em;
     color: color-mix(in srgb, var(--black) 55%, transparent);
 }
 
-.ec-tx > p.ec-by::before {
+.ec-bk .ec-by::before {
     content: "— ";
 }
 
-.ec-tx.cd {
-    width: min(100%, 300px);
-    margin: 18px auto 0;
-}
-
-.ec-tx > p.ec-to {
-    margin-bottom: 0.6em;
-    font: 200 1.35em/1.6 "Playwrite DE LA", "Snell Roundhand", cursive;
-    letter-spacing: 0.02em;
-    color: color-mix(in oklch, var(--c) 85%, transparent);
-}
-
-.ec-tx > p.ec-fr {
+.ec-bk .ec-fr {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: baseline;
     gap: 0.6em;
-    margin-top: 1.2em;
+    margin-top: 0.9em;
 }
 
 .ec-fr small {
@@ -12644,22 +12673,27 @@ details.tc .tc-sub {
 }
 
 .ec-fr b {
-    font: 200 1.35em/1.6 "Playwrite DE LA", "Snell Roundhand", cursive;
+    font: 200 1.35em/1.5 "Playwrite DE LA", "Snell Roundhand", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in oklch, var(--c) 85%, transparent);
 }
 
 .ec > details[open] .ec-hn {
-    overflow: hidden;
-    animation: ec-out 0.9s ease 2.4s forwards;
+    opacity: 0;
+    transition: opacity 0.9s ease 4.4s;
 }
 
-.ec > details[open] .ec-sk::before {
+.ec > details[open] .ec-sk {
+    transform: rotateY(180deg);
+    transition: transform 1.1s cubic-bezier(0.45, 0, 0.25, 1) 4.6s;
+}
+
+.ec > details[open] .ec-fc::before {
     opacity: 1;
     transition: opacity 2.2s ease 0.6s;
 }
 
-.ec > details[open] .ec-sk::after {
+.ec > details[open] .ec-fc::after {
     opacity: 1;
     transition: opacity 2s ease 1.4s;
 }
@@ -12686,11 +12720,6 @@ details.tc .tc-sub {
     animation: ec-dm 1.9s ease-out 1.7s both;
 }
 
-.ec > details[open] > .ec-tx {
-    overflow: hidden;
-    animation: ec-in 1.6s ease 2.6s backwards;
-}
-
 @keyframes ec-dm {
     0% {
         opacity: 0;
@@ -12708,43 +12737,13 @@ details.tc .tc-sub {
     }
 }
 
-@keyframes ec-out {
-    from {
-        max-height: 3em;
-    }
-
-    to {
-        max-height: 0;
-        margin-top: 0;
-        opacity: 0;
-    }
-}
-
-@keyframes ec-in {
-    0% {
-        max-height: 0;
-        margin-top: 0;
-        opacity: 0;
-    }
-
-    45% {
-        opacity: 0;
-    }
-
-    100% {
-        max-height: 14em;
-        margin-top: 18px;
-        opacity: 1;
-    }
-}
-
 @media (max-width: 767px) {
-    .ec-tx {
+    .ec-bk {
         font-size: 0.909em;
     }
 
-    .ec.n .ec-tx {
-        font-size: 0.955em;
+    .ec.n .ec-bk .ec-ln {
+        font-size: 1.05em;
     }
 }
 
@@ -13049,7 +13048,6 @@ details.tc .tc-sub {
     --c: var(--nanami);
     --pp: oklch(92% 0.022 84);
     --ink: oklch(33% 0.03 62);
-    --cv: color-mix(in oklch, var(--c) 14%, oklch(15% 0.03 252));
     margin: 0.4em 0 1.8em;
     text-align: center;
 }
@@ -13104,7 +13102,7 @@ details.tc .tc-sub {
     border-radius: 0 4px 4px 0;
     transition: border-radius 0s 0.6s;
     background:
-        linear-gradient(90deg, oklch(40% 0.04 60 / 0.3), oklch(40% 0.04 60 / 0.08) 10px, transparent 26px),
+        linear-gradient(90deg, oklch(40% 0.04 60 / 0.16), transparent 10px),
         var(--pp);
 }
 
@@ -13128,7 +13126,7 @@ details.tc .tc-sub {
     border-right: 0;
     border-radius: 4px 0 0 4px;
     background:
-        linear-gradient(270deg, oklch(40% 0.04 60 / 0.3), oklch(40% 0.04 60 / 0.08) 10px, transparent 26px),
+        linear-gradient(270deg, oklch(40% 0.04 60 / 0.16), transparent 10px),
         var(--pp);
 }
 
@@ -13141,8 +13139,8 @@ details.tc .tc-sub {
     overflow: hidden;
     writing-mode: vertical-rl;
     text-align: start;
-    font: 400 0.78em/2.1 "Shippori Mincho", serif;
-    letter-spacing: 0.14em;
+    font: 400 0.86em/2.1 "Shippori Mincho", serif;
+    letter-spacing: 0.12em;
     color: var(--ink);
 }
 
@@ -13171,24 +13169,33 @@ details.tc .tc-sub {
 .bo-bc {
     display: grid;
     place-items: center;
-    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-    border-radius: 5px 2px 2px 5px;
+    border: 1px solid color-mix(in srgb, var(--black) 26%, transparent);
+    border-radius: 3px 2px 2px 3px;
     background:
-        linear-gradient(90deg, oklch(0% 0 0 / 0.4), oklch(0% 0 0 / 0.12) 5px, oklch(100% 0 0 / 0.05) 7px, transparent 13px),
-        var(--cv);
+        linear-gradient(90deg, transparent 11px, oklch(0% 0 0 / 0.32) 13px, oklch(0% 0 0 / 0.1) 14.5px, oklch(100% 0 0 / 0.07) 15.5px, transparent 17px),
+        linear-gradient(170deg, oklch(26.5% 0.037 231), oklch(22.7% 0.035 231) 55%, oklch(20.5% 0.033 231));
+    box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.06);
     transform: rotateY(180deg);
 }
 
 .bo-lb {
+    position: relative;
     display: grid;
     justify-items: center;
     gap: 5px;
     margin-bottom: 22%;
     padding: 14px 16px 12px;
-    background: var(--cv);
-    border: 1px solid color-mix(in srgb, var(--c) 34%, transparent);
+    border: 1px solid color-mix(in srgb, var(--black) 26%, transparent);
     border-radius: 2px;
-    box-shadow: inset 0 0 0 3px var(--cv), inset 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent);
+    translate: 8px 0;
+}
+
+.bo-lb::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid color-mix(in srgb, var(--black) 14%, transparent);
+    pointer-events: none;
 }
 
 .bo-lb > b {
@@ -13229,10 +13236,39 @@ details.tc .tc-sub {
 }
 
 .bo-tx {
-    margin: 18px 0 0;
+    --ln: color-mix(in srgb, var(--black) 40%, transparent);
+    --o: 14px;
+    position: relative;
+    width: fit-content;
+    margin: 18px auto 0;
+    padding-bottom: 15px;
     line-height: 2;
     letter-spacing: 0.06em;
     color: color-mix(in srgb, var(--gjo) 92%, var(--black));
+}
+
+.bo-tx::before,
+.bo-tx::after {
+    content: "";
+    position: absolute;
+    bottom: 12px;
+    height: 1px;
+    background: var(--ln);
+}
+
+.bo-tx::before {
+    left: calc(var(--o) * -1);
+    width: calc((100% + var(--o) * 2) * 0.42);
+}
+
+.bo-tx::after {
+    left: calc(var(--o) * -1 + (100% + var(--o) * 2) * 0.42 + 3px);
+    width: calc((100% + var(--o) * 2) * 0.58 - 3px);
+    height: 13px;
+    bottom: 0;
+    background:
+        linear-gradient(var(--ln), var(--ln)) 10px 0 / 100% 1px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--ln) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) 0 0 / 10px 13px no-repeat;
 }
 
 .bo-tx > p {
@@ -13252,7 +13288,7 @@ details.tc .tc-sub {
 }
 
 .bo > details[open] .bo-r {
-    border-radius: 5px 2px 2px 5px;
+    border-radius: 3px 2px 2px 3px;
     transition: border-radius 0s 0.15s;
 }
 

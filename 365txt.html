@@ -2441,12 +2441,13 @@ label[for="cw-date"],
         <div class="tools" id="st-who"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
         </div>
         <div id="ec-box">
-            <p class="hint">太陽を押すと、月が重なって光の輪が出て、そのあとに言葉が出るよ。もう一度押すと元に戻る。光の輪には書いた人の色が混ざる。宛名か署名を書くと、言葉がメッセージカードになる。</p>
-            <div><p>言葉（改行で行が分かれる。2 行くらいまで）</p><textarea id="ec-text" class="short" placeholder="例：七海の後ろに隠れてみた&#10;はみ出してる光は愛ってことで"></textarea></div>
+            <p class="hint">太陽を押すと、月が重なって光の輪が出て、そのあと窓が裏返ってメッセージカードが読めるよ。もう一度押すと表に戻る。光の輪と宛名・署名は書いた人の色。</p>
+            <div><p>言葉（改行で行が分かれる。4 行・1 行 21 字まで）</p><textarea id="ec-text" class="short" placeholder="例：七海の後ろに隠れてみた&#10;はみ出してる光は愛ってことで"></textarea></div>
+            <p class="hint" id="ec-warn" hidden></p>
             <div><p>出典（なくてもOK。言葉の下に小さく出る）</p><input id="ec-by" type="text" autocomplete="off" placeholder="例：七海にだけ見える日食"></div>
             <div class="row">
-                <div><p>宛名（書くとメッセージカードになる）</p><input id="ec-to" type="text" autocomplete="off" placeholder="例：Dear Nanami,"></div>
-                <div><p>署名（手書きの字）</p><input id="ec-fr" type="text" autocomplete="off" placeholder="例：Satoru"></div>
+                <div><p>宛名（なくてもOK）</p><input id="ec-to" type="text" autocomplete="off" placeholder="例：Dear Nanami,"></div>
+                <div><p>署名（なくてもOK。手書きの字）</p><input id="ec-fr" type="text" autocomplete="off" placeholder="例：Satoru"></div>
             </div>
             <div class="row">
                 <div><p>上の英文</p><input id="ec-hd" type="text" autocomplete="off" placeholder="Total eclipse"></div>
@@ -2466,7 +2467,7 @@ label[for="cw-date"],
             <div class="tools"><button type="button" id="fm-insert">このフィルムを入れる</button></div>
         </div>
         <div id="bo-box">
-            <p class="hint">縦書きの本が開いていて、押すと閉じて表紙になり、しおりと一言が出るよ。右のページから読む。1 ページは 4 行、1 行 11 字くらいまで。</p>
+            <p class="hint">縦書きの本が開いていて、押すと閉じて表紙になり、しおりと一言が出るよ。右のページから読む。1 ページは 5 行、1 行 11 字まで。</p>
             <div class="row">
                 <div><p>右のページ（改行で次の行へ）</p><textarea id="bo-r" class="short" placeholder="例：同じ行を、&#10;もう三度読んでいる。&#10;隣からの視線が、&#10;うるさくて仕方がない。"></textarea></div>
                 <div><p>左のページ（改行で次の行へ）</p><textarea id="bo-l" class="short" placeholder="例：ここで本を閉じたら、&#10;私の負けだ。"></textarea></div>
@@ -2499,10 +2500,9 @@ label[for="cw-date"],
     function eclipseHTML() {
         const by = safe($('ec-by').value.trim());
         const to = safe($('ec-to').value.trim()), fr = safe($('ec-fr').value.trim());
-        const tx0 = stLines('ec-text', ['七海の後ろに隠れてみた', 'はみ出してる光は愛ってことで']).map((l) => `<p>${l}</p>`).join('') + (by ? `<p class="ec-by">${by}</p>` : '');
-        const cd = to || fr;
-        const tx = (to ? `<p class="ec-to">${to}</p>` : '') + tx0 + (fr ? `<p class="ec-fr"><small>from</small><b>${fr}</b></p>` : '');
-        return `<div class="ec ${stWho()}"><div class="ec-hd">${skyV('ec-hd')}</div><details class="ec-dt"><summary><span class="ec-sk"><i class="ec-sn"></i><i class="ec-mn"></i><i class="ec-dm"></i></span><span class="ec-hn">${skyV('ec-hn')}</span></summary><div class="ec-tx${cd ? ' cd' : ''}">${tx}</div></details></div>`;
+        const ln = stLines('ec-text', ['七海の後ろに隠れてみた', 'はみ出してる光は愛ってことで']).map((l) => `<span class="ec-ln">${l}</span>`).join('');
+        const bk = (to ? `<span class="ec-to">${to}</span>` : '') + ln + (by ? `<span class="ec-by">${by}</span>` : '') + (fr ? `<span class="ec-fr"><small>from</small><b>${fr}</b></span>` : '');
+        return `<div class="ec ${stWho()}"><div class="ec-hd">${skyV('ec-hd')}</div><details class="ec-dt"><summary><span class="ec-sk"><span class="ec-fc"><i class="ec-sn"></i><i class="ec-mn"></i><i class="ec-dm"></i></span><span class="ec-bk">${bk}</span></span><span class="ec-hn">${skyV('ec-hn')}</span></summary></details></div>`;
     }
 
     function filmHTML() {
@@ -2541,16 +2541,22 @@ label[for="cw-date"],
     });
     $('modes').addEventListener('click', () => setTimeout(showSt));
     $('ec-insert').addEventListener('click', () => insertAtCursor(eclipseHTML(), true));
+    $('ec-text').addEventListener('input', () => {
+        const ls = $('ec-text').value.split('\n').map((l) => l.trim()).filter((l) => l);
+        const over = ls.length > 4 || ls.some((l) => [...l].length > 21);
+        $('ec-warn').hidden = !over;
+        $('ec-warn').textContent = over ? '言葉が長いよ。4 行・1 行 21 字までにしないと、カードからはみ出して見えなくなる。' : '';
+    });
     $('fm-insert').addEventListener('click', () => insertAtCursor(filmHTML(), true));
     $('bo-insert').addEventListener('click', () => insertAtCursor(bookHTML(), true));
     const boCheck = () => {
         const over = [['bo-r', '右'], ['bo-l', '左']].map(([id, n]) => {
             const ls = $(id).value.split('\n').map((l) => l.trim()).filter((l) => l);
             const long = ls.some((l) => [...l].length > 11);
-            return ls.length > 6 || long ? `${n}のページ` : '';
+            return ls.length > 5 || long ? `${n}のページ` : '';
         }).filter((x) => x);
         $('bo-warn').hidden = !over.length;
-        $('bo-warn').textContent = over.length ? `${over.join('と')}の字が多いよ。1 ページ 6 行・1 行 11 字までにしないと、スマホでページからはみ出して見えなくなる。` : '';
+        $('bo-warn').textContent = over.length ? `${over.join('と')}の字が多いよ。1 ページ 5 行・1 行 11 字までにしないと、スマホでページからはみ出して見えなくなる。` : '';
     };
     $('bo-r').addEventListener('input', boCheck);
     $('bo-l').addEventListener('input', boCheck);
