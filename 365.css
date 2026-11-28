@@ -13129,6 +13129,7 @@ details.tc .tc-sub {
     display: grid;
     justify-items: center;
     gap: 5px;
+    margin-bottom: 22%;
     padding: 14px 16px 12px;
     background: var(--cv);
     border: 1px solid color-mix(in srgb, var(--c) 34%, transparent);
