@@ -3451,13 +3451,16 @@ details.ic-notebook { --sm-icon: "\E34E"; }
 details.ic-notepad { --sm-icon: "\E63E"; }
 details.ic-cheers { --sm-icon: "\EA4A"; }
 details.ic-magnifier { --sm-icon: "\E30C"; }
+details.ic-sun { --sm-icon: "\E472"; }
+details.ic-reel { --sm-icon: "\E8C0"; }
+details.ic-bookmark { --sm-icon: "\E0E4"; }
 
 :is(main, .hs, .gx, .rn, .yu, .um, .aj, .mz) details:is(.mv, .gm)[class*=" ic-"] summary:not(.cl-sm)::before,
 :is(main, .hs, .gx, .rn, .yu, .um, .aj, .mz) details[open]:is(.mv, .gm)[class*=" ic-"] summary:not(.cl-sm)::before {
     content: var(--sm-icon);
 }
 
-main details.mv[class*=" ic-"]:is(.ic-sparkle, .ic-moon-stars, .ic-star, .ic-rain, .ic-snow, .ic-wave, .ic-flower, .ic-drop, .ic-binoculars, .ic-planet, .ic-notebook, .ic-notepad, .ic-cheers, .ic-magnifier) summary:not(.cl-sm)::before {
+main details.mv[class*=" ic-"]:is(.ic-sparkle, .ic-moon-stars, .ic-star, .ic-rain, .ic-snow, .ic-wave, .ic-flower, .ic-drop, .ic-binoculars, .ic-planet, .ic-notebook, .ic-notepad, .ic-cheers, .ic-magnifier, .ic-sun, .ic-reel, .ic-bookmark) summary:not(.cl-sm)::before {
     font-family: "Phosphor-Light";
 }
 
@@ -10091,6 +10094,10 @@ main details.mv[class][class][class] :is(.nb-bt, .ps-bt, .fm-bt, .ec, .bo) > det
 
 main details.mv > div > :is(.sc, .ps, .nb, .ec, .fm, .bo) {
     margin-top: 26px;
+}
+
+main details.mv > div > .nb + .nb {
+    margin-top: 48px;
 }
 
 main details.mv[class][class][class] details.cv-lt[class] > summary.ti-tr.cv {
