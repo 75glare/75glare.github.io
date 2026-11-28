@@ -2443,6 +2443,7 @@ label[for="cw-date"],
         <div id="ec-box">
             <p class="hint">太陽を押すと、月が重なって光の輪が出て、そのあとに言葉が出るよ。もう一度押すと元に戻る。光の輪には書いた人の色が混ざる。</p>
             <div><p>言葉（改行で行が分かれる。2 行くらいまで）</p><textarea id="ec-text" class="short" placeholder="例：重なったときにしか見えない光がある。"></textarea></div>
+            <div><p>出典・署名（なくてもOK。言葉の下に小さく出る）</p><input id="ec-by" type="text" autocomplete="off" placeholder="例：すべてのありふれた光 - GRAPEVINE"></div>
             <div class="row">
                 <div><p>上の英文</p><input id="ec-hd" type="text" autocomplete="off" placeholder="Total eclipse"></div>
                 <div><p>最初の案内</p><input id="ec-hn" type="text" autocomplete="off" placeholder="Touch the sun"></div>
@@ -2491,7 +2492,8 @@ label[for="cw-date"],
     };
 
     function eclipseHTML() {
-        const tx = stLines('ec-text', ['重なったときにしか見えない光がある。']).map((l) => `<p>${l}</p>`).join('');
+        const by = safe($('ec-by').value.trim());
+        const tx = stLines('ec-text', ['重なったときにしか見えない光がある。']).map((l) => `<p>${l}</p>`).join('') + (by ? `<p class="ec-by">${by}</p>` : '');
         return `<div class="ec ${stWho()}"><div class="ec-hd">${skyV('ec-hd')}</div><details class="ec-dt"><summary><span class="ec-sk"><i class="ec-sn"></i><i class="ec-mn"></i><i class="ec-dm"></i></span><span class="ec-hn">${skyV('ec-hn')}</span></summary><div class="ec-tx">${tx}</div></details></div>`;
     }
 
