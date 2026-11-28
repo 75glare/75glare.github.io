@@ -12186,7 +12186,7 @@ details.tc .tc-sub {
 
 .nb.bk .nb-st .nb-lb {
     translate: 11.5px 0;
-    margin-bottom: 91px;
+    margin-bottom: 79px;
 }
 
 .nb-st > div:first-child {
@@ -12287,7 +12287,7 @@ details.tc .tc-sub {
     display: grid;
     justify-items: center;
     gap: 5px;
-    margin-bottom: 91px;
+    margin-bottom: 79px;
     padding: 16px 28px 13px;
     background: var(--pp);
     border: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
@@ -12459,7 +12459,7 @@ details.tc .tc-sub {
     position: relative;
     display: block;
     width: min(100%, 300px);
-    aspect-ratio: 5 / 3;
+    aspect-ratio: 3 / 2;
     margin: 0 auto;
     outline: 1px solid color-mix(in srgb, var(--black) 26%, transparent);
     outline-offset: 4px;
