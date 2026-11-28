@@ -2552,10 +2552,12 @@ label[for="cw-date"],
         <div id="ck-section">
             <p class="hint">時刻を押すと、針がその時刻まで回って言葉が出るよ。何も押していないとき（AUTO）は、針が今の時計みたいに回って、4 つの言葉が 6 秒ずつ順番に出る。時刻は早い順に書いてね（21:00 → 00:00 → 03:00 のように、夜をまたいでもいい）。</p>
             ${[1, 2, 3, 4].map((k) => `<div class="ck-row">
-            <div class="row"><div><p>${k} つ目の時刻</p><input id="ck-t${k}" type="text" autocomplete="off" inputmode="numeric" placeholder="例：${CK_EX[k - 1][0]}"></div><div><p>見出し</p><input id="ck-j${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][1]}"></div></div>
+            <div class="row"><div><p>${k} つ目の日付（なくてもOK）</p><input id="ck-d${k}" type="text" autocomplete="off" placeholder="例：2025.12.31"></div><div><p>時刻</p><input id="ck-t${k}" type="text" autocomplete="off" inputmode="numeric" placeholder="例：${CK_EX[k - 1][0]}"></div></div>
+            <div><p>見出し</p><input id="ck-j${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][1]}"></div>
             <div><p>言葉（1 行。20 字くらいまで）</p><input id="ck-s${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][3]}"></div>
             <p>言った人</p>
             <div class="tools ck-who" data-k="${k}"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
+            <div><p>返事（なくてもOK。言った人の相手の言葉として 2 行目に出る）</p><input id="ck-r${k}" type="text" autocomplete="off"></div>
             </div>`).join('')}
             <div><p>いちばん下の英文</p><input id="ck-ft" type="text" autocomplete="off" placeholder="Every second after six is yours."></div>
             <p class="hint">空けたところは例の言葉、いちばん下の英文は薄く出ている字のまま入るよ。言葉と時刻の色は、言った人の色になる。</p>
@@ -2588,11 +2590,17 @@ label[for="cw-date"],
             const tm = `${String(H).padStart(2, '0')}:${String(M).padStart(2, '0')}`;
             const ttl = safe($('ck-j' + k).value.trim()) || (raw ? '' : CK_EX[k - 1][1]);
             const say = safe($('ck-s' + k).value.trim()) || CK_EX[k - 1][3];
-            return { tm, h, mn, ap: H < 12 ? 'AM' : 'PM', w: ck.who[k - 1], ttl, say };
+            const re = safe($('ck-r' + k).value.trim());
+            const dt = safe($('ck-d' + k).value.trim());
+            return { tm, h, mn, ap: H < 12 ? 'AM' : 'PM', w: ck.who[k - 1], ttl, say, re, dt };
         });
         const sty = rows.map((r, i) => `--h${i + 1}: ${r.h}deg; --m${i + 1}: ${r.mn}deg; --a${i + 1}: var(--c${r.w})`).join('; ');
-        const tx = rows.map((r) => `<p class="${r.w}"><span><b>${r.tm}${r.ttl ? `<i>${r.ttl}</i>` : ''}</b><small>${r.w === 'n' ? 'Nanami' : 'Gojo'}</small></span>${r.say}</p>`).join('');
-        return `<div class="ck" data-ch="na" style="${sty}"><div class="ck-tp"><b><span>07 / 03</span>Chrono Receiver</b><span>Sync //<em>Auto</em>${rows.map((r) => `<em>${r.tm}</em>`).join('')}</span></div><div class="ck-sb"><span>Quartz — <em>Nanami Kento</em></span><span>18:00 Base</span></div><div class="ck-wd"><span class="ck-cn"><span>Tokyo 35.6°N</span><span>60 Step/M</span><span>Overtime, by choice</span><span><em>PM</em>${rows.map((r) => `<em>${r.ap}</em>`).join('')}</span></span><span class="ck-fc"><span class="ck-tk">${'<i></i>'.repeat(15)}</span>${Array.from({ length: 12 }, (_, i) => `<b>${i + 1}</b>`).join('')}<i class="ck-h"></i><i class="ck-m"></i><i class="ck-s"></i></span></div><div class="ck-bt"><span>Auto</span>${rows.map((r) => `<details><summary>${r.tm}</summary></details>`).join('')}</div><div class="ck-tx"><div class="ck-lb"><i></i><span>Tuning in to tonight</span><span>A moment, kept</span></div>${tx}</div><div class="ck-ft">${skyV('ck-ft')}</div></div>`;
+        const tx = rows.map((r, i) => {
+            const o = r.w === 'n' ? 'g' : 'n';
+            const body = `<span class="ck-ln dl-it ${r.w}">${r.say}</span>` + (r.re ? `<span class="ck-ln dl-it ${o}">${r.re}</span>` : '');
+            return `<p class="${r.w}"><span class="ck-mt"><b>${r.tm}</b>${r.dt ? `<em>${r.dt}</em>` : ''}</span>${r.ttl ? `<span class="ck-hl">${r.ttl}</span>` : ''}${body}<small>Record 0${i + 1} / 04</small></p>`;
+        }).join('');
+        return `<div class="ck" data-ch="na" style="${sty}"><div class="ck-tp"><b><span>07 / 03</span>Chrono Receiver</b><span>Sync //<em>Auto</em>${rows.map((r) => `<em>${r.tm}</em>`).join('')}</span></div><div class="ck-sb"><span>Quartz — <em>Nanami Kento</em></span><span>18:00 Base</span></div><div class="ck-wd"><span class="ck-cn"><span>Tokyo 35.6°N</span><span>60 Step/M</span><span>Overtime, by choice</span><span><em>PM</em>${rows.map((r) => `<em>${r.ap}</em>`).join('')}</span></span><span class="ck-fc"><span class="ck-tk">${'<i></i>'.repeat(15)}</span>${Array.from({ length: 12 }, (_, i) => `<b>${i + 1}</b>`).join('')}<i class="ck-h"></i><i class="ck-m"></i><i class="ck-s"></i></span></div><div class="ck-bt"><span>Auto</span>${rows.map((r) => `<details><summary>${r.tm}</summary></details>`).join('')}</div><div class="ck-tx">${tx}</div><div class="ck-ft">${skyV('ck-ft')}</div></div>`;
     }
     $('ck-insert').addEventListener('click', () => insertAtCursor(clockHTML(), true));
     showCk();
