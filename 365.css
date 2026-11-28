@@ -13684,7 +13684,7 @@ main:has(> .ck:only-child) {
     grid-row: 2;
     grid-column: 1 / -1;
     margin-top: 0.6em;
-    font: 400 0.93em/1.5 "Shippori Mincho", serif;
+    font: 400 0.88em/1.5 "Shippori Mincho", serif;
     letter-spacing: 0.12em;
     white-space: nowrap;
     color: oklch(97% 0.008 250);
