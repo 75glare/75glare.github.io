@@ -1224,6 +1224,9 @@ header h1 a {
     font: 400 16px/1 var(--hd-font) !important;
     letter-spacing: 0.22em;
     text-shadow: 0 0 8px oklch(84% 0.05 80 / 0.16);
+}
+
+header h1 a:is(:link, :visited, :active) {
     color: oklch(90% 0.032 84) !important;
 }
 
@@ -4944,6 +4947,26 @@ main.lib details.mv[class]>details[open].dn-sw.dn-yk>summary:not(.cl-sm)::before
 main.lib details.mv[class]>details[open].dn-sw.dn-yk>summary::after {
     color: oklch(80% 0.08 350);
     border-color: oklch(80% 0.08 350 / 0.7);
+}
+
+main.lib details.mv[class]>details.dn-sw.dn-yo>summary:not(.cl-sm)::before {
+    content: "Violet Eve";
+    color: oklch(80% 0.07 300);
+    border-color: oklch(80% 0.07 300 / 0.7);
+}
+
+main.lib details.mv[class]>details.dn-sw.dn-yo>summary::after {
+    content: "Indigo Night";
+}
+
+main.lib details.mv[class]>details[open].dn-sw.dn-yo>summary:not(.cl-sm)::before {
+    color: color-mix(in srgb, var(--black) 40%, transparent);
+    border-color: transparent;
+}
+
+main.lib details.mv[class]>details[open].dn-sw.dn-yo>summary::after {
+    color: oklch(80% 0.07 245);
+    border-color: oklch(80% 0.07 245 / 0.7);
 }
 
 main.lib details.mv>:is(.hs, .gx, .rn, .yu, .um, .aj, .mz),
