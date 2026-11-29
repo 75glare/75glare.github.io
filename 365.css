@@ -180,7 +180,7 @@ body {
     padding-bottom: max(5px, env(safe-area-inset-bottom));
     background: transparent !important;
     font: 400 11px/1.8 'EllipsisFix', "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-    color: oklch(47.5% 0.056 249);
+    color: oklch(42.5% 0.045 249);
     font-variant-east-asian: normal;
     font-feature-settings: normal;
     font-optical-sizing: auto;
@@ -191,6 +191,11 @@ body {
 body > :where(:not(a, nav[aria-label="breadcrumb"], .btn-spacing)) {
     font-family: var(--en-font);
     font-feature-settings: "palt";
+}
+
+body > span:not(.btn-spacing) {
+    font-family: inherit;
+    font-feature-settings: normal;
 }
 
 :is(body > a, nav[aria-label="breadcrumb"], .btn-spacing, .post-head, .post-actions, .per-page),
@@ -907,15 +912,15 @@ body::after {
 
 @keyframes skyInk {
     0% {
-        --sky-ink: oklch(50.5% 0.047 243);
+        --sky-ink: oklch(45% 0.038 243);
     }
 
     50% {
-        --sky-ink: oklch(47.5% 0.056 249);
+        --sky-ink: oklch(42.5% 0.045 249);
     }
 
     100% {
-        --sky-ink: oklch(44.5% 0.064 253);
+        --sky-ink: oklch(40% 0.05 253);
     }
 }
 
@@ -15373,7 +15378,7 @@ a[href*="thread-setting"] {
     display: inline-block;
     vertical-align: middle;
     font-size: 0;
-    opacity: 0.35;
+    opacity: 0.28;
     transition: opacity 0.3s ease;
 }
 
@@ -15830,7 +15835,7 @@ body>span[style*="color"] {
 
 .page-url {
     max-width: min(100%, 480px);
-    opacity: 0.35;
+    opacity: 0.28;
     transition: opacity 0.3s ease;
 }
 
