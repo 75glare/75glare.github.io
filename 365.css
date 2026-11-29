@@ -210,6 +210,16 @@ hr {
     border: none;
 }
 
+@media (max-width: 500px) {
+    body > hr:nth-of-type(-n+3) {
+        margin: 3px 0;
+    }
+
+    .post.first .line-text:has(> header) {
+        margin-top: 0;
+    }
+}
+
 ::selection {
     background: color-mix(in srgb, var(--sky-moon) 40%, var(--sky-deep));
     color: var(--pure-white);
@@ -1065,7 +1075,7 @@ header {
 }
 
 .hv-top > b:nth-of-type(1) {
-    height: 16px;
+    height: 12px;
 }
 
 .hv-top > b:nth-of-type(2) {
@@ -1073,7 +1083,7 @@ header {
 }
 
 .hv-top > b:nth-of-type(3) {
-    height: 30px;
+    height: 20px;
     background: linear-gradient(var(--ln), oklch(90% 0.025 85 / 0.18));
 }
 
@@ -1483,6 +1493,10 @@ header > .hm-sp {
 }
 
 @media (max-width: 500px) {
+    header {
+        margin: 14px auto 64px;
+    }
+
     header h1 a {
         font-size: 13px !important;
     }
@@ -1517,16 +1531,15 @@ header > .hm-sp {
     z-index: 1;
     border-radius: 50%;
     background:
-        radial-gradient(circle 1.5px at 70% 20%, oklch(100% 0 0 / calc(0.38 * var(--lift))) 0 0.8px, transparent),
-        radial-gradient(circle 2.5px at 82% 55%, oklch(100% 0 0 / calc(0.28 * var(--lift))) 0 1.4px, transparent),
-        radial-gradient(circle at 68% 68%, oklch(94% 0.035 235 / calc(0.58 * var(--lift))) 0%, oklch(80% 0.1 250 / calc(0.32 * var(--lift))) 40%, oklch(65% 0.125 260 / calc(0.13 * var(--lift))) 70%, transparent 85%),
+        radial-gradient(circle 1.5px at 61.6% 15.8%, oklch(100% 0 0 / calc(0.38 * var(--lift))) 0 0.8px, transparent),
+        radial-gradient(circle 2.5px at 79.6% 46.5%, oklch(100% 0 0 / calc(0.28 * var(--lift))) 0 1.4px, transparent),
+        radial-gradient(circle at 62.7% 62.7%, oklch(94% 0.035 235 / calc(0.58 * var(--lift))) 0%, oklch(80% 0.1 250 / calc(0.32 * var(--lift))) 40%, oklch(65% 0.125 260 / calc(0.13 * var(--lift))) 70%, transparent 85%),
         oklch(86% 0.06 248 / calc(0.21 * var(--lift)));
-    box-shadow: inset 4px 4px 15px oklch(100% 0 0 / calc(0.11 * var(--lift))), inset -6px -6px 20px oklch(94% 0.06 240 / calc(0.19 * var(--lift)));
-    -webkit-mask-image: radial-gradient(circle at 35% 35%, transparent var(--moon-arc), black calc(var(--moon-arc) + 2.87%));
-    mask-image: radial-gradient(circle at 35% 35%, transparent var(--moon-arc), black calc(var(--moon-arc) + 2.87%));
+    box-shadow: inset 2.8px 2.8px 15px oklch(100% 0 0 / calc(0.11 * var(--lift))), inset -4.2px -4.2px 20px oklch(94% 0.06 240 / calc(0.19 * var(--lift)));
+    -webkit-mask-image: radial-gradient(circle at 31.6% 39.4%, transparent calc(var(--moon-arc) - 1.2%), black calc(var(--moon-arc) + 6%));
+    mask-image: radial-gradient(circle at 31.6% 39.4%, transparent calc(var(--moon-arc) - 1.2%), black calc(var(--moon-arc) + 6%));
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    transform: rotate(-15deg) translateZ(0);
     filter: drop-shadow(0 0 14px oklch(87% 0.06 238 / 0.52)) drop-shadow(0 0 42px oklch(74% 0.085 244 / 0.37));
 }
 
@@ -1537,9 +1550,8 @@ header > .hm-sp {
     z-index: 0;
     border-radius: 50%;
     background: radial-gradient(circle closest-side, transparent 76%, oklch(88% 0.06 238 / calc(0.36 * var(--lift))) 78.6%, oklch(84% 0.065 239 / calc(0.17 * var(--lift))) 81%, oklch(80% 0.07 240 / calc(0.06 * var(--lift))) 84.5%, oklch(80% 0.07 240 / calc(0.015 * var(--lift))) 88%, transparent 92%);
-    -webkit-mask-image: radial-gradient(circle at 38.2% 38.2%, transparent 57%, black 66%);
-    mask-image: radial-gradient(circle at 38.2% 38.2%, transparent 57%, black 66%);
-    transform: rotate(-15deg);
+    -webkit-mask-image: radial-gradient(circle at 35.6% 41.7%, transparent 57%, black 66%);
+    mask-image: radial-gradient(circle at 35.6% 41.7%, transparent 57%, black 66%);
     pointer-events: none;
 }
 
