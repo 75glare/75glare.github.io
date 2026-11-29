@@ -13535,11 +13535,7 @@ main:has(> .ck:only-child) {
     height: 9px;
     pointer-events: none;
     background:
-        linear-gradient(var(--mj), var(--mj)) 10% 100% / 1px 9px no-repeat,
-        linear-gradient(var(--mj), var(--mj)) 30% 100% / 1px 9px no-repeat,
-        linear-gradient(var(--mj), var(--mj)) 50% 100% / 1px 9px no-repeat,
-        linear-gradient(var(--mj), var(--mj)) 70% 100% / 1px 9px no-repeat,
-        linear-gradient(var(--mj), var(--mj)) 90% 100% / 1px 9px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 10%, var(--mj) 10% calc(10% + 1px), transparent calc(10% + 1px) 20%) 0 100% / 100% 9px no-repeat,
         repeating-linear-gradient(90deg, oklch(100% 0 0 / 0.16) 0 1px, transparent 1px 2.5%) 0 100% / 100% 4px no-repeat,
         linear-gradient(oklch(100% 0 0 / 0.16), oklch(100% 0 0 / 0.16)) 0 100% / 100% 1px no-repeat;
     --mj: oklch(100% 0 0 / 0.34);
@@ -13552,7 +13548,7 @@ main:has(> .ck:only-child) {
     left: 10%;
     width: 2px;
     height: 19px;
-    margin-left: -1px;
+    margin-left: -0.5px;
     border-radius: 1px;
     pointer-events: none;
     background: var(--ac);
