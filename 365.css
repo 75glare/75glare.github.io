@@ -5518,6 +5518,12 @@ details.cv-lt.l > .cv-tx > p.cv-to {
     color: color-mix(in oklch, var(--gold) 85%, transparent);
 }
 
+details.cv-lt.l.n > .cv-tx > p.cv-to {
+    margin-bottom: 0.97em;
+    font: 400 1.95em/1.11 "TangerineHd", "Tangerine", cursive;
+    letter-spacing: 0.01em;
+}
+
 details.cv-lt.l > .cv-tx > p.cv-fr {
     display: flex;
     justify-content: flex-end;
@@ -5545,6 +5551,15 @@ details.cv-lt.l > .cv-tx > p.cv-fr {
     font: 0.75em/1 "Phosphor-Light";
     vertical-align: 0.05em;
     opacity: 0.7;
+}
+
+details.cv-lt.l.n .cv-fr b {
+    font: 400 1.95em/1.11 "TangerineHd", "Tangerine", cursive;
+    letter-spacing: 0.01em;
+}
+
+details.cv-lt.l.n .cv-fr b::before {
+    font-size: 0.52em;
 }
 
 details.cv-lt.l.n > .cv-tx > p:not(.cv-to, .cv-fr) {
@@ -11966,6 +11981,12 @@ details.tc.ln > .tc-tx {
     color: color-mix(in oklch, var(--gold) 85%, transparent);
 }
 
+details.tc.n .tc-tx > p.tc-to {
+    margin-bottom: 0.97em;
+    font: 400 1.95em/1.11 "TangerineHd", "Tangerine", cursive;
+    letter-spacing: 0.01em;
+}
+
 .tc-tx > p.tc-fr {
     display: flex;
     justify-content: flex-end;
@@ -11993,6 +12014,15 @@ details.tc.ln > .tc-tx {
     font: 0.75em/1 "Phosphor-Light";
     vertical-align: 0.05em;
     opacity: 0.7;
+}
+
+details.tc.n .tc-fr b {
+    font: 400 1.95em/1.11 "TangerineHd", "Tangerine", cursive;
+    letter-spacing: 0.01em;
+}
+
+details.tc.n .tc-fr b::before {
+    font-size: 0.52em;
 }
 
 details.tc.n .tc-ti {
@@ -12488,15 +12518,14 @@ details.tc .tc-sub {
 }
 
 .sc-dy + .sc-dt {
-    margin-top: 23px;
+    margin-top: 16px;
 }
 
 .sc-dt {
     display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
+    grid-template-columns: 1fr 1fr;
     align-items: baseline;
-    gap: 8px 1.55em;
+    gap: 8px 26px;
     margin: 24px 0 0;
     padding: 0;
 }
@@ -12506,21 +12535,32 @@ details.tc .tc-sub {
 }
 
 .sc-dt dt {
-    justify-self: start;
+    justify-self: end;
+    margin-right: -0.26em;
     font: 400 0.62em/1 var(--en-font);
     letter-spacing: 0.26em;
-    text-align: left;
+    text-align: right;
     text-transform: uppercase;
     color: color-mix(in oklch, var(--c) 85%, white);
 }
 
 .sc-dt dd {
+    position: relative;
     justify-self: start;
     margin: 0;
     font: 400 0.9em/1.4 var(--hd-font);
     letter-spacing: 0.05em;
     text-align: left;
     color: color-mix(in srgb, var(--black) 90%, transparent);
+}
+
+.sc-dt dd::before {
+    content: "·";
+    position: absolute;
+    top: 0;
+    left: -13px;
+    translate: -50% 0;
+    color: color-mix(in oklch, var(--c) 85%, white);
 }
 
 
@@ -13130,6 +13170,12 @@ details.tc .tc-sub {
     color: color-mix(in oklch, var(--c) 85%, transparent);
 }
 
+.ec.n .ec-bk .ec-to {
+    margin-bottom: 0.55em;
+    font: 400 1.95em/1.04 "TangerineHd", "Tangerine", cursive;
+    letter-spacing: 0.01em;
+}
+
 .ec-bk .ec-by {
     font: 300 0.69em/2 var(--en-font);
     letter-spacing: 0.2em;
@@ -13159,6 +13205,11 @@ details.tc .tc-sub {
     font: 200 1.35em/1.5 "Playwrite DE LA", "Snell Roundhand", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in oklch, var(--c) 85%, transparent);
+}
+
+.ec.n .ec-fr b {
+    font: 400 1.95em/1.04 "TangerineHd", "Tangerine", cursive;
+    letter-spacing: 0.01em;
 }
 
 .ec > details[open] .ec-hn {
