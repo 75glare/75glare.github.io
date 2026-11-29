@@ -5120,9 +5120,36 @@ main.lib:has(> .ti-tr.cv) > details.mv[open] > :not(summary) {
 
 main.lib:has(> .ti-tr.cv) > details.mv[open] .hs > .oc:last-child {
     zoom: 0.72;
+    margin: 84px auto 96px;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] .oc-t span {
+    animation: none !important;
 }
 
 @media (max-width: 500px) {
+    main.lib:has(> .ti-tr.cv):has(> details.mv[open]) {
+        padding-bottom: 2.4em !important;
+    }
+
+    main.lib:has(> .ti-tr.cv) > details.mv[open] > :is(summary, :not(summary)) {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    main.lib:has(> .ti-tr.cv) > details.mv[open]::before {
+        left: 0 !important;
+    }
+
+    main.lib:has(> .ti-tr.cv) > details.mv[open]::after {
+        width: 100%;
+        margin-top: 2.2em;
+    }
+
+    main.lib:has(> .ti-tr.cv) > details.mv[open] .hs > .oc:last-child {
+        zoom: 0.62;
+    }
+
     main.lib:has(> .ti-tr.cv) > details.mv[open] > summary {
         flex-wrap: wrap !important;
         row-gap: 0.7em;
