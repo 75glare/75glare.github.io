@@ -77,6 +77,16 @@ h1 {
     gap: 8px;
 }
 
+.mode-gp {
+    margin: 14px 0 6px;
+    font-size: 0.78em;
+    color: var(--sub);
+}
+
+.mode-gp:first-child {
+    margin-top: 0;
+}
+
 .modes button,
 .tools button,
 .who button {
@@ -1400,19 +1410,28 @@ label[for="cw-date"],
 
     <section class="step">
         <h2>1. 何を書く？</h2>
-        <div class="modes" id="modes">
-            <button type="button" data-mode="n_box">七海のノート</button>
-            <button type="button" data-mode="g_box">五条のノート</button>
-            <button type="button" data-mode="tl">呟き</button>
-            <button type="button" data-mode="cw">トーク履歴</button>
-            <button type="button" data-mode="main">二人のノート</button>
-            <button type="button" data-mode="box">デザインボックス</button>
-            <button type="button" data-mode="np">プレイヤー</button>
-            <button type="button" data-mode="review">感想（Cinema・Game）</button>
-            <button type="button" data-mode="gm">ゲームのページ</button>
-            <button type="button" data-mode="sw">スイーツメニュー</button>
-            <button type="button" data-mode="dt">おでかけ切符</button>
-            <button type="button" data-mode="gf">プレゼント</button>
+        <div id="modes">
+            <p class="mode-gp">日記</p>
+            <div class="modes">
+                <button type="button" data-mode="n_box">七海のノート</button>
+                <button type="button" data-mode="g_box">五条のノート</button>
+                <button type="button" data-mode="tl">呟き</button>
+                <button type="button" data-mode="main">二人のノート</button>
+                <button type="button" data-mode="box">デザインボックス</button>
+            </div>
+            <p class="mode-gp">1 つだけ飾る</p>
+            <div class="modes">
+                <button type="button" data-mode="np">プレイヤー</button>
+                <button type="button" data-mode="ck">時計</button>
+            </div>
+            <p class="mode-gp">ページに足す</p>
+            <div class="modes">
+                <button type="button" data-mode="review">感想（Cinema・Game）</button>
+                <button type="button" data-mode="gm">ゲームのページ</button>
+                <button type="button" data-mode="sw">スイーツメニュー</button>
+                <button type="button" data-mode="dt">おでかけ切符</button>
+                <button type="button" data-mode="gf">プレゼント</button>
+            </div>
         </div>
     </section>
 
@@ -1436,6 +1455,8 @@ label[for="cw-date"],
             <label for="np-nt">一言（なくてもOK）</label>
             <textarea id="np-nt" class="short"></textarea>
         </div>
+
+        <div data-for="ck" id="ck-home"></div>
 
         <div data-for="review" id="rv-src-box">
             <p class="tw-step">① 日記の感想のページを貼る<span class="tw-opt">（なくてもOK）</span></p>
@@ -1835,7 +1856,7 @@ label[for="cw-date"],
             </div>
             <div class="tool-panel" data-panel="card">
                 <div class="icons-body" id="cards">
-                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="nb">ノート</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button><button type="button" data-kind="ck">時計</button></div>
+                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="nb">ノート</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button></div>
                 </div>
             </div>
         </div>
@@ -2573,7 +2594,6 @@ label[for="cw-date"],
             </div>`).join('')}
             <div><p>いちばん下の英文</p><input id="ck-ft" type="text" autocomplete="off" placeholder="Every second after six is yours."></div>
             <p class="hint">空けたところは例の言葉、いちばん下の英文は薄く出ている字のまま入るよ。言葉と時刻の色は、言った人の色になる。</p>
-            <div class="tools"><button type="button" id="ck-insert">この時計を入れる</button></div>
         </div>
     `);
 
@@ -2584,7 +2604,9 @@ label[for="cw-date"],
         const b = ev.target.closest('.ck-who button');
         if (!b) return;
         ck.who[b.closest('.ck-who').dataset.k - 1] = b.dataset.who;
+        state.ckWho = ck.who;
         showCk();
+        render();
     });
 
     function clockHTML() {
@@ -2615,7 +2637,8 @@ label[for="cw-date"],
         }).join('');
         return `<div class="ck" data-ch="na" style="${sty}"><div class="ck-tp"><b><span>07 / 03</span>Chrono Receiver</b><span>Sync //<em>Auto</em>${rows.map((r) => `<em>${r.tm}</em>`).join('')}</span></div><div class="ck-sb"><span>Quartz — <em>Nanami Kento</em></span><span>18:00 Base</span></div><div class="ck-wd"><span class="ck-cn"><span>Tokyo 35.6°N</span><span>60 Step/M</span><span>Overtime, by choice</span><span><em>PM</em>${rows.map((r) => `<em>${r.ap}</em>`).join('')}</span></span><span class="ck-fc"><span class="ck-tk">${'<i></i>'.repeat(15)}</span>${Array.from({ length: 12 }, (_, i) => `<b>${i + 1}</b>`).join('')}<i class="ck-h"></i><i class="ck-m"></i><i class="ck-s"></i></span></div><div class="ck-bt"><span>Auto</span>${rows.map((r) => `<details><summary>${r.tm}</summary></details>`).join('')}</div><div class="ck-tx">${tx}</div><div class="ck-ft">${skyV('ck-ft')}</div></div>`;
     }
-    $('ck-insert').addEventListener('click', () => insertAtCursor(clockHTML(), true));
+    $('ck-home').appendChild($('ck-section'));
+    fields.push(...[1, 2, 3, 4].flatMap((k) => ['d', 't', 'j', 'e', 's', 'r'].map((x) => `ck-${x}${k}`)), 'ck-ft');
     showCk();
 
     // ノート：右のタブ（日付など）を押すとページが横にすべる。紙・表紙・ページの中身を自由に決める。ひな形を選ぶと項目名などが入る
@@ -2823,7 +2846,6 @@ label[for="cw-date"],
         $('ec-box').hidden = cardKind !== 'ec';
         $('fm-box').hidden = cardKind !== 'fm';
         $('bo-box').hidden = cardKind !== 'bo';
-        $('ck-section').hidden = cardKind !== 'ck';
     }
     $('card-kinds').addEventListener('click', (ev) => {
         const b = ev.target.closest('button');
@@ -4661,6 +4683,8 @@ label[for="cw-date"],
             }
             case 'np':
                 return npHTML();
+            case 'ck':
+                return clockHTML();
             case 'cw':
                 return chatHTML();
             case 'tl': {
@@ -4839,8 +4863,9 @@ label[for="cw-date"],
     function load() {
         try {
             const d = JSON.parse(localStorage.getItem(KEY) || '{}');
-            if (d.mode) state.mode = d.mode;
+            if (d.mode) state.mode = d.mode === 'cw' ? 'n_box' : d.mode;
             if (d.who) state.who = d.who;
+            if (Array.isArray(d.ckWho) && d.ckWho.length === 4) { ck.who = d.ckWho; state.ckWho = d.ckWho; showCk(); }
             if (d.box) state.box = d.box;
             if (typeof d.wrap === 'string') state.wrap = d.wrap;
             if (d.orPos && typeof d.orPos === 'object') state.orPos = d.orPos;
