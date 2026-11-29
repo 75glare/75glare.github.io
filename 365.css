@@ -1081,7 +1081,7 @@ header {
 }
 
 .hv-top > b:nth-of-type(1) {
-    height: 12px;
+    height: 6px;
 }
 
 .hv-top > b:nth-of-type(2) {
@@ -1095,7 +1095,44 @@ header {
 
 .hv-top > s {
     --cr: var(--cg);
-    filter: drop-shadow(0 0 4px color-mix(in oklch, var(--gjo) 60%, transparent));
+    width: 22px;
+    height: 28px;
+    margin: 0 0 2px;
+    background:
+        radial-gradient(circle, oklch(98% 0.015 230) 0 1.4px, transparent 2.3px),
+        radial-gradient(closest-side, color-mix(in oklch, var(--gjo) 30%, transparent), transparent) center / 9px 9px no-repeat,
+        linear-gradient(90deg, transparent, var(--cr) 42% 58%, transparent) center / 100% 1px no-repeat,
+        linear-gradient(transparent, var(--cr) 44% 56%, transparent) center / 1px 100% no-repeat;
+    filter: drop-shadow(0 0 3px color-mix(in oklch, var(--gjo) 45%, transparent));
+    animation: hm-ts 6s ease-in-out -2s infinite;
+}
+
+.hv-top > s::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    rotate: 45deg;
+    background:
+        linear-gradient(90deg, transparent, var(--cr) 45% 55%, transparent) center / 100% 1px no-repeat,
+        linear-gradient(transparent, var(--cr) 45% 55%, transparent) center / 1px 100% no-repeat;
+    opacity: 0.6;
+}
+
+@keyframes hm-ts {
+    0%,
+    100% {
+        opacity: 0.75;
+        scale: 0.92;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1;
+    }
 }
 
 .hm-mn {
@@ -1111,8 +1148,8 @@ header {
     inset: 0;
     border-radius: 50%;
     box-shadow:
-        inset 15px -14px 0 0 oklch(97% 0.02 86),
-        inset 16px -15px 0 0 oklch(92% 0.03 84 / 0.35);
+        inset 18px -17px 0 0 oklch(97% 0.02 86),
+        inset 19px -18px 0 0 oklch(92% 0.03 84 / 0.35);
     filter: drop-shadow(0 0 2px oklch(97% 0.03 86 / 0.8)) drop-shadow(0 0 12px oklch(92% 0.04 84 / 0.4)) drop-shadow(0 0 34px oklch(86% 0.05 80 / 0.22));
 }
 
