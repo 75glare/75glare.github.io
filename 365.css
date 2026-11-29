@@ -5093,6 +5093,17 @@ main.lib:has(> .ti-tr.cv) > details.mv[open] {
     animation: gl-in 0.45s ease;
 }
 
+@supports (animation-timeline: view()) {
+    main.lib:has(> .ti-tr.cv) > details.mv[open] {
+        animation: box-on linear, gl-in 0.45s ease;
+        animation-timeline: view(), auto;
+    }
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] > summary > .tp-tg {
+    display: none !important;
+}
+
 main.lib:has(> .ti-tr.cv) > details.mv[open] > summary {
     margin-top: 5em;
 }
@@ -5148,17 +5159,6 @@ main.lib:has(> .ti-tr.cv) > details.mv[open] .oc-t span {
 
     main.lib:has(> .ti-tr.cv) > details.mv[open] .hs > .oc:last-child {
         zoom: 0.62;
-    }
-
-    main.lib:has(> .ti-tr.cv) > details.mv[open] > summary {
-        flex-wrap: wrap !important;
-        row-gap: 0.7em;
-    }
-
-    main.lib:has(> .ti-tr.cv) > details.mv[open] > summary > .tp-tg {
-        justify-content: center;
-        flex-basis: 100%;
-        margin-left: 0 !important;
     }
 }
 
