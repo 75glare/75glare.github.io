@@ -1582,9 +1582,7 @@ header > .hm-sp {
     box-shadow: inset 2.8px 2.8px 15px oklch(100% 0 0 / calc(0.11 * var(--lift))), inset -4.2px -4.2px 20px oklch(94% 0.06 240 / calc(0.19 * var(--lift)));
     -webkit-mask-image: radial-gradient(circle at 31.6% 39.4%, transparent calc(var(--moon-arc) - 1.2%), black calc(var(--moon-arc) + 6%));
     mask-image: radial-gradient(circle at 31.6% 39.4%, transparent calc(var(--moon-arc) - 1.2%), black calc(var(--moon-arc) + 6%));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    filter: drop-shadow(0 0 14px oklch(87% 0.06 238 / 0.52)) drop-shadow(0 0 42px oklch(74% 0.085 244 / 0.37));
+    filter: drop-shadow(0 0 16px oklch(85% 0.065 240 / 0.6));
 }
 
 .oc::after {
@@ -1732,22 +1730,13 @@ header > .hm-sp {
 
 .hs:has(> .oc) {
     background:
-        radial-gradient(circle at 23px 41px, oklch(96% 0.01 240 / 0.55) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 97px 118px, oklch(96% 0.01 240 / 0.45) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 168px 27px, oklch(96% 0.01 240 / 0.6) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 241px 92px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 62px 203px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 139px 262px, oklch(96% 0.01 240 / 0.55) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 214px 181px, oklch(96% 0.01 240 / 0.45) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 278px 307px, oklch(96% 0.01 240 / 0.6) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 31px 331px, oklch(96% 0.01 240 / 0.45) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        radial-gradient(circle at 187px 349px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        linear-gradient(to bottom, oklch(7% 0.021 253 / 0.35), oklch(7% 0.021 253 / 0.22) 20%, oklch(7% 0.021 253 / 0.1) 40%, oklch(7% 0.021 253 / 0.03) 58%, transparent 72%),
-        radial-gradient(ellipse 80% 80% at 0% 0%, oklch(6.2% 0.015 268 / 0.8), oklch(6.2% 0.015 268 / 0.5) 28%, oklch(6.2% 0.015 268 / 0.22) 52%, oklch(6.2% 0.015 268 / 0.06) 72%, transparent 88%),
-        radial-gradient(ellipse 120% 60% at 50% 105%, oklch(41.2% 0.089 225 / 0.52), oklch(41.2% 0.089 225 / 0.34) 28%, oklch(41.2% 0.089 225 / 0.14) 52%, oklch(41.2% 0.089 225 / 0.04) 70%, transparent 85%),
-        radial-gradient(ellipse 80% 45% at 90% 100%, oklch(37.7% 0.077 225 / 0.32), oklch(37.7% 0.077 225 / 0.18) 35%, oklch(37.7% 0.077 225 / 0.05) 62%, transparent 85%),
-        radial-gradient(ellipse 70% 70% at 100% 5%, oklch(8.8% 0.03 250 / 0.75), oklch(8.8% 0.03 250 / 0.48) 28%, oklch(8.8% 0.03 250 / 0.2) 52%, oklch(8.8% 0.03 250 / 0.05) 72%, transparent 88%),
-        oklch(21.9% 0.051 248);
+        radial-gradient(circle 1px at 12% 18%, oklch(96% 0.01 240 / 0.6) 99%, transparent),
+        radial-gradient(circle 1px at 78% 12%, oklch(96% 0.01 240 / 0.5) 99%, transparent),
+        radial-gradient(circle 1px at 88% 46%, oklch(96% 0.01 240 / 0.45) 99%, transparent),
+        radial-gradient(circle 1px at 22% 64%, oklch(96% 0.01 240 / 0.5) 99%, transparent),
+        radial-gradient(circle 1px at 64% 84%, oklch(96% 0.01 240 / 0.45) 99%, transparent),
+        radial-gradient(circle 1px at 40% 30%, oklch(96% 0.01 240 / 0.4) 99%, transparent),
+        linear-gradient(oklch(14% 0.03 262), oklch(23% 0.05 245));
 }
 
 .hs > .oc:last-child {
@@ -5086,6 +5075,16 @@ main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open]) {
     overflow: hidden !important;
     visibility: hidden !important;
     pointer-events: none;
+    content-visibility: hidden;
+}
+
+main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open]),
+main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open])::before,
+main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open])::after,
+main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open]) *,
+main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open]) *::before,
+main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open]) *::after {
+    animation: none !important;
 }
 
 main.lib:has(> .ti-tr.cv) > details.mv[open] {
