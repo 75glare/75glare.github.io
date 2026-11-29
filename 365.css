@@ -13256,7 +13256,7 @@ main:has(> .ck:only-child) {
     font-size: 0.88em;
     font-weight: 400;
     letter-spacing: 0.12em;
-    color: var(--pure-white);
+    color: color-mix(in srgb, var(--black) 80%, transparent);
 }
 
 .ck-tp > b > span {
