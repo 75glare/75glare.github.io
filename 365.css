@@ -1478,7 +1478,7 @@ header h1 a span {
     height: 11px;
     margin: 0 2px 0 6px;
     border-radius: 50%;
-    box-shadow: inset 2.6px 0 0 0 var(--cr);
+    box-shadow: inset 3.2px 0 0 0 var(--cr);
     filter: drop-shadow(0 0 3px oklch(92% 0.04 85 / 0.5));
 }
 
@@ -3495,7 +3495,7 @@ q {
     margin: -5.5px 0 0 -3.5px;
     border-radius: 50%;
     background: none;
-    box-shadow: inset 2.6px 0 0 0 oklch(94% 0.025 85);
+    box-shadow: inset 3.2px 0 0 0 oklch(94% 0.025 85);
     filter: drop-shadow(0 0 3px oklch(92% 0.04 85 / 0.5));
 }
 
