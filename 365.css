@@ -12523,7 +12523,8 @@ details.tc .tc-sub {
 
 .sc-dt {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto auto;
+    justify-content: center;
     align-items: baseline;
     gap: 8px 26px;
     margin: 24px 0 0;
@@ -13896,9 +13897,8 @@ main:has(> .ck:only-child) {
     --ln: oklch(100% 0 0 / 0.09);
     --sc: oklch(16% 0.038 258 / 0.42);
     box-sizing: border-box;
-    width: 92%;
-    max-width: 420px;
-    margin: 0 auto;
+    width: auto;
+    margin: 0;
     padding: 1.9em 2.1em 2.2em;
     border-radius: 0;
     background: radial-gradient(80% 40% at 50% 34%, color-mix(in srgb, var(--c) 13%, transparent), transparent 75%), var(--glass-bg);
@@ -13911,7 +13911,7 @@ main:has(> .ck:only-child) {
 }
 
 :not(main) > .ck {
-    margin: 2.85em auto;
+    margin: 2.85em 10px;
 }
 
 .ck-tp,
@@ -14777,10 +14777,28 @@ main:has(> .ck:only-child) {
     }
 }
 
+.ck > * {
+    max-width: 277px;
+    margin-inline: auto;
+}
+
+@media (max-width: 767px) {
+    .ck-fc {
+        width: min(212px, 58%);
+    }
+}
+
 @media (min-width: 768px) {
     .ck {
-        max-width: 480px;
         font-size: 1.1em;
+    }
+
+    :not(main) > .ck {
+        margin-inline: 8px;
+    }
+
+    .ck > * {
+        max-width: 429px;
     }
 }
 
