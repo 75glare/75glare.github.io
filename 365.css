@@ -1221,15 +1221,15 @@ header h1 a {
     display: grid;
     justify-items: center;
     gap: 18px;
-    font: 400 17px/1 var(--hd-font) !important;
-    letter-spacing: 0.24em;
+    font: 400 16px/1 var(--hd-font) !important;
+    letter-spacing: 0.22em;
     text-shadow: 0 0 10px oklch(88% 0.04 82 / 0.25);
     color: var(--cr) !important;
 }
 
 header h1 a span {
     display: block;
-    margin-right: -0.24em;
+    margin-right: -0.22em;
     white-space: nowrap;
     text-transform: uppercase;
     text-shadow: inherit;
@@ -1237,7 +1237,7 @@ header h1 a span {
 
 .hm-sc {
     margin: 20px 0 0;
-    font: 400 14px/1.5 var(--hd-font);
+    font: 400 13.5px/1.5 var(--hd-font);
     letter-spacing: 0.05em;
     color: oklch(94% 0.025 85 / 0.88);
 }
