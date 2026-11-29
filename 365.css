@@ -12315,15 +12315,12 @@ details.tc .tc-sub {
     margin: 0 auto;
     outline: 1px solid color-mix(in srgb, var(--black) 26%, transparent);
     outline-offset: 4px;
-    transform-style: preserve-3d;
     transition: transform 0.8s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
 :is(.ec-fc, .ec-bk) {
     position: absolute;
     inset: 0;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
 }
 
 .ec-fc {
@@ -12541,17 +12538,13 @@ details.tc .tc-sub {
 }
 
 .ec-fc {
-    transition: visibility 0s linear 0.4s;
+    z-index: 0;
 }
 
 .ec-bk {
+    z-index: 1;
     visibility: hidden;
     transition: visibility 0s linear 0.4s;
-}
-
-.ec > details[open] .ec-fc {
-    visibility: hidden;
-    transition: visibility 0s linear 5.15s;
 }
 
 .ec > details[open] .ec-bk {
