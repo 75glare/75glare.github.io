@@ -2045,7 +2045,7 @@ label[for="cw-date"],
         }).join('') + '</div>'
     ).join('');
 
-    const LINE_TYPES = [['star', '✦の線'], ['cst', '星座の線'], ['plain', 'アイコン付きの線'], ['row', 'アイコンを並べる']];
+    const LINE_TYPES = [['star', '☾の線'], ['cst', '星座の線'], ['plain', 'アイコン付きの線'], ['row', 'アイコンを並べる']];
     const LINE_ICONS = [['heart', 'ハート'], ['star-four', '星'], ['sparkle', 'きらめき'], ['moon-stars', '月と星'], ['umbrella-simple', '傘'], ['potted-plant', '植物'], ['drop', 'しずく'], ['sailboat', 'ヨット'], ['sunglasses', 'サングラス'], ['paw-print', '足あと']];
     const LINE_COLORS = [['', '色なし'], ['pr', '紫'], ['lb', '水色'], ['bl', '青'], ['mt', 'ミント'], ['bg', 'ベージュ'], ['rd', '赤'], ['gy', '灰色']];
     const line = { type: 'plain', icon: 'heart' };
@@ -2083,7 +2083,7 @@ label[for="cw-date"],
     }
 
     function lineHTML() {
-        if (line.type === 'star') return '<div class="line">✦</div>';
+        if (line.type === 'star') return '<div class="line"></div>';
         if (line.type === 'cst') return '<div class="line plain"><i class="cst"></i></div>';
         const color = $('line-color').value;
         const i = `<i class="${iconClass()}${color ? ' ' + color : ''}"></i>`;
