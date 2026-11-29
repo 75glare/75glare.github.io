@@ -950,7 +950,7 @@ header {
     justify-items: center;
     width: min(380px, 92vw);
     height: auto;
-    margin: 2vh auto 14vh;
+    margin: 2vh auto 80px;
 }
 
 .hm-sp {
@@ -1342,6 +1342,14 @@ header h1 a {
 
 header h1 a:is(:link, :visited, :active) {
     color: oklch(88% 0.03 80) !important;
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+@media (hover: hover) {
+    header h1 a:is(:link, :visited):hover {
+        text-shadow: 0 0 10px oklch(92% 0.04 84 / 0.45);
+        color: oklch(97% 0.02 86) !important;
+    }
 }
 
 header h1 a span {
