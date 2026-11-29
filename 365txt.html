@@ -2387,7 +2387,14 @@ label[for="cw-date"],
                 <div><p>上の英文</p><input id="sc-hd" type="text" autocomplete="off" placeholder="Through the lens"></div>
                 <div><p>下の英文</p><input id="sc-hn" type="text" autocomplete="off" placeholder="Drag to look around"></div>
             </div>
-            <p class="hint">英文は空けておくと、薄く出ている字のまま入るよ。</p>
+            <div class="row">
+                <div><p>日付（なくてもOK。例：2026.01.08）</p><input id="sc-date" type="text" autocomplete="off" inputmode="numeric" placeholder="例：2026.01.08"></div>
+                <div><p>場所（なくてもOK）</p><input id="sc-place" type="text" autocomplete="off" placeholder="例：Tokyo"></div>
+            </div>
+            <div><p>日付の下の英文</p><input id="sc-cap" type="text" autocomplete="off" placeholder="The night we looked up"></div>
+            <p>下に並べる記録の行（なくてもOK。ラベルは英語、値は日本語でもいい）</p>
+            ${[1, 2, 3, 4].map((k) => `<div class="row"><div><input id="sc-l${k}" type="text" autocomplete="off" placeholder="${['例：Observer', '例：Target', '例：Sky', '例：Moon'][k - 1]}"></div><div><input id="sc-v${k}" type="text" autocomplete="off" placeholder="${['例：Satoru Gojo', '例：Kento Nanami', '例：Clear, no clouds', '例：Waxing crescent'][k - 1]}"></div></div>`).join('')}
+            <p class="hint">英文は空けておくと、薄く出ている字のまま入るよ。記録の行は、ラベルと値の両方を書いた行だけ出る。</p>
             <div class="tools"><button type="button" id="sc-insert">この望遠鏡を入れる</button></div>
         </div>
         </div>
@@ -2399,7 +2406,12 @@ label[for="cw-date"],
     function scopeHTML() {
         const lines = flat($('sc-text').value).split('\n').map((l) => safe(l.trim())).filter((l) => l);
         const tx = (lines.length ? lines : ['ここにひとこと。', '見つけたら、ピントが合う。']).map((l) => `<b>${l}</b>`).join('');
-        return `<div class="sc ${skyWho()}"><div class="sc-hd">${skyV('sc-hd')}</div><div class="sc-ln"><div class="sc-sk"><p class="sc-tx"><span>${tx}</span></p></div></div><p class="sc-hn">${skyV('sc-hn')}</p></div>`;
+        const dt = [1, 2, 3, 4].map((k) => [safe($('sc-l' + k).value.trim()), safe($('sc-v' + k).value.trim())]).filter(([l, v]) => l && v).map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('');
+        const dm = $('sc-date').value.trim().replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).match(/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})$/);
+        const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const pl = safe($('sc-place').value.trim());
+        const dy = dm ? `<div class="sc-dy"><b>${MON[Number(dm[2]) - 1]} ${Number(dm[3])}</b><small>${skyV('sc-cap')}</small><span>${dm[1]}${pl ? ` · ${pl}` : ''}</span></div>` : '';
+        return `<div class="sc ${skyWho()}"><div class="sc-hd">${skyV('sc-hd')}</div><div class="sc-ln"><div class="sc-sk"><p class="sc-tx"><span>${tx}</span></p></div></div><p class="sc-hn">${skyV('sc-hn')}</p>${dy}${dt ? `<dl class="sc-dt">${dt}</dl>` : ''}</div>`;
     }
 
     function showSky() {
@@ -2546,14 +2558,14 @@ label[for="cw-date"],
     showSt();
 
     // 時計：時刻を押すと針がその時刻まで回って、言葉が出る。AUTO のときは針が今の時計のように回り、言葉が 6 秒ずつ順番に出る
-    const CK_EX = [["21:00", "宵の明星", "g", "一番星、見つけた。七海の分も願っておいたよ。"], ["00:00", "天頂の銀河", "n", "日付が変わりました。おめでとうございます。"], ["03:00", "流星群の残響", "g", "いま流れたの見た？\u3000寝てる場合じゃないって。"], ["05:00", "薄明の境界", "n", "夜が明けますね。……もう少しだけ、このままで。"]];
+    const CK_EX = [["21:00", "宵の明星", "g", "一番星、見つけた。七海の分も願っておいたよ。", "Evening star"], ["00:00", "天頂の銀河", "n", "日付が変わりました。おめでとうございます。", "Zenith of the galaxy"], ["03:00", "流星群の残響", "g", "いま流れたの見た？　寝てる場合じゃないって。", "Echoes of meteors"], ["05:00", "薄明の境界", "n", "夜が明けますね。……もう少しだけ、このままで。", "Edge of dawn"]];
     const ck = { who: CK_EX.map((x) => x[2]) };
     $('st-section').insertAdjacentHTML('afterend', `
         <div id="ck-section">
             <p class="hint">時刻を押すと、針がその時刻まで回って言葉が出るよ。何も押していないとき（AUTO）は、針が今の時計みたいに回って、4 つの言葉が 6 秒ずつ順番に出る。時刻は早い順に書いてね（21:00 → 00:00 → 03:00 のように、夜をまたいでもいい）。</p>
             ${[1, 2, 3, 4].map((k) => `<div class="ck-row">
             <div class="row"><div><p>${k} つ目の日付（なくてもOK）</p><input id="ck-d${k}" type="text" autocomplete="off" placeholder="例：2025.12.31"></div><div><p>時刻</p><input id="ck-t${k}" type="text" autocomplete="off" inputmode="numeric" placeholder="例：${CK_EX[k - 1][0]}"></div></div>
-            <div><p>見出し</p><input id="ck-j${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][1]}"></div>
+            <div class="row"><div><p>見出し</p><input id="ck-j${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][1]}"></div><div><p>見出しの英訳（なくてもOK）</p><input id="ck-e${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][4]}"></div></div>
             <div><p>言葉（1 行。20 字くらいまで）</p><input id="ck-s${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][3]}"></div>
             <p>言った人</p>
             <div class="tools ck-who" data-k="${k}"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
@@ -2592,13 +2604,14 @@ label[for="cw-date"],
             const say = safe($('ck-s' + k).value.trim()) || CK_EX[k - 1][3];
             const re = safe($('ck-r' + k).value.trim());
             const dt = safe($('ck-d' + k).value.trim());
-            return { tm, h, mn, ap: H < 12 ? 'AM' : 'PM', w: ck.who[k - 1], ttl, say, re, dt };
+            const en = safe($('ck-e' + k).value.trim()) || (raw ? '' : CK_EX[k - 1][4]);
+            return { tm, h, mn, ap: H < 12 ? 'AM' : 'PM', w: ck.who[k - 1], ttl, say, re, dt, en };
         });
         const sty = rows.map((r, i) => `--h${i + 1}: ${r.h}deg; --m${i + 1}: ${r.mn}deg; --a${i + 1}: var(--c${r.w})`).join('; ');
         const tx = rows.map((r, i) => {
             const o = r.w === 'n' ? 'g' : 'n';
             const body = `<span class="ck-ln dl-it ${r.w}">${r.say}</span>` + (r.re ? `<span class="ck-ln dl-it ${o}">${r.re}</span>` : '');
-            return `<p class="${r.w}"><span class="ck-mt"><b>${r.tm}</b>${r.dt ? `<em>${r.dt}</em>` : ''}</span>${r.ttl ? `<span class="ck-hl">${r.ttl}</span>` : ''}${body}<small>Record 0${i + 1} / 04</small></p>`;
+            return `<p class="${r.w}"><span class="ck-mt"><b>${r.tm}</b>${r.dt ? `<em>${r.dt}</em>` : ''}</span>${r.ttl ? `<span class="ck-hl">${r.ttl}</span>` : ''}${r.en ? `<span class="ck-en">${r.en}</span>` : ''}${body}<small>Record 0${i + 1} / 04</small></p>`;
         }).join('');
         return `<div class="ck" data-ch="na" style="${sty}"><div class="ck-tp"><b><span>07 / 03</span>Chrono Receiver</b><span>Sync //<em>Auto</em>${rows.map((r) => `<em>${r.tm}</em>`).join('')}</span></div><div class="ck-sb"><span>Quartz — <em>Nanami Kento</em></span><span>18:00 Base</span></div><div class="ck-wd"><span class="ck-cn"><span>Tokyo 35.6°N</span><span>60 Step/M</span><span>Overtime, by choice</span><span><em>PM</em>${rows.map((r) => `<em>${r.ap}</em>`).join('')}</span></span><span class="ck-fc"><span class="ck-tk">${'<i></i>'.repeat(15)}</span>${Array.from({ length: 12 }, (_, i) => `<b>${i + 1}</b>`).join('')}<i class="ck-h"></i><i class="ck-m"></i><i class="ck-s"></i></span></div><div class="ck-bt"><span>Auto</span>${rows.map((r) => `<details><summary>${r.tm}</summary></details>`).join('')}</div><div class="ck-tx">${tx}</div><div class="ck-ft">${skyV('ck-ft')}</div></div>`;
     }

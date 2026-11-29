@@ -11824,6 +11824,72 @@ details.tc .tc-sub {
     margin: 26px 0 0;
 }
 
+.sc-dy {
+    display: grid;
+    justify-items: center;
+    margin: 26px 0 0;
+}
+
+.sc-dy > b {
+    font: 400 1.9em/1 var(--hd-font);
+    letter-spacing: 0.04em;
+    color: oklch(97% 0.01 245);
+    text-shadow: 0 0 3px oklch(90% 0.05 245 / 0.5), 0 0 16px oklch(72% 0.13 255 / 0.45);
+}
+
+.sc-dy > small {
+    margin-top: 12px;
+    font: 400 0.6em/1 var(--en-font);
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+    text-transform: uppercase;
+    color: color-mix(in oklch, var(--c) 85%, white);
+}
+
+.sc-dy > span {
+    margin-top: 10px;
+    font: 400 0.92em/1.4 var(--hd-font);
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--black) 90%, transparent);
+}
+
+.sc-dy + .sc-dt {
+    margin-top: 23px;
+}
+
+.sc-dt {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px 1.55em;
+    margin: 24px 0 0;
+    padding: 0;
+}
+
+.sc-dt > div {
+    display: contents;
+}
+
+.sc-dt dt {
+    justify-self: start;
+    font: 400 0.62em/1 var(--en-font);
+    letter-spacing: 0.26em;
+    text-align: left;
+    text-transform: uppercase;
+    color: color-mix(in oklch, var(--c) 85%, white);
+}
+
+.sc-dt dd {
+    justify-self: start;
+    margin: 0;
+    font: 400 0.9em/1.4 var(--hd-font);
+    letter-spacing: 0.05em;
+    text-align: left;
+    color: color-mix(in srgb, var(--black) 90%, transparent);
+}
+
+
 @media (max-width: 767px) {
     .sc-tx {
         font-size: 0.909em;
@@ -13137,7 +13203,7 @@ main:has(> .ck:only-child) {
     max-width: 420px;
     margin: 0 auto;
     padding: 1.9em 2.1em 2.2em;
-    border-radius: 20px;
+    border-radius: 0;
     background: radial-gradient(80% 40% at 50% 34%, color-mix(in srgb, var(--c) 13%, transparent), transparent 75%), var(--glass-bg);
     box-shadow: var(--glass-top), inset 0 0 0 1px oklch(100% 0 0 / 0.07);
     text-align: left;
@@ -13223,7 +13289,7 @@ main:has(> .ck:only-child) {
     display: grid;
     place-items: center;
     padding: 3.3em 0;
-    border-radius: 12px;
+    border-radius: 0;
     background:
         radial-gradient(1px 1px at 14% 30%, oklch(100% 0 0 / 0.55), transparent),
         radial-gradient(1px 1px at 86% 34%, oklch(100% 0 0 / 0.45), transparent),
@@ -13599,7 +13665,7 @@ main:has(> .ck:only-child) {
     display: grid;
     margin-top: 1.65em;
     padding: 1.81em 1.75em 1.36em;
-    border-radius: 12px;
+    border-radius: 0;
     background:
         linear-gradient(90deg, oklch(100% 0 0 / 0.018) 0 1px, transparent 1px) 50% 50% / 20px 20px,
         linear-gradient(oklch(100% 0 0 / 0.018) 0 1px, transparent 1px) 50% 50% / 20px 20px,
@@ -13686,13 +13752,14 @@ main:has(> .ck:only-child) {
     color: oklch(97% 0.008 250);
 }
 
-.ck-mt::after {
-    content: "";
+.ck-en {
     grid-row: 3;
     grid-column: 1 / -1;
-    height: 1px;
-    margin-top: 0.9em;
-    background: linear-gradient(90deg, oklch(100% 0 0 / 0.2), oklch(100% 0 0 / 0.04));
+    margin-top: 0.55em;
+    font: 400 0.62em/1 var(--en-font);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
 }
 
 .ck-tx .ck-ln {
@@ -13707,7 +13774,7 @@ main:has(> .ck:only-child) {
 }
 
 .ck-mt ~ .ck-ln:not(.ck-ln ~ .ck-ln) {
-    margin-top: 0.9em;
+    margin-top: 1.35em;
 }
 
 
