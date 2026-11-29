@@ -9858,7 +9858,7 @@ details.gm .cl-li::before {
         radial-gradient(ellipse 160% 62% at 50% 112%, oklch(66% 0.12 228 / 0.38) 0%, oklch(55% 0.12 236 / 0.25) 28%, oklch(46% 0.11 246 / 0.14) 50%, oklch(38% 0.1 255 / 0.056) 70%, oklch(32% 0.09 262 / 0.012) 85%, transparent 100%),
         linear-gradient(to bottom, transparent 50%, oklch(80% 0.06 225 / 0.022) 64%, oklch(82% 0.06 222 / 0.05) 78%, oklch(82% 0.06 222 / 0.02) 90%, transparent 100%),
         radial-gradient(ellipse 70% 45% at 50% 38%, oklch(26% 0.08 270 / 0.4), transparent 72%),
-        linear-gradient(to bottom, oklch(18% 0.05 268), oklch(20% 0.065 266) 50%, oklch(22% 0.075 258) 80%, oklch(25% 0.08 250));
+        linear-gradient(to bottom, oklch(16% 0.05 270), oklch(18.5% 0.068 268) 50%, oklch(22% 0.075 258) 80%, oklch(25% 0.08 250));
     border: 1px solid oklch(100% 0 0 / 0.16);
     background-origin: border-box;
     background-repeat: no-repeat;
