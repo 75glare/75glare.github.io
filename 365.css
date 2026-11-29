@@ -5077,6 +5077,234 @@ main.lib .gl-in .cl-tx {
     background: none;
 }
 
+main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open]) {
+    position: absolute !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    pointer-events: none;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] {
+    margin-top: 0;
+    animation: gl-in 0.45s ease;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] > summary {
+    margin-top: 5em;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] > summary::after {
+    content: "\E138  " var(--mv-gp, "Starlit Notes") "  —  Nº " counter(mvn, decimal-leading-zero);
+    top: -4.9em;
+    text-transform: uppercase;
+    font-weight: 300;
+    right: auto;
+    left: 0;
+    font-family: var(--en-font), "Phosphor-Light";
+    font-size: 0.78em;
+    letter-spacing: 0.3em;
+    white-space: pre;
+    color: color-mix(in srgb, var(--black) 88%, transparent);
+    transform: none;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] > :not(summary) {
+    width: 76%;
+    max-width: 340px;
+    margin-inline: auto;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] .hs > .oc:last-child {
+    zoom: 0.72;
+}
+
+@media (max-width: 500px) {
+    main.lib:has(> .ti-tr.cv) > details.mv[open] > summary {
+        flex-wrap: wrap !important;
+        row-gap: 0.7em;
+    }
+
+    main.lib:has(> .ti-tr.cv) > details.mv[open] > summary > .tp-tg {
+        justify-content: center;
+        flex-basis: 100%;
+        margin-left: 0 !important;
+    }
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] > summary {
+    width: 76%;
+    max-width: 340px;
+    margin-inline: auto;
+    justify-content: center;
+    padding-inline: 0 !important;
+    margin-bottom: 1.6em;
+    padding-block: 0.9em;
+    font-size: 1em;
+    letter-spacing: 0.14em;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open]::after {
+    content: "\E330";
+    display: block;
+    width: min(76%, 340px);
+    height: 14px;
+    margin: 2.8em auto 0.6em;
+    font: 12px/14px "Phosphor-Light";
+    text-align: center;
+    color: oklch(94% 0.025 85);
+    background:
+        radial-gradient(circle at calc(50% - 27px) 50%, color-mix(in oklch, var(--gjo) 70%, oklch(96% 0.02 230)) 0 1px, transparent 1.6px),
+        radial-gradient(circle at calc(50% - 17.75px) 50%, color-mix(in oklch, var(--gjo) 70%, oklch(96% 0.02 230)) 0 1.25px, transparent 1.9px),
+        radial-gradient(circle at calc(50% + 17.75px) 50%, color-mix(in oklch, var(--nanami) 70%, oklch(96% 0.03 95)) 0 1.25px, transparent 1.9px),
+        radial-gradient(circle at calc(50% + 27px) 50%, color-mix(in oklch, var(--nanami) 70%, oklch(96% 0.03 95)) 0 1px, transparent 1.6px),
+        linear-gradient(90deg, transparent, oklch(90% 0.025 85 / 0.3)) 0 50% / calc(50% - 35px) 1px no-repeat,
+        linear-gradient(90deg, oklch(90% 0.025 85 / 0.3), transparent) 100% 50% / calc(50% - 35px) 1px no-repeat;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] {
+    position: relative;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv:is(add ~ add ~ add ~ details):not(add ~ add ~ add ~ add ~ details) {
+    --mv-gp: "Letters";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv:is(add ~ add ~ add ~ add ~ details) {
+    --mv-gp: "Tools";
+}
+
+main.lib:has(> .ti-tr.cv) > add {
+    counter-reset: mvn;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv {
+    counter-increment: mvn;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open]::before {
+    content: var(--mv-en, "A night kept for two.");
+    position: absolute;
+    top: 29px;
+    left: calc((100% - min(76%, 340px)) / 2);
+    font: 300 0.74em/1.6 var(--en-font);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--black) 62%, transparent);
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open][data-en]::before {
+    content: attr(data-en);
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv[open] > .mv-nt {
+    width: 86%;
+    margin: 1.8em auto 0;
+    font-size: 0.92em;
+    line-height: 1.9;
+    color: color-mix(in srgb, var(--black) 88%, transparent);
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv:not([open]) > .mv-nt {
+    display: none;
+}
+
+.mv-nt dl {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 6px 26px;
+    margin: 1.6em 0 0;
+}
+
+.mv-nt dl > div {
+    display: contents;
+}
+
+.mv-nt dt {
+    justify-self: end;
+    font: 400 0.68em/1.6 var(--en-font);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: color-mix(in oklch, var(--gjo) 70%, white);
+}
+
+.mv-nt dd {
+    margin: 0;
+    font: 400 0.9em/1.5 var(--hd-font);
+    letter-spacing: 0.04em;
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-moon:not(add ~ add ~ add ~ details) {
+    --mv-en: "Where it all began.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-star:not(add ~ add ~ add ~ details) {
+    --mv-en: "By the light of the stars.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-sparkle:not(add ~ add ~ add ~ details) {
+    --mv-en: "A carpet of stars, just for us.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-rain:not(add ~ add ~ add ~ details) {
+    --mv-en: "The rain kept us company.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-snow:not(add ~ add ~ add ~ details) {
+    --mv-en: "The night the snow fell softly.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-wave:not(add ~ add ~ add ~ details) {
+    --mv-en: "Where the sea meets the sky.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-drop:not(add ~ add ~ add ~ details) {
+    --mv-en: "Deep blue, deep quiet.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-flower:not(add ~ add ~ add ~ details) {
+    --mv-en: "Hydrangeas after the rain.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-moon-stars:is(add ~ add ~ add ~ details):not(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "A letter by moonlight.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-star:is(add ~ add ~ add ~ details):not(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "Two stars, one letter.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-sun:is(add ~ add ~ add ~ details):not(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "When the light was hidden.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-binoculars:is(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "The night we looked up.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-bookmark:is(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "A page we shared.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-notebook:is(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "Written in turns.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-magnifier:is(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "Little things, noticed.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-cheers:is(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "Shared at one table.";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-notepad:is(add ~ add ~ add ~ add ~ details) {
+    --mv-en: "A sweet little record.";
+}
+
 main.lib details.mv:where([class*=" ic-"]):not([open])>summary .tp-tg {
     display: none;
 }

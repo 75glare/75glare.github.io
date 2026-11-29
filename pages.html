@@ -234,7 +234,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             <div class="panel">
                 <h2>曲</h2>
                 <p class="hint">1 つが 1 行になって、押すとその曲のプレイヤーの書き込みに移るよ。上から書いた順に並ぶ。丸の印と色は、その曲のプレイヤーと同じものを選んでね。</p>
-                <p class="hint">ここの曲は、Storage のバトンの下のプレイリストにも入るよ。曲を足したら「Storage」に切り替えて、Storage の書き込みを貼り替えてね。</p>
+                <p class="hint">ここの曲は、Storage のバトンの下の折りたたみのプレイリストに入るよ。下に出るのは Storage の全文（バトン＋プレイリスト）だから、そのままコピーして Storage（57/41）を貼り替えてね。</p>
                 <div class="acts"><button type="button" class="btn small" data-goto="st">Storage に切り替える</button></div>
                 <div id="pl-songs"></div>
                 <div class="acts"><button type="button" class="btn small" data-add="pl.songs">曲を足す</button></div>
@@ -464,7 +464,24 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             + `<div class="pl">${plSongs(p)}</div>${plQuote(p)}${plSum(p)}</details>`;
     };
     const dnSong = (s) => (String(s || '').trim() ? `<span class="cn gy tp-tg" style="margin-left:10px"><bx><i class="ph-light ph-music-note"></i>&nbsp;${String(s).trim()}</bx></span>` : '');
-    const buildDn = (d) => `<main class="lib">${d.top}${d.items.map((it) => `<details class="mv ${it.ic}"><summary>${it.title}${dnSong(it.song)}</summary>${it.box}</details>${it.after || ''}`).join('')}</main>`;
+    const buildDn = (d) => `<main class="lib">${d.top}${d.items.map((it) => `<details class="mv ${it.ic}"${String(it.en || '').trim() ? ` data-en="${attr(it.en.trim())}"` : ''}><summary>${it.title}${dnSong(it.song)}</summary>${it.box}${dnNote(it)}</details>${it.after || ''}`).join('')}</main>`;
+    // 開いたときに箱の下に出る説明と記録の行（どちらも空なら何も出さない）
+    function dnNote(it) {
+        const note = text(it.note || '');
+        const rows = String(it.rows || '').split('\n').map((l) => l.split(/\s*[·・|｜]\s*/)).filter((r) => r[0] && r[0].trim() && r.length > 1);
+        if (!note && !rows.length) return '';
+        const dl = rows.length ? `<dl>${rows.map(([k, ...v]) => `<div><dt>${k.trim()}</dt><dd>${v.join(' · ').trim()}</dd></div>`).join('')}</dl>` : '';
+        return `<div class="mv-nt">${note ? `<p>${note}</p>` : ''}${dl}</div>`;
+    }
+    function dnReadNote(e) {
+        const nt = e.querySelector(':scope > .mv-nt');
+        const p = nt && nt.querySelector('p');
+        return {
+            en: e.getAttribute('data-en') || '',
+            note: p ? p.innerHTML.replace(/<br\s*\/?>\n?/gi, '\n').trim() : '',
+            rows: nt ? [...nt.querySelectorAll('dl > div')].map((r) => `${r.querySelector('dt') ? r.querySelector('dt').textContent : ''} · ${r.querySelector('dd') ? r.querySelector('dd').textContent : ''}`).join('\n') : '',
+        };
+    }
     // 「足す」の欄から、新しい折りたたみ 1 つ分を作る
     function dnFromNew(n) {
         const kind = DN_KINDS.find(([v]) => v === n.kind) || DN_KINDS[DN_KINDS.length - 1];
@@ -592,7 +609,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         const h = b && b.querySelector('h2');
         return h && h.dataset.name === 'Nanami Kento' ? 'n' : 'g';
     };
-    const build = () => (state.tab === 'at' ? buildAt(state.at) : state.tab === 'st' ? buildSt(state.st) : state.tab === 'pl' ? buildPl(state.pl) : state.tab === 'dn' ? buildDn(state.dn) : buildBs(state.bs));
+    const build = () => (state.tab === 'at' ? buildAt(state.at) : state.tab === 'st' ? buildSt(state.st) : state.tab === 'pl' ? buildSt(state.st) : state.tab === 'dn' ? buildDn(state.dn) : buildBs(state.bs));
 
     // ---- 一覧の入力欄
     const moveBtns = (list, i, n) => `<button type="button" class="btn small" data-mv="${list}:${i}:-1" ${i === 0 ? 'disabled' : ''} aria-label="上へ">↑</button><button type="button" class="btn small" data-mv="${list}:${i}:1" ${i === n - 1 ? 'disabled' : ''} aria-label="下へ">↓</button>`;
@@ -682,6 +699,9 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                     <div><label>印</label><select data-k="dn.items.${i}.ic" data-rerender>${DN_ICONS.map(([v, n]) => `<option value="${v}" ${v === it.ic ? 'selected' : ''}>${n}</option>`).join('')}${icon ? '' : `<option value="${attr(it.ic)}" selected>${attr(it.ic)}</option>`}</select></div>
                 </div>
                 <label>見出しの横の札（曲名）</label><input type="text" data-k="dn.items.${i}.song" value="${attr(it.song)}">
+                <label>開いたときに左上に添える英文（空なら種類に合った英文が出るよ）</label><input type="text" data-k="dn.items.${i}.en" value="${attr(it.en || '')}" placeholder="例：The rain kept us company.">
+                <label>開いたときに箱の下に出る説明（なくてもOK）</label><textarea data-k="dn.items.${i}.note">${attr(it.note || '')}</textarea>
+                <label>説明の下の記録の行（1 行に「ラベル · 中身」。なくてもOK）</label><textarea data-k="dn.items.${i}.rows" placeholder="Song · 雨 - ペトロールズ&#10;Made · 2026.03.27 · Gojo">${attr(it.rows || '')}</textarea>
                 <div class="acts">${/class="dn-sw"/.test(it.box) ? '<span class="hint">五条と七海の箱が並んでいるよ（開くと Gojo / Nanami で切り替え）。</span>' : `<button type="button" class="btn small" data-dn-na="${i}">${dnWho(it.box) === 'n' ? '五条' : '七海'}の箱も並べる</button>`}</div>
                 ${dnBoxes(it.box).map((b, j) => dnFields(b, i, j)).join('')}
                 <details class="dn-box"><summary>箱の HTML</summary><textarea class="code" data-k="dn.items.${i}.box" data-rerender-blur>${attr(it.box)}</textarea></details>
@@ -859,8 +879,9 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                     ic: [...e.classList].find((c) => c.startsWith('ic-')) || 'ic-star',
                     title: t ? t.innerHTML.trim() : '',
                     song: bx ? bx.textContent.replace(/^\s+/, '').trim() : '',
-                    box: kids(e).filter((x) => x !== sm).map((x) => x.outerHTML).join(''),
+                    box: kids(e).filter((x) => x !== sm && !x.matches('.mv-nt')).map((x) => x.outerHTML).join(''),
                     after: '',
+                    ...dnReadNote(e),
                 });
             } else if (d.items.length) d.items[d.items.length - 1].after += e.outerHTML;
             else d.top += e.outerHTML;
@@ -893,7 +914,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         renderForms();
         render();
         const names = { at: 'Attention', st: 'Storage', bs: '愛読書', pl: 'Playlist', dn: 'デザインノート' };
-        const again = build().replace(/\n/g, '') === $('imp-src').value.replace(/<link[^>]*>/gi, '').replace(/<br\s*\/?>/gi, '').replace(/\n/g, '').trim();
+        const again = (tab === 'pl' ? buildPl(state.pl) : build()).replace(/\n/g, '') === $('imp-src').value.replace(/<link[^>]*>/gi, '').replace(/<br\s*\/?>/gi, '').replace(/\n/g, '').trim();
         msg.textContent = `${names[tab]} として読み取ったよ。` + (again ? '貼ったものと同じ HTML が出ているよ。' : '貼ったものと少し違う所があるから、下の入力欄とプレビューを確かめてね。');
     });
 
