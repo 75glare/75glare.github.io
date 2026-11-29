@@ -3563,12 +3563,16 @@ q {
 .line.plain:has(> i.cst)::after {
     display: block;
     flex: 1;
-    height: 1px;
-    background: linear-gradient(to left, color-mix(in oklch, currentColor 40%, transparent), transparent);
+    height: 9px;
+    background:
+        radial-gradient(circle at calc(100% - 5px) 50%, color-mix(in oklch, currentColor 85%, white) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at calc(100% - 13px) 50%, color-mix(in oklch, currentColor 70%, transparent) 0 0.9px, transparent 1.5px),
+        radial-gradient(circle at 4px 50%, color-mix(in oklch, currentColor 50%, transparent) 0 0.9px, transparent 1.5px),
+        linear-gradient(to left, color-mix(in oklch, currentColor 40%, transparent), color-mix(in oklch, currentColor 8%, transparent)) 10px 50% / calc(100% - 32px) 1px no-repeat;
 }
 
 .line.plain:has(> i.cst)::after {
-    background: linear-gradient(to right, color-mix(in oklch, currentColor 40%, transparent), transparent);
+    scale: -1 1;
 }
 
 br:is(:has(+ .line.plain > i.cst), :has(+ br + .line.plain > i.cst)),
@@ -3602,6 +3606,18 @@ main .line.plain:has(> i.cst) {
     width: 53px;
     height: 22px;
     background: var(--cst-cas);
+    animation: cst-glow 5s ease-in-out infinite;
+}
+
+@keyframes cst-glow {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 1px color-mix(in oklch, currentColor 40%, transparent));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 5px color-mix(in oklch, currentColor 75%, transparent));
+    }
 }
 
 .n_box .line.plain > i.cst,
@@ -3609,6 +3625,7 @@ main .line.plain:has(> i.cst) {
     width: 53px;
     height: 21.5px;
     background: var(--cst-dip);
+    animation-delay: -2.5s;
 }
 
 .line.plain > i.cst.g {
