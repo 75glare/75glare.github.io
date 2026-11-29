@@ -1574,6 +1574,27 @@ header > .hm-sp {
     font-weight: inherit;
 }
 
+.hs:has(> .oc) {
+    background:
+        radial-gradient(circle at 23px 41px, oklch(96% 0.01 240 / 0.55) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 97px 118px, oklch(96% 0.01 240 / 0.45) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 168px 27px, oklch(96% 0.01 240 / 0.6) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 241px 92px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 62px 203px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 139px 262px, oklch(96% 0.01 240 / 0.55) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 214px 181px, oklch(96% 0.01 240 / 0.45) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 278px 307px, oklch(96% 0.01 240 / 0.6) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 31px 331px, oklch(96% 0.01 240 / 0.45) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 187px 349px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
+        radial-gradient(circle at 58% 46%, oklch(52% 0.07 275 / 0.32), transparent 42%),
+        linear-gradient(0deg, oklch(31% 0.075 288), oklch(15% 0.04 270));
+}
+
+.hs > .oc:last-child {
+    margin: 36px auto 76px;
+}
+
+
 /* =======================================
     Content Boxes Base
 ======================================= */
