@@ -4950,13 +4950,13 @@ main.lib details.mv[class]>details[open].dn-sw.dn-yk>summary::after {
 }
 
 main.lib details.mv[class]>details.dn-sw.dn-yo>summary:not(.cl-sm)::before {
-    content: "Violet Eve";
-    color: oklch(80% 0.07 300);
-    border-color: oklch(80% 0.07 300 / 0.7);
+    content: "Indigo Night";
+    color: oklch(80% 0.07 245);
+    border-color: oklch(80% 0.07 245 / 0.7);
 }
 
 main.lib details.mv[class]>details.dn-sw.dn-yo>summary::after {
-    content: "Indigo Night";
+    content: "Violet Eve";
 }
 
 main.lib details.mv[class]>details[open].dn-sw.dn-yo>summary:not(.cl-sm)::before {
@@ -4965,8 +4965,8 @@ main.lib details.mv[class]>details[open].dn-sw.dn-yo>summary:not(.cl-sm)::before
 }
 
 main.lib details.mv[class]>details[open].dn-sw.dn-yo>summary::after {
-    color: oklch(80% 0.07 245);
-    border-color: oklch(80% 0.07 245 / 0.7);
+    color: oklch(80% 0.07 300);
+    border-color: oklch(80% 0.07 300 / 0.7);
 }
 
 main.lib details.mv>:is(.hs, .gx, .rn, .yu, .um, .aj, .mz),
