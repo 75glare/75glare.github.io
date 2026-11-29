@@ -9852,13 +9852,13 @@ details.gm .cl-li::before {
     padding-inline: 28px;
     padding-bottom: 4.5em;
     background:
-        radial-gradient(ellipse 46% 12% at 40% 100%, oklch(94% 0.06 210 / 0.41) 0%, oklch(90% 0.07 212 / 0.197) 40%, oklch(88% 0.07 215 / 0.057) 75%, transparent 100%),
-        radial-gradient(ellipse 58% 34% at 26% 104%, oklch(74% 0.12 224 / 0.394) 0%, oklch(62% 0.12 232 / 0.197) 45%, oklch(55% 0.12 238 / 0.057) 78%, transparent 100%),
-        radial-gradient(ellipse 40% 22% at 80% 106%, oklch(72% 0.12 226 / 0.246) 0%, oklch(62% 0.12 232 / 0.123) 45%, oklch(55% 0.12 238 / 0.033) 78%, transparent 100%),
-        radial-gradient(ellipse 160% 62% at 50% 112%, oklch(66% 0.12 228 / 0.508) 0%, oklch(55% 0.12 236 / 0.328) 28%, oklch(46% 0.11 246 / 0.18) 50%, oklch(38% 0.1 255 / 0.074) 70%, oklch(32% 0.09 262 / 0.016) 85%, transparent 100%),
-        linear-gradient(to bottom, transparent 50%, oklch(80% 0.06 225 / 0.029) 64%, oklch(82% 0.06 222 / 0.066) 78%, oklch(82% 0.06 222 / 0.025) 90%, transparent 100%),
+        radial-gradient(ellipse 46% 12% at 40% 100%, oklch(94% 0.06 210 / 0.29) 0%, oklch(90% 0.07 212 / 0.14) 40%, oklch(88% 0.07 215 / 0.04) 75%, transparent 100%),
+        radial-gradient(ellipse 58% 34% at 26% 104%, oklch(74% 0.12 224 / 0.28) 0%, oklch(62% 0.12 232 / 0.14) 45%, oklch(55% 0.12 238 / 0.04) 78%, transparent 100%),
+        radial-gradient(ellipse 40% 22% at 80% 106%, oklch(72% 0.12 226 / 0.17) 0%, oklch(62% 0.12 232 / 0.086) 45%, oklch(55% 0.12 238 / 0.023) 78%, transparent 100%),
+        radial-gradient(ellipse 160% 62% at 50% 112%, oklch(66% 0.12 228 / 0.38) 0%, oklch(55% 0.12 236 / 0.25) 28%, oklch(46% 0.11 246 / 0.14) 50%, oklch(38% 0.1 255 / 0.056) 70%, oklch(32% 0.09 262 / 0.012) 85%, transparent 100%),
+        linear-gradient(to bottom, transparent 50%, oklch(80% 0.06 225 / 0.022) 64%, oklch(82% 0.06 222 / 0.05) 78%, oklch(82% 0.06 222 / 0.02) 90%, transparent 100%),
         radial-gradient(ellipse 70% 45% at 50% 38%, oklch(26% 0.08 270 / 0.4), transparent 72%),
-        linear-gradient(to bottom, oklch(14% 0.05 272), oklch(17% 0.07 270) 50%, oklch(21% 0.085 260) 80%, oklch(25% 0.09 250));
+        linear-gradient(to bottom, oklch(18% 0.05 268), oklch(20% 0.065 266) 50%, oklch(22% 0.075 258) 80%, oklch(25% 0.08 250));
     border: 1px solid oklch(100% 0 0 / 0.16);
     background-origin: border-box;
     background-repeat: no-repeat;
