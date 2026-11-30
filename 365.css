@@ -15484,8 +15484,9 @@ main:has(> .ck:only-child) {
     --main: color-mix(in srgb, var(--black) 75%, transparent);
     --sub: color-mix(in srgb, var(--black) 50%, transparent);
     --ic: clamp(13px, 5.5cqw, 15px);
-    --sp: 18cqw;
-    --ci: 17cqw;
+    --pz: calc(var(--ic) * 1.25);
+    --sp: 14cqw;
+    --gap: 13cqw;
     --pt: 12px;
     --px: 14px;
     position: relative;
@@ -15516,12 +15517,7 @@ main:has(> .ck:only-child) {
 
 @media screen and (max-width: 767px) {
     .bgm {
-        --rw: 0.67px;
         width: 88%;
-    }
-
-    .bgm:not(:is(.hs, .gx, .rn, .yu, .um, .aj, .mz) .bgm) {
-        --ci: 14.4cqw;
     }
 
     .bgm:not(:is(.hs, .gx, .rn, .yu, .um, .aj, .mz) .bgm) .bgm-ti {
@@ -15608,7 +15604,7 @@ main:has(> .ck:only-child) {
 .bgm-ct::after {
     position: absolute;
     translate: 0 -50%;
-    font-family: "Phosphor-Light";
+    font-family: "Phosphor-Fill";
     font-size: var(--ic);
     line-height: 1;
     text-align: justify;
@@ -15617,52 +15613,37 @@ main:has(> .ck:only-child) {
 }
 
 .bgm-br::after {
-    content: "\E5A4\00A0\E5A6";
-    top: calc(100% + 15cqw);
-    left: calc(50% - var(--sp) - var(--ic) / 2);
-    right: calc(50% - var(--sp) - var(--ic) / 2);
-    color: var(--main);
+    content: "\E6A8\00A0\E6A6";
+    top: calc(100% + var(--gap));
+    left: calc(50% - var(--sp) - var(--ic) * 1.15 / 2);
+    right: calc(50% - var(--sp) - var(--ic) * 1.15 / 2);
+    font-size: calc(var(--ic) * 1.15);
+    color: color-mix(in srgb, var(--black) 58%, transparent);
 }
 
 .bgm-ct {
     position: relative;
-    height: var(--ci);
-    margin-top: calc(15cqw - var(--ci) / 2);
-    line-height: var(--ci);
+    height: var(--pz);
+    margin-top: calc(var(--gap) - var(--pz) / 2);
+    line-height: var(--pz);
     text-align: center;
     pointer-events: none;
-    background:
-        linear-gradient(var(--main), var(--main)) calc(50% - var(--ic) * 0.3 + 0.65px) 50% / 1.3px var(--ic) no-repeat,
-        linear-gradient(var(--main), var(--main)) calc(50% + var(--ic) * 0.3 - 0.65px) 50% / 1.3px var(--ic) no-repeat;
-}
-
-@supports (width: round(1px, 1px)) {
-    .bgm-ct {
-        --pb: min(var(--ic), round(var(--ci) * 0.366, 1px));
-        --ph: round(var(--pb) * 0.25 + 0.25px, 0.25px);
-        background:
-            linear-gradient(var(--main), var(--main)) calc(50% - var(--ph)) 50% / 1.3px var(--pb) no-repeat,
-            linear-gradient(var(--main), var(--main)) calc(50% + var(--ph)) 50% / 1.3px var(--pb) no-repeat;
-    }
 }
 
 .bgm-ct::before {
-    content: "";
-    display: inline-block;
-    box-sizing: border-box;
-    width: var(--ci);
-    height: var(--ci);
+    content: "\E39E";
     vertical-align: top;
-    border: var(--rw, 1px) solid color-mix(in srgb, var(--black) 30%, transparent);
-    border-radius: 50%;
+    font-family: "Phosphor-Fill";
+    font-size: var(--pz);
+    color: var(--main);
 }
 
 .bgm-ct::after {
     content: "\E422\00A0\E3F6";
     top: 50%;
-    left: calc(50% - 1.9 * var(--sp) - var(--ic) / 2);
-    right: calc(50% - 1.9 * var(--sp) - var(--ic) / 2);
-    color: color-mix(in srgb, var(--black) 58%, transparent);
+    left: calc(50% - 2.3 * var(--sp) - var(--ic) / 2);
+    right: calc(50% - 2.3 * var(--sp) - var(--ic) / 2);
+    color: color-mix(in srgb, var(--black) 45%, transparent);
 }
 
 @keyframes bgm-wv {
@@ -15699,6 +15680,8 @@ main:has(> .ck:only-child) {
 }
 
 .rn .bgm {
+    --ic: 11px;
+    --sp: 18cqw;
     --pt: 9px;
     --px: 11px;
     width: 58%;
