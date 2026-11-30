@@ -13449,7 +13449,19 @@ details.tc .tc-sub {
 }
 
 .nb.bk .nb-st .nb-lb {
+    width: calc(100% - 32px);
     height: 105px;
+    padding-right: 12px;
+    padding-left: 12px;
+    translate: 0 0;
+}
+
+.nb:not(.tt) .nb-hd {
+    grid-column: 1;
+}
+
+.nb:not(.tt) {
+    translate: 18.8px 0;
 }
 
 .nb.sb .nb-st > div:first-child {
@@ -13467,7 +13479,9 @@ details.tc .tc-sub {
 }
 
 .nb.bk .nb-st > div.nb-off {
-    padding-top: 82px;
+    padding-top: 56px;
+    padding-right: 30px;
+    padding-left: 30px;
 }
 
 .nb.sb .nb-st > div:not(:first-child, .nb-off) {
