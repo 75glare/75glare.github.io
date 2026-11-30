@@ -10393,18 +10393,14 @@ details.gm .cl-li::before {
 }
 
 :is(main, .g_box, .n_box) :is(.hs, .gx, .yu, .um, .aj, .mz) .bgm {
+    --pt: 9px;
+    --px: 11px;
     width: 88%;
     max-width: 300px;
-    padding: 9px 11px 11px;
 }
 
 :is(main, .g_box, .n_box) :is(.hs, .gx, .yu, .um, .aj, .mz) .bgm-ti {
     font-size: 9.5px;
-}
-
-:is(main, .g_box, .n_box) :is(.hs, .gx, .yu, .um, .aj, .mz) .bgm-ct {
-    font-size: 14px;
-    margin-top: 8px;
 }
 
 /* =======================================
@@ -13615,10 +13611,6 @@ details.tc .tc-sub {
     .nb.bk .nb-st > div:not(:first-child, .nb-off) {
         padding-left: 29px;
     }
-
-    .nb-st > div {
-        color: var(--black);
-    }
 }
 
 /* =======================================
@@ -15489,11 +15481,19 @@ main:has(> .ck:only-child) {
     Music Player
 ======================================= */
 .bgm {
+    --main: color-mix(in srgb, var(--black) 75%, transparent);
+    --sub: color-mix(in srgb, var(--black) 50%, transparent);
+    --ic: clamp(13px, 5.5cqw, 15px);
+    --sp: 18cqw;
+    --ci: 17cqw;
+    --pt: 12px;
+    --px: 14px;
     position: relative;
+    container-type: inline-size;
     width: 72%;
-    max-width: 320px;
+    max-width: 288px;
     margin: 3em auto 2em;
-    padding: 12px 14px 14px;
+    padding: var(--pt) var(--px) var(--px);
     background: transparent;
     border: 1px solid transparent;
     border-radius: 14px;
@@ -15516,45 +15516,48 @@ main:has(> .ck:only-child) {
 
 @media screen and (max-width: 767px) {
     .bgm {
+        --rw: 0.67px;
         width: 88%;
-        max-width: 340px;
     }
 }
 
-@media screen and (min-width: 768px) {
-    .bgm {
-        max-width: 360px;
-    }
+.bgm::before,
+.bgm::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--pt) + 10px - var(--ic) / 2);
+    z-index: 10;
+    height: var(--ic);
+    pointer-events: none;
 }
 
 .bgm::before {
-    content: '';
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    z-index: 10;
-    width: 12px;
-    height: 12px;
+    left: calc(var(--px) + 1px);
+    width: calc(var(--ic) - 3px);
     background:
-        linear-gradient(color-mix(in srgb, var(--black) 55%, transparent), color-mix(in srgb, var(--black) 55%, transparent)) 0% 50% / 2px 100% no-repeat,
-        linear-gradient(color-mix(in srgb, var(--black) 55%, transparent), color-mix(in srgb, var(--black) 55%, transparent)) 50% 50% / 2px 100% no-repeat,
-        linear-gradient(color-mix(in srgb, var(--black) 55%, transparent), color-mix(in srgb, var(--black) 55%, transparent)) 100% 50% / 2px 100% no-repeat;
-    background-size: 2px 4px, 2px 12px, 2px 6px;
-    opacity: 0.55;
+        linear-gradient(var(--sub), var(--sub)) 0% 50% / 1.5px 35% no-repeat,
+        linear-gradient(var(--sub), var(--sub)) 50% 50% / 1.5px 100% no-repeat,
+        linear-gradient(var(--sub), var(--sub)) 100% 50% / 1.5px 55% no-repeat;
     animation: bgm-wv 1.2s linear infinite;
+}
+
+.bgm::after {
+    right: calc(var(--px) + 1px);
+    width: 3px;
+    background: radial-gradient(circle 1.1px at 50% 50%, var(--sub) 0 0.9px, transparent 1.3px) 50% 50% / 3px calc(var(--ic) / 3) repeat-y;
 }
 
 .bgm-ti {
     position: relative;
     overflow: hidden;
     height: 20px;
-    margin-left: 22px;
+    margin: 0 26px;
     font-family: var(--klee-font);
-    font-size: 11px;
+    font-size: 11.5px;
     line-height: 20px;
     letter-spacing: 0.06em;
     white-space: nowrap;
-    opacity: 0.7;
+    color: color-mix(in srgb, var(--black) 65%, transparent);
     mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
@@ -15565,23 +15568,16 @@ main:has(> .ck:only-child) {
     animation: bgm-sc 10s linear infinite;
 }
 
-.bgm-ct {
-    text-align: center;
-    margin-top: 10px;
-    font-size: 17px;
-    pointer-events: none;
-}
-
-.bgm-ct::before {
-    content: "\E6A8\2003\E39E\2003\E6A6";
-    font-family: "Phosphor-Fill";
+.g_box > .bgm .bgm-ti {
+    font-family: 'EllipsisFix', "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+    color: color-mix(in srgb, var(--black) 50%, transparent);
 }
 
 .bgm-br {
     position: relative;
-    width: 70%;
+    width: 100%;
     height: 2px;
-    margin: 8px auto 0;
+    margin: calc(10cqw - 10px) auto 0;
     border-radius: 999px;
     background: color-mix(in srgb, var(--black) 10%, transparent);
 }
@@ -15594,15 +15590,66 @@ main:has(> .ck:only-child) {
     width: 100%;
     height: 100%;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--black) 40%, transparent);
+    background: color-mix(in srgb, var(--black) 45%, transparent);
     transform-origin: left;
     animation: bgm-pg 60s linear -27s infinite;
 }
 
+.bgm-br::after,
+.bgm-ct::after {
+    position: absolute;
+    translate: 0 -50%;
+    font-family: "Phosphor-Light";
+    font-size: var(--ic);
+    line-height: 1;
+    text-align: justify;
+    text-align-last: justify;
+    pointer-events: none;
+}
+
+.bgm-br::after {
+    content: "\E5A4\00A0\E5A6";
+    top: calc(100% + 15cqw);
+    left: calc(50% - var(--sp) - var(--ic) / 2);
+    right: calc(50% - var(--sp) - var(--ic) / 2);
+    color: var(--main);
+}
+
+.bgm-ct {
+    position: relative;
+    height: var(--ci);
+    margin-top: calc(15cqw - var(--ci) / 2);
+    line-height: var(--ci);
+    text-align: center;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--main), var(--main)) calc(50% - var(--ic) * 0.3 + 0.65px) 50% / 1.3px var(--ic) no-repeat,
+        linear-gradient(var(--main), var(--main)) calc(50% + var(--ic) * 0.3 - 0.65px) 50% / 1.3px var(--ic) no-repeat;
+}
+
+.bgm-ct::before {
+    content: "";
+    display: inline-block;
+    box-sizing: border-box;
+    width: var(--ci);
+    height: var(--ci);
+    vertical-align: top;
+    border: var(--rw, 1px) solid color-mix(in srgb, var(--black) 30%, transparent);
+    border-radius: 50%;
+}
+
+.bgm-ct::after {
+    content: "\E422\00A0\E3F6";
+    top: 50%;
+    left: calc(50% - 1.9 * var(--sp) - var(--ic) / 2);
+    right: calc(50% - 1.9 * var(--sp) - var(--ic) / 2);
+    color: color-mix(in srgb, var(--black) 58%, transparent);
+}
+
 @keyframes bgm-wv {
-    0%, 100% { background-size: 2px 4px, 2px 12px, 2px 6px; }
-    33%       { background-size: 2px 12px, 2px 4px, 2px 8px; }
-    66%       { background-size: 2px 6px, 2px 10px, 2px 4px; }
+    0%, 100% { background-size: 1.5px 35%, 1.5px 100%, 1.5px 55%; }
+    33%       { background-size: 1.5px 100%, 1.5px 35%, 1.5px 75%; }
+    66%       { background-size: 1.5px 55%, 1.5px 85%, 1.5px 35%; }
 }
 
 @keyframes bgm-pg {
@@ -15633,18 +15680,14 @@ main:has(> .ck:only-child) {
 }
 
 .rn .bgm {
+    --pt: 9px;
+    --px: 11px;
     width: 58%;
     max-width: 240px;
-    padding: 9px 11px 11px;
 }
 
 .rn .bgm-ti {
     font-size: 9.5px;
-}
-
-.rn .bgm-ct {
-    font-size: 14px;
-    margin-top: 8px;
 }
 
 /* =======================================
