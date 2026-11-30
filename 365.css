@@ -472,7 +472,7 @@ html::after {
     height: 100lvh;
     pointer-events: none;
     background-image:
-        repeating-conic-gradient(oklch(100% 0 0 / 0.007) 0 25%, oklch(0% 0 0 / 0.009) 0 50%),
+        repeating-conic-gradient(oklch(100% 0 0 / var(--chk-w, 0.007)) 0 25%, oklch(0% 0 0 / var(--chk-b, 0.009)) 0 50%),
         radial-gradient(circle at 41px 57px, color-mix(in oklch, var(--dust) 42%, transparent) 0.6px, transparent 1.3px),
         radial-gradient(circle at 188px 23px, color-mix(in oklch, var(--dust) 24%, transparent) 0.5px, transparent 1.2px),
         radial-gradient(circle at 263px 151px, color-mix(in oklch, var(--dust) 36%, transparent) 0.6px, transparent 1.3px),
@@ -516,7 +516,7 @@ html::after {
             animation: none !important;
             background-color: oklch(17.1% 0.039 250);
             background-image:
-                repeating-conic-gradient(oklch(100% 0 0 / 0.007) 0 25%, oklch(0% 0 0 / 0.009) 0 50%),
+                repeating-conic-gradient(oklch(100% 0 0 / var(--chk-w, 0.007)) 0 25%, oklch(0% 0 0 / var(--chk-b, 0.009)) 0 50%),
                 radial-gradient(circle at 41px 57px, color-mix(in oklch, var(--dust) 27%, transparent) 0.6px, transparent 1.3px),
                 radial-gradient(circle at 188px 23px, color-mix(in oklch, var(--dust) 16%, transparent) 0.5px, transparent 1.2px),
                 radial-gradient(circle at 263px 151px, color-mix(in oklch, var(--dust) 23%, transparent) 0.6px, transparent 1.3px),
@@ -570,7 +570,7 @@ html::after {
         html::after {
             background-color: oklch(26.8% 0.060 248);
             background-image:
-                repeating-conic-gradient(oklch(100% 0 0 / 0.007) 0 25%, oklch(0% 0 0 / 0.009) 0 50%),
+                repeating-conic-gradient(oklch(100% 0 0 / var(--chk-w, 0.007)) 0 25%, oklch(0% 0 0 / var(--chk-b, 0.009)) 0 50%),
                 radial-gradient(circle at 41px 57px, color-mix(in oklch, var(--dust) 27%, transparent) 0.6px, transparent 1.3px),
                 radial-gradient(circle at 188px 23px, color-mix(in oklch, var(--dust) 16%, transparent) 0.5px, transparent 1.2px),
                 radial-gradient(circle at 263px 151px, color-mix(in oklch, var(--dust) 23%, transparent) 0.6px, transparent 1.3px),
@@ -621,6 +621,13 @@ html::after {
             background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
             animation: skyFade 120s linear infinite alternate;
         }
+    }
+}
+
+@media (max-resolution: 1.99dppx) {
+    html {
+        --chk-w: 0;
+        --chk-b: 0;
     }
 }
 
@@ -11199,9 +11206,9 @@ main details.mv[class][class][class] details.cv-lt[class] > summary.ti-tr.cv:not
     background: radial-gradient(circle 78.41px at 162.68px 145.64px, transparent 75.71px, oklch(87% 0.085 80 / 0.95) 76.01px 76.81px, transparent 77.11px);
     clip-path: polygon(0 0, 300px 0, 300px 49.1px, 0 185.6px);
     filter: drop-shadow(0 0 2px oklch(87% 0.085 80 / 0.6));
-    -webkit-mask: linear-gradient(to right, #000 calc(50% - 8px), transparent 50%) -216.7px 0 / 600px 100% no-repeat, linear-gradient(to right, transparent 86.3px, #000 101.4px, #000 197.5px, transparent 206.6px);
+    -webkit-mask: linear-gradient(to right, #000 calc(50% - 8px), transparent 50%) -216.7px 0 / 600px 100% no-repeat, conic-gradient(from 270.26deg at 162.68px 145.64px, transparent 2.4deg, #000 7.65deg, #000 122.89deg, transparent 128.14deg);
     -webkit-mask-composite: source-in;
-    mask: linear-gradient(to right, #000 calc(50% - 8px), transparent 50%) -216.7px 0 / 600px 100% no-repeat, linear-gradient(to right, transparent 86.3px, #000 101.4px, #000 197.5px, transparent 206.6px);
+    mask: linear-gradient(to right, #000 calc(50% - 8px), transparent 50%) -216.7px 0 / 600px 100% no-repeat, conic-gradient(from 270.26deg at 162.68px 145.64px, transparent 2.4deg, #000 7.65deg, #000 122.89deg, transparent 128.14deg);
     mask-composite: intersect;
 }
 
