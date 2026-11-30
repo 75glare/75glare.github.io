@@ -13567,6 +13567,47 @@ details.tc .tc-sub {
     transform: translateX(-1000%);
 }
 
+@media (max-width: 767px) {
+    .nb {
+        --nfs: 0.98em;
+    }
+
+    :is(.nb.g, .nb-st > div.g) {
+        --nfs: 0.9em;
+    }
+
+    .nb-st > div.n {
+        --nfs: 0.98em;
+    }
+
+    .nb-st > div > b {
+        font-size: 1.04em;
+    }
+
+    .nb-bt > details > summary {
+        padding: 0 4px;
+    }
+
+    .nb:not(.tt) {
+        translate: 16.3px 0;
+    }
+
+    .nb.bk .nb-pg {
+        background:
+            linear-gradient(90deg, transparent 16px, color-mix(in srgb, var(--c) 30%, transparent) 16px 17px, transparent 17px),
+            repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--black) 6%, transparent) 25px 26px),
+            var(--pp);
+    }
+
+    .nb.bk .nb-st > div:not(:first-child, .nb-off) {
+        padding-left: 29px;
+    }
+
+    .nb-st > div {
+        color: var(--black);
+    }
+}
+
 /* =======================================
     Eclipse
 ======================================= */
