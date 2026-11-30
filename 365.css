@@ -13418,6 +13418,19 @@ details.tc .tc-sub {
     white-space: pre;
 }
 
+.nb .nb-st dl {
+    line-height: 2;
+}
+
+.nb.bk .nb-st dl {
+    line-height: 26px;
+}
+
+.nb .nb-st :is(dt, dd),
+.nb.bk .nb-st :is(dt, dd) {
+    line-height: 1;
+}
+
 .nb-st .nb-lb {
     border-color: color-mix(in srgb, var(--cl) 40%, transparent);
     box-shadow: inset 0 0 0 3px var(--pp), inset 0 0 0 4px color-mix(in srgb, var(--cl) 18%, transparent);
@@ -13475,7 +13488,7 @@ details.tc .tc-sub {
 }
 
 .nb.bk .nb-st > div:not(:first-child, .nb-off) {
-    padding: 30px 13px 22px 36px;
+    padding: 30px 13px 48px 36px;
 }
 
 .nb.bk .nb-st > div.nb-off {

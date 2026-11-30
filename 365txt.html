@@ -2655,6 +2655,8 @@ label[for="cw-date"],
     $('sky-section').insertAdjacentHTML('afterend', `
         <div id="nb-section">
         <p class="hint">タブを押すと、ページが横にすべってめくれるノートだよ。最初は表紙が出ていて、ページはタブが右なら 10 枚、上なら 8 枚まで足せる。</p>
+        <div class="tools" id="nb-load-row"><button type="button" id="nb-load">本文のノートを読み込む</button><span id="nb-load-pick" style="display: contents;"></span></div>
+        <p class="hint" id="nb-load-hint">前に書いたノートを直すときは、投稿の本文をまるごと本文の欄に貼ってから「本文のノートを読み込む」を押してね。表紙もページも全部この欄に出てくるよ。</p>
         <p>ひな形</p>
         <div class="tools" id="nb-preset"><button type="button" data-p="ob">観察日記</button><button type="button" data-p="ex">交換日記</button><button type="button" data-p="tw">二人で食べたもの</button><button type="button" data-p="sb">甘いもの帳</button><button type="button" data-p="fr">まっさら</button></div>
         <p>紙</p>
@@ -2749,10 +2751,9 @@ label[for="cw-date"],
         const t = (x) => safe((x || '').trim());
         const each = nb.who === 'each';
         const w = each ? '' : nb.who === 'box' ? nbBoxWho() : nb.who;
-        const nm = 'nb' + Date.now().toString(36);
         const pages = nb.pages.slice(0, nbMax());
         const cls = ['nb', nb.paper, nb.tab === 'top' ? 'tt' : '', each ? 'ex' : '', w].filter((c) => c).join(' ');
-        const tabs = pages.map((pg, i) => `<details class="nb-n${each ? ' ' + pg.who : ''}" name="${nm}"><summary>${t(pg.tab) || t((pg.line || '').split(/\s+[—-]\s+/)[0]) || String(i + 1)}</summary></details>`).join('');
+        const tabs = pages.map((pg, i) => `<details class="nb-n${each ? ' ' + pg.who : ''}"><summary>${t(pg.tab) || t((pg.line || '').split(/\s+[—-]\s+/)[0]) || String(i + 1)}</summary></details>`).join('');
         const lines = (x) => flat(x || '').split('\n').map((l) => safe(l.trim())).filter((l) => l);
         const body = pages.map((pg) => {
             const pc = [pg.off ? 'nb-off' : '', each ? pg.who : ''].filter((c) => c).join(' ');
@@ -2842,7 +2843,111 @@ label[for="cw-date"],
         if (b.classList.contains('nb-item-add')) nb.pages[i].items.push({ k: '', v: '' });
         showNb();
     });
-    $('nb-insert').addEventListener('click', () => insertAtCursor(nbHTML(), true));
+    // 本文の欄にあるノートを探す（<div class="nb …"> から、対になる </div> まで）
+    function nbFind(text) {
+        const out = [];
+        const re = /<div class="nb[ "]/g;
+        let m;
+        while ((m = re.exec(text))) {
+            const tag = /<\/?div\b[^>]*>/g;
+            tag.lastIndex = m.index;
+            let depth = 0;
+            let t;
+            while ((t = tag.exec(text))) {
+                depth += t[0][1] === '/' ? -1 : 1;
+                if (!depth) break;
+            }
+            if (!t) break;
+            const end = t.index + t[0].length;
+            out.push(text.slice(m.index, end));
+            re.lastIndex = end;
+        }
+        return out;
+    }
+    const nbName = (html) => {
+        const d = new DOMParser().parseFromString(html, 'text/html');
+        return (d.querySelector('.nb-lb b')?.textContent || d.querySelector('.nb-hd')?.textContent || 'ノート').trim();
+    };
+    function nbLoad(html) {
+        const root = new DOMParser().parseFromString(html, 'text/html').querySelector('.nb');
+        if (!root) return;
+        const has = (c) => root.classList.contains(c);
+        const inner = (el) => (el ? el.innerHTML.trim() : '');
+        nb.paper = has('sb') ? 'sb' : has('wn') ? 'wn' : 'bk';
+        nb.who = has('ex') ? 'each' : has('g') ? 'g' : has('n') ? 'n' : 'box';
+        const tabs = [...root.querySelectorAll('.nb-bt > details > summary')].map((x) => inner(x));
+        const pgs = [...root.querySelectorAll('.nb-st > div')].slice(1);
+        nb.tab = has('tt') && pgs.length <= 8 ? 'top' : 'side';
+        nb.quote = !!root.querySelector('.nb-st blockquote');
+        nb.pages = pgs.slice(0, nbMax()).map((pg, i) => {
+            const kids = [...pg.children];
+            const b = kids.find((k) => k.tagName === 'B');
+            const smalls = kids.filter((k) => k.tagName === 'SMALL');
+            const line = smalls.find((k) => !b || k.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+            const sub = b ? smalls.find((k) => b.compareDocumentPosition(k) & Node.DOCUMENT_POSITION_FOLLOWING) : null;
+            const dts = [...pg.querySelectorAll('dl > dt')];
+            const items = dts.map((dt) => ({ k: inner(dt), v: inner(dt.nextElementSibling && dt.nextElementSibling.tagName === 'DD' ? dt.nextElementSibling : null) }));
+            const bq = pg.querySelector('blockquote');
+            const text = bq ? inner(bq) : kids.filter((k) => k.tagName === 'P').map((k) => inner(k)).join('\n');
+            const line0 = inner(line);
+            const auto = line0.replace(/<[^>]*>/g, '').trim().split(/\s+[—-]\s+/)[0];
+            return {
+                tab: tabs[i] && tabs[i] !== auto ? tabs[i] : '',
+                off: pg.classList.contains('nb-off'),
+                who: pg.classList.contains('n') ? 'n' : 'g',
+                line: line0,
+                title: inner(b),
+                sub: inner(sub),
+                items: items.length ? items : [],
+                text
+            };
+        });
+        if (!nb.pages.length) nb.pages.push(nbNewPage());
+        nb.cur = 0;
+        const lb = root.querySelector('.nb-lb');
+        $('nb-hd').value = inner(root.querySelector('.nb-hd'));
+        $('nb-name').value = inner(lb && lb.querySelector('b'));
+        $('nb-owner').value = inner(lb && lb.querySelector('i'));
+        $('nb-hint').value = inner(lb && lb.querySelector('small'));
+        nb.src = html;
+        $('nb-insert').textContent = '読み込んだノートを書き直す';
+        $('nb-load-hint').textContent = `「${nbName(html)}」を読み込んだよ。直したら「読み込んだノートを書き直す」を押すと、本文の中のノートが入れ替わる。` + (pgs.length > nb.pages.length ? `（ページが多いので、はじめの ${nb.pages.length} 枚だけ読み込んだよ）` : '');
+        showNb();
+    }
+    $('nb-load').addEventListener('click', () => {
+        const list = nbFind(target().value);
+        $('nb-load-pick').innerHTML = '';
+        if (!list.length) {
+            $('nb-load-hint').textContent = '本文の欄にノートが見つからなかったよ。投稿の本文をまるごと本文の欄に貼ってから押してね。';
+            return;
+        }
+        if (list.length === 1) return nbLoad(list[0]);
+        nb.found = list;
+        $('nb-load-pick').innerHTML = list.map((h, i) => `<button type="button" data-i="${i}">${safe(nbName(h)).replace(/</g, '&lt;')}</button>`).join('');
+        $('nb-load-hint').textContent = 'ノートがいくつかあるよ。直したいノートを選んでね。';
+    });
+    $('nb-load-pick').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b || !nb.found) return;
+        $('nb-load-pick').innerHTML = '';
+        nbLoad(nb.found[+b.dataset.i]);
+    });
+    $('nb-insert').addEventListener('click', () => {
+        const html = nbHTML();
+        const t = target();
+        if (nb.src && t.value.includes(nb.src)) {
+            remember();
+            const at = t.value.indexOf(nb.src);
+            t.value = t.value.slice(0, at) + html + t.value.slice(at + nb.src.length);
+            t.focus();
+            t.setSelectionRange(at + html.length, at + html.length);
+            changed(t);
+            nb.src = html;
+            $('nb-load-hint').textContent = '本文の中のノートを書き直したよ。続けて直して、もう一度押しても大丈夫。';
+            return;
+        }
+        insertAtCursor(html, true);
+    });
     nb.pages.push(nbNewPage());
     showNb();
 
