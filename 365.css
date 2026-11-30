@@ -13303,6 +13303,234 @@ details.tc .tc-sub {
     transform: translateX(-700%);
 }
 
+.nb {
+    --pp: oklch(25.5% 0.042 252);
+    --tb: oklch(21.5% 0.038 252);
+}
+
+.nb-pg {
+    border-color: color-mix(in srgb, var(--black) 10%, transparent);
+    box-shadow: 0 6px 18px oklch(0% 0 0 / 0.35);
+}
+
+.nb.bk .nb-pg {
+    background:
+        linear-gradient(90deg, transparent 22px, color-mix(in srgb, var(--c) 30%, transparent) 22px 23px, transparent 23px),
+        repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--black) 6%, transparent) 25px 26px),
+        var(--pp);
+}
+
+.nb.sb .nb-pg {
+    background:
+        radial-gradient(circle, color-mix(in srgb, var(--black) 13%, transparent) 0.8px, transparent 1.2px) 0 0 / 13px 13px,
+        var(--pp);
+    background-clip: padding-box;
+    box-shadow: inset 0 0 0 9px var(--pp), 0 6px 18px oklch(0% 0 0 / 0.35);
+}
+
+.nb-bt > details > summary {
+    padding: 0 7px 0 6px;
+    font-size: 0.86em;
+    letter-spacing: 0.02em;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+    background: var(--tb);
+    border-color: color-mix(in srgb, var(--black) 10%, transparent);
+}
+
+.nb-bt > details[open] > summary {
+    color: var(--cl);
+    background: var(--pp);
+    box-shadow: inset -2px 0 0 currentColor;
+}
+
+.nb:not(.tt) .nb-bt > details[open] > summary {
+    position: relative;
+    z-index: 2;
+    margin-left: -1px;
+}
+
+.nb-bt > details[open]:has(~ details[open]) > summary {
+    position: static;
+    margin: 0;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+    background: var(--tb);
+    box-shadow: none;
+}
+
+.nb.bk .nb-bt {
+    gap: 1px;
+    padding-top: 26px;
+}
+
+.nb.bk .nb-bt > details {
+    flex-basis: 25px;
+}
+
+.nb-st > div > b {
+    font-size: 1.15em;
+    letter-spacing: 0.06em;
+}
+
+.nb-st > div > small {
+    font-size: 0.86em;
+    letter-spacing: 0.06em;
+}
+
+.nb .nb-st dl {
+    display: block;
+}
+
+.nb .nb-st dt {
+    display: inline;
+    font-size: 0.82em;
+    letter-spacing: 0.1em;
+}
+
+.nb .nb-st dd {
+    display: inline;
+    margin-left: 0.8em;
+}
+
+.nb .nb-st dd::after {
+    content: "\A";
+    white-space: pre;
+}
+
+.nb-st .nb-lb {
+    border-color: color-mix(in srgb, var(--cl) 40%, transparent);
+    box-shadow: inset 0 0 0 3px var(--pp), inset 0 0 0 4px color-mix(in srgb, var(--cl) 18%, transparent);
+}
+
+.nb-st .nb-lb b {
+    font-size: 1.2em;
+}
+
+.nb-st .nb-lb i {
+    font-size: 0.78em;
+}
+
+.nb-st .nb-lb small {
+    font-size: 0.82em;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+}
+
+.nb:is(.bk, .sb) .nb-st .nb-lb {
+    box-sizing: border-box;
+    margin-bottom: 0;
+    align-content: center;
+}
+
+.nb.bk .nb-st > div:first-child {
+    justify-content: flex-start;
+    padding: 51px 18px 0;
+}
+
+.nb.bk .nb-st .nb-lb {
+    height: 105px;
+}
+
+.nb.sb .nb-st > div:first-child {
+    justify-content: flex-start;
+    padding: 39px 18px 0;
+}
+
+.nb.sb .nb-st .nb-lb {
+    height: 92px;
+    translate: 0 0;
+}
+
+.nb.bk .nb-st > div:not(:first-child, .nb-off) {
+    padding: 30px 13px 22px 36px;
+}
+
+.nb.bk .nb-st > div.nb-off {
+    padding-top: 82px;
+}
+
+.nb.sb .nb-st > div:not(:first-child, .nb-off) {
+    padding: 26px 23px;
+}
+
+.nb-st > div.nb-off p {
+    text-wrap: balance;
+}
+
+.nb.tt {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.nb.tt .nb-bt {
+    grid-row: 2;
+    grid-column: 1;
+    flex-direction: row;
+    gap: 2px;
+    padding: 0 10px;
+}
+
+.nb.tt .nb-bt > details {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 26px;
+}
+
+.nb.tt .nb-bt > details > summary {
+    flex: 1 1 auto;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0;
+    font-size: 0.82em;
+    letter-spacing: 0;
+    border: 1px solid color-mix(in srgb, var(--black) 10%, transparent);
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+}
+
+.nb.tt .nb-bt > details[open] > summary {
+    position: relative;
+    z-index: 2;
+    margin-bottom: -1px;
+    box-shadow: inset 0 2px 0 currentColor;
+}
+
+.nb.tt .nb-pg {
+    grid-row: 3;
+    grid-column: 1;
+}
+
+.nb.bk.tt .nb-st > div:not(:first-child, .nb-off) {
+    padding-right: 16px;
+    padding-left: 39px;
+}
+
+@media (max-width: 767px) {
+    .nb,
+    .nb-st > div.n {
+        --nfs: 1.053em;
+    }
+
+    :is(.nb.g, .nb-st > div.g) {
+        --nfs: 1em;
+    }
+
+    .nb-st > div > b {
+        font-size: 1.12em;
+    }
+}
+
+.nb:has(.nb-bt > details:nth-child(8)[open]) .nb-st {
+    transform: translateX(-800%);
+}
+
+.nb:has(.nb-bt > details:nth-child(9)[open]) .nb-st {
+    transform: translateX(-900%);
+}
+
+.nb:has(.nb-bt > details:nth-child(10)[open]) .nb-st {
+    transform: translateX(-1000%);
+}
+
 /* =======================================
     Eclipse
 ======================================= */
@@ -13591,12 +13819,12 @@ details.tc .tc-sub {
 .ec-bk {
     z-index: 1;
     visibility: hidden;
-    transition: visibility 0s linear 0.4s;
+    transition: visibility 0s linear 0.31s;
 }
 
 .ec > details[open] .ec-bk {
     visibility: visible;
-    transition: visibility 0s linear 5.15s;
+    transition: visibility 0s linear 5.03s;
 }
 
 .ec > details[open] .ec-fc::before {
