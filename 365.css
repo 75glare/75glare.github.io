@@ -65,6 +65,12 @@
 }
 
 @font-face {
+    font-family: 'HdStar';
+    src: url('data:font/woff2;base64,d09GMk9UVE8AAAWMAAoAAAAACdAAAAVFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADY9lBmQANBEQATYCJAMIBAYFBgcgGxoJIwO1YnLiAP4igTeM+twtuGBCHJ5h/YVBKAyWSKJoLKZHfaA3/Z/d+3ewiLAvQiW4z0nFoiV3JuIX61/ZFazZ/Al0c6mKJnNzxSHzHC91WZUZtXX+i47IKaoLgy1pUSv7LsDYFA9dce9GETRcMAVUmAnpgN+a3B5pOX4/Vyfe1ramWiKRVGn/bq6YWFzIJDKNkB5+iEgjBs+UBjy21/EINrrTAB1pXZ+eQxBQDMhs5lDdrsWATzI0zPIDy98xpwJweRtiedM8R7JPFvrT3WvbFeHrMuOvPXcXAW5AEFKTc+Nj4gS3GT/qNg0rbrqPYzNj/oaT/03cUKsfIF66UuC9AwFjQEC1GmJ50Fk29qwn7KfJP5b7FlYEFKDU2wyInKEmOzZFvfLk9dIF8jFtzWY/O1xlk14uYpnxgQX1zwlFr8DodaU2jN5ToCVctbIEN5AFElOVuWPN/miqk+STM19RR4lhUcEc+J6FhvOP90nLZTGFFLU46jkaQ+3sqcxLXENNa7AGq0CCijKZJ40UiNWwuf9q8c+JNCGycUZPMDFcJmjcTOmStbxmcrYkypLcMIyUA5CbWi09HUI+HuZUq2YvMQYoBtPBvwcjBgjIpknVaSo51QwKOsWUMiCg8BZCpWUgEsSUsmatdgeveL4ls0x1DGoIfQX9GyJ6H9k4sdpaWkUlpnZtB4xEEKfCdJymgAEi7NM+JyC0RzW8R5qYmOE7nC2SclPYCOv5AmRce3YkXXnSpmxSF2BUCWuwvuf+J0jIaGAkyMQpqE/p/YKDfrsUU5D5ucWFTtleSKwOIxHz+sT6OKOEmZgOZ8CPpx/OPpw6BkXF5Wql5HE3QzfD10MJjcT3N/3W33FCXeprybgeHmWUKccKA3v+Tt+sBqd5mlR/9t+jEKadMLMQMxNTJMD88HE/EcYDUCSKO81jZ1nABwz4s/Wr91fLBYBBxEi41l7v0PSw97ALPk91OfozUfngFxpRU3WWEidhVVAom2SjEiLGwcI2xTKUOk1FWSRlhpg7fjl6YR81rRvDkiqsYBrWlKqIaF6zdTSSJOkGJMzk9J12J89zvZBzuZabB7CRWW73twebQVqBZVjB5bDMG7nc713uqOewoElDikIIJVaulvxStTz8kKqHHqiLTvXmxOb41lRoQg618zX8sGll0C6doPw/LUSnJi3unSfs+rk2bqUbnCfnpXzNr4mrrEQOzi++5SyyhVFz1O70Xt7+ZVSYxgTRjScWeLmrIuIfCw6XKmR+bv14nj4ywpgVExEa6GaTq+v7ub/++GerM0ml8dDF/v5ACuVOg0GG9lAQmmnKGMYg1O8soBFZ7zidQGXlPyw0csfEAgqXYQCAw3ETMTO5DuUg0ykiZJgvaEFAsEAWbtk9PR1u583Q2CIcrwiYnJ1TC5wfCbj9kXtthlNX2VzgI24XVdgw2nI4YXRn/omzq9AiCpF/w7gMlz2bczJnE6OQaMd1GbA1l3XRI8SCXDX8NqJNTSaK77i83r15CETDq9DgpjsRvrCoLs4BStvbOdftcU/F500Lr5jKhJnTtbxIuujAWi8haKEQsXd8UStEIBHnGra2aiwAhaho2rMAwCexmQWuw5tQIyTA/55GUMFURDClrMqCUR5k22r8bWvCDhIMV4sanceHE8E/HwxOGBc+CXtqFGmUThGm8FFd9taW5LYuLgWYTkAHe3ADhahLD4w3bTuVdKRwyfqrO5APkzY989udjP4pDxi8t+rpbqIDgLqkGESYoken4JQDW5ebaoz+OOEsyUFdrLiEGMlrbT1CAhgAAA==') format('woff2');
+    font-display: block;
+}
+
+@font-face {
     font-family: 'EllipsisFix';
     src: local('HiraginoSans-W3'),
         local('Hiragino Sans'),
@@ -1069,6 +1075,21 @@ header {
         opacity: 1;
         scale: 1;
     }
+}
+
+.hv-top > em {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    filter: none;
+}
+
+.hv-top > em::before {
+    content: "=";
+    font: 400 32px/1 "HdStar";
+    color: oklch(94% 0.025 85 / 0.9);
+    translate: 0 1.7px;
 }
 
 .hv-top {
@@ -12847,6 +12868,7 @@ details.tc .tc-sub {
 
 .sc-hn {
     margin: 26px 0 0;
+    font-size: 0.81em;
 }
 
 .sc-dy {
@@ -12864,9 +12886,9 @@ details.tc .tc-sub {
 
 .sc-dy > small {
     margin-top: 12px;
-    font: 400 0.6em/1 var(--en-font);
-    letter-spacing: 0.32em;
-    text-indent: 0.32em;
+    font: 400 0.77em/1 var(--en-font);
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
     text-transform: uppercase;
     color: color-mix(in oklch, var(--c) 85%, white);
 }
@@ -12899,7 +12921,7 @@ details.tc .tc-sub {
 .sc-dt dt {
     justify-self: end;
     margin-right: -0.26em;
-    font: 400 0.62em/1 var(--en-font);
+    font: 400 0.77em/1 var(--en-font);
     letter-spacing: 0.26em;
     text-align: right;
     text-transform: uppercase;
@@ -13718,7 +13740,7 @@ details.tc .tc-sub {
 .ec-hn {
     display: block;
     margin: 18px 0 0;
-    font: 300 0.69em/2.9 var(--en-font);
+    font: 300 0.81em/2.9 var(--en-font);
     letter-spacing: 0.4em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--black) 55%, transparent);
@@ -13785,7 +13807,7 @@ details.tc .tc-sub {
 }
 
 .ec-fr small {
-    font: 300 0.7em/1 var(--en-font);
+    font: 300 0.84em/1 var(--en-font);
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--black) 55%, transparent);
@@ -15380,6 +15402,10 @@ main:has(> .ck:only-child) {
 @media (min-width: 768px) {
     .ck {
         font-size: 1.1em;
+    }
+
+    .ck-fc {
+        width: min(192px, 66%);
     }
 
     :not(main) > .ck {
