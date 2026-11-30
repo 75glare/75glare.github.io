@@ -15519,6 +15519,14 @@ main:has(> .ck:only-child) {
         --rw: 0.67px;
         width: 88%;
     }
+
+    .bgm:not(:is(.hs, .gx, .rn, .yu, .um, .aj, .mz) .bgm) {
+        --ci: 14.4cqw;
+    }
+
+    .bgm:not(:is(.hs, .gx, .rn, .yu, .um, .aj, .mz) .bgm) .bgm-ti {
+        font-size: 10.5px;
+    }
 }
 
 .bgm::before,
@@ -15553,7 +15561,7 @@ main:has(> .ck:only-child) {
     height: 20px;
     margin: 0 26px;
     font-family: var(--klee-font);
-    font-size: 11.5px;
+    font-size: 11px;
     line-height: 20px;
     letter-spacing: 0.06em;
     white-space: nowrap;
@@ -15569,7 +15577,8 @@ main:has(> .ck:only-child) {
 }
 
 .g_box > .bgm .bgm-ti {
-    font-family: 'EllipsisFix', "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-family: var(--en-font);
+    font-feature-settings: "palt";
     color: color-mix(in srgb, var(--black) 50%, transparent);
 }
 
@@ -15625,6 +15634,16 @@ main:has(> .ck:only-child) {
     background:
         linear-gradient(var(--main), var(--main)) calc(50% - var(--ic) * 0.3 + 0.65px) 50% / 1.3px var(--ic) no-repeat,
         linear-gradient(var(--main), var(--main)) calc(50% + var(--ic) * 0.3 - 0.65px) 50% / 1.3px var(--ic) no-repeat;
+}
+
+@supports (width: round(1px, 1px)) {
+    .bgm-ct {
+        --pb: min(var(--ic), round(var(--ci) * 0.366, 1px));
+        --ph: round(var(--pb) * 0.25 + 0.25px, 0.25px);
+        background:
+            linear-gradient(var(--main), var(--main)) calc(50% - var(--ph)) 50% / 1.3px var(--pb) no-repeat,
+            linear-gradient(var(--main), var(--main)) calc(50% + var(--ph)) 50% / 1.3px var(--pb) no-repeat;
+    }
 }
 
 .bgm-ct::before {
