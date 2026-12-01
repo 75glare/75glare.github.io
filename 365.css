@@ -3513,10 +3513,10 @@ q {
     left: 50%;
     width: 11px;
     height: 11px;
-    margin: -5.5px 0 0 -3.5px;
+    margin: -5.5px 0 0 -0.3px;
     border-radius: 50%;
     background: none;
-    box-shadow: inset 3.2px 0 0 0 oklch(94% 0.025 85);
+    box-shadow: -3.2px 0 0 0 oklch(94% 0.025 85);
     filter: drop-shadow(0 0 3px oklch(92% 0.04 85 / 0.5));
 }
 
@@ -10548,8 +10548,8 @@ main:has(> .np:only-child) {
     inset: -3px;
     border-radius: 50%;
     background: radial-gradient(circle at 50% 3px, var(--pure-white) 0 2.5px, color-mix(in srgb, var(--c) 60%, transparent) 3.5px, transparent 6px);
-    rotate: var(--np-p);
-    animation: np-p var(--d) linear var(--o) infinite;
+    rotate: 0deg;
+    animation: np-rot var(--d) linear var(--o) infinite;
 }
 
 .np-tk {
@@ -10743,6 +10743,12 @@ main:has(> .np:only-child) {
 
     to {
         scale: 1 1;
+    }
+}
+
+@keyframes np-rot {
+    to {
+        rotate: 360deg;
     }
 }
 
