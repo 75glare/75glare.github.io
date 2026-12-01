@@ -14988,6 +14988,107 @@ details.tc .tc-sub {
     grid-column: 1;
 }
 
+.nb.bk:not(.g, .ex) {
+    --em: "H";
+    --foil: linear-gradient(160deg, oklch(86% 0.06 92), oklch(66% 0.07 82) 55%, oklch(80% 0.06 90));
+    --glow: var(--gd);
+}
+
+.nb.bk.g {
+    --em: "6";
+    --foil: linear-gradient(160deg, oklch(92% 0.04 230), oklch(70% 0.07 240) 55%, oklch(84% 0.05 234));
+    --glow: var(--sky);
+}
+
+.nb.bk.ex {
+    --em: "Y";
+    --foil: linear-gradient(100deg, oklch(86% 0.06 236) 20%, oklch(80% 0.065 88) 80%);
+    --glow: oklch(80% 0.04 180);
+}
+
+.nb.bk .nb-st .nb-lb b::before {
+    content: var(--em);
+    display: block;
+    width: max-content;
+    margin: 0 auto 18px;
+    font: 62px/1 'SiteSymbol';
+    letter-spacing: 0;
+    text-indent: 0;
+    text-align: center;
+    color: transparent;
+    background: var(--foil);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 1px 0 oklch(0% 0 0 / 0.5)) drop-shadow(0 0 6px color-mix(in srgb, var(--glow) 30%, transparent));
+}
+
+.nb.bk .nb-st > div:first-child {
+    padding-bottom: 12%;
+}
+
+.nb.bk.g {
+    --cv: oklch(30% 0.062 238);
+}
+
+.nb.bk.g .nb-st > div:first-child {
+    background:
+        radial-gradient(140% 60% at 50% 110%, oklch(100% 0 0 / 0.07), transparent 62%),
+        linear-gradient(in oklch 25deg, oklch(36% 0.058 230), oklch(30% 0.062 238) 50%, oklch(24% 0.058 246));
+}
+
+.nb.bk.ex {
+    --cv: oklch(22% 0.055 266);
+    --pp: oklch(25% 0.05 266);
+    --tb: oklch(19% 0.045 266);
+    --foil: linear-gradient(100deg, oklch(86% 0.06 236) 20%, oklch(82% 0.065 88) 80%);
+    --glow: oklch(85% 0.03 200);
+}
+
+.nb.bk.ex .nb-st > div:first-child {
+    background:
+        radial-gradient(140% 60% at 50% 110%, oklch(100% 0 0 / 0.06), transparent 62%),
+        linear-gradient(in oklch 25deg, oklch(27% 0.055 268), oklch(22% 0.055 266) 50%, oklch(17% 0.045 264));
+}
+
+.nb.bk.ex .nb-st > div:first-child::after {
+    --gd: oklch(90% 0.03 80);
+    --sky: oklch(90% 0.02 240);
+}
+
+.nb.bk.ex .nb-st > div:not(:first-child) {
+    background:
+        linear-gradient(0deg, oklch(100% 0 0 / 0.035), transparent 45%, oklch(0% 0 0 / 0.08)),
+        linear-gradient(in oklch 25deg, oklch(29% 0.05 268 / 0.5), transparent 50%, oklch(20% 0.045 264 / 0.5));
+}
+
+.nb.bk.g {
+    --pp: oklch(32.5% 0.056 236);
+    --tb: oklch(24% 0.05 240);
+}
+
+.nb.bk.g .nb-st > div:not(:first-child) {
+    background:
+        linear-gradient(0deg, oklch(100% 0 0 / 0.035), transparent 45%, oklch(0% 0 0 / 0.08)),
+        linear-gradient(in oklch 25deg, oklch(37% 0.055 228 / 0.45), transparent 50%, oklch(26% 0.056 246 / 0.45));
+}
+
+.nb.bk.ex .nb-bt > details > summary {
+    color: oklch(88% 0.02 250 / 0.8);
+    border-color: oklch(88% 0.02 250 / 0.14);
+}
+
+.nb:is(.sb, .wn):not(.g, .ex) {
+    --pp: oklch(31% 0.045 234);
+    --tb: oklch(23% 0.04 238);
+    --dotc: oklch(84% 0.03 225);
+}
+
+.nb:is(.sb, .wn):not(.g, .ex) .nb-st > div:not(:first-child) {
+    background:
+        linear-gradient(0deg, oklch(100% 0 0 / 0.035), transparent 45%, oklch(0% 0 0 / 0.08)),
+        linear-gradient(in oklch 180deg, oklch(36% 0.045 230 / 0.5), transparent 55%, oklch(26% 0.05 240 / 0.5));
+}
+
 /* =======================================
     Eclipse
 ======================================= */
