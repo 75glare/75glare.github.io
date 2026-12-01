@@ -1434,7 +1434,7 @@ label[for="cw-date"],
             </div>
             <p class="mode-gp">季節</p>
             <div class="modes">
-                <button type="button" data-mode="ad">アドベントカレンダー</button>
+                <button type="button" data-mode="xm">アドベントカレンダー</button>
             </div>
         </div>
     </section>
@@ -1462,7 +1462,7 @@ label[for="cw-date"],
 
         <div data-for="ck" id="ck-home"></div>
 
-        <div data-for="ad" id="ad-home"></div>
+        <div data-for="xm" id="xm-home"></div>
 
         <div data-for="review" id="rv-src-box">
             <p class="tw-step">① 日記の感想のページを貼る<span class="tw-opt">（なくてもOK）</span></p>
@@ -1901,7 +1901,7 @@ label[for="cw-date"],
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
-    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'ad-src'];
+    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src'];
     const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk'];
     const PER_MODE = ['title', 'date', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }] };
@@ -3003,116 +3003,120 @@ label[for="cw-date"],
     const adDD = (d) => '12.' + String(d).padStart(2, '0');
     const adIcon = (d) => (d === 25 ? 'tree' : AD_ICONS[(d - 1) % AD_ICONS.length]);
     const adTile = (d, who, lines, en, an, ok, ot) => {
-        if (!lines.length) return `<details class="mv ic-${adIcon(d)} ad-lk"><summary><span><small>December</small><b>${d}</b></span></summary></details>`;
+        if (!lines.length) return `<details class="mv ic-${adIcon(d)} xm-lk"><summary><span><small>December</small><b>${d}</b></span></summary></details>`;
         const e = en.replace(/['\\]/g, '’');
-        const om = (an ? `<div class="ad-om an">${adEsc(an)}</div>` : '') + (ok && ot ? `<div class="ad-om ${ok}">${adEsc(ot)}</div>` : '');
-        return `<details class="mv ic-${adIcon(d)}"${e ? ` style="--mv-en:'${adEsc(e)}'"` : ''}><summary><span><small>December</small><b>${d}</b></span></summary><div class="ad-tx${who === 'n' ? ' n' : ''}">${lines.map((l) => `<p>${adEsc(l)}</p>`).join('')}${om}</div></details>`;
+        const om = (an ? `<div class="xm-om an">${adEsc(an)}</div>` : '') + (ok && ot ? `<div class="xm-om ${ok}">${adEsc(ot)}</div>` : '');
+        return `<details class="mv ic-${adIcon(d)}"${e ? ` style="--mv-en:'${adEsc(e)}'"` : ''}><summary><span><small>December</small><b>${d}</b></span></summary><div class="xm-tx${who === 'n' ? ' n' : ''}">${lines.map((l) => `<p>${adEsc(l)}</p>`).join('')}${om}</div></details>`;
     };
     const adCalendar = () => {
         let t = '';
         for (let d = 1; d <= 25; d++) t += adTile(d, 'g', [], '', '', '', '');
-        return `${AD_LINK}<main class="lib ad"><add>Advent — for the two of us<small>Twenty-five nights, one door at a time.</small></add><div class="ti-tr cv"><span>Advent<small>Until the twenty-fifth night.</small></span></div><add>Open one door, every night.</add>${t}${AD_END}</main>`;
+        return `${AD_LINK}<main class="lib xm"><add>Advent — for the two of us<small>Twenty-five nights, one door at a time.</small></add><div class="ti-tr cv"><span>Advent<small>Until the twenty-fifth night.</small></span></div><add>Open one door, every night.</add>${t}${AD_END}</main>`;
     };
     const AD_LINK = '<link rel="stylesheet" href="https://75glare.github.io/advent.css">';
     const AD_END = '<add>Merry Christmas<small>Gojo &amp; Nanami — 2026</small></add>';
+    const adMig = (v) => v.replace(/class="lib ad"/g, 'class="lib xm"').replace(/ ad-lk"/g, ' xm-lk"').replace(/class="ad-tx/g, 'class="xm-tx').replace(/class="ad-om /g, 'class="xm-om ');
     const adFix = (v) => {
-        if (!v.includes('<main class="lib ad">')) return v;
-        if (!v.includes(AD_LINK)) v = v.replace('<main class="lib ad">', () => AD_LINK + '<main class="lib ad">');
-        if (!v.includes(AD_END)) v = v.replace(/(<main class="lib ad">[\s\S]*?)<\/main>/, (m, a) => a + AD_END + '</main>');
+        if (!v.includes('<main class="lib xm">')) return v;
+        if (!v.includes(AD_LINK)) v = v.replace('<main class="lib xm">', () => AD_LINK + '<main class="lib xm">');
+        if (!v.includes(AD_END)) v = v.replace(/(<main class="lib xm">[\s\S]*?)<\/main>/, (m, a) => a + AD_END + '</main>');
         return v;
     };
-    const adRe = (d) => new RegExp(`<details class="mv ic-[a-z0-9]+(?: ad-lk)?"(?: style="[^"]*")?><summary>(?:<span>)?(?:<small>December</small><b>${d}</b>|${adDD(d).replace('.', '\\.')})(?:</span>)?</summary>.*?</details>`);
+    const adRe = (d) => new RegExp(`<details class="mv ic-[a-z0-9]+(?: xm-lk)?"(?: style="[^"]*")?><summary>(?:<span>)?(?:<small>December</small><b>${d}</b>|${adDD(d).replace('.', '\\.')})(?:</span>)?</summary>.*?</details>`);
     let adWho = 'g', adOk = '';
-    $('ad-home').insertAdjacentHTML('beforeend', `
-        <div id="ad-section">
+    $('xm-home').insertAdjacentHTML('beforeend', `
+        <div id="xm-section">
             <p class="hint">鍵をかけた投稿に、12.01〜12.25 のタイルを置いて、毎日その日の分を書き足していくアドベントカレンダーだよ。まだ書いていない日は薄くて押しても開かない。クリスマスにカレンダーの部分だけ日記に載せてね。</p>
             <p class="tw-step">① 初めての日は、カレンダーを入れる</p>
-            <div class="tools"><button type="button" id="ad-cal">カレンダーを入れる（25 日分、まだ全部閉じた形）</button></div>
+            <div class="tools"><button type="button" id="xm-cal">カレンダーを入れる（25 日分、まだ全部閉じた形）</button></div>
             <p class="tw-step">② 2 日目からは、鍵の投稿の中身をここに貼る</p>
-            <textarea id="ad-src" class="short no-grow src-paste" spellcheck="false" placeholder="&lt;link rel=&quot;stylesheet&quot; … &lt;main class=&quot;lib ad&quot;&gt; …"></textarea>
+            <textarea id="xm-src" class="short no-grow src-paste" spellcheck="false" placeholder="&lt;link rel=&quot;stylesheet&quot; … &lt;main class=&quot;lib xm&quot;&gt; …"></textarea>
             <p class="tw-step">③ その日の分を書く</p>
             <div class="row">
-                <div><p>日付</p><select id="ad-day"></select></div>
-                <div><p>書いた人</p><div class="tools" id="ad-who"><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button></div></div>
+                <div><p>日付</p><select id="xm-day"></select></div>
+                <div><p>書いた人</p><div class="tools" id="xm-who"><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button></div></div>
             </div>
-            <div><p>言葉（改行で行が分かれる。2〜4 行くらい）</p><textarea id="ad-text" class="short" placeholder="例：今日から毎日、ひとつずつ開けていこう。&#10;二十五個目まで、隣でね。"></textarea></div>
-            <div><p>前の日の質問への答え（質問があった日だけ。なくてもOK）</p><input id="ad-an" type="text" autocomplete="off" placeholder="例：天体望遠鏡です。"></div>
+            <div><p>言葉（改行で行が分かれる。2〜4 行くらい）</p><textarea id="xm-text" class="short" placeholder="例：今日から毎日、ひとつずつ開けていこう。&#10;二十五個目まで、隣でね。"></textarea></div>
+            <div><p>前の日の質問への答え（質問があった日だけ。なくてもOK）</p><input id="xm-an" type="text" autocomplete="off" placeholder="例：天体望遠鏡です。"></div>
             <p>もう 1 つ添える（どれか 1 つ。なくてもOK）</p>
-            <div class="tools" id="ad-ok"><button type="button" data-v="">なし</button><button type="button" data-v="mm">小さな思い出</button><button type="button" data-v="gf">贈り物</button><button type="button" data-v="qs">質問</button></div>
-            <div id="ad-ot-row"><input id="ad-ot" type="text" autocomplete="off" placeholder="1 行で"></div>
-            <div><p>開いたページの上の英語（なくてもOK）</p><input id="ad-en" type="text" autocomplete="off" placeholder="例：The first night of December."></div>
-            <div class="tools"><button type="button" id="ad-put">カレンダーに、この日を書き込む</button><button type="button" id="ad-read">貼った中身からこの日を読み込む</button></div>
-            <p class="hint" id="ad-msg"></p>
+            <div class="tools" id="xm-ok"><button type="button" data-v="">なし</button><button type="button" data-v="mm">小さな思い出</button><button type="button" data-v="gf">贈り物</button><button type="button" data-v="qs">質問</button></div>
+            <div id="xm-ot-row"><input id="xm-ot" type="text" autocomplete="off" placeholder="1 行で"></div>
+            <div><p>開いたページの上の英語（なくてもOK）</p><input id="xm-en" type="text" autocomplete="off" placeholder="例：The first night of December."></div>
+            <div class="tools"><button type="button" id="xm-put">カレンダーに、この日を書き込む</button><button type="button" id="xm-read">貼った中身からこの日を読み込む</button></div>
+            <p class="hint" id="xm-msg"></p>
         </div>
     `);
-    for (let d = 1; d <= 25; d++) $('ad-day').insertAdjacentHTML('beforeend', `<option value="${d}">${adDD(d)}</option>`);
+    for (let d = 1; d <= 25; d++) $('xm-day').insertAdjacentHTML('beforeend', `<option value="${d}">${adDD(d)}</option>`);
     {
         const now = new Date();
-        if (now.getMonth() === 11 && now.getDate() <= 25) $('ad-day').value = String(now.getDate());
-        adWho = Number($('ad-day').value) % 2 ? 'g' : 'n';
+        if (now.getMonth() === 11 && now.getDate() <= 25) $('xm-day').value = String(now.getDate());
+        adWho = Number($('xm-day').value) % 2 ? 'g' : 'n';
     }
     const adShowWho = () => {
-        document.querySelectorAll('#ad-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === adWho));
-        document.querySelectorAll('#ad-ok button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === adOk));
-        $('ad-ot-row').hidden = !adOk;
-        $('ad-ot').placeholder = { mm: '例：帰りに肉まんを半分こした。', gf: '例：温かいココア一杯。', qs: '例：子どもの頃にほしかったプレゼントは？' }[adOk] || '';
+        document.querySelectorAll('#xm-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === adWho));
+        document.querySelectorAll('#xm-ok button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === adOk));
+        $('xm-ot-row').hidden = !adOk;
+        $('xm-ot').placeholder = { mm: '例：帰りに肉まんを半分こした。', gf: '例：温かいココア一杯。', qs: '例：子どもの頃にほしかったプレゼントは？' }[adOk] || '';
     };
     adShowWho();
-    $('ad-who').addEventListener('click', (ev) => {
+    $('xm-who').addEventListener('click', (ev) => {
         const b = ev.target.closest('button');
         if (!b) return;
         adWho = b.dataset.v;
         adShowWho();
     });
-    $('ad-ok').addEventListener('click', (ev) => {
+    $('xm-ok').addEventListener('click', (ev) => {
         const b = ev.target.closest('button');
         if (!b) return;
         adOk = b.dataset.v;
         adShowWho();
     });
-    $('ad-cal').addEventListener('click', () => {
-        if ($('ad-src').value.includes('<main class="lib ad">')) {
-            $('ad-msg').textContent = 'もうカレンダーが入っているよ。';
+    $('xm-cal').addEventListener('click', () => {
+        $('xm-src').value = adMig($('xm-src').value);
+        if ($('xm-src').value.includes('<main class="lib xm">')) {
+            $('xm-msg').textContent = 'もうカレンダーが入っているよ。';
             return;
         }
-        $('ad-src').value = adCalendar();
+        $('xm-src').value = adCalendar();
         render();
-        $('ad-msg').textContent = 'カレンダーを入れたよ。';
+        $('xm-msg').textContent = 'カレンダーを入れたよ。';
     });
-    $('ad-put').addEventListener('click', () => {
-        const d = Number($('ad-day').value);
-        const lines = flat($('ad-text').value).split('\n').map((l) => l.trim()).filter((l) => l);
-        const body = $('ad-src');
+    $('xm-put').addEventListener('click', () => {
+        $('xm-src').value = adMig($('xm-src').value);
+        const d = Number($('xm-day').value);
+        const lines = flat($('xm-text').value).split('\n').map((l) => l.trim()).filter((l) => l);
+        const body = $('xm-src');
         const re = adRe(d);
         if (!re.test(body.value)) {
-            $('ad-msg').textContent = `${adDD(d)} のタイルが見つからないよ。鍵の投稿の中身を②に貼るか、先に「カレンダーを入れる」を押してね。`;
+            $('xm-msg').textContent = `${adDD(d)} のタイルが見つからないよ。鍵の投稿の中身を②に貼るか、先に「カレンダーを入れる」を押してね。`;
             return;
         }
-        const tile = adTile(d, adWho, lines, $('ad-en').value.trim(), $('ad-an').value.trim(), adOk, $('ad-ot').value.trim());
+        const tile = adTile(d, adWho, lines, $('xm-en').value.trim(), $('xm-an').value.trim(), adOk, $('xm-ot').value.trim());
         body.value = adFix(body.value.replace(re, () => tile));
         render();
-        $('ad-msg').textContent = lines.length ? `${adDD(d)} を書き込んだよ。下の「3. コピーして日記に貼る」を鍵の投稿に貼り直してね。` : `${adDD(d)} を閉じた形に戻したよ。`;
+        $('xm-msg').textContent = lines.length ? `${adDD(d)} を書き込んだよ。下の「3. コピーして日記に貼る」を鍵の投稿に貼り直してね。` : `${adDD(d)} を閉じた形に戻したよ。`;
     });
-    $('ad-read').addEventListener('click', () => {
-        const d = Number($('ad-day').value);
-        const m = $('ad-src').value.match(adRe(d));
+    $('xm-read').addEventListener('click', () => {
+        $('xm-src').value = adMig($('xm-src').value);
+        const d = Number($('xm-day').value);
+        const m = $('xm-src').value.match(adRe(d));
         if (!m) {
-            $('ad-msg').textContent = `${adDD(d)} のタイルが見つからないよ。`;
+            $('xm-msg').textContent = `${adDD(d)} のタイルが見つからないよ。`;
             return;
         }
         const un = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
         const ps = [...m[0].matchAll(/<p>(.*?)<\/p>/g)].map((x) => un(x[1]));
-        const an = m[0].match(/<div class="ad-om an">(.*?)<\/div>/);
-        const ot = m[0].match(/<div class="ad-om (mm|gf|qs)">(.*?)<\/div>/);
-        $('ad-an').value = an ? un(an[1]) : '';
+        const an = m[0].match(/<div class="xm-om an">(.*?)<\/div>/);
+        const ot = m[0].match(/<div class="xm-om (mm|gf|qs)">(.*?)<\/div>/);
+        $('xm-an').value = an ? un(an[1]) : '';
         adOk = ot ? ot[1] : '';
-        $('ad-ot').value = ot ? un(ot[2]) : '';
+        $('xm-ot').value = ot ? un(ot[2]) : '';
         const en = (m[0].match(/--mv-en:'([^']*)'/) || ['', ''])[1];
-        $('ad-text').value = ps.join('\n');
-        $('ad-en').value = un(en);
-        if (ps.length) adWho = /class="ad-tx n"/.test(m[0]) ? 'n' : 'g';
+        $('xm-text').value = ps.join('\n');
+        $('xm-en').value = un(en);
+        if (ps.length) adWho = /class="xm-tx n"/.test(m[0]) ? 'n' : 'g';
         adShowWho();
-        $('ad-msg').textContent = ps.length ? `${adDD(d)} を読み込んだよ。` : `${adDD(d)} はまだ書いていない日だよ。`;
+        $('xm-msg').textContent = ps.length ? `${adDD(d)} を読み込んだよ。` : `${adDD(d)} はまだ書いていない日だよ。`;
     });
 
     // カードのタブ：星座と月を切り替える
@@ -4969,8 +4973,8 @@ label[for="cw-date"],
                 return npHTML();
             case 'ck':
                 return clockHTML();
-            case 'ad':
-                return $('ad-src').value.trim();
+            case 'xm':
+                return $('xm-src').value.trim();
             case 'cw':
                 return chatHTML();
             case 'tl': {
@@ -4994,7 +4998,7 @@ label[for="cw-date"],
         const html = build();
         const PARTS = ['review', 'tl', 'sw', 'cw'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
-        const withLinks = $('links').checked && !isPart && state.mode !== 'ad';
+        const withLinks = $('links').checked && !isPart && state.mode !== 'xm';
         const out = (withLinks ? LINKS : '') + html;
         $('out').value = out;
 
@@ -5101,7 +5105,7 @@ label[for="cw-date"],
         });
         const tab = document.querySelector(`#tool-tabs [data-tab="${toolTab}"]`);
         if (tab && tab.hidden) showTool('');
-        $('links').closest('.check').hidden = ['review', 'tl', 'sw', 'cw', 'ad'].includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked);
+        $('links').closest('.check').hidden = ['review', 'tl', 'sw', 'cw', 'xm'].includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked);
         $('sw-done-fields').hidden = !$('sw-done').checked;
         document.querySelectorAll('#cw-view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.cwView));
         document.querySelectorAll('#cw-notice-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.nwho === (state.noticeWho || 'n')));
@@ -5149,7 +5153,7 @@ label[for="cw-date"],
     function load() {
         try {
             const d = JSON.parse(localStorage.getItem(KEY) || '{}');
-            if (d.mode) state.mode = d.mode === 'cw' ? 'n_box' : d.mode;
+            if (d.mode) state.mode = d.mode === 'cw' ? 'n_box' : d.mode === 'ad' ? 'xm' : d.mode;
             if (d.who) state.who = d.who;
             if (Array.isArray(d.ckWho) && d.ckWho.length === 4) { ck.who = d.ckWho; state.ckWho = d.ckWho; showCk(); }
             if (d.box) state.box = d.box;
@@ -5175,6 +5179,7 @@ label[for="cw-date"],
             if (d.np && typeof d.np === 'object') Object.assign(state.np, d.np);
             if (d.drafts && typeof d.drafts === 'object') state.drafts = d.drafts;
             fields.forEach((f) => { if (typeof d[f] === 'string') $(f).value = d[f]; });
+            if (typeof d['ad-src'] === 'string' && !d['xm-src']) $('xm-src').value = adMig(d['ad-src']);
             // 読み込みタグのチェックは毎回「なし」から始める（保存した状態は使わない）
             checks.forEach((c) => { if (c !== 'links' && typeof d[c] === 'boolean') $(c).checked = d[c]; });
         } catch (e) { }
