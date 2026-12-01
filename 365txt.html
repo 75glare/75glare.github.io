@@ -2449,10 +2449,10 @@ label[for="cw-date"],
     showSky();
 
     // 日食・フィルム・本：押すと動く小さな場面
-    const st = { who: 'g', bw: 'g' };
+    const st = { who: 'g', bw: 'g', bk: 'bd', bc: 'n' };
     $('sky-section').insertAdjacentHTML('afterend', `
         <div id="st-section">
-        <div data-for="main box">
+        <div data-for="main box" id="st-who-row">
         <p>書いた人</p>
         <div class="tools" id="st-who"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
         </div>
@@ -2483,7 +2483,12 @@ label[for="cw-date"],
             <div class="tools"><button type="button" id="fm-insert">このフィルムを入れる</button></div>
         </div>
         <div id="bo-box">
-            <p class="hint">縦書きの本が開いていて、押すと閉じて表紙になり、しおりと一言が出るよ。右のページから読む。1 ページは 5 行、1 行 11 字まで。</p>
+            <p class="hint">縦書きの本が開いていて、押すと閉じて表紙になり、その下に一言が出るよ。右のページから読む。1 ページは 5 行、1 行 11 字まで。</p>
+            <p>本の種類</p>
+            <div class="tools" id="bo-kind"><button type="button" data-v="bn">文庫本</button><button type="button" data-v="bd">ハードカバー</button><button type="button" data-v="lx">革の装丁</button><button type="button" data-v="pk">手帳</button></div>
+            <p class="hint" id="bo-kind-hint"></p>
+            <p id="bo-col-lb">表紙の色</p>
+            <div class="tools" id="bo-col"><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button><button type="button" data-v="ex">二人</button></div>
             <div class="row">
                 <div><p>右のページ（改行で次の行へ）</p><textarea id="bo-r" class="short" placeholder="例：同じ行を、&#10;もう三度読んでいる。&#10;隣からの視線が、&#10;うるさくて仕方がない。"></textarea></div>
                 <div><p>左のページ（改行で次の行へ）</p><textarea id="bo-l" class="short" placeholder="例：ここで本を閉じたら、&#10;私の負けだ。"></textarea></div>
@@ -2493,15 +2498,23 @@ label[for="cw-date"],
                 <div><p>表紙の題名</p><input id="bo-ti" type="text" autocomplete="off" placeholder="例：視線の先"></div>
                 <div><p>表紙の名前</p><input id="bo-au" type="text" autocomplete="off"></div>
             </div>
-            <div><p>右のページの番号</p><input id="bo-no" type="text" autocomplete="off" inputmode="numeric" placeholder="112"></div>
-            <p>しおりのあとの言葉を書いた人</p>
+            <div class="row">
+                <div><p>右のページの上の字（柱。なくてもOK）</p><input id="bo-rh" type="text" autocomplete="off" placeholder="例：視線の先"></div>
+                <div><p>左のページの上の字（なくてもOK）</p><input id="bo-lh" type="text" autocomplete="off" placeholder="例：三　隣の席"></div>
+            </div>
+            <div class="row">
+                <div><p>章（なくてもOK。右のページの頭に大きく出る）</p><input id="bo-ch" type="text" autocomplete="off" placeholder="例：三"></div>
+                <div><p>右のページの番号</p><input id="bo-no" type="text" autocomplete="off" inputmode="numeric" placeholder="112"></div>
+            </div>
+            <div id="bo-ob-row"><p>帯の言葉（文庫本だけ。なくてもOK）</p><input id="bo-ob" type="text" autocomplete="off" placeholder="例：待つ夜は、短い。"></div>
+            <p>閉じたあとの言葉を書いた人</p>
             <div class="tools" id="bo-bw"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
-            <div><p>しおりのあとの言葉（改行で行が分かれる）</p><textarea id="bo-tx" class="short" placeholder="例：呼んだ？&#10;閉じたよね。じゃあ次は僕の番。"></textarea></div>
+            <div><p>閉じたあとの言葉（改行で行が分かれる。1〜2 行がおすすめ）</p><textarea id="bo-tx" class="short" placeholder="例：閉じたね。&#10;じゃあ、こっち見て。"></textarea></div>
             <div class="row">
                 <div><p>上の英文</p><input id="bo-hd" type="text" autocomplete="off" placeholder="A quiet reading"></div>
                 <div><p>最初の案内</p><input id="bo-hn" type="text" autocomplete="off" placeholder="Close the book"></div>
             </div>
-            <p class="hint">ページ・題名・言葉を空けると例の言葉が、表紙の名前と英文を空けると薄く出ている字が入るよ。左のページの番号は、右の次の数になる。しおりは言葉を書いた人の色。</p>
+            <p class="hint">ページ・題名・言葉を空けると例の言葉が、表紙の名前と英文を空けると薄く出ている字が入るよ。左のページの番号は、右の次の数になる。閉じたあとの言葉の上には「A note from」と書いた人の名前が筆記体で出て、しおりの色も書いた人の色になる。</p>
             <div class="tools"><button type="button" id="bo-insert">この本を入れる</button></div>
         </div>
         </div>
@@ -2533,20 +2546,44 @@ label[for="cw-date"],
     function bookHTML() {
         const pg = (id, ex) => stLines(id, ex).map((l) => `<span>${l}</span>`).join('');
         const no = parseInt($('bo-no').value, 10) || 112;
-        const tx = stLines('bo-tx', ['呼んだ？', '閉じたよね。じゃあ次は僕の番。']).map((l) => `<p>${l}</p>`).join('');
-        return `<div class="bo ${stWho()}"><div class="bo-hd">${skyV('bo-hd')}</div><details class="bo-dt"><summary><span class="bo-bk"><i class="bo-rb"></i><span class="bo-r"><span class="bo-pg" data-no="${no}">${pg('bo-r', ['同じ行を、', 'もう三度読んでいる。', '隣からの視線が、', 'うるさくて仕方がない。'])}</span></span><span class="bo-l"><span class="bo-fr"><span class="bo-pg" data-no="${no + 1}">${pg('bo-l', ['ここで本を閉じたら、', '私の負けだ。'])}</span></span><span class="bo-bc"><span class="bo-lb"><b>${safe($('bo-ti').value.trim()) || '視線の先'}</b><i>${skyV('bo-au')}</i></span></span></span></span><span class="bo-hn">${skyV('bo-hn')}</span></summary><div class="bo-tx ${st.bw}">${tx}</div></details></div>`;
+        const at = (k, v) => (v ? ` ${k}="${v}"` : '');
+        const v = (id) => safe($(id).value.trim());
+        const ch = v('bo-ch');
+        const ms = stLines('bo-tx', ['閉じたね。', 'じゃあ、こっち見て。']).map((l) => `<span>${l}</span>`).join('');
+        const cls = ['bo', 'bd', st.bk === 'bd' ? '' : st.bk, st.bk === 'pk' || st.bc === 'n' ? '' : st.bc].filter((c) => c).join(' ');
+        return `<div class="${cls}"><div class="bo-hd">${skyV('bo-hd')}</div><details class="bo-dt"><summary><span class="bo-bk"><i class="bo-rb"></i><span class="bo-r"><span class="bo-pg" data-no="${no}"${at('data-hd', v('bo-rh'))}>${ch ? `<b>${ch}</b>` : ''}${pg('bo-r', ['同じ行を、', 'もう三度読んでいる。', '隣からの視線が、', 'うるさくて仕方がない。'])}</span></span><span class="bo-l"><span class="bo-fr"><span class="bo-pg" data-no="${no + 1}"${at('data-hd', v('bo-lh'))}>${pg('bo-l', ['ここで本を閉じたら、', '私の負けだ。'])}</span></span><span class="bo-bc"${st.bk === 'bn' ? at('data-ob', v('bo-ob')) : ''}><span class="bo-lb"><b>${v('bo-ti') || '視線の先'}</b><i>${skyV('bo-au')}</i></span></span></span></span><span class="bo-hn">${skyV('bo-hn')}</span><span class="bo-ms${st.bw === 'n' ? ' n' : ''}">${ms}</span></summary></details></div>`;
     }
+
+    const boHints = { bn: '文庫本：小さめ。生成りのカバーに縦書きの題名、下に表紙の色の帯。しおりは細い糸。', bd: 'ハードカバー：表紙の色の紋章と細い枠、金の小口。', lx: '革の装丁：大きめ。角の金具・背の盛り上がり・金の小口と琥珀のしおり。記念日など特別な日に。', pk: '手帳：小さめ。深い紺の表紙とゴムバンド、方眼の紙に手書きの字。表紙の色は選べない。表紙の題名にはイニシャル（例：K.N.）がおすすめ。' };
 
     function showSt() {
         document.querySelectorAll('#st-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === st.who));
         document.querySelectorAll('#bo-bw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === st.bw));
-        $('bo-au').placeholder = stWho() === 'g' ? 'Satoru Gojo' : 'Kento Nanami';
+        document.querySelectorAll('#bo-kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.bk));
+        document.querySelectorAll('#bo-col button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.bc));
+        $('bo-kind-hint').textContent = boHints[st.bk];
+        $('bo-col').hidden = st.bk === 'pk';
+        $('bo-col-lb').hidden = st.bk === 'pk';
+        $('bo-ob-row').hidden = st.bk !== 'bn';
+        $('bo-au').placeholder = st.bc === 'g' ? 'Satoru Gojo' : st.bc === 'ex' ? 'Satoru & Kento' : 'Kento Nanami';
     }
 
     $('st-who').addEventListener('click', (ev) => {
         const b = ev.target.closest('button');
         if (!b) return;
         st.who = b.dataset.who;
+        showSt();
+    });
+    $('bo-kind').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        st.bk = b.dataset.v;
+        showSt();
+    });
+    $('bo-col').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        st.bc = b.dataset.v;
         showSt();
     });
     $('bo-bw').addEventListener('click', (ev) => {
@@ -2662,8 +2699,8 @@ label[for="cw-date"],
         <p>紙</p>
         <div class="tools" id="nb-paper"><button type="button" data-v="bk">罫線</button><button type="button" data-v="sb">方眼の点</button><button type="button" data-v="wn">無地</button></div>
         <p class="hint" id="nb-flip-hint">方眼の点と無地は、雑誌のような表紙になって、タブの代わりに下の OPEN・NEXT・BACK でめくるノートになるよ。表紙の絵と色は、書いた人（五条・七海・ページごと）で決まる。</p>
-        <p id="nb-tabpos-lb">タブの位置（紙を選ぶと、罫線は右・ほかは上になる）</p>
-        <div class="tools" id="nb-tabpos"><button type="button" data-v="side">右に縦</button><button type="button" data-v="top">上に横</button></div>
+        <p id="nb-tabpos-lb" hidden>タブの位置（紙を選ぶと、罫線は右・ほかは上になる）</p>
+        <div class="tools" id="nb-tabpos" hidden><button type="button" data-v="side">右に縦</button><button type="button" data-v="top">上に横</button></div>
         <p>書いた人（色と字）</p>
         <div class="tools" id="nb-who"><button type="button" data-v="box">箱に合わせる</button><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button><button type="button" data-v="each">ページごと</button></div>
         <p>文章の形</p>
@@ -2738,8 +2775,6 @@ label[for="cw-date"],
         document.querySelectorAll('#nb-paper button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === nb.paper));
         document.querySelectorAll('#nb-tabpos button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === nb.tab));
         const flip = nb.paper !== 'bk';
-        $('nb-tabpos').style.display = flip ? 'none' : '';
-        $('nb-tabpos-lb').style.display = flip ? 'none' : '';
         $('nb-flip-hint').style.display = flip ? '' : 'none';
         document.querySelectorAll('#nb-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === nb.who));
         document.querySelectorAll('#nb-quote button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === (nb.quote ? '1' : '0')));
@@ -2882,7 +2917,7 @@ label[for="cw-date"],
         nb.who = has('ex') ? 'each' : has('g') ? 'g' : has('n') ? 'n' : 'box';
         const tabs = [...root.querySelectorAll('.nb-bt > details > summary')].map((x) => inner(x));
         const pgs = [...root.querySelectorAll('.nb-st > div')].slice(1);
-        nb.tab = has('tt') && pgs.length <= 8 ? 'top' : 'side';
+        nb.tab = nbTabFor(nb.paper);
         nb.quote = !!root.querySelector('.nb-st blockquote');
         nb.pages = pgs.slice(0, nbMax()).map((pg, i) => {
             const kids = [...pg.children];
@@ -2970,6 +3005,7 @@ label[for="cw-date"],
         $('ec-box').hidden = cardKind !== 'ec';
         $('fm-box').hidden = cardKind !== 'fm';
         $('bo-box').hidden = cardKind !== 'bo';
+        $('st-who-row').hidden = cardKind === 'bo';
     }
     $('card-kinds').addEventListener('click', (ev) => {
         const b = ev.target.closest('button');
