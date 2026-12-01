@@ -200,7 +200,6 @@ main.lib.ad:has(> .ti-tr.cv) > details.mv[open] > summary > span {
     letter-spacing: 0.02em;
     text-indent: 0;
     color: oklch(97% 0.012 90 / 0.95);
-    text-shadow: 0 0 14px oklch(88% 0.06 88 / 0.22);
 }
 
 main.lib.ad:has(> .ti-tr.cv) > details.mv[open] > summary > span::before,

@@ -1432,6 +1432,10 @@ label[for="cw-date"],
                 <button type="button" data-mode="dt">おでかけ切符</button>
                 <button type="button" data-mode="gf">プレゼント</button>
             </div>
+            <p class="mode-gp">季節</p>
+            <div class="modes">
+                <button type="button" data-mode="ad">アドベントカレンダー</button>
+            </div>
         </div>
     </section>
 
@@ -1457,6 +1461,8 @@ label[for="cw-date"],
         </div>
 
         <div data-for="ck" id="ck-home"></div>
+
+        <div data-for="ad" id="ad-home"></div>
 
         <div data-for="review" id="rv-src-box">
             <p class="tw-step">① 日記の感想のページを貼る<span class="tw-opt">（なくてもOK）</span></p>
@@ -1856,7 +1862,7 @@ label[for="cw-date"],
             </div>
             <div class="tool-panel" data-panel="card">
                 <div class="icons-body" id="cards">
-                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="nb">ノート</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button><button type="button" data-kind="ad">アドベント</button></div>
+                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="nb">ノート</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button></div>
                 </div>
             </div>
         </div>
@@ -1895,7 +1901,7 @@ label[for="cw-date"],
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
-    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt'];
+    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'ad-src'];
     const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk'];
     const PER_MODE = ['title', 'date', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }] };
@@ -3017,11 +3023,14 @@ label[for="cw-date"],
     };
     const adRe = (d) => new RegExp(`<details class="mv ic-[a-z0-9]+(?: ad-lk)?"(?: style="[^"]*")?><summary>(?:<span>)?(?:<small>December</small><b>${d}</b>|${adDD(d).replace('.', '\\.')})(?:</span>)?</summary>.*?</details>`);
     let adWho = 'g', adOk = '';
-    $('sky-section').insertAdjacentHTML('afterend', `
+    $('ad-home').insertAdjacentHTML('beforeend', `
         <div id="ad-section">
             <p class="hint">鍵をかけた投稿に、12.01〜12.25 のタイルを置いて、毎日その日の分を書き足していくアドベントカレンダーだよ。まだ書いていない日は薄くて押しても開かない。クリスマスにカレンダーの部分だけ日記に載せてね。</p>
+            <p class="tw-step">① 初めての日は、カレンダーを入れる</p>
             <div class="tools"><button type="button" id="ad-cal">カレンダーを入れる（25 日分、まだ全部閉じた形）</button></div>
-            <p class="hint">2 日目からは、鍵の投稿の中身を本文に貼ってから、下で書き足すよ。</p>
+            <p class="tw-step">② 2 日目からは、鍵の投稿の中身をここに貼る</p>
+            <textarea id="ad-src" class="short no-grow src-paste" spellcheck="false" placeholder="&lt;link rel=&quot;stylesheet&quot; … &lt;main class=&quot;lib ad&quot;&gt; …"></textarea>
+            <p class="tw-step">③ その日の分を書く</p>
             <div class="row">
                 <div><p>日付</p><select id="ad-day"></select></div>
                 <div><p>書いた人</p><div class="tools" id="ad-who"><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button></div></div>
@@ -3032,7 +3041,7 @@ label[for="cw-date"],
             <div class="tools" id="ad-ok"><button type="button" data-v="">なし</button><button type="button" data-v="mm">小さな思い出</button><button type="button" data-v="gf">贈り物</button><button type="button" data-v="qs">質問</button></div>
             <div id="ad-ot-row"><input id="ad-ot" type="text" autocomplete="off" placeholder="1 行で"></div>
             <div><p>開いたページの上の英語（なくてもOK）</p><input id="ad-en" type="text" autocomplete="off" placeholder="例：The first night of December."></div>
-            <div class="tools"><button type="button" id="ad-put">本文のカレンダーに、この日を書き込む</button><button type="button" id="ad-read">本文からこの日を読み込む</button></div>
+            <div class="tools"><button type="button" id="ad-put">カレンダーに、この日を書き込む</button><button type="button" id="ad-read">貼った中身からこの日を読み込む</button></div>
             <p class="hint" id="ad-msg"></p>
         </div>
     `);
@@ -3062,33 +3071,33 @@ label[for="cw-date"],
         adShowWho();
     });
     $('ad-cal').addEventListener('click', () => {
-        if ($('body').value.includes('<main class="lib ad">')) {
-            $('ad-msg').textContent = '本文にはもうカレンダーがあるよ。';
+        if ($('ad-src').value.includes('<main class="lib ad">')) {
+            $('ad-msg').textContent = 'もうカレンダーが入っているよ。';
             return;
         }
-        insertAtCursor(adCalendar(), true);
+        $('ad-src').value = adCalendar();
+        render();
         $('ad-msg').textContent = 'カレンダーを入れたよ。';
     });
     $('ad-put').addEventListener('click', () => {
         const d = Number($('ad-day').value);
         const lines = flat($('ad-text').value).split('\n').map((l) => l.trim()).filter((l) => l);
-        const body = $('body');
+        const body = $('ad-src');
         const re = adRe(d);
         if (!re.test(body.value)) {
-            $('ad-msg').textContent = `本文に ${adDD(d)} のタイルが見つからないよ。鍵の投稿の中身を本文に貼るか、先に「カレンダーを入れる」を押してね。`;
+            $('ad-msg').textContent = `${adDD(d)} のタイルが見つからないよ。鍵の投稿の中身を②に貼るか、先に「カレンダーを入れる」を押してね。`;
             return;
         }
-        remember();
         const tile = adTile(d, adWho, lines, $('ad-en').value.trim(), $('ad-an').value.trim(), adOk, $('ad-ot').value.trim());
         body.value = adFix(body.value.replace(re, () => tile));
-        changed(body);
-        $('ad-msg').textContent = lines.length ? `${adDD(d)} を書き込んだよ。本文を鍵の投稿に貼り直してね。` : `${adDD(d)} を閉じた形に戻したよ。`;
+        render();
+        $('ad-msg').textContent = lines.length ? `${adDD(d)} を書き込んだよ。下の「3. コピーして日記に貼る」を鍵の投稿に貼り直してね。` : `${adDD(d)} を閉じた形に戻したよ。`;
     });
     $('ad-read').addEventListener('click', () => {
         const d = Number($('ad-day').value);
-        const m = $('body').value.match(adRe(d));
+        const m = $('ad-src').value.match(adRe(d));
         if (!m) {
-            $('ad-msg').textContent = `本文に ${adDD(d)} のタイルが見つからないよ。`;
+            $('ad-msg').textContent = `${adDD(d)} のタイルが見つからないよ。`;
             return;
         }
         const un = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
@@ -3116,7 +3125,6 @@ label[for="cw-date"],
         $('sky-section').hidden = cardKind !== 'sc';
         $('sc-box').hidden = cardKind !== 'sc';
         $('nb-section').hidden = cardKind !== 'nb';
-        $('ad-section').hidden = cardKind !== 'ad';
         $('st-section').hidden = !['ec', 'fm', 'bo'].includes(cardKind);
         $('ec-box').hidden = cardKind !== 'ec';
         $('fm-box').hidden = cardKind !== 'fm';
@@ -4961,6 +4969,8 @@ label[for="cw-date"],
                 return npHTML();
             case 'ck':
                 return clockHTML();
+            case 'ad':
+                return $('ad-src').value.trim();
             case 'cw':
                 return chatHTML();
             case 'tl': {
@@ -4984,7 +4994,7 @@ label[for="cw-date"],
         const html = build();
         const PARTS = ['review', 'tl', 'sw', 'cw'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
-        const withLinks = $('links').checked && !isPart;
+        const withLinks = $('links').checked && !isPart && state.mode !== 'ad';
         const out = (withLinks ? LINKS : '') + html;
         $('out').value = out;
 
@@ -5091,7 +5101,7 @@ label[for="cw-date"],
         });
         const tab = document.querySelector(`#tool-tabs [data-tab="${toolTab}"]`);
         if (tab && tab.hidden) showTool('');
-        $('links').closest('.check').hidden = ['review', 'tl', 'sw', 'cw'].includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked);
+        $('links').closest('.check').hidden = ['review', 'tl', 'sw', 'cw', 'ad'].includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked);
         $('sw-done-fields').hidden = !$('sw-done').checked;
         document.querySelectorAll('#cw-view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.cwView));
         document.querySelectorAll('#cw-notice-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.nwho === (state.noticeWho || 'n')));
