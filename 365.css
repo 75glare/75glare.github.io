@@ -5452,13 +5452,12 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-notepad:is(add ~ add ~ add ~ add ~ det
 @media (min-width: 768px) {
     main.lib:not(.xm):has(> .ti-tr.cv) {
         column-gap: 0 !important;
-        row-gap: 24px !important;
     }
 
     main.lib:not(.xm):has(> .ti-tr.cv) > details.mv:not([open]) {
         flex: 0 0 96px !important;
         max-width: 96px !important;
-        margin-inline: 12px !important;
+        margin: 8px 12px !important;
     }
 }
 
