@@ -131,7 +131,6 @@
     box-sizing: border-box;
 }
 
-
 :root {
     --lift: 1;
 }
@@ -1699,7 +1698,6 @@ header > .hm-sp {
     pointer-events: none;
 }
 
-
 .oc-h {
     position: relative;
     z-index: 2;
@@ -1786,7 +1784,6 @@ header > .hm-sp {
     animation: oc-fade 1.5s ease-out backwards;
     animation-delay: calc(var(--i) * 0.06s);
 }
-
 
 
 @keyframes oc-orbit {
@@ -5865,6 +5862,34 @@ details.cv-lt > summary.ti-tr.cv::after {
     animation: lk-op 3.2s ease-in-out infinite;
 }
 
+.ti-tr.cv.vg::before {
+    background:
+        radial-gradient(circle 5.2px at 30px 16px, color-mix(in srgb, var(--gjo) 85%, white) 0 1.35px, color-mix(in srgb, var(--gjo) 30%, transparent) 2.5px, transparent),
+        radial-gradient(circle 3.6px at 40px 8px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 41px 31px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 53px 36px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 47px 60px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 35px 55px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 5.2px at 151px 46px, color-mix(in srgb, var(--nanami) 85%, white) 0 1.35px, color-mix(in srgb, var(--nanami) 30%, transparent) 2.5px, transparent),
+        radial-gradient(circle 3.6px at 159px 35px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 144px 56px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 130px 61px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 120px 78px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 171px 17px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
+        radial-gradient(circle 3.6px at 180px 66px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
+        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 30.0px 8.0px / 10.0px 8.0px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 30.0px 16.0px / 11.0px 15.0px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 41.0px 31.0px / 12.0px 5.0px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 47.0px 36.0px / 6.0px 24.0px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 35.0px 55.0px / 12.0px 5.0px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 35.0px 31.0px / 6.0px 24.0px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 151.0px 35.0px / 8.0px 11.0px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 144.0px 46.0px / 7.0px 10.0px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 130.0px 56.0px / 14.0px 5.0px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 120.0px 61.0px / 10.0px 17.0px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 159.0px 17.0px / 12.0px 18.0px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 151.0px 46.0px / 29.0px 20.0px no-repeat;
+}
 .ti-tr.cv span {
     font-family: "ScopeOneHd", "Shippori Mincho", serif;
     font-weight: 400;
@@ -7020,7 +7045,6 @@ main:has(.tl),
     letter-spacing: 0.22em;
     text-transform: uppercase;
 }
-
 
 .rc-ti {
     display: flex;
@@ -13042,7 +13066,6 @@ details.tc .tc-sub {
     color: color-mix(in oklch, var(--c) 85%, white);
 }
 
-
 @media (max-width: 767px) {
     .sc-tx {
         font-size: 0.909em;
@@ -14801,7 +14824,6 @@ details.tc .tc-sub {
     --sw5: oklch(80% 0.065 55);
 }
 
-
 .nb:is(.sb, .wn) {
     --paper: oklch(88% 0.008 230);
 }
@@ -16173,16 +16195,6 @@ details.tc .tc-sub {
     aspect-ratio: 8 / 5;
 }
 
-.bo.bd .bo-bk::before {
-    content: "";
-    position: absolute;
-    inset: -38% -28% -46%;
-    z-index: -1;
-    background: radial-gradient(closest-side, oklch(80% 0.06 80 / 0.13), oklch(80% 0.06 80 / 0.05) 55%, transparent);
-    pointer-events: none;
-    transition: opacity 0.9s ease;
-}
-
 .bo.bd .bo-r,
 .bo.bd .bo-fr {
     border: 0;
@@ -16378,10 +16390,6 @@ details.tc .tc-sub {
 
 .bo.bd > details[open] .bo-rb {
     transform: none;
-}
-
-.bo.bd > details[open] .bo-bk::before {
-    opacity: 0.6;
 }
 
 .bo.bd .bo-hn {
@@ -17095,8 +17103,9 @@ details.ic-fire { --sm-icon: "\E242"; }
 details.ic-heart { --sm-icon: "\E2A8"; }
 details.ic-letter { --sm-icon: "\E214"; }
 details.ic-music { --sm-icon: "\E340"; }
+details.ic-clock { --sm-icon: "\E19A"; }
 
-main details.mv[class*=" ic-"]:is(.ic-gift, .ic-tree, .ic-bell, .ic-star4, .ic-coffee, .ic-cookie, .ic-fire, .ic-heart, .ic-letter, .ic-music) summary:not(.cl-sm)::before {
+main details.mv[class*=" ic-"]:is(.ic-gift, .ic-tree, .ic-bell, .ic-star4, .ic-coffee, .ic-cookie, .ic-fire, .ic-heart, .ic-letter, .ic-music, .ic-clock) summary:not(.cl-sm)::before {
     font-family: "Phosphor-Light";
 }
 
@@ -17592,7 +17601,6 @@ main:has(> .ck:only-child) {
     box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.06);
 }
 
-
 .ck-tx > p {
     grid-area: 1 / 1;
     margin: 0;
@@ -17698,12 +17706,9 @@ main:has(> .ck:only-child) {
 
 
 
-
 .ck-tx > p {
     position: relative;
 }
-
-
 
 
 
