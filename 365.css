@@ -6821,6 +6821,17 @@ main:has(.tl),
     color: oklch(from var(--nanami) l c h / 0.8);
 }
 
+.tl .tl-cm>p>b::before {
+    content: "\E046";
+    margin-right: 0.3em;
+    font-family: "Phosphor-Light";
+    font-weight: normal;
+    font-size: 0.95em;
+    vertical-align: -0.1em;
+    opacity: 0.75;
+    -webkit-font-smoothing: antialiased;
+}
+
 .tl .tl-cm small {
     align-self: center;
     font-family: var(--en-font);
@@ -12006,6 +12017,10 @@ details.ss > .ss-tx {
 @media screen and (min-width: 768px) {
     .ss-sky {
         zoom: 1.7;
+        left: 50%;
+        translate: -50% 0;
+        margin-right: 0;
+        margin-left: 0;
     }
 }
 
@@ -14920,6 +14935,7 @@ details.tc .tc-sub {
     width: 22px;
     height: 6px;
     translate: 0 -50%;
+    transform: none;
     background:
         linear-gradient(var(--fl, oklch(92% 0.01 220 / 0.8)), var(--fl, oklch(92% 0.01 220 / 0.8))) 0 50% / 100% 1px no-repeat,
         linear-gradient(to top right, transparent calc(50% - 0.7px), var(--fl, oklch(92% 0.01 220 / 0.8)) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 100% 0 / 5px 50% no-repeat,
@@ -14944,6 +14960,7 @@ details.tc .tc-sub {
     width: 22px;
     height: 6px;
     translate: 0 -50%;
+    transform: none;
     background:
         linear-gradient(var(--fl, oklch(92% 0.01 220 / 0.8)), var(--fl, oklch(92% 0.01 220 / 0.8))) 0 50% / 100% 1px no-repeat,
         linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--fl, oklch(92% 0.01 220 / 0.8)) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 0 0 / 5px 50% no-repeat,
