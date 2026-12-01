@@ -1856,7 +1856,7 @@ label[for="cw-date"],
             </div>
             <div class="tool-panel" data-panel="card">
                 <div class="icons-body" id="cards">
-                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="nb">ノート</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button></div>
+                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="nb">ノート</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button><button type="button" data-kind="ad">アドベント</button></div>
                 </div>
             </div>
         </div>
@@ -2991,6 +2991,121 @@ label[for="cw-date"],
     nb.pages.push(nbNewPage());
     showNb();
 
+    // アドベントカレンダー：鍵をかけた投稿に 25 日分のタイルを置き、その日の分を書き足す
+    const AD_ICONS = ['snow', 'star4', 'gift', 'tree', 'bell', 'moon', 'coffee', 'cookie', 'fire', 'heart', 'letter', 'music'];
+    const adEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const adDD = (d) => '12.' + String(d).padStart(2, '0');
+    const adIcon = (d) => (d === 25 ? 'tree' : AD_ICONS[(d - 1) % AD_ICONS.length]);
+    const adTile = (d, who, lines, en, an, ok, ot) => {
+        if (!lines.length) return `<details class="mv ic-${adIcon(d)} ad-lk"><summary><span><small>December</small><b>${d}</b></span></summary></details>`;
+        const e = en.replace(/['\\]/g, '’');
+        const om = (an ? `<div class="ad-om an">${adEsc(an)}</div>` : '') + (ok && ot ? `<div class="ad-om ${ok}">${adEsc(ot)}</div>` : '');
+        return `<details class="mv ic-${adIcon(d)}"${e ? ` style="--mv-en:'${adEsc(e)}'"` : ''}><summary><span><small>December</small><b>${d}</b></span></summary><div class="ad-tx${who === 'n' ? ' n' : ''}">${lines.map((l) => `<p>${adEsc(l)}</p>`).join('')}${om}</div></details>`;
+    };
+    const adCalendar = () => {
+        let t = '';
+        for (let d = 1; d <= 25; d++) t += adTile(d, 'g', [], '', '', '', '');
+        return `${AD_LINK}<main class="lib ad"><add>Advent — for the two of us<small>Twenty-five nights, one door at a time.</small></add><div class="ti-tr cv"><span>Advent<small>Until the twenty-fifth night.</small></span></div><add>Open one door, every night.</add>${t}${AD_END}</main>`;
+    };
+    const AD_LINK = '<link rel="stylesheet" href="https://75glare.github.io/advent.css">';
+    const AD_END = '<add>Merry Christmas<small>Gojo &amp; Nanami — 2026</small></add>';
+    const adFix = (v) => {
+        if (!v.includes('<main class="lib ad">')) return v;
+        if (!v.includes(AD_LINK)) v = v.replace('<main class="lib ad">', () => AD_LINK + '<main class="lib ad">');
+        if (!v.includes(AD_END)) v = v.replace(/(<main class="lib ad">[\s\S]*?)<\/main>/, (m, a) => a + AD_END + '</main>');
+        return v;
+    };
+    const adRe = (d) => new RegExp(`<details class="mv ic-[a-z0-9]+(?: ad-lk)?"(?: style="[^"]*")?><summary>(?:<span>)?(?:<small>December</small><b>${d}</b>|${adDD(d).replace('.', '\\.')})(?:</span>)?</summary>.*?</details>`);
+    let adWho = 'g', adOk = '';
+    $('sky-section').insertAdjacentHTML('afterend', `
+        <div id="ad-section">
+            <p class="hint">鍵をかけた投稿に、12.01〜12.25 のタイルを置いて、毎日その日の分を書き足していくアドベントカレンダーだよ。まだ書いていない日は薄くて押しても開かない。クリスマスにカレンダーの部分だけ日記に載せてね。</p>
+            <div class="tools"><button type="button" id="ad-cal">カレンダーを入れる（25 日分、まだ全部閉じた形）</button></div>
+            <p class="hint">2 日目からは、鍵の投稿の中身を本文に貼ってから、下で書き足すよ。</p>
+            <div class="row">
+                <div><p>日付</p><select id="ad-day"></select></div>
+                <div><p>書いた人</p><div class="tools" id="ad-who"><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button></div></div>
+            </div>
+            <div><p>言葉（改行で行が分かれる。2〜4 行くらい）</p><textarea id="ad-text" class="short" placeholder="例：今日から毎日、ひとつずつ開けていこう。&#10;二十五個目まで、隣でね。"></textarea></div>
+            <div><p>前の日の質問への答え（質問があった日だけ。なくてもOK）</p><input id="ad-an" type="text" autocomplete="off" placeholder="例：天体望遠鏡です。"></div>
+            <p>もう 1 つ添える（どれか 1 つ。なくてもOK）</p>
+            <div class="tools" id="ad-ok"><button type="button" data-v="">なし</button><button type="button" data-v="mm">小さな思い出</button><button type="button" data-v="gf">贈り物</button><button type="button" data-v="qs">質問</button></div>
+            <div id="ad-ot-row"><input id="ad-ot" type="text" autocomplete="off" placeholder="1 行で"></div>
+            <div><p>開いたページの上の英語（なくてもOK）</p><input id="ad-en" type="text" autocomplete="off" placeholder="例：The first night of December."></div>
+            <div class="tools"><button type="button" id="ad-put">本文のカレンダーに、この日を書き込む</button><button type="button" id="ad-read">本文からこの日を読み込む</button></div>
+            <p class="hint" id="ad-msg"></p>
+        </div>
+    `);
+    for (let d = 1; d <= 25; d++) $('ad-day').insertAdjacentHTML('beforeend', `<option value="${d}">${adDD(d)}</option>`);
+    {
+        const now = new Date();
+        if (now.getMonth() === 11 && now.getDate() <= 25) $('ad-day').value = String(now.getDate());
+        adWho = Number($('ad-day').value) % 2 ? 'g' : 'n';
+    }
+    const adShowWho = () => {
+        document.querySelectorAll('#ad-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === adWho));
+        document.querySelectorAll('#ad-ok button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === adOk));
+        $('ad-ot-row').hidden = !adOk;
+        $('ad-ot').placeholder = { mm: '例：帰りに肉まんを半分こした。', gf: '例：温かいココア一杯。', qs: '例：子どもの頃にほしかったプレゼントは？' }[adOk] || '';
+    };
+    adShowWho();
+    $('ad-who').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        adWho = b.dataset.v;
+        adShowWho();
+    });
+    $('ad-ok').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        adOk = b.dataset.v;
+        adShowWho();
+    });
+    $('ad-cal').addEventListener('click', () => {
+        if ($('body').value.includes('<main class="lib ad">')) {
+            $('ad-msg').textContent = '本文にはもうカレンダーがあるよ。';
+            return;
+        }
+        insertAtCursor(adCalendar(), true);
+        $('ad-msg').textContent = 'カレンダーを入れたよ。';
+    });
+    $('ad-put').addEventListener('click', () => {
+        const d = Number($('ad-day').value);
+        const lines = flat($('ad-text').value).split('\n').map((l) => l.trim()).filter((l) => l);
+        const body = $('body');
+        const re = adRe(d);
+        if (!re.test(body.value)) {
+            $('ad-msg').textContent = `本文に ${adDD(d)} のタイルが見つからないよ。鍵の投稿の中身を本文に貼るか、先に「カレンダーを入れる」を押してね。`;
+            return;
+        }
+        remember();
+        const tile = adTile(d, adWho, lines, $('ad-en').value.trim(), $('ad-an').value.trim(), adOk, $('ad-ot').value.trim());
+        body.value = adFix(body.value.replace(re, () => tile));
+        changed(body);
+        $('ad-msg').textContent = lines.length ? `${adDD(d)} を書き込んだよ。本文を鍵の投稿に貼り直してね。` : `${adDD(d)} を閉じた形に戻したよ。`;
+    });
+    $('ad-read').addEventListener('click', () => {
+        const d = Number($('ad-day').value);
+        const m = $('body').value.match(adRe(d));
+        if (!m) {
+            $('ad-msg').textContent = `本文に ${adDD(d)} のタイルが見つからないよ。`;
+            return;
+        }
+        const un = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+        const ps = [...m[0].matchAll(/<p>(.*?)<\/p>/g)].map((x) => un(x[1]));
+        const an = m[0].match(/<div class="ad-om an">(.*?)<\/div>/);
+        const ot = m[0].match(/<div class="ad-om (mm|gf|qs)">(.*?)<\/div>/);
+        $('ad-an').value = an ? un(an[1]) : '';
+        adOk = ot ? ot[1] : '';
+        $('ad-ot').value = ot ? un(ot[2]) : '';
+        const en = (m[0].match(/--mv-en:'([^']*)'/) || ['', ''])[1];
+        $('ad-text').value = ps.join('\n');
+        $('ad-en').value = un(en);
+        if (ps.length) adWho = /class="ad-tx n"/.test(m[0]) ? 'n' : 'g';
+        adShowWho();
+        $('ad-msg').textContent = ps.length ? `${adDD(d)} を読み込んだよ。` : `${adDD(d)} はまだ書いていない日だよ。`;
+    });
+
     // カードのタブ：星座と月を切り替える
     let cardKind = 'cv';
     function showCard() {
@@ -3001,6 +3116,7 @@ label[for="cw-date"],
         $('sky-section').hidden = cardKind !== 'sc';
         $('sc-box').hidden = cardKind !== 'sc';
         $('nb-section').hidden = cardKind !== 'nb';
+        $('ad-section').hidden = cardKind !== 'ad';
         $('st-section').hidden = !['ec', 'fm', 'bo'].includes(cardKind);
         $('ec-box').hidden = cardKind !== 'ec';
         $('fm-box').hidden = cardKind !== 'fm';

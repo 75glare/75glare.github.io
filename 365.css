@@ -1860,7 +1860,6 @@ header > .hm-sp {
     }
 }
 
-
 /* =======================================
     Content Boxes Base
 ======================================= */
@@ -16920,6 +16919,186 @@ details.tc .tc-sub {
     display: none;
 }
 
+.sw-st > div:nth-child(n + 2) {
+    display: none;
+}
+
+.sw:has(> .sw-bt > details:nth-child(1)[open]) > .sw-st > div:nth-child(n) {
+    display: none;
+}
+
+.sw:has(> .sw-bt > details:nth-child(1)[open]) > .sw-st > div:nth-child(2) {
+    display: block;
+}
+
+.sw:has(> .sw-bt > details:nth-child(2)[open]) > .sw-st > div:nth-child(n) {
+    display: none;
+}
+
+.sw:has(> .sw-bt > details:nth-child(2)[open]) > .sw-st > div:nth-child(3) {
+    display: block;
+}
+
+.sw:has(> .sw-bt > details:nth-child(3)[open]) > .sw-st > div:nth-child(n) {
+    display: none;
+}
+
+.sw:has(> .sw-bt > details:nth-child(3)[open]) > .sw-st > div:nth-child(4) {
+    display: block;
+}
+
+.sw:has(> .sw-bt > details:nth-child(4)[open]) > .sw-st > div:nth-child(n) {
+    display: none;
+}
+
+.sw:has(> .sw-bt > details:nth-child(4)[open]) > .sw-st > div:nth-child(5) {
+    display: block;
+}
+
+.sw:has(> .sw-bt > details:nth-child(5)[open]) > .sw-st > div:nth-child(n) {
+    display: none;
+}
+
+.sw:has(> .sw-bt > details:nth-child(5)[open]) > .sw-st > div:nth-child(6) {
+    display: block;
+}
+
+.sw-bt {
+    position: relative;
+    width: min(100%, 300px);
+    height: 26px;
+    margin: 22px auto 0;
+    counter-reset: sw-a 1 sw-p 1;
+}
+
+.sw-bt > details {
+    counter-increment: sw-a;
+}
+
+.sw-bt > details[open] {
+    counter-increment: sw-a sw-p;
+}
+
+.sw-bt::after {
+    content: counter(sw-p, decimal-leading-zero) "  /  " counter(sw-a, decimal-leading-zero);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font: 300 0.62em/1 var(--en-font);
+    letter-spacing: 0.24em;
+    white-space: pre;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+    pointer-events: none;
+}
+
+.sw-bt > details > summary {
+    position: absolute !important;
+    top: 50%;
+    display: none;
+    width: auto !important;
+    margin: 0;
+    padding: 6px 0;
+    translate: 0 -50%;
+    font-size: 0;
+    line-height: 0;
+    color: transparent;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    list-style: none;
+    cursor: pointer;
+}
+
+.sw-bt > details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.sw-bt > details:not([open]):is(:first-child, [open] + details) > summary,
+.sw-bt > details[open]:not(:has(+ details[open])) > summary {
+    display: block;
+}
+
+.sw-bt > details > summary::after {
+    opacity: 1 !important;
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font: 300 7.5px/1 var(--en-font) !important;
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+    color: color-mix(in srgb, var(--black) 62%, transparent);
+    white-space: nowrap;
+}
+
+.sw-bt > details:not([open]) > summary {
+    right: 0;
+    padding-right: 32px;
+}
+
+.sw-bt > details:not([open]) > summary::after {
+    content: "NEXT" !important;
+}
+
+.sw-bt > details[open] > summary {
+    left: 0;
+    padding-left: 32px;
+}
+
+.sw-bt > details[open] > summary::after {
+    content: "BACK" !important;
+}
+
+.sw-bt > details > summary::before {
+    content: "" !important;
+    opacity: 1 !important;
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 6px;
+    margin: 0;
+    translate: 0 -50%;
+    transform: none !important;
+    animation: none !important;
+}
+
+.sw-bt > details:not([open]) > summary::before {
+    right: 0;
+    left: auto;
+    background:
+        linear-gradient(color-mix(in srgb, var(--black) 62%, transparent), color-mix(in srgb, var(--black) 62%, transparent)) 0 50% / 100% 1px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.7px), color-mix(in srgb, var(--black) 62%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 100% 0 / 5px 50% no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.7px), color-mix(in srgb, var(--black) 62%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 100% 100% / 5px 50% no-repeat;
+}
+
+.sw-bt > details[open] > summary::before {
+    left: 0;
+    right: auto;
+    background:
+        linear-gradient(color-mix(in srgb, var(--black) 62%, transparent), color-mix(in srgb, var(--black) 62%, transparent)) 0 50% / 100% 1px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.7px), color-mix(in srgb, var(--black) 62%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 0 0 / 5px 50% no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.7px), color-mix(in srgb, var(--black) 62%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 0 100% / 5px 50% no-repeat;
+}
+
+details.ic-gift { --sm-icon: "\E276"; }
+details.ic-tree { --sm-icon: "\E6DC"; }
+details.ic-bell { --sm-icon: "\E0CE"; }
+details.ic-star4 { --sm-icon: "\E6A4"; }
+details.ic-coffee { --sm-icon: "\E1C2"; }
+details.ic-cookie { --sm-icon: "\E6CA"; }
+details.ic-fire { --sm-icon: "\E242"; }
+details.ic-heart { --sm-icon: "\E2A8"; }
+details.ic-letter { --sm-icon: "\E214"; }
+details.ic-music { --sm-icon: "\E340"; }
+
+main details.mv[class*=" ic-"]:is(.ic-gift, .ic-tree, .ic-bell, .ic-star4, .ic-coffee, .ic-cookie, .ic-fire, .ic-heart, .ic-letter, .ic-music) summary:not(.cl-sm)::before {
+    font-family: "Phosphor-Light";
+}
+
 /* =======================================
     Clock
 ======================================= */
@@ -19062,3 +19241,4 @@ body>span[style*="color"] {
     src: url('data:font/woff2;base64,d09GMk9UVE8AAAWMAAoAAAAACdAAAAVFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADY9lBmQANBEQATYCJAMIBAYFBgcgGxoJIwO1YnLiAP4igTeM+twtuGBCHJ5h/YVBKAyWSKJoLKZHfaA3/Z/d+3ewiLAvQiW4z0nFoiV3JuIX61/ZFazZ/Al0c6mKJnNzxSHzHC91WZUZtXX+i47IKaoLgy1pUSv7LsDYFA9dce9GETRcMAVUmAnpgN+a3B5pOX4/Vyfe1ramWiKRVGn/bq6YWFzIJDKNkB5+iEgjBs+UBjy21/EINrrTAB1pXZ+eQxBQDMhs5lDdrsWATzI0zPIDy98xpwJweRtiedM8R7JPFvrT3WvbFeHrMuOvPXcXAW5AEFKTc+Nj4gS3GT/qNg0rbrqPYzNj/oaT/03cUKsfIF66UuC9AwFjQEC1GmJ50Fk29qwn7KfJP5b7FlYEFKDU2wyInKEmOzZFvfLk9dIF8jFtzWY/O1xlk14uYpnxgQX1zwlFr8DodaU2jN5ToCVctbIEN5AFElOVuWPN/miqk+STM19RR4lhUcEc+J6FhvOP90nLZTGFFLU46jkaQ+3sqcxLXENNa7AGq0CCijKZJ40UiNWwuf9q8c+JNCGycUZPMDFcJmjcTOmStbxmcrYkypLcMIyUA5CbWi09HUI+HuZUq2YvMQYoBtPBvwcjBgjIpknVaSo51QwKOsWUMiCg8BZCpWUgEsSUsmatdgeveL4ls0x1DGoIfQX9GyJ6H9k4sdpaWkUlpnZtB4xEEKfCdJymgAEi7NM+JyC0RzW8R5qYmOE7nC2SclPYCOv5AmRce3YkXXnSpmxSF2BUCWuwvuf+J0jIaGAkyMQpqE/p/YKDfrsUU5D5ucWFTtleSKwOIxHz+sT6OKOEmZgOZ8CPpx/OPpw6BkXF5Wql5HE3QzfD10MJjcT3N/3W33FCXeprybgeHmWUKccKA3v+Tt+sBqd5mlR/9t+jEKadMLMQMxNTJMD88HE/EcYDUCSKO81jZ1nABwz4s/Wr91fLBYBBxEi41l7v0PSw97ALPk91OfozUfngFxpRU3WWEidhVVAom2SjEiLGwcI2xTKUOk1FWSRlhpg7fjl6YR81rRvDkiqsYBrWlKqIaF6zdTSSJOkGJMzk9J12J89zvZBzuZabB7CRWW73twebQVqBZVjB5bDMG7nc713uqOewoElDikIIJVaulvxStTz8kKqHHqiLTvXmxOb41lRoQg618zX8sGll0C6doPw/LUSnJi3unSfs+rk2bqUbnCfnpXzNr4mrrEQOzi++5SyyhVFz1O70Xt7+ZVSYxgTRjScWeLmrIuIfCw6XKmR+bv14nj4ywpgVExEa6GaTq+v7ub/++GerM0ml8dDF/v5ACuVOg0GG9lAQmmnKGMYg1O8soBFZ7zidQGXlPyw0csfEAgqXYQCAw3ETMTO5DuUg0ykiZJgvaEFAsEAWbtk9PR1u583Q2CIcrwiYnJ1TC5wfCbj9kXtthlNX2VzgI24XVdgw2nI4YXRn/omzq9AiCpF/w7gMlz2bczJnE6OQaMd1GbA1l3XRI8SCXDX8NqJNTSaK77i83r15CETDq9DgpjsRvrCoLs4BStvbOdftcU/F500Lr5jKhJnTtbxIuujAWi8haKEQsXd8UStEIBHnGra2aiwAhaho2rMAwCexmQWuw5tQIyTA/55GUMFURDClrMqCUR5k22r8bWvCDhIMV4sanceHE8E/HwxOGBc+CXtqFGmUThGm8FFd9taW5LYuLgWYTkAHe3ADhahLD4w3bTuVdKRwyfqrO5APkzY989udjP4pDxi8t+rpbqIDgLqkGESYoken4JQDW5ebaoz+OOEsyUFdrLiEGMlrbT1CAhgAAA==') format('woff2');
     font-display: block;
 }
+
