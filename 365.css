@@ -5449,6 +5449,59 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-notepad:is(add ~ add ~ add ~ add ~ det
     --mv-en: "A sweet little record.";
 }
 
+@media (min-width: 768px) {
+    main.lib:not(.xm):has(> .ti-tr.cv) {
+        column-gap: 0 !important;
+        row-gap: 24px !important;
+    }
+
+    main.lib:not(.xm):has(> .ti-tr.cv) > details.mv:not([open]) {
+        flex: 0 0 96px !important;
+        max-width: 96px !important;
+        margin-inline: 12px !important;
+    }
+}
+
+main.lib:not(.xm):has(> .ti-tr.cv) > add:last-child {
+    position: relative;
+    flex: 0 0 100%;
+    margin: 2.6em 0 0 !important;
+    padding: 2.2em 0 0 !important;
+    border: 0 !important;
+    text-align: center !important;
+    font: 400 1.05em/1.6 "ScopeOneHd", "Shippori Mincho", serif !important;
+    letter-spacing: 0.14em !important;
+    color: color-mix(in srgb, var(--black) 72%, transparent) !important;
+}
+
+main.lib:not(.xm):has(> .ti-tr.cv) > add:last-child::before {
+    content: "" !important;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 200px;
+    height: 9px;
+    translate: -50% -50%;
+    background:
+        linear-gradient(90deg, transparent, color-mix(in srgb, var(--black) 30%, transparent)) 0 50% / calc(50% - 12px) 1px no-repeat,
+        linear-gradient(270deg, transparent, color-mix(in srgb, var(--black) 30%, transparent)) 100% 50% / calc(50% - 12px) 1px no-repeat,
+        radial-gradient(circle 4px at 50% 50%, oklch(97% 0.01 220) 0 1px, color-mix(in srgb, var(--color) 45%, transparent) 2px, transparent);
+}
+
+main.lib:not(.xm):has(> .ti-tr.cv) > add:last-child::after {
+    content: none !important;
+}
+
+main.lib:not(.xm):has(> .ti-tr.cv) > add:last-child small {
+    display: block;
+    margin-top: 0.9em;
+    font: 400 6.5px/1.6 var(--en-font) !important;
+    letter-spacing: 0.34em !important;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 48%, transparent) !important;
+}
+
+
 main.lib details.mv:where([class*=" ic-"]):not([open])>summary .tp-tg {
     display: none;
 }
