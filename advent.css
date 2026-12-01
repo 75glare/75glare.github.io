@@ -2350,3 +2350,14 @@ main.lib.xm > .ti-tr.cv > span {
 main.lib.xm > .ti-tr.cv > span::before {
     top: calc(-0.42em - 12px);
 }
+
+@media (max-width: 767px) {
+    main.lib.xm:has(> .ti-tr.cv) > details.mv.mv:not([open]) > summary::before {
+        font-size: 9px !important;
+        margin-bottom: 1px !important;
+    }
+
+    main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary > span > b {
+        font-size: 1.02em !important;
+    }
+}
