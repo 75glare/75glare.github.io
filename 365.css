@@ -5461,6 +5461,11 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-notepad:is(add ~ add ~ add ~ add ~ det
     }
 }
 
+main.lib:not(.xm) > div.ti-tr.cv + add {
+    margin-top: -2px !important;
+    padding-top: 0 !important;
+}
+
 main.lib:not(.xm):has(> .ti-tr.cv) > add:last-child {
     flex: 0 0 100%;
     margin: 2.6em 0 0 !important;
@@ -5889,33 +5894,37 @@ details.cv-lt > summary.ti-tr.cv::after {
     animation: lk-op 3.2s ease-in-out infinite;
 }
 
-.ti-tr.cv.vg::before {
+.ti-tr.cv.at::before {
+    width: 164px;
+    height: 64px;
+    margin: 6px 0 24px;
     background:
-        radial-gradient(circle 5.2px at 30px 16px, color-mix(in srgb, var(--gjo) 85%, white) 0 1.35px, color-mix(in srgb, var(--gjo) 30%, transparent) 2.5px, transparent),
-        radial-gradient(circle 3.6px at 40px 8px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 41px 31px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 53px 36px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 47px 60px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 35px 55px, color-mix(in srgb, var(--gjo) 85%, white) 0 0.85px, color-mix(in srgb, var(--gjo) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 5.2px at 151px 46px, color-mix(in srgb, var(--nanami) 85%, white) 0 1.35px, color-mix(in srgb, var(--nanami) 30%, transparent) 2.5px, transparent),
-        radial-gradient(circle 3.6px at 159px 35px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 144px 56px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 130px 61px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 120px 78px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 171px 17px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
-        radial-gradient(circle 3.6px at 180px 66px, color-mix(in srgb, var(--nanami) 85%, white) 0 0.85px, color-mix(in srgb, var(--nanami) 30%, transparent) 1.6px, transparent),
-        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 30.0px 8.0px / 10.0px 8.0px no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 30.0px 16.0px / 11.0px 15.0px no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 41.0px 31.0px / 12.0px 5.0px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 47.0px 36.0px / 6.0px 24.0px no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 35.0px 55.0px / 12.0px 5.0px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--gjo) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 35.0px 31.0px / 6.0px 24.0px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 151.0px 35.0px / 8.0px 11.0px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 144.0px 46.0px / 7.0px 10.0px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 130.0px 56.0px / 14.0px 5.0px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 120.0px 61.0px / 10.0px 17.0px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 159.0px 17.0px / 12.0px 18.0px no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.4px), color-mix(in srgb, var(--nanami) 45%, transparent) calc(50% - 0.4px) calc(50% + 0.4px), transparent calc(50% + 0.4px)) 151.0px 46.0px / 29.0px 20.0px no-repeat;
+        repeating-radial-gradient(circle at 0 100%, transparent 0 4.1px, oklch(80% 0.07 84) 4.65px, transparent 5.2px 6.5px) 0px 0px / 24px 64px no-repeat,
+        radial-gradient(circle 8.4px at 50% 100%, oklch(80% 0.07 84) 0 7.6px, transparent 8.3px) 35px 0px / 24px 64px no-repeat,
+        repeating-conic-gradient(from -90deg at 50% 100%, transparent 0 5.3deg, oklch(80% 0.07 84) 5.9deg, transparent 6.5deg 11.25deg) 35px 0px / 24px 64px no-repeat,
+        radial-gradient(circle 10px at 50% 0, oklch(80% 0.07 84) 0 9.4px, transparent 10.1px) 70px 0px / 24px 64px no-repeat,
+        linear-gradient(oklch(80% 0.07 84), oklch(80% 0.07 84)) 81.65px 16px / 0.7px 46px no-repeat,
+        radial-gradient(circle 2.4px at 50% 22px, oklch(80% 0.07 84) 0 1.8px, transparent 2.5px) 70px 0px / 24px 64px no-repeat,
+        linear-gradient(90deg, transparent, oklch(80% 0.07 84) 50%, transparent) 74px 21.65px / 16px 0.7px no-repeat,
+        radial-gradient(circle 1.9px at 50% 31px, oklch(80% 0.07 84) 0 1.3px, transparent 2.0px) 70px 0px / 24px 64px no-repeat,
+        linear-gradient(90deg, transparent, oklch(80% 0.07 84) 50%, transparent) 74px 30.65px / 16px 0.7px no-repeat,
+        radial-gradient(circle 3.0px at 50% 40px, oklch(80% 0.07 84) 0 2.4px, transparent 3.1px) 70px 0px / 24px 64px no-repeat,
+        linear-gradient(90deg, transparent, oklch(80% 0.07 84) 50%, transparent) 74px 39.65px / 16px 0.7px no-repeat,
+        radial-gradient(circle 2.2px at 50% 50px, oklch(80% 0.07 84) 0 1.6px, transparent 2.3px) 70px 0px / 24px 64px no-repeat,
+        linear-gradient(90deg, transparent, oklch(80% 0.07 84) 50%, transparent) 74px 49.65px / 16px 0.7px no-repeat,
+        radial-gradient(circle 2.6px at 50% 59px, oklch(80% 0.07 84) 0 2px, transparent 2.7px) 70px 0px / 24px 64px no-repeat,
+        linear-gradient(90deg, transparent, oklch(80% 0.07 84) 50%, transparent) 74px 58.65px / 16px 0.7px no-repeat,
+        radial-gradient(circle 6.3px at 50% 9px, transparent 4.55px, oklch(80% 0.07 84) 5.15px, transparent 5.80px) 105px 0px / 24px 64px no-repeat,
+        radial-gradient(circle 4.8px at 50% 24px, transparent 3.05px, oklch(80% 0.07 84) 3.65px, transparent 4.30px) 105px 0px / 24px 64px no-repeat,
+        radial-gradient(circle 7.3px at 50% 37px, transparent 5.55px, oklch(80% 0.07 84) 6.15px, transparent 6.80px) 105px 0px / 24px 64px no-repeat,
+        radial-gradient(circle 5.3999999999999995px at 50% 52px, transparent 3.65px, oklch(80% 0.07 84) 4.25px, transparent 4.90px) 105px 0px / 24px 64px no-repeat,
+        radial-gradient(circle 1.6px at 50% 37px, oklch(80% 0.07 84) 0 1.2px, transparent 1.9px) 105px 0px / 24px 64px no-repeat,
+        repeating-radial-gradient(ellipse 30px 16px at 50% 100%, transparent 0 3.3px, oklch(80% 0.07 84) 3.85px, transparent 4.4px 6px) 140px 22px / 24px 42px no-repeat,
+        radial-gradient(circle 4.6px at 50% 9px, oklch(80% 0.07 84) 0 4px, transparent 4.7px) 140px 0px / 24px 64px no-repeat !important;
+}
+
+.ti-tr.cv.at::after {
+    content: none;
 }
 .ti-tr.cv span {
     font-family: "ScopeOneHd", "Shippori Mincho", serif;
