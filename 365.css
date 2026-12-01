@@ -16877,6 +16877,7 @@ details.tc .tc-sub {
 
 .bo.bd .bo-ms > span {
     display: block;
+    color: color-mix(in srgb, var(--black) 90%, transparent);
 }
 
 .bo.bd .bo-ms::before,
