@@ -2651,17 +2651,18 @@ label[for="cw-date"],
     };
     const nb = { preset: 'ob', paper: 'bk', tab: 'side', who: 'box', quote: false, pages: [], cur: 0 };
     const nbTabFor = (paper) => (paper === 'bk' ? 'side' : 'top');
-    const nbMax = () => (nb.tab === 'top' ? 8 : 10);
+    const nbMax = () => (nb.paper !== 'bk' || nb.tab !== 'top' ? 10 : 8);
     $('sky-section').insertAdjacentHTML('afterend', `
         <div id="nb-section">
-        <p class="hint">タブを押すと、ページが横にすべってめくれるノートだよ。最初は表紙が出ていて、ページはタブが右なら 10 枚、上なら 8 枚まで足せる。</p>
+        <p class="hint">タブを押すと、ページが横にすべってめくれるノートだよ。最初は表紙が出ていて、ページはタブが右なら 10 枚、上なら 8 枚、方眼の点と無地なら 10 枚まで足せる。</p>
         <div class="tools" id="nb-load-row"><button type="button" id="nb-load">本文のノートを読み込む</button><span id="nb-load-pick" style="display: contents;"></span></div>
         <p class="hint" id="nb-load-hint">前に書いたノートを直すときは、投稿の本文をまるごと本文の欄に貼ってから「本文のノートを読み込む」を押してね。表紙もページも全部この欄に出てくるよ。</p>
         <p>ひな形</p>
         <div class="tools" id="nb-preset"><button type="button" data-p="ob">観察日記</button><button type="button" data-p="ex">交換日記</button><button type="button" data-p="tw">二人で食べたもの</button><button type="button" data-p="sb">甘いもの帳</button><button type="button" data-p="fr">まっさら</button></div>
         <p>紙</p>
         <div class="tools" id="nb-paper"><button type="button" data-v="bk">罫線</button><button type="button" data-v="sb">方眼の点</button><button type="button" data-v="wn">無地</button></div>
-        <p>タブの位置（紙を選ぶと、罫線は右・ほかは上になる）</p>
+        <p class="hint" id="nb-flip-hint">方眼の点と無地は、雑誌のような表紙になって、タブの代わりに下の OPEN・NEXT・BACK でめくるノートになるよ。表紙の絵と色は、書いた人（五条・七海・ページごと）で決まる。</p>
+        <p id="nb-tabpos-lb">タブの位置（紙を選ぶと、罫線は右・ほかは上になる）</p>
         <div class="tools" id="nb-tabpos"><button type="button" data-v="side">右に縦</button><button type="button" data-v="top">上に横</button></div>
         <p>書いた人（色と字）</p>
         <div class="tools" id="nb-who"><button type="button" data-v="box">箱に合わせる</button><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button><button type="button" data-v="each">ページごと</button></div>
@@ -2736,6 +2737,10 @@ label[for="cw-date"],
         document.querySelectorAll('#nb-preset button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === nb.preset));
         document.querySelectorAll('#nb-paper button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === nb.paper));
         document.querySelectorAll('#nb-tabpos button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === nb.tab));
+        const flip = nb.paper !== 'bk';
+        $('nb-tabpos').style.display = flip ? 'none' : '';
+        $('nb-tabpos-lb').style.display = flip ? 'none' : '';
+        $('nb-flip-hint').style.display = flip ? '' : 'none';
         document.querySelectorAll('#nb-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === nb.who));
         document.querySelectorAll('#nb-quote button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === (nb.quote ? '1' : '0')));
         $('nb-hd').placeholder = pr.hd;

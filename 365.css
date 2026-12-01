@@ -14189,14 +14189,36 @@ details.tc .tc-sub {
     inset: 0px;
     pointer-events: none;
     background:
-        linear-gradient(to top right, transparent calc(50% - 0.75px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.75px)) 50% 13px / 14px 6px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.75px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.75px)) 50% 13px / 14px 6px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.75px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.75px)) 50% calc(100% - 13px) / 14px 6px no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.75px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.75px)) 50% calc(100% - 13px) / 14px 6px no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.75px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.75px)) 13px 50% / 6px 14px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.75px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.75px)) 13px 50% / 6px 14px no-repeat,
-        linear-gradient(to bottom right, transparent calc(50% - 0.75px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.75px)) calc(100% - 13px) 50% / 6px 14px no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.75px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.75px)) calc(100% - 13px) 50% / 6px 14px no-repeat,
+        linear-gradient(to bottom right, transparent 49%, var(--cv) 51%) calc(50% - 1.225px) 13.55px / 2.45px 2.45px no-repeat,
+        linear-gradient(to bottom left, transparent 49%, var(--cv) 51%) calc(50% + 1.225px) 13.55px / 2.45px 2.45px no-repeat,
+        linear-gradient(to top right, transparent 49%, var(--cv) 51%) calc(50% - 1.225px) 16px / 2.45px 2.45px no-repeat,
+        linear-gradient(to top left, transparent 49%, var(--cv) 51%) calc(50% + 1.225px) 16px / 2.45px 2.45px no-repeat,
+        linear-gradient(to bottom right, transparent 49%, var(--gd) 51%) calc(50% - 2.175px) 11.65px / 4.35px 4.35px no-repeat,
+        linear-gradient(to bottom left, transparent 49%, var(--gd) 51%) calc(50% + 2.175px) 11.65px / 4.35px 4.35px no-repeat,
+        linear-gradient(to top right, transparent 49%, var(--gd) 51%) calc(50% - 2.175px) 16px / 4.35px 4.35px no-repeat,
+        linear-gradient(to top left, transparent 49%, var(--gd) 51%) calc(50% + 2.175px) 16px / 4.35px 4.35px no-repeat,
+        linear-gradient(to bottom right, transparent 49%, var(--sky) 51%) calc(50% - 0.925px) calc(100% - 16px) / 1.85px 5.35px no-repeat,
+        linear-gradient(to bottom left, transparent 49%, var(--sky) 51%) calc(50% + 0.925px) calc(100% - 16px) / 1.85px 5.35px no-repeat,
+        linear-gradient(to top right, transparent 49%, var(--sky) 51%) calc(50% - 0.925px) calc(100% - 10.65px) / 1.85px 5.35px no-repeat,
+        linear-gradient(to top left, transparent 49%, var(--sky) 51%) calc(50% + 0.925px) calc(100% - 10.65px) / 1.85px 5.35px no-repeat,
+        linear-gradient(to bottom right, transparent 49%, var(--sky) 51%) calc(50% - 2.675px) calc(100% - 16px) / 5.35px 1.85px no-repeat,
+        linear-gradient(to bottom left, transparent 49%, var(--sky) 51%) calc(50% + 2.675px) calc(100% - 16px) / 5.35px 1.85px no-repeat,
+        linear-gradient(to top right, transparent 49%, var(--sky) 51%) calc(50% - 2.675px) calc(100% - 14.15px) / 5.35px 1.85px no-repeat,
+        linear-gradient(to top left, transparent 49%, var(--sky) 51%) calc(50% + 2.675px) calc(100% - 14.15px) / 5.35px 1.85px no-repeat,
+        radial-gradient(circle, oklch(86% 0.03 160) 1.05px, transparent 1.75px) 14.1px calc(50% - 1.9px) / 3.9px 3.9px no-repeat,
+        radial-gradient(circle, oklch(86% 0.03 160) 1.05px, transparent 1.75px) calc(100% - 17.9px) calc(50% - 1.9px) / 3.9px 3.9px no-repeat,
+        radial-gradient(circle, var(--sky) 0.9px, transparent 1.6px) 23px 23px / 3.6px 3.6px no-repeat,
+        radial-gradient(circle, var(--sky) 0.9px, transparent 1.6px) calc(100% - 25.6px) calc(100% - 25.6px) / 3.6px 3.6px no-repeat,
+        radial-gradient(circle, var(--gd) 0.9px, transparent 1.6px) calc(100% - 25.6px) 23px / 3.6px 3.6px no-repeat,
+        radial-gradient(circle, var(--gd) 0.9px, transparent 1.6px) 23px calc(100% - 25.6px) / 3.6px 3.6px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 50% 13px / 20px 6px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 50% 13px / 20px 6px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 50% calc(100% - 13px) / 20px 6px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 50% calc(100% - 13px) / 20px 6px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 13px 50% / 6px 20px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 13px 50% / 6px 20px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) calc(100% - 13px) 50% / 6px 20px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) calc(100% - 13px) 50% / 6px 20px no-repeat,
         linear-gradient(var(--gd), var(--gd)) left 13px top 13px / 3px 3px no-repeat,
         linear-gradient(var(--gd), var(--gd)) left 10px top 10px / 9px 1px no-repeat,
         linear-gradient(var(--gd), var(--gd)) left 10px top 18px / 9px 1px no-repeat,
@@ -14223,22 +14245,22 @@ details.tc .tc-sub {
         linear-gradient(to bottom left, transparent 49%, var(--sky) 51%) 13.5px calc(100% - 13.5px) / 6.85px 2.3px no-repeat,
         linear-gradient(to top right, transparent 49%, var(--sky) 51%) 6.65px calc(100% - 11.2px) / 6.85px 2.3px no-repeat,
         linear-gradient(to top left, transparent 49%, var(--sky) 51%) 13.5px calc(100% - 11.2px) / 6.85px 2.3px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) left 13px top 13px / calc(50% - 20px) 1px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) left 18px top 18px / calc(50% - 25px) 1px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) right 13px top 13px / calc(50% - 20px) 1px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) right 18px top 18px / calc(50% - 25px) 1px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) left 13px bottom 13px / calc(50% - 20px) 1px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) left 18px bottom 18px / calc(50% - 25px) 1px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) right 13px bottom 13px / calc(50% - 20px) 1px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) right 18px bottom 18px / calc(50% - 25px) 1px no-repeat,
-        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) left 13px top 13px / 1px calc(50% - 20px) no-repeat,
-        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) left 18px top 18px / 1px calc(50% - 25px) no-repeat,
-        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) left 13px bottom 13px / 1px calc(50% - 20px) no-repeat,
-        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) left 18px bottom 18px / 1px calc(50% - 25px) no-repeat,
-        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) right 13px top 13px / 1px calc(50% - 20px) no-repeat,
-        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) right 18px top 18px / 1px calc(50% - 25px) no-repeat,
-        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) right 13px bottom 13px / 1px calc(50% - 20px) no-repeat,
-        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) right 18px bottom 18px / 1px calc(50% - 25px) no-repeat;
+        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) left 13px top 13px / calc(50% - 23px) 1px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) left 18px top 18px / calc(50% - 28px) 1px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) right 13px top 13px / calc(50% - 23px) 1px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) right 18px top 18px / calc(50% - 28px) 1px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) left 13px bottom 13px / calc(50% - 23px) 1px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) left 18px bottom 18px / calc(50% - 28px) 1px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) right 13px bottom 13px / calc(50% - 23px) 1px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) right 18px bottom 18px / calc(50% - 28px) 1px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) left 13px top 13px / 1px calc(50% - 23px) no-repeat,
+        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) left 18px top 18px / 1px calc(50% - 28px) no-repeat,
+        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) left 13px bottom 13px / 1px calc(50% - 23px) no-repeat,
+        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) left 18px bottom 18px / 1px calc(50% - 28px) no-repeat,
+        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) right 13px top 13px / 1px calc(50% - 23px) no-repeat,
+        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) right 18px top 18px / 1px calc(50% - 28px) no-repeat,
+        linear-gradient(color-mix(in srgb, var(--gd) 85%, transparent), color-mix(in srgb, var(--gd) 85%, transparent)) right 13px bottom 13px / 1px calc(50% - 23px) no-repeat,
+        linear-gradient(color-mix(in srgb, var(--sky) 85%, transparent), color-mix(in srgb, var(--sky) 85%, transparent)) right 18px bottom 18px / 1px calc(50% - 28px) no-repeat;
 }
 
 .nb.ex .nb-st .nb-lb {
@@ -14420,6 +14442,550 @@ details.tc .tc-sub {
     background:
         linear-gradient(0deg, oklch(100% 0 0 / 0.035), transparent 45%, oklch(0% 0 0 / 0.08)),
         linear-gradient(in oklch 25deg, oklch(31% 0.034 222 / 0.55), transparent 50%, oklch(23% 0.05 260 / 0.5));
+}
+
+.nb.ex {
+    --dotc: var(--ch);
+}
+
+.nb.sb .nb-pg {
+    background:
+        radial-gradient(circle, color-mix(in srgb, var(--dotc, var(--cl)) 24%, transparent) 0.8px, transparent 1.2px) 0 0 / 13px 13px,
+        var(--pp);
+}
+
+.nb.wn .nb-pg {
+    border-top: 1px solid color-mix(in srgb, var(--black) 10%, transparent);
+}
+
+.nb:is(.sb, .wn).g {
+    --scene:
+        radial-gradient(1px 1px at 12% 14%, oklch(98% 0.01 240 / 0.80), transparent),
+        radial-gradient(1px 1px at 28% 8%, oklch(98% 0.01 240 / 0.60), transparent),
+        radial-gradient(1px 1px at 44% 20%, oklch(98% 0.01 240 / 0.50), transparent),
+        radial-gradient(1px 1px at 70% 10%, oklch(98% 0.01 240 / 0.80), transparent),
+        radial-gradient(1px 1px at 86% 26%, oklch(98% 0.01 240 / 0.60), transparent),
+        radial-gradient(1px 1px at 18% 40%, oklch(98% 0.01 240 / 0.50), transparent),
+        radial-gradient(1px 1px at 90% 52%, oklch(98% 0.01 240 / 0.50), transparent),
+        radial-gradient(1px 1px at 8% 70%, oklch(98% 0.01 240 / 0.40), transparent),
+        radial-gradient(1px 1px at 80% 78%, oklch(98% 0.01 240 / 0.45), transparent),
+        radial-gradient(1px 1px at 60% 90%, oklch(98% 0.01 240 / 0.40), transparent),
+        radial-gradient(1px 1px at 36% 84%, oklch(98% 0.01 240 / 0.35), transparent),
+        radial-gradient(1px 1px at 92% 8%, oklch(98% 0.01 240 / 0.70), transparent),
+        radial-gradient(70% 45% at 50% 100%, oklch(48% 0.08 245 / 0.55), transparent 70%),
+        linear-gradient(in oklch 180deg, oklch(18% 0.05 268), oklch(27% 0.07 258) 60%, oklch(34% 0.075 248));
+    --ic: "6";
+    --ink: linear-gradient(160deg, oklch(92% 0.03 230), oklch(76% 0.07 238));
+    --bc: var(--sky);
+}
+
+.nb:is(.sb, .wn):not(.g, .ex) {
+    --scene:
+        radial-gradient(9% 0.9% at 34% 79%, oklch(90% 0.04 215 / 0.5), transparent),
+        radial-gradient(12% 0.9% at 62% 82%, oklch(90% 0.04 215 / 0.42), transparent),
+        radial-gradient(14% 0.9% at 46% 86%, oklch(90% 0.04 215 / 0.35), transparent),
+        radial-gradient(10% 0.9% at 24% 90%, oklch(90% 0.04 215 / 0.3), transparent),
+        radial-gradient(16% 0.9% at 70% 91%, oklch(90% 0.04 215 / 0.28), transparent),
+        radial-gradient(18% 0.9% at 52% 95%, oklch(90% 0.04 215 / 0.22), transparent),
+        radial-gradient(60% 7% at 50% 74%, oklch(80% 0.05 215 / 0.3), transparent 72%),
+        linear-gradient(180deg, transparent 74%, oklch(43% 0.09 238) 74.3%, oklch(32% 0.085 244) 88%, oklch(23% 0.07 250)),
+        linear-gradient(in oklch 180deg, oklch(28% 0.065 250), oklch(41% 0.075 238) 48%, oklch(58% 0.07 222) 74%);
+    --ic: "H";
+    --ink: linear-gradient(160deg, oklch(86% 0.06 92), oklch(70% 0.065 85));
+    --bc: var(--gd);
+}
+
+.nb:is(.sb, .wn).ex {
+    --scene:
+        radial-gradient(1px 1px at 70% 10%, oklch(98% 0.01 240 / 0.80), transparent),
+        radial-gradient(1px 1px at 86% 26%, oklch(98% 0.01 240 / 0.60), transparent),
+        radial-gradient(1px 1px at 92% 8%, oklch(98% 0.01 240 / 0.70), transparent),
+        radial-gradient(1px 1px at 90% 52%, oklch(98% 0.01 240 / 0.50), transparent),
+        radial-gradient(1px 1px at 44% 20%, oklch(98% 0.01 240 / 0.50), transparent),
+        radial-gradient(9% 0.9% at 60% 79%, oklch(88% 0.08 60 / 0.5), transparent),
+        radial-gradient(12% 0.9% at 40% 82%, oklch(88% 0.08 60 / 0.42), transparent),
+        radial-gradient(14% 0.9% at 30% 86%, oklch(88% 0.08 60 / 0.35), transparent),
+        radial-gradient(10% 0.9% at 50% 90%, oklch(88% 0.08 60 / 0.3), transparent),
+        radial-gradient(16% 0.9% at 20% 91%, oklch(88% 0.08 60 / 0.28), transparent),
+        radial-gradient(18% 0.9% at 36% 95%, oklch(88% 0.08 60 / 0.22), transparent),
+        radial-gradient(9% 22% at 28% 86%, oklch(84% 0.09 70 / 0.4), transparent 72%),
+        radial-gradient(46% 12% at 28% 74%, oklch(84% 0.1 70 / 0.7), transparent 72%),
+        linear-gradient(180deg, transparent 74%, oklch(30% 0.06 275) 74.3%, oklch(22% 0.05 262) 88%, oklch(17% 0.045 258)),
+        linear-gradient(in oklch 205deg, oklch(18% 0.05 266), oklch(25% 0.06 262) 38%, oklch(34% 0.07 290) 60%, oklch(48% 0.08 335) 68%, oklch(60% 0.1 40));
+    --ic: "Y";
+    --ink: linear-gradient(100deg, oklch(84% 0.06 238) 25%, oklch(80% 0.06 88) 75%);
+    --bc: oklch(80% 0.03 180);
+}
+
+.nb:is(.sb, .wn) .nb-st > div:first-child {
+    position: relative;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0 20% 9%;
+}
+
+.nb:is(.sb, .wn) .nb-st > div:first-child::before {
+    content: var(--ic);
+    position: absolute;
+    top: 9%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 60%;
+    height: auto;
+    box-sizing: border-box;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border: 0;
+    border-radius: 0;
+    font: 88px/1 'SiteSymbol';
+    color: transparent;
+    background:
+        var(--ink) text,
+        var(--scene);
+    -webkit-background-clip: text, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    background-clip: text, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    box-shadow: 0 3px 12px oklch(0% 0 0 / 0.3);
+    outline: 1px solid color-mix(in srgb, var(--bc) 32%, transparent);
+    outline-offset: 5px;
+}
+
+.nb:is(.sb, .wn) .nb-st > div:first-child::after {
+    content: "";
+    position: absolute;
+    inset: auto 20% calc(9% + 4px) auto;
+    width: 36px;
+    height: 12px;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--bc) 65%, transparent) 0 1px, transparent 1px 2.5px, color-mix(in srgb, var(--bc) 65%, transparent) 2.5px 4.5px, transparent 4.5px 5.5px, color-mix(in srgb, var(--bc) 65%, transparent) 5.5px 6.5px, transparent 6.5px 9px);
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb {
+    position: static;
+    translate: none;
+    justify-items: start;
+    gap: 3px;
+    width: auto;
+    height: auto;
+    padding: 0;
+    text-align: left;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb::before {
+    display: none;
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb b {
+    font-size: 1.08em;
+    letter-spacing: 0.2em;
+    text-indent: 0;
+    text-align: left;
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb b::after {
+    width: 20px;
+    height: 1.5px;
+    margin: 10px 0 7px;
+    background: color-mix(in srgb, var(--bc) 80%, transparent);
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb i {
+    font: 200 1.12em/1.4 "Playwrite DE LA", "Snell Roundhand", cursive;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-transform: none;
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb small {
+    margin-top: 4px;
+    letter-spacing: 0.12em;
+    text-indent: 0;
+}
+
+.nb:is(.sb, .wn).ex .nb-st .nb-lb b::after {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--sky) 85%, transparent) 50%, color-mix(in srgb, var(--gd) 85%, transparent) 50%);
+}
+
+.nb:is(.sb, .wn).ex .nb-st > div:first-child::after {
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 2.5px, #000 2.5px 4.5px, transparent 4.5px 5.5px, #000 5.5px 6.5px, transparent 6.5px 9px);
+    mask: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 2.5px, #000 2.5px 4.5px, transparent 4.5px 5.5px, #000 5.5px 6.5px, transparent 6.5px 9px);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--sky) 70%, transparent), color-mix(in srgb, var(--gd) 70%, transparent));
+}
+
+.nb:is(.sb, .wn).ex .nb-st .nb-lb i {
+    color: transparent;
+    background: linear-gradient(90deg, var(--sky), var(--gd));
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.nb:is(.sb, .wn).n {
+    --ic: "H";
+    --cov:
+        radial-gradient(55% 38% at 18% 16%, oklch(72% 0.045 222 / 0.55), transparent 70%),
+        radial-gradient(60% 40% at 82% 32%, oklch(46% 0.065 242 / 0.5), transparent 70%),
+        radial-gradient(70% 42% at 32% 72%, oklch(64% 0.05 218 / 0.45), transparent 70%),
+        radial-gradient(60% 40% at 92% 88%, oklch(40% 0.065 246 / 0.55), transparent 70%),
+        linear-gradient(in oklch 180deg, oklch(50% 0.055 234), oklch(58% 0.05 222) 55%, oklch(45% 0.06 240));
+    --pic:
+        radial-gradient(4% 0.7% at 44% 72.5%, oklch(95% 0.03 215 / 0.55), transparent),
+        radial-gradient(6% 0.7% at 58% 75%, oklch(95% 0.03 215 / 0.45), transparent),
+        radial-gradient(7% 0.7% at 36% 79%, oklch(95% 0.03 215 / 0.4), transparent),
+        radial-gradient(9% 0.7% at 64% 83%, oklch(95% 0.03 215 / 0.35), transparent),
+        radial-gradient(11% 0.7% at 48% 88%, oklch(95% 0.03 215 / 0.3), transparent),
+        radial-gradient(10% 0.7% at 28% 93%, oklch(95% 0.03 215 / 0.25), transparent),
+        radial-gradient(12% 0.7% at 70% 95%, oklch(95% 0.03 215 / 0.22), transparent),
+        radial-gradient(140% 1.0% at 50% 74%, oklch(78% 0.05 222 / 0.16), transparent 72%),
+        radial-gradient(140% 1.3% at 50% 77%, oklch(38% 0.08 242 / 0.18), transparent 72%),
+        radial-gradient(140% 1.7% at 50% 80.5%, oklch(78% 0.05 222 / 0.14), transparent 72%),
+        radial-gradient(140% 2.2% at 50% 84.5%, oklch(38% 0.08 242 / 0.2), transparent 72%),
+        radial-gradient(140% 2.8% at 50% 89%, oklch(78% 0.05 222 / 0.12), transparent 72%),
+        radial-gradient(140% 3.4% at 50% 94.5%, oklch(38% 0.08 242 / 0.22), transparent 72%),
+        radial-gradient(70% 3% at 50% 70%, oklch(88% 0.03 215 / 0.45), transparent 72%),
+        linear-gradient(180deg, transparent 70%, oklch(62% 0.075 228) 70.3%, oklch(52% 0.085 233) 85%, oklch(44% 0.085 238)),
+        linear-gradient(180deg, oklch(70% 0.05 230), oklch(85% 0.025 218) 70%);
+    --ink: linear-gradient(oklch(98% 0.01 90), oklch(95% 0.025 85));
+    --sw1: oklch(80% 0.035 222);
+    --sw2: oklch(67% 0.055 230);
+    --sw3: oklch(55% 0.07 236);
+    --sw4: oklch(44% 0.07 242);
+    --sw5: oklch(84% 0.025 85);
+}
+
+.nb:is(.sb, .wn).g {
+    --ic: "6";
+    --cov:
+        radial-gradient(55% 38% at 22% 18%, oklch(48% 0.07 250 / 0.55), transparent 70%),
+        radial-gradient(60% 42% at 84% 30%, oklch(26% 0.07 272 / 0.6), transparent 70%),
+        radial-gradient(65% 40% at 30% 74%, oklch(42% 0.06 262 / 0.45), transparent 70%),
+        radial-gradient(60% 40% at 90% 90%, oklch(24% 0.06 266 / 0.6), transparent 70%),
+        linear-gradient(in oklch 180deg, oklch(33% 0.07 260), oklch(39% 0.065 252) 55%, oklch(29% 0.07 264));
+    --pic:
+        radial-gradient(1px 1px at 14% 12%, oklch(98% 0.01 240 / 0.8), transparent),
+        radial-gradient(1px 1px at 30% 22%, oklch(98% 0.01 240 / 0.6), transparent),
+        radial-gradient(1px 1px at 52% 8%, oklch(98% 0.01 240 / 0.7), transparent),
+        radial-gradient(1px 1px at 76% 16%, oklch(98% 0.01 240 / 0.8), transparent),
+        radial-gradient(1px 1px at 88% 34%, oklch(98% 0.01 240 / 0.5), transparent),
+        radial-gradient(1px 1px at 20% 44%, oklch(98% 0.01 240 / 0.5), transparent),
+        radial-gradient(1px 1px at 66% 40%, oklch(98% 0.01 240 / 0.45), transparent),
+        radial-gradient(1px 1px at 42% 30%, oklch(98% 0.01 240 / 0.4), transparent),
+        radial-gradient(90% 45% at 50% 105%, oklch(60% 0.06 238 / 0.55), transparent 70%),
+        radial-gradient(50% 20% at 30% 78%, oklch(52% 0.05 250 / 0.35), transparent 70%),
+        linear-gradient(180deg, oklch(24% 0.065 264), oklch(36% 0.07 254) 70%, oklch(46% 0.06 244));
+    --ink: linear-gradient(oklch(97% 0.01 230), oklch(88% 0.04 232));
+    --sw1: oklch(26% 0.065 264);
+    --sw2: oklch(36% 0.07 256);
+    --sw3: oklch(48% 0.065 246);
+    --sw4: oklch(62% 0.05 238);
+    --sw5: oklch(84% 0.03 230);
+}
+
+.nb:is(.sb, .wn).ex {
+    --ic: "Y";
+    --cov:
+        radial-gradient(120% 60% at 30% 108%, oklch(66% 0.06 40 / 0.45), transparent 70%),
+        radial-gradient(120% 70% at 80% -10%, oklch(32% 0.05 282 / 0.5), transparent 70%),
+        linear-gradient(in oklch 180deg, oklch(37% 0.05 286), oklch(45% 0.05 310) 50%, oklch(53% 0.055 345) 80%, oklch(58% 0.06 25));
+    --pic:
+        radial-gradient(1px 1px at 78% 12%, oklch(98% 0.01 240 / 0.7), transparent),
+        radial-gradient(1px 1px at 64% 22%, oklch(98% 0.01 240 / 0.5), transparent),
+        radial-gradient(1px 1px at 88% 30%, oklch(98% 0.01 240 / 0.45), transparent),
+        radial-gradient(90% 40% at 40% 104%, oklch(82% 0.08 55 / 0.55), transparent 70%),
+        linear-gradient(in oklch 180deg, oklch(36% 0.05 282), oklch(46% 0.055 305) 40%, oklch(60% 0.06 345) 70%, oklch(74% 0.07 48));
+    --ink: linear-gradient(100deg, oklch(94% 0.03 238) 25%, oklch(92% 0.05 80) 75%);
+    --sw1: oklch(40% 0.055 285);
+    --sw2: oklch(50% 0.055 305);
+    --sw3: oklch(60% 0.055 335);
+    --sw4: oklch(70% 0.06 25);
+    --sw5: oklch(80% 0.065 55);
+}
+
+
+.nb:is(.sb, .wn) {
+    --paper: oklch(88% 0.008 230);
+}
+
+.nb:is(.sb, .wn) .nb-st > div:first-child {
+    padding: 0 calc(22% - 15.5px) 9%;
+    background: var(--cov);
+}
+
+.nb:is(.sb, .wn) .nb-st > div:first-child::before {
+    content: var(--ic);
+    top: 8%;
+    left: 50%;
+    width: 56%;
+    height: 0;
+    aspect-ratio: auto;
+    padding: 28% 0;
+    box-sizing: content-box;
+    align-content: center;
+    overflow: visible;
+    border: 7px solid var(--paper);
+    border-right-width: 24px;
+    border-radius: 0;
+    translate: -50% 0;
+    outline: 0;
+    box-shadow: 0 6px 16px oklch(0% 0 0 / 0.28);
+    font: 66px/1 'SiteSymbol';
+    color: transparent;
+    background:
+        var(--ink) text,
+        var(--pic);
+    -webkit-background-clip: text, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    background-clip: text, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    filter: none;
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: auto;
+    top: calc(8% + 7px);
+    left: calc(78% - 3.5px);
+    width: 14px;
+    height: 0;
+    padding-top: 56%;
+    box-sizing: content-box;
+    border: 0;
+    border-radius: 0;
+    background:
+        linear-gradient(var(--sw1), var(--sw1)) 0 0 / 100% 20% no-repeat,
+        linear-gradient(var(--sw2), var(--sw2)) 0 25% / 100% 20% no-repeat,
+        linear-gradient(var(--sw3), var(--sw3)) 0 50% / 100% 20% no-repeat,
+        linear-gradient(var(--sw4), var(--sw4)) 0 75% / 100% 20% no-repeat,
+        linear-gradient(var(--sw5), var(--sw5)) 0 100% / 100% 20% no-repeat;
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb {
+    position: static;
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb b {
+    color: oklch(96% 0.01 220);
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb i {
+    color: oklch(97% 0.01 90);
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb small {
+    color: oklch(93% 0.01 220 / 0.75);
+}
+
+.nb:is(.sb, .wn) .nb-st .nb-lb b::after {
+    width: 64px;
+    height: 1px;
+    background: oklch(96% 0.01 220 / 0.7);
+}
+
+.nb:is(.sb, .wn) .nb-st > div:first-child::after {
+    inset: auto calc(22% - 15.5px) calc(9% + 4px) auto;
+    -webkit-mask: none;
+    mask: none;
+    background: repeating-linear-gradient(90deg, oklch(97% 0 0 / 0.85) 0 1px, transparent 1px 2.5px, oklch(97% 0 0 / 0.85) 2.5px 4.5px, transparent 4.5px 5.5px, oklch(97% 0 0 / 0.85) 5.5px 6.5px, transparent 6.5px 9px);
+}
+
+.nb:is(.sb, .wn).ex .nb-st .nb-lb i {
+    color: oklch(97% 0.01 90);
+    background: none;
+}
+
+.nb:is(.sb, .wn).ex .nb-st .nb-lb b::after {
+    background: oklch(96% 0.01 220 / 0.7);
+}
+
+.nb:is(.sb, .wn).ex .nb-st > div:first-child::after {
+    -webkit-mask: none;
+    mask: none;
+    background: repeating-linear-gradient(90deg, oklch(97% 0 0 / 0.85) 0 1px, transparent 1px 2.5px, oklch(97% 0 0 / 0.85) 2.5px 4.5px, transparent 4.5px 5.5px, oklch(97% 0 0 / 0.85) 5.5px 6.5px, transparent 6.5px 9px);
+}
+
+.nb:is(.sb, .wn).ex {
+    --pp: oklch(30% 0.042 296);
+    --tb: oklch(23% 0.038 292);
+    --dotc: oklch(86% 0.03 330);
+}
+
+.nb:is(.sb, .wn).ex .nb-st > div:not(:first-child) {
+    background:
+        linear-gradient(0deg, oklch(100% 0 0 / 0.03), transparent 45%, oklch(0% 0 0 / 0.08)),
+        linear-gradient(in oklch 180deg, oklch(26% 0.045 282 / 0.5), transparent 50%, oklch(36% 0.05 340 / 0.45));
+}
+
+.nb.ex .nb-st > div:is(.g, .n) > b {
+    font-family: var(--nf);
+}
+
+.nb.ex .nb-st > div.g > b {
+    letter-spacing: 0.08em;
+}
+
+.nb.g .nb-st > div:not(:first-child),
+.nb-st > div.g {
+    font-feature-settings: "palt";
+}
+
+.nb:is(.sb, .wn) {
+    translate: none;
+    grid-template-columns: minmax(0, 1fr);
+    counter-reset: nb-p nb-a;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt {
+    grid-row: 2;
+    grid-column: 1;
+    position: relative;
+    z-index: 3;
+    display: block;
+    align-self: stretch;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    pointer-events: none;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details {
+    counter-increment: nb-a;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details[open] {
+    counter-increment: nb-a nb-p;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details > summary {
+    position: absolute;
+    bottom: 0;
+    display: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    color: transparent;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details:not([open]):is(:first-child, [open] + details) > summary,
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details[open]:not(:has(+ details[open])) > summary {
+    display: block;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details > summary::after {
+    display: block;
+    font: 300 7.5px/1 var(--en-font);
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+    color: var(--fl, oklch(92% 0.01 220 / 0.8));
+    white-space: nowrap;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details:not([open]) > summary {
+    right: 18px;
+    bottom: 14px;
+    padding: 6px 32px 6px 0;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details:not([open]) > summary::after {
+    content: "NEXT";
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details:first-child:not([open]) > summary::after {
+    content: "OPEN";
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details:not([open]) > summary::before {
+    content: "" !important;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 22px;
+    height: 6px;
+    translate: 0 -50%;
+    background:
+        linear-gradient(var(--fl, oklch(92% 0.01 220 / 0.8)), var(--fl, oklch(92% 0.01 220 / 0.8))) 0 50% / 100% 1px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.7px), var(--fl, oklch(92% 0.01 220 / 0.8)) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 100% 0 / 5px 50% no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--fl, oklch(92% 0.01 220 / 0.8)) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 100% 100% / 5px 50% no-repeat;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details[open] > summary {
+    left: 18px;
+    bottom: 14px;
+    padding: 6px 0 6px 32px;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details[open] > summary::after {
+    content: "BACK";
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details[open] > summary::before {
+    content: "" !important;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 22px;
+    height: 6px;
+    translate: 0 -50%;
+    background:
+        linear-gradient(var(--fl, oklch(92% 0.01 220 / 0.8)), var(--fl, oklch(92% 0.01 220 / 0.8))) 0 50% / 100% 1px no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--fl, oklch(92% 0.01 220 / 0.8)) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 0 0 / 5px 50% no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.7px), var(--fl, oklch(92% 0.01 220 / 0.8)) calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 0 100% / 5px 50% no-repeat;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details[open]:last-child > summary,
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details[open]:not(:has(+ details[open])) > summary {
+    display: block;
+}
+
+.nb:is(.sb, .wn) .nb-pg::before {
+    content: counter(nb-p, decimal-leading-zero) "  /  " counter(nb-a, decimal-leading-zero);
+    position: absolute;
+    bottom: 20.5px;
+    left: 50%;
+    z-index: 3;
+    translate: -50% 0;
+    font: 300 7.5px/1 var(--en-font);
+    letter-spacing: 0.24em;
+    white-space: pre;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.nb:is(.sb, .wn):not(:has(.nb-bt > details[open])) .nb-pg::before {
+    opacity: 0;
+}
+
+.nb:is(.sb, .wn) .nb-st > div:not(:first-child) {
+    padding-bottom: 44px;
+}
+
+.nb:is(.sb, .wn):not(:has(.nb-bt > details[open])) {
+    --fl: oklch(96% 0.01 220 / 0.85);
+}
+
+.nb:is(.sb, .wn) .nb-st > div.nb-off {
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 26px 23px 44px;
+    text-align: left;
+}
+
+.nb:is(.sb, .wn):is(.sb, .wn) .nb-pg {
+    grid-row: 2;
+    grid-column: 1;
 }
 
 /* =======================================
