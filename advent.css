@@ -396,8 +396,8 @@ main.lib.xm > .ti-tr.cv > span::before {
         radial-gradient(circle 1.61px at 36.4% 54%, oklch(98% 0.03 95 / 0.85) 0 0.70px, transparent),
         radial-gradient(circle 2.30px at 67.9% 61%, oklch(82% 0.1 78 / 0.7) 0 1.00px, transparent),
         radial-gradient(circle 2.30px at 31.8% 57%, oklch(82% 0.1 78 / 0.7) 0 1.00px, transparent),
-        radial-gradient(50% 40% at 50% 55%, oklch(90% 0.09 85 / 0.38), transparent),
-        radial-gradient(48% 50% at 50% 55%, oklch(85% 0.08 85 / 0.16), transparent);
+        radial-gradient(50% 40% at 50% 55%, oklch(90% 0.09 85 / 0.38), oklch(90% 0.09 85 / 0.2) 35%, oklch(90% 0.09 85 / 0.07) 65%, oklch(90% 0.09 85 / 0.015) 85%, transparent),
+        radial-gradient(48% 44% at 50% 54%, oklch(85% 0.08 85 / 0.16), oklch(85% 0.08 85 / 0.08) 35%, oklch(85% 0.08 85 / 0.025) 65%, oklch(85% 0.08 85 / 0.005) 85%, transparent);
     pointer-events: none;
 }
 
@@ -1946,4 +1946,10 @@ main.lib.xm > add:not(:first-child):not(:last-child) {
 main.lib.xm > .ti-tr.cv small::before,
 main.lib.xm > .ti-tr.cv small::after {
     color: oklch(86% 0.06 88 / 0.95);
+}
+
+@media screen and (min-width: 768px) {
+    main.lib.xm > .ti-tr.cv {
+        zoom: 1.28;
+    }
 }
