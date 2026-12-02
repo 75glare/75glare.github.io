@@ -7125,7 +7125,7 @@ main:has(.tl),
 
 .rc-cm {
     position: relative;
-    padding: 1.5em 1.5em 2.5em;
+    padding: 1.5em 1.5em 66px;
     background: transparent;
     border-top: 1px solid oklch(100% 0 0 / 0.09);
     font-size: 1em;
@@ -7133,37 +7133,61 @@ main:has(.tl),
     color: var(--black);
 }
 
+@font-face {
+    font-family: "GjShadeS";
+    src: url("data:font/woff2;base64,d09GMgABAAAAAAIcAA0AAAAAA+wAAAHMAAIZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGxAcGgZgADQRCAqBZIFqATYCJAMICwYABCAFgTYHIBsHA0Aeh7Hb5JqI90NjQ4uAmiP3khQA4YHIFUih7NQ4AkfCVAGxDg5XCUl6jPrJiEo8esp93go0XtEq7dDsC4wHUuOJ36PnClVHOt0moqIE0o7ZvjIFNNdSa8DX6ayrkL2vOFdTAHH8n06hEdE5vouTLF14bUJoBrK23LkvOmc8vv7/urlxvYYA8XXQ10BEiNFRLKCjRF8kEoEXnf//L6HLawGMsF+uDYhAgkbYgFRAAmg0oVmTZk2qjqTeWoSjKUTt44bubhEavHk4MkJSvy2OfgihhejVqOHKKeXizY9caFWvXcPmFvtejH1juhXmxYNbT2jdemJrIy+NsKr5qhHEbTOx9VRqY+mBA0u1TTnmYMpRKWof1DpLOXhsSdulBw/MvnC5qnnzmW26Lz1wcOm27h/u8MOHv7bUHNpt6UFnxu42a6WnAQKibuefH6pkT5uZX5s2S8Cjka1PA88nbZlj2P/y5IoMRlMRCPy+FslTQw1LLiNAFCX0TwIiGzQCEWQ1sV0sJM3Qkw0E0pNHWpuqxoqaGG+ks8V2Y0uulS5PkXymv1BfyxyQJ1eR+sNHWSlDmnTF1kuRpkS2fQptlqJQkQx5cvU13mjjxAAA") format("woff2");
+    unicode-range: U+E816;
+    font-display: block;
+}
+
+.rc-cm::before,
 .rc-cm::after {
-    content: "Very\AYummy!";
+    content: "";
     position: absolute;
-    bottom: 1em;
-    right: 1.2em;
+    right: 14px;
+    bottom: 12px;
+    width: 92px;
+    height: 92px;
+    box-sizing: border-box;
+    color: var(--red);
+    text-align: center;
+    text-transform: uppercase;
+    white-space: pre;
+    rotate: -12deg;
+    pointer-events: none;
+    z-index: 0;
+    -webkit-font-smoothing: antialiased;
+    -webkit-mask-image: linear-gradient(150deg, #000 0 50%, rgb(0 0 0 / 0.6) 88%, rgb(0 0 0 / 0.75) 100%);
+    mask-image: linear-gradient(150deg, #000 0 50%, rgb(0 0 0 / 0.6) 88%, rgb(0 0 0 / 0.75) 100%);
+    opacity: 0.5;
+}
+
+.rc-cm::after {
+    --bar: currentColor;
+    content: "Yummy!";
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 78px;
-    height: 78px;
-    box-sizing: border-box;
-    padding: 0 0 0 0.12em;
-    font-family: var(--hd-font);
-    font-size: 12.5px;
-    font-weight: 400;
-    white-space: pre;
-    line-height: 1.35;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-align: center;
-    color: var(--red);
-    -webkit-text-stroke: 0.35px var(--red);
-    border: 1px solid var(--red);
+    padding: 2.5px 0 0 0.5px;
+    border: 1.5px solid currentColor;
     border-radius: 50%;
-    outline: 1px solid var(--red);
-    outline-offset: 3px;
-    opacity: 0.4;
-    transform: rotate(-10deg);
-    z-index: 0;
-    pointer-events: none;
-    -webkit-font-smoothing: antialiased;
+    outline: 1px solid currentColor;
+    outline-offset: -6px;
+    background:
+        linear-gradient(var(--bar), var(--bar)) 50% calc(50% - 11.96px) / 62.56px 1px no-repeat,
+        linear-gradient(var(--bar), var(--bar)) 50% calc(50% + 11.96px) / 62.56px 1px no-repeat;
+    font: 400 15px/1 var(--hd-font);
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+    -webkit-text-stroke: 0.4px currentColor;
+    transform: none;
+}
+
+.rc-cm::before {
+    content: "\E816\2002Gojo" "\A \A \A \A \A Approved";
+    padding: 20.0px 0 0 1.8px;
+    font: 400 6.6px/8.7px "Scope One", "GjShadeS", serif;
+    letter-spacing: 0.24em;
 }
 
 @media (min-width: 768px) {
@@ -18906,7 +18930,7 @@ body>span[style*="color"] {
 
     .rc-cm {
         font-size: 9px;
-        padding: 1.2em 1.5em 2em;
+        padding: 1.2em 1.5em 66px;
     }
 
     .icon {
