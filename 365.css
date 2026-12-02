@@ -19271,3 +19271,18 @@ main:has(> .il.sg) > details.plf[open] > summary::after {
         bottom: 0.9em;
     }
 }
+
+main:has(> .il.sg) > .ti-tr + add {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+main:has(> .il.sg) > .ti-tr + add + .il.sg {
+    margin-top: 16px;
+}
+
+@media (max-width: 767px) {
+    main:has(> .il.sg) > .ti-tr + add:has(+ .il.sg)::after {
+        bottom: 0;
+    }
+}
