@@ -1343,9 +1343,9 @@ header h1 a span {
 
 .hm-sc {
     margin: 12px 0 0;
-    font: 400 27px/1.2 "Mr De Haviland", cursive;
+    font: 400 25px/1.2 "Mr De Haviland", cursive;
     letter-spacing: 0.01em;
-    color: oklch(91% 0.03 80 / 0.95);
+    color: oklch(84% 0.03 80 / 0.8);
 }
 
 .hm-st {
@@ -1492,7 +1492,7 @@ header > .hm-sp {
     }
 
     .hm-sc {
-        font-size: 26px;
+        font-size: 24px;
     }
 
     .hm-nm {
