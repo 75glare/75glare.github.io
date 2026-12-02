@@ -3652,9 +3652,10 @@ main .line.plain:has(> i.cst) {
     display: inline-block;
     clear: both;
     max-width: 85%;
-    padding: 8px 14px;
+    padding: 7px 14px;
     border-radius: 20px;
     font-size: 10px;
+    line-height: 1.6;
     text-align: left;
     box-shadow: 0 2px 8px oklch(0% 0 0 / 0.18);
 }
@@ -3663,9 +3664,9 @@ main .line.plain:has(> i.cst) {
 .gs::before {
     content: '';
     position: absolute;
-    top: -15px;
-    width: 20px;
-    height: 30px;
+    top: -12px;
+    width: 16px;
+    height: 24px;
 }
 
 .nk {
@@ -3675,9 +3676,9 @@ main .line.plain:has(> i.cst) {
 }
 
 .nk::before {
-    left: -10px;
-    border-radius: 0 0 0 15px;
-    box-shadow: -3px -15px 0 -7px var(--n-co) inset;
+    left: -8px;
+    border-radius: 0 0 0 12px;
+    box-shadow: -3px -12px 0 -6px var(--n-co) inset;
 }
 
 .gs {
@@ -3687,9 +3688,9 @@ main .line.plain:has(> i.cst) {
 }
 
 .gs::before {
-    right: -10px;
-    border-radius: 0 0 15px 0;
-    box-shadow: 3px -15px 0 -7px var(--g-co) inset;
+    right: -8px;
+    border-radius: 0 0 12px 0;
+    box-shadow: 3px -12px 0 -6px var(--g-co) inset;
 }
 
 .rev .nk {
@@ -3698,9 +3699,9 @@ main .line.plain:has(> i.cst) {
 
 .rev .nk::before {
     left: auto;
-    right: -10px;
-    border-radius: 0 0 15px 0;
-    box-shadow: 3px -15px 0 -7px var(--n-co) inset;
+    right: -8px;
+    border-radius: 0 0 12px 0;
+    box-shadow: 3px -12px 0 -6px var(--n-co) inset;
 }
 
 .rev .gs {
@@ -3709,9 +3710,9 @@ main .line.plain:has(> i.cst) {
 
 .rev .gs::before {
     right: auto;
-    left: -10px;
-    border-radius: 0 0 0 15px;
-    box-shadow: -3px -15px 0 -7px var(--g-co) inset;
+    left: -8px;
+    border-radius: 0 0 0 12px;
+    box-shadow: -3px -12px 0 -6px var(--g-co) inset;
 }
 
 .nk:first-child,
@@ -3726,7 +3727,12 @@ main .line.plain:has(> i.cst) {
 
 .nk+.nk,
 .gs+.gs {
-    margin-top: 2px;
+    margin-top: 4px;
+}
+
+.nk+.nk::before,
+.gs+.gs::before {
+    content: none;
 }
 
 .cb .cd {
@@ -17236,9 +17242,9 @@ details.tc .tc-sub {
 
 .bo.bd .bo-ms::after {
     content: "Satoru";
-    top: 20px;
+    top: 21px;
     left: 5px;
-    font: 400 3.658em/0.624 "Waterfall", cursive;
+    font: 400 2.926em/0.78 "Waterfall", cursive;
     letter-spacing: 0;
     opacity: 0.9;
 }
@@ -17250,7 +17256,7 @@ details.tc .tc-sub {
 .bo.bd > details[open] .bo-ms {
     max-height: 160px;
     margin-top: 42px;
-    padding-top: 58px;
+    padding-top: 52px;
     opacity: 1;
     transition: max-height 0.9s cubic-bezier(0.45, 0, 0.25, 1) 1.7s, margin-top 0.9s cubic-bezier(0.45, 0, 0.25, 1) 1.7s, padding-top 0.9s cubic-bezier(0.45, 0, 0.25, 1) 1.7s, opacity 0.9s ease 2.65s;
 }
@@ -17435,8 +17441,23 @@ details.ic-heart { --sm-icon: "\E2A8"; }
 details.ic-letter { --sm-icon: "\E214"; }
 details.ic-music { --sm-icon: "\E340"; }
 details.ic-clock { --sm-icon: "\E19A"; }
+details.ic-cake { --sm-icon: "\E780"; }
+details.ic-headphones { --sm-icon: "\E2A6"; }
+details.ic-camera { --sm-icon: "\E10E"; }
+details.ic-confetti { --sm-icon: "\E81A"; }
+details.ic-sock { --sm-icon: "\ECCE"; }
+details.ic-icecream { --sm-icon: "\E804"; }
+details.ic-film { --sm-icon: "\E792"; }
+details.ic-pizza { --sm-icon: "\E796"; }
+details.ic-shootingstar { --sm-icon: "\ECFA"; }
+details.ic-balloon { --sm-icon: "\E76C"; }
+details.ic-forkknife { --sm-icon: "\E262"; }
+details.ic-wine { --sm-icon: "\E6B2"; }
+details.ic-bread { --sm-icon: "\E81C"; }
+details.ic-cheers { --sm-icon: "\EACA"; }
+details.ic-book { --sm-icon: "\E0E6"; }
 
-main details.mv[class*=" ic-"]:is(.ic-gift, .ic-tree, .ic-bell, .ic-star4, .ic-coffee, .ic-cookie, .ic-fire, .ic-heart, .ic-letter, .ic-music, .ic-clock) summary:not(.cl-sm)::before {
+main details.mv[class*=" ic-"]:is(.ic-gift, .ic-tree, .ic-bell, .ic-star4, .ic-coffee, .ic-cookie, .ic-fire, .ic-heart, .ic-letter, .ic-music, .ic-clock, .ic-cake, .ic-headphones, .ic-camera, .ic-confetti, .ic-sock, .ic-icecream, .ic-film, .ic-pizza, .ic-shootingstar, .ic-balloon, .ic-forkknife, .ic-wine, .ic-bread, .ic-cheers, .ic-book) summary:not(.cl-sm)::before {
     font-family: "Phosphor-Light";
 }
 
@@ -19555,7 +19576,7 @@ body>span[style*="color"] {
 }
 
 .bo.bd .bo-ms.n::after {
-    font: 400 3.019em/0.755 "Mr De Haviland", cursive;
+    font: 400 2.415em/0.944 "Mr De Haviland", cursive;
     letter-spacing: 0.02em;
 }
 

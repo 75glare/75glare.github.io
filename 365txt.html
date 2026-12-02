@@ -3001,7 +3001,8 @@ label[for="cw-date"],
     const AD_ICONS = ['snow', 'star4', 'gift', 'tree', 'bell', 'moon', 'coffee', 'cookie', 'fire', 'heart', 'letter', 'music'];
     const adEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const adDD = (d) => '12.' + String(d).padStart(2, '0');
-    const adIcon = (d) => (d === 25 ? 'tree' : AD_ICONS[(d - 1) % AD_ICONS.length]);
+    const AD_DAY_ICONS = ['snow', 'star4', 'gift', 'book', 'bell', 'moon', 'cake', 'cookie', 'headphones', 'heart', 'camera', 'music', 'confetti', 'sock', 'icecream', 'film', 'pizza', 'shootingstar', 'coffee', 'balloon', 'forkknife', 'wine', 'bread', 'cheers'];
+    const adIcon = (d) => (d === 25 ? 'tree' : AD_DAY_ICONS[d - 1]);
     const adTile = (d, who, lines, en, an, ok, ot) => {
         if (!lines.length) return `<details class="mv ic-${adIcon(d)} xm-lk"><summary><span><small>December</small><b>${d}</b></span></summary></details>`;
         const e = en.replace(/['\\]/g, '’');
