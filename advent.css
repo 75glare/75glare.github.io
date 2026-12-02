@@ -3036,3 +3036,105 @@ main.lib.xm > .ti-tr.cv + add::before,
 main.lib.xm > .ti-tr.cv + add::after {
     opacity: 0.6;
 }
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv[open] > summary::before {
+    content: var(--sm-icon) !important;
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 auto 6px !important;
+    font: 20px/1 "Phosphor-Light" !important;
+    text-align: center;
+    color: color-mix(in srgb, var(--gjo) 85%, transparent) !important;
+    background: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    animation: none !important;
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv[open]:has(> .xm-tx.n) > summary::before,
+main.lib.xm:has(> .ti-tr.cv) > details.mv[open]:has(> .xm-cd) > summary::before {
+    color: color-mix(in srgb, var(--nanami) 85%, transparent) !important;
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv[open] > summary {
+    flex-direction: column;
+}
+
+main.lib.xm .xm-tx .xm-om {
+    box-sizing: border-box;
+    width: min(100%, 340px);
+    margin-inline: auto;
+    text-align: left;
+}
+
+main.lib.xm .xm-tx .xm-om::before {
+    text-indent: 0;
+}
+
+@media (max-width: 767px) {
+    main.lib.xm > .ti-tr.cv + add {
+        margin-top: 10px !important;
+        margin-bottom: 14px !important;
+        padding-top: 22px !important;
+        padding-bottom: 22px !important;
+    }
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(9) {
+    --sm-icon: "\E2A6";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(11) {
+    --sm-icon: "\E10E";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(13) {
+    --sm-icon: "\E81A";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(14) {
+    --sm-icon: "\ECCE";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(15) {
+    --sm-icon: "\E804";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(16) {
+    --sm-icon: "\E792";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(17) {
+    --sm-icon: "\E796";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(18) {
+    --sm-icon: "\ECFA";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(20) {
+    --sm-icon: "\E76C";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(21) {
+    --sm-icon: "\E262";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(22) {
+    --sm-icon: "\E6B2";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(23) {
+    --sm-icon: "\E81C";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(24) {
+    --sm-icon: "\EACA";
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(4) {
+    --sm-icon: "\E0E6";
+}
