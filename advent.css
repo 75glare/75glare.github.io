@@ -3018,3 +3018,12 @@ body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open]) #board-footer::after {
 main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not(:last-of-type):not([open]) > summary {
     scale: 0.97;
 }
+
+main.lib.xm:has(> details.mv:nth-of-type(25) > .xm-cd) > .ti-tr.cv {
+    --o25: oklch(92% 0.06 90);
+    --a25: 1;
+}
+
+main.lib.xm:has(> details.mv:nth-of-type(25) > .xm-cd) > .ti-tr.cv::before {
+    filter: drop-shadow(0 0 6px oklch(92% 0.08 88 / 0.8)) drop-shadow(0 0 18px oklch(85% 0.08 85 / 0.5));
+}
