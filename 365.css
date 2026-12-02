@@ -16945,6 +16945,11 @@ main:has(> .ck:only-child) {
     backdrop-filter: none;
 }
 
+:is(main:has(> .ck:only-child) > .ck, .ck:not(main *)) {
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
 .ck {
     --c: var(--gjo);
     --cg: color-mix(in oklch, var(--gjo) 80%, oklch(94% 0.04 230));
@@ -17051,10 +17056,6 @@ main.lib > details.mv > div > .ck {
     padding: 3.3em 0;
     border-radius: 0;
     background:
-        radial-gradient(1px 1px at 14% 30%, oklch(100% 0 0 / 0.55), transparent),
-        radial-gradient(1px 1px at 86% 34%, oklch(100% 0 0 / 0.45), transparent),
-        radial-gradient(1px 1px at 18% 70%, oklch(100% 0 0 / 0.35), transparent),
-        radial-gradient(1.4px 1.4px at 88% 68%, oklch(100% 0 0 / 0.5), transparent),
         linear-gradient(90deg, oklch(100% 0 0 / 0.018) 0 1px, transparent 1px) 50% 50% / 20px 20px,
         linear-gradient(oklch(100% 0 0 / 0.018) 0 1px, transparent 1px) 50% 50% / 20px 20px,
         var(--sc);
