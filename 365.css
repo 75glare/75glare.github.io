@@ -11271,6 +11271,7 @@ main details.mv[class][class][class] details.cv-lt[class] > summary.ti-tr.cv:not
     display: block;
     width: 300px;
     height: 176px;
+    content-visibility: auto;
     margin: 0 auto 0.5em;
     -webkit-mask: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
     -webkit-mask-composite: source-in;

@@ -3014,3 +3014,7 @@ body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open]) #board-footer::before,
 body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open]) #board-footer::after {
     visibility: visible;
 }
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not(:last-of-type):not([open]) > summary {
+    scale: 0.97;
+}
