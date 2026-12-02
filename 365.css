@@ -1352,7 +1352,7 @@ header h1 a span {
     position: relative;
     width: 15px;
     height: 15px;
-    margin: 22px 0 0;
+    margin: 16px 0 0;
     background:
         radial-gradient(circle, var(--cr) 0 1.3px, transparent 2px),
         linear-gradient(90deg, transparent, var(--cr) 45% 55%, transparent) center / 100% 1px no-repeat,

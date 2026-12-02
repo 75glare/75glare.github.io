@@ -1933,3 +1933,17 @@ main.lib.xm > .ti-tr.cv > span {
 main.lib.xm > .ti-tr.cv > span::before {
     translate: calc(-50% + 0.07em) 0;
 }
+
+main.lib.xm > .ti-tr.cv small {
+    color: oklch(82% 0.07 84 / 0.9) !important;
+    opacity: 1;
+}
+
+main.lib.xm > add:not(:first-child):not(:last-child) {
+    font-size: 1.56em !important;
+}
+
+main.lib.xm > .ti-tr.cv small::before,
+main.lib.xm > .ti-tr.cv small::after {
+    color: oklch(86% 0.06 88 / 0.95);
+}
