@@ -15872,6 +15872,11 @@ details.tc .tc-sub {
     transition-delay: 1.1s;
 }
 
+.fm-tx > span:nth-child(5)::after {
+    content: "...";
+    letter-spacing: 0.06em;
+}
+
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl {
     animation: fm-rlA 16.6s linear both;
 }

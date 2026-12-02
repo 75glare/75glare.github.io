@@ -3022,7 +3022,12 @@ label[for="cw-date"],
         if (!v.includes(AD_END)) v = v.replace(/(<main class="lib xm">[\s\S]*?)<\/main>/, (m, a) => a + AD_END + '</main>');
         return v;
     };
-    const adRe = (d) => new RegExp(`<details class="mv ic-[a-z0-9]+(?: xm-lk)?"(?: style="[^"]*")?><summary>(?:<span>)?(?:<small>December</small><b>${d}</b>|${adDD(d).replace('.', '\\.')})(?:</span>)?</summary>.*?</details>`);
+    const adRe = (d) => new RegExp(`<details class="mv ic-[a-z0-9]+(?: xm-lk)?"(?: style="[^"]*")?><summary>(?:<span>)?(?:<small>December</small><b>${d}</b>|${adDD(d).replace('.', '\\.')})(?:</span>)?</summary>(?:<div class="xm-cd">.*?</details></div>|.*?)</details>`);
+    const adCard = (gl, nl) => {
+        if (!gl.length && !nl.length) return adTile(25, 'g', [], '', '', '', '');
+        const ps = (ls) => ls.map((l) => `<p>${adEsc(l)}</p>`).join('');
+        return `<details class="mv ic-tree"><summary><span><small>December</small><b>25</b></span></summary><div class="xm-cd"><details class="xm-cv"><summary><span>Merry Christmas</span><small>Gojo &amp; Nanami — 2026</small></summary><div class="xm-in"><div class="xm-pg">${ps(gl)}</div><div class="xm-pg n">${ps(nl)}</div></div></details></div></details>`;
+    };
     let adWho = 'g', adOk = '';
     $('xm-home').insertAdjacentHTML('beforeend', `
         <div id="xm-section">
@@ -3034,14 +3039,19 @@ label[for="cw-date"],
             <p class="tw-step">③ その日の分を書く</p>
             <div class="row">
                 <div><p>日付</p><select id="xm-day"></select></div>
-                <div><p>書いた人</p><div class="tools" id="xm-who"><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button></div></div>
+                <div class="xm-norm"><p>書いた人</p><div class="tools" id="xm-who"><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button></div></div>
             </div>
-            <div><p>言葉（改行で行が分かれる。2〜4 行くらい）</p><textarea id="xm-text" class="short" placeholder="例：今日から毎日、ひとつずつ開けていこう。&#10;二十五個目まで、隣でね。"></textarea></div>
-            <div><p>前の日の質問への答え（質問があった日だけ。なくてもOK）</p><input id="xm-an" type="text" autocomplete="off" placeholder="例：天体望遠鏡です。"></div>
-            <p>もう 1 つ添える（どれか 1 つ。なくてもOK）</p>
-            <div class="tools" id="xm-ok"><button type="button" data-v="">なし</button><button type="button" data-v="mm">小さな思い出</button><button type="button" data-v="gf">贈り物</button><button type="button" data-v="qs">質問</button></div>
+            <div id="xm-card" hidden>
+                <p class="hint">12.25 はクリスマスカード。二人の言葉が見開きに並ぶよ（パソコンは左に五条・右に七海、スマホは上下）。</p>
+                <div><p>五条の言葉（改行で行が分かれる。2〜4 行くらい）</p><textarea id="xm-cg" class="short" placeholder="例：二十五個目の窓、開けたね。&#10;来年も、その次も、隣で開けよう。"></textarea></div>
+                <div><p>七海の言葉</p><textarea id="xm-cn" class="short" placeholder="例：毎日、楽しみにしていました。&#10;来年は私から始めます。"></textarea></div>
+            </div>
+            <div class="xm-norm"><p>言葉（改行で行が分かれる。2〜4 行くらい）</p><textarea id="xm-text" class="short" placeholder="例：今日から毎日、ひとつずつ開けていこう。&#10;二十五個目まで、隣でね。"></textarea></div>
+            <div class="xm-norm"><p>前の日の質問への答え（質問があった日だけ。なくてもOK）</p><input id="xm-an" type="text" autocomplete="off" placeholder="例：天体望遠鏡です。"></div>
+            <p class="xm-norm">もう 1 つ添える（どれか 1 つ。なくてもOK）</p>
+            <div class="tools xm-norm" id="xm-ok"><button type="button" data-v="">なし</button><button type="button" data-v="mm">小さな思い出</button><button type="button" data-v="gf">贈り物</button><button type="button" data-v="qs">質問</button></div>
             <div id="xm-ot-row"><input id="xm-ot" type="text" autocomplete="off" placeholder="1 行で"></div>
-            <div><p>開いたページの上の英語（なくてもOK）</p><input id="xm-en" type="text" autocomplete="off" placeholder="例：The first night of December."></div>
+            <div class="xm-norm"><p>開いたページの上の英語（なくてもOK）</p><input id="xm-en" type="text" autocomplete="off" placeholder="例：The first night of December."></div>
             <div class="tools"><button type="button" id="xm-put">カレンダーに、この日を書き込む</button><button type="button" id="xm-read">貼った中身からこの日を読み込む</button></div>
             <p class="hint" id="xm-msg"></p>
         </div>
@@ -3055,10 +3065,14 @@ label[for="cw-date"],
     const adShowWho = () => {
         document.querySelectorAll('#xm-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === adWho));
         document.querySelectorAll('#xm-ok button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === adOk));
-        $('xm-ot-row').hidden = !adOk;
+        const c25 = $('xm-day').value === '25';
+        document.querySelectorAll('#xm-section .xm-norm').forEach((e) => { e.hidden = c25; });
+        $('xm-card').hidden = !c25;
+        $('xm-ot-row').hidden = !adOk || c25;
         $('xm-ot').placeholder = { mm: '例：帰りに肉まんを半分こした。', gf: '例：温かいココア一杯。', qs: '例：子どもの頃にほしかったプレゼントは？' }[adOk] || '';
     };
     adShowWho();
+    $('xm-day').addEventListener('change', adShowWho);
     $('xm-who').addEventListener('click', (ev) => {
         const b = ev.target.closest('button');
         if (!b) return;
@@ -3091,10 +3105,12 @@ label[for="cw-date"],
             $('xm-msg').textContent = `${adDD(d)} のタイルが見つからないよ。鍵の投稿の中身を②に貼るか、先に「カレンダーを入れる」を押してね。`;
             return;
         }
-        const tile = adTile(d, adWho, lines, $('xm-en').value.trim(), $('xm-an').value.trim(), adOk, $('xm-ot').value.trim());
+        const cl = (id) => flat($(id).value).split('\n').map((l) => l.trim()).filter((l) => l);
+        const tile = d === 25 ? adCard(cl('xm-cg'), cl('xm-cn')) : adTile(d, adWho, lines, $('xm-en').value.trim(), $('xm-an').value.trim(), adOk, $('xm-ot').value.trim());
+        const wrote = d === 25 ? cl('xm-cg').length + cl('xm-cn').length > 0 : lines.length > 0;
         body.value = adFix(body.value.replace(re, () => tile));
         render();
-        $('xm-msg').textContent = lines.length ? `${adDD(d)} を書き込んだよ。下の「3. コピーして日記に貼る」を鍵の投稿に貼り直してね。` : `${adDD(d)} を閉じた形に戻したよ。`;
+        $('xm-msg').textContent = wrote ? `${adDD(d)} を書き込んだよ。下の「3. コピーして日記に貼る」を鍵の投稿に貼り直してね。` : `${adDD(d)} を閉じた形に戻したよ。`;
     });
     $('xm-read').addEventListener('click', () => {
         $('xm-src').value = adMig($('xm-src').value);
@@ -3105,6 +3121,15 @@ label[for="cw-date"],
             return;
         }
         const un = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+        if (d === 25) {
+            const pg = (re) => { const x = m[0].match(re); return x ? [...x[1].matchAll(/<p>(.*?)<\/p>/g)].map((y) => un(y[1])) : []; };
+            const g = pg(/<div class="xm-pg">(.*?)<\/div>/), n = pg(/<div class="xm-pg n">(.*?)<\/div>/);
+            $('xm-cg').value = g.join('\n');
+            $('xm-cn').value = n.join('\n');
+            adShowWho();
+            $('xm-msg').textContent = g.length + n.length ? '12.25 のカードを読み込んだよ。' : '12.25 はまだ書いていないよ。';
+            return;
+        }
         const ps = [...m[0].matchAll(/<p>(.*?)<\/p>/g)].map((x) => un(x[1]));
         const an = m[0].match(/<div class="xm-om an">(.*?)<\/div>/);
         const ot = m[0].match(/<div class="xm-om (mm|gf|qs)">(.*?)<\/div>/);
