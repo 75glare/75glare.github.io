@@ -1753,7 +1753,7 @@ main.lib.xm > add:not(:first-child):last-child::before {
 
 main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary,
 main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary:hover {
-    box-shadow: inset 0 0 0 1px oklch(70% 0.04 245 / 0.22), 0 6px 14px -6px oklch(0% 0 0 / 0.7) !important;
+    box-shadow: 0 6px 14px -8px oklch(0% 0 0 / 0.6) !important;
 }
 
 main.lib.xm > add:not(:first-child):last-child {
@@ -3004,4 +3004,13 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.mv[open] {
 
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv[open] {
     background-origin: border-box !important;
+}
+
+body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open])::before,
+body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open])::after,
+body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open]) .board-breadcrumbs::before,
+body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open]) .board-breadcrumbs::after,
+body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open]) #board-footer::before,
+body:has(main.lib.xm > .ti-tr.cv ~ details.mv[open]) #board-footer::after {
+    visibility: visible;
 }
