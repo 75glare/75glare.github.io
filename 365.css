@@ -15483,7 +15483,7 @@ details.tc .tc-sub {
     display: grid;
     place-items: center;
     flex: 0 0 var(--fw);
-    height: 112px;
+    height: min(112px, calc(100% - 38px));
     padding: 0 14px;
     overflow: hidden;
     border-radius: 3px;
@@ -15746,6 +15746,8 @@ details.tc .tc-sub {
     grid-column: 2;
     grid-row: 3;
     width: 100%;
+    height: 180px;
+    aspect-ratio: auto;
     margin: 0;
 }
 
