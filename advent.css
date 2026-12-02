@@ -88,7 +88,7 @@ main.lib.xm > .ti-tr.cv small::after {
     content: "— Satoru";
     display: block;
     margin: 16px 0 0;
-    font: 400 2.363em/0.571 "Corinthia", cursive;
+    font: 400 2.599em/0.519 "Waterfall", cursive;
     color: color-mix(in srgb, var(--gjo) 85%, transparent);
 }
 
@@ -1900,20 +1900,20 @@ main.lib.xm > .ti-tr.cv::before {
 }
 
 main.lib.xm > .ti-tr.cv small {
-    font: 400 0.438em/0.914 "Corinthia", cursive !important;
+    font: 400 0.433em/0.831 "Waterfall", cursive !important;
     opacity: 0.82;
 }
 
 main.lib.xm > add:not(:first-child) {
-    font: 400 1.575em/0.914 "Corinthia", cursive !important;
+    font: 400 1.733em/0.831 "Waterfall", cursive !important;
 }
 
 main.lib.xm > add:not(:first-child):last-child {
-    font: 400 1.435em/0.914 "Corinthia", cursive !important;
+    font: 400 1.579em/0.831 "Waterfall", cursive !important;
 }
 
 .xm-om::before {
-    font: 400 1.838em/0.914 "Corinthia", cursive !important;
+    font: 400 2.022em/0.831 "Waterfall", cursive !important;
 }
 
 .xm-tx.n > p:last-of-type::after {
@@ -1924,4 +1924,12 @@ main.lib.xm > add:not(:first-child):last-child {
 .xm-tx.n .xm-om::before {
     font: 400 2.1em/0.762 "Mr De Haviland", cursive !important;
     letter-spacing: 0.02em;
+}
+
+main.lib.xm > .ti-tr.cv > span {
+    left: -0.07em;
+}
+
+main.lib.xm > .ti-tr.cv > span::before {
+    translate: calc(-50% + 0.07em) 0;
 }

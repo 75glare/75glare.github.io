@@ -1345,7 +1345,7 @@ header h1 a span {
     margin: 12px 0 0;
     font: 400 27px/1.2 "Mr De Haviland", cursive;
     letter-spacing: 0.01em;
-    color: oklch(86% 0.03 80 / 0.85);
+    color: oklch(91% 0.03 80 / 0.95);
 }
 
 .hm-st {
@@ -5948,7 +5948,7 @@ details.cv-lt.l > .cv-tx > p:last-child {
 }
 
 details.cv-lt.l > .cv-tx > p.cv-to {
-    font: 400 2.363em/0.914 "Corinthia", "Snell Roundhand", cursive;
+    font: 400 2.599em/0.831 "Waterfall", "Snell Roundhand", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in oklch, var(--gold) 85%, transparent);
 }
@@ -5975,7 +5975,7 @@ details.cv-lt.l > .cv-tx > p.cv-fr {
 }
 
 .cv-fr b {
-    font: 400 2.363em/0.914 "Corinthia", "Snell Roundhand", cursive;
+    font: 400 2.599em/0.831 "Waterfall", "Snell Roundhand", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in oklch, var(--gold) 85%, transparent);
 }
@@ -6071,7 +6071,7 @@ details.cv-lt:has(+ add) > :is(summary, .cv-tx) {
 :is(div.ti-tr.cv, div.cv-tx, details.cv-lt) + add :is(go, na) {
     order: 1;
     padding: 0;
-    font: 400 2.8em/0.914 "Corinthia", "Snell Roundhand", cursive !important;
+    font: 400 3.08em/0.831 "Waterfall", "Snell Roundhand", cursive !important;
     letter-spacing: 0.04em !important;
     opacity: 0.85;
 }
@@ -7434,13 +7434,13 @@ details.gm .cl-li::before {
 @font-face {
     font-family: "SwSubC";
     src: local("Hiragino Sans W3"), local("HiraginoSans-W3"), local("Hiragino Kaku Gothic ProN W3"), local("Yu Gothic Medium"), local("YuGothic-Medium"), local("Meiryo"), local("Noto Sans CJK JP");
-    size-adjust: 25.1%;
+    size-adjust: 22.8%;
 }
 
 @font-face {
     font-family: "PhLC";
     src: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/Phosphor-Light.woff2") format("woff2");
-    size-adjust: 57.1%;
+    size-adjust: 51.9%;
     unicode-range: U+E06C;
     font-display: block;
 }
@@ -7459,11 +7459,11 @@ details.gm .cl-li::before {
     content: "Kept\2002\2009\FF5C\2002\FF26\FF32\FF2F\FF2D\3000\FF34\FF28\FF25\3000\FF2B\FF29\FF34\FF23\FF28\FF25\FF2E";
     order: -30;
     display: block;
-    margin: 0 0 0.4em;
-    padding: 0.114em 0 0.2em;
-    font: 400 2.188em/0.914 "Corinthia", "SwSubC", cursive;
+    margin: 0 0 0.364em;
+    padding: 0.104em 0 0.182em;
+    font: 400 2.407em/0.831 "Waterfall", "SwSubC", cursive;
     letter-spacing: -0.02em;
-    word-spacing: -0.114em;
+    word-spacing: -0.104em;
     text-align: center;
     color: color-mix(in srgb, var(--beige) 80%, transparent);
 }
@@ -7671,7 +7671,7 @@ details.gm .cl-li::before {
 
 .sw-lk::after {
     content: "Tasting Notes\2002\E06C";
-    font: 400 1.662em/0.571 "Corinthia", "PhLC", cursive;
+    font: 400 1.828em/0.519 "Waterfall", "PhLC", cursive;
     letter-spacing: 0.03em;
     color: var(--beige);
     -webkit-font-smoothing: antialiased;
@@ -7853,10 +7853,10 @@ details.gm .cl-li::before {
     content: "Been\2002\2009\FF5C\2002\FF36\FF29\FF33\FF29\FF34\FF25\FF24";
     order: -3;
     display: block;
-    margin: 0.229em 0 0.086em;
-    font: 400 2.188em/0.914 "Corinthia", "SwSubC", cursive;
+    margin: 0.208em 0 0.078em;
+    font: 400 2.407em/0.831 "Waterfall", "SwSubC", cursive;
     letter-spacing: -0.02em;
-    word-spacing: -0.114em;
+    word-spacing: -0.104em;
     text-align: left;
     color: color-mix(in srgb, var(--black) 72%, transparent);
 }
@@ -7938,19 +7938,19 @@ details.gm .cl-li::before {
 .gf-it::before {
     content: "N";
     position: absolute;
-    top: 0.057em;
+    top: 0.067em;
     left: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 1.229em;
-    height: 1.229em;
-    padding: 0 0.057em 0 0;
+    width: 1.432em;
+    height: 1.432em;
+    padding: 0 0.067em 0 0;
     border: 0.5px solid color-mix(in srgb, var(--g) 60%, transparent);
     border-radius: 50%;
     background: radial-gradient(circle closest-side, transparent calc(100% - 3.6px), color-mix(in srgb, var(--g) 40%, transparent) calc(100% - 3.4px) calc(100% - 2.8px), transparent calc(100% - 2.6px));
-    font: 400 2.135em/0.571 "Corinthia", cursive;
+    font: 400 1.832em/0.665 "Waterfall", cursive;
     color: color-mix(in srgb, var(--g) 85%, transparent);
     opacity: 0.9;
     rotate: -12deg;
@@ -7958,7 +7958,7 @@ details.gm .cl-li::before {
 
 .gf-it[data-ch="na"]::before {
     content: "G";
-    padding: 0 0.11em 0.24em 0;
+    padding: 0.14em 0.141em 0 0;
 }
 
 .gf-it:not(:last-child)::after {
@@ -12440,8 +12440,8 @@ details.tc.ln > .tc-tx {
 }
 
 .tc-tx > p.tc-to {
-    margin-bottom: 0.8em;
-    font: 400 2.363em/0.914 "Corinthia", "Snell Roundhand", cursive;
+    margin-bottom: 0.727em;
+    font: 400 2.599em/0.831 "Waterfall", "Snell Roundhand", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in oklch, var(--gold) 85%, transparent);
 }
@@ -12468,7 +12468,7 @@ details.tc.n .tc-tx > p.tc-to {
 }
 
 .tc-fr b {
-    font: 400 2.363em/0.914 "Corinthia", "Snell Roundhand", cursive;
+    font: 400 2.599em/0.831 "Waterfall", "Snell Roundhand", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in oklch, var(--gold) 85%, transparent);
 }
@@ -14517,7 +14517,7 @@ details.tc .tc-sub {
 }
 
 .nb:is(.sb, .wn) .nb-st .nb-lb i {
-    font: 400 1.96em/0.8 "Corinthia", "Snell Roundhand", cursive;
+    font: 400 2.156em/0.727 "Waterfall", "Snell Roundhand", cursive;
     letter-spacing: 0;
     text-indent: 0;
     text-transform: none;
@@ -15224,8 +15224,8 @@ details.tc .tc-sub {
 }
 
 .ec-bk .ec-to {
-    margin-bottom: 0.457em;
-    font: 400 2.363em/0.857 "Corinthia", "Snell Roundhand", cursive;
+    margin-bottom: 0.415em;
+    font: 400 2.599em/0.779 "Waterfall", "Snell Roundhand", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in oklch, var(--c) 85%, transparent);
 }
@@ -15262,7 +15262,7 @@ details.tc .tc-sub {
 }
 
 .ec-fr b {
-    font: 400 2.363em/0.857 "Corinthia", "Snell Roundhand", cursive;
+    font: 400 2.599em/0.779 "Waterfall", "Snell Roundhand", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in oklch, var(--c) 85%, transparent);
 }
@@ -16692,7 +16692,7 @@ details.tc .tc-sub {
     content: "Satoru";
     top: 20px;
     left: -3px;
-    font: 400 3.325em/0.686 "Corinthia", cursive;
+    font: 400 3.658em/0.624 "Waterfall", cursive;
     letter-spacing: 0;
     opacity: 0.9;
 }
@@ -18176,8 +18176,8 @@ body>span[style*="color"] {
     margin-bottom: 15px;
     padding-left: 4px;
     line-height: 24px;
-    font-family: "Corinthia", "Snell Roundhand", "Apple Chancery", cursive;
-    font-size: 21px;
+    font-family: "Waterfall", "Snell Roundhand", "Apple Chancery", cursive;
+    font-size: 23.1px;
     font-weight: 400;
     letter-spacing: 0.04em;
     color: color-mix(in srgb, var(--color) 85%, transparent);
