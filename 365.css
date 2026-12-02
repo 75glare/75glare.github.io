@@ -1785,7 +1785,6 @@ header > .hm-sp {
     animation-delay: calc(var(--i) * 0.06s);
 }
 
-
 @keyframes oc-orbit {
     to {
         transform: rotate(360deg);
@@ -2526,12 +2525,6 @@ main h3,
 
     to {
         background-size: 100% 1px;
-    }
-}
-
-@supports not (animation-timeline: scroll()) {
-    .ch::before {
-        display: none;
     }
 }
 
@@ -5270,7 +5263,6 @@ main.lib:has(> .ti-tr.cv) > details.mv[open] .oc-t span {
     }
 
     main.lib:has(> .ti-tr.cv) > details.mv[open]::after {
-        width: 100%;
         margin-top: 2.2em;
     }
 
@@ -5479,7 +5471,6 @@ main.lib:not(.xm):has(> .ti-tr.cv) > add:last-child::before,
 main.lib:not(.xm):has(> .ti-tr.cv) > add:last-child::after {
     content: none !important;
 }
-
 
 main.lib details.mv:where([class*=" ic-"]):not([open])>summary .tp-tg {
     display: none;
@@ -12648,8 +12639,6 @@ details.tc .tc-sub {
 
 :is(.sc-hd, .sc-hn) {
     font: 300 0.69em/1 var(--en-font);
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
     color: color-mix(in srgb, var(--black) 60%, transparent);
 }
 
@@ -13118,13 +13107,11 @@ details.tc .tc-sub {
 .nb {
     --c: var(--nanami);
     --cl: oklch(80% 0.085 98);
-    --pp: oklch(21% 0.036 252);
     --nf: var(--klee-font);
     --nfs: 1.053em;
     --nls: 0.007em;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    width: min(100%, 340px);
     margin: 0.4em auto 1.8em;
     text-align: center;
 }
@@ -13173,14 +13160,10 @@ details.tc .tc-sub {
     display: flex;
     flex: 1;
     align-items: center;
-    padding: 0 9px 0 8px;
     list-style: none;
     cursor: pointer;
     font: 300 0.7em/1 var(--en-font);
-    letter-spacing: 0.12em;
     text-align: left;
-    color: color-mix(in srgb, var(--black) 78%, transparent);
-    background: var(--pp);
     border: 1px solid color-mix(in srgb, var(--black) 16%, transparent);
     border-left: 0;
     border-radius: 0 5px 5px 0;
@@ -13196,11 +13179,6 @@ details.tc .tc-sub {
     content: none;
 }
 
-.nb-bt > details[open] > summary {
-    color: var(--c);
-    background: var(--pp);
-}
-
 .nb-pg {
     grid-row: 2;
     grid-column: 1;
@@ -13210,17 +13188,6 @@ details.tc .tc-sub {
     border: 1px solid color-mix(in srgb, var(--black) 16%, transparent);
     border-radius: 4px;
     background: var(--pp);
-}
-
-.nb.bk .nb-pg {
-    background:
-        linear-gradient(90deg, transparent 22px, color-mix(in srgb, var(--c) 34%, transparent) 22px 23px, transparent 23px),
-        repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--black) 13%, transparent) 25px 26px),
-        var(--pp);
-}
-
-.nb.wn .nb-pg {
-    border-top: 3px double color-mix(in srgb, var(--c) 45%, transparent);
 }
 
 .nb-st {
@@ -13249,7 +13216,6 @@ details.tc .tc-sub {
 }
 
 .nb.bk .nb-st .nb-lb {
-    translate: 11.5px 0;
     margin-bottom: 79px;
 }
 
@@ -13284,7 +13250,6 @@ details.tc .tc-sub {
 }
 
 .nb .nb-st dl {
-    display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.35em 0.9em;
     margin: 1em 0 0;
@@ -13292,7 +13257,6 @@ details.tc .tc-sub {
 
 .nb .nb-st dt {
     font: 300 0.65em/2.9 var(--en-font);
-    letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--cl);
 }
@@ -13342,11 +13306,6 @@ details.tc .tc-sub {
     padding-bottom: 0;
 }
 
-.nb.bk .nb-st > div:first-child {
-    justify-content: center;
-    padding: 18px;
-}
-
 .nb-st .nb-lb {
     display: grid;
     justify-items: center;
@@ -13356,7 +13315,6 @@ details.tc .tc-sub {
     background: var(--pp);
     border: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
     border-radius: 2px;
-    box-shadow: inset 0 0 0 3px var(--pp), inset 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent);
 }
 
 .nb-st .nb-lb b {
@@ -13377,10 +13335,7 @@ details.tc .tc-sub {
 
 .nb-st .nb-lb small {
     margin-top: 6px;
-    font-size: 0.66em;
     color: color-mix(in srgb, var(--black) 68%, transparent);
-    letter-spacing: 0.24em;
-    text-indent: 0.24em;
 }
 
 .nb.bk .nb-st dl {
@@ -13399,32 +13354,6 @@ details.tc .tc-sub {
 .nb:not(.bk) .nb-st > div:not(:first-child, .nb-off) {
     justify-content: flex-start;
     padding-top: 26px;
-}
-
-@media (max-width: 767px) {
-    .nb {
-        --nfs: 0.955em;
-    }
-
-    :is(.nb.g, .nb-st > div.g) {
-        --nfs: 0.909em;
-    }
-
-    .nb-st > div.n {
-        --nfs: 0.955em;
-    }
-
-    .nb-st > div > b {
-        font-size: 1em;
-    }
-}
-
-.nb.sb .nb-pg {
-    background:
-        radial-gradient(circle, color-mix(in srgb, var(--black) 13%, transparent) 0.8px, transparent 1.2px) center / 13px 13px,
-        var(--pp);
-    background-clip: padding-box;
-    box-shadow: inset 0 0 0 9px var(--pp);
 }
 
 .nb.ex .nb-pg {
@@ -13497,9 +13426,6 @@ details.tc .tc-sub {
 }
 
 .nb.sb .nb-pg {
-    background:
-        radial-gradient(circle, color-mix(in srgb, var(--black) 13%, transparent) 0.8px, transparent 1.2px) 0 0 / 13px 13px,
-        var(--pp);
     background-clip: padding-box;
     box-shadow: inset 0 0 0 9px var(--pp), 0 6px 18px oklch(0% 0 0 / 0.35);
 }
@@ -13713,14 +13639,8 @@ details.tc .tc-sub {
         --nfs: 1.053em;
     }
 
-    :is(.nb.g, .nb-st > div.g) {
-        --nfs: 1em;
+    
     }
-
-    .nb-st > div > b {
-        font-size: 1.12em;
-    }
-}
 
 .nb:has(.nb-bt > details:nth-child(8)[open]) .nb-st {
     transform: translateX(-800%);
@@ -13782,7 +13702,6 @@ details.tc .tc-sub {
 
 .nb:not(.g, .ex) .nb-st > div:first-child {
     position: relative;
-    background: var(--cv);
 }
 
 .nb:not(.g, .ex) .nb-st > div:first-child::after {
@@ -14004,7 +13923,6 @@ details.tc .tc-sub {
 
 .nb.g .nb-st > div:first-child {
     position: relative;
-    background: var(--cv);
 }
 
 .nb.g .nb-st > div:first-child::after {
@@ -14338,7 +14256,6 @@ details.tc .tc-sub {
 
 .nb.ex .nb-st > div:first-child {
     position: relative;
-    background: var(--cv);
 }
 
 .nb.ex .nb-st > div:first-child::after {
@@ -14555,7 +14472,6 @@ details.tc .tc-sub {
 }
 
 .nb.g .nb-st > div:first-child {
-    background: oklch(26.5% 0.062 258);
     background:
         radial-gradient(1px 1px at 80% 16%, oklch(96% 0.01 240 / 0.5), transparent),
         radial-gradient(1.2px 1.2px at 14% 74%, oklch(96% 0.01 240 / 0.4), transparent),
@@ -14571,7 +14487,6 @@ details.tc .tc-sub {
 }
 
 .nb:not(.g, .ex) .nb-st > div:first-child {
-    background: oklch(25% 0.031 229);
     background:
         radial-gradient(1px 1px at 80% 16%, oklch(96% 0.01 240 / 0.5), transparent),
         radial-gradient(1.2px 1.2px at 14% 74%, oklch(96% 0.01 240 / 0.4), transparent),
@@ -14587,7 +14502,6 @@ details.tc .tc-sub {
 }
 
 .nb.ex .nb-st > div:first-child {
-    background: oklch(24.5% 0.045 242);
     background:
         radial-gradient(1px 1px at 80% 16%, oklch(96% 0.01 240 / 0.5), transparent),
         radial-gradient(1.2px 1.2px at 14% 74%, oklch(96% 0.01 240 / 0.4), transparent),
@@ -14616,109 +14530,32 @@ details.tc .tc-sub {
     border-top: 1px solid color-mix(in srgb, var(--black) 10%, transparent);
 }
 
-.nb:is(.sb, .wn).g {
-    --scene:
-        radial-gradient(1px 1px at 12% 14%, oklch(98% 0.01 240 / 0.80), transparent),
-        radial-gradient(1px 1px at 28% 8%, oklch(98% 0.01 240 / 0.60), transparent),
-        radial-gradient(1px 1px at 44% 20%, oklch(98% 0.01 240 / 0.50), transparent),
-        radial-gradient(1px 1px at 70% 10%, oklch(98% 0.01 240 / 0.80), transparent),
-        radial-gradient(1px 1px at 86% 26%, oklch(98% 0.01 240 / 0.60), transparent),
-        radial-gradient(1px 1px at 18% 40%, oklch(98% 0.01 240 / 0.50), transparent),
-        radial-gradient(1px 1px at 90% 52%, oklch(98% 0.01 240 / 0.50), transparent),
-        radial-gradient(1px 1px at 8% 70%, oklch(98% 0.01 240 / 0.40), transparent),
-        radial-gradient(1px 1px at 80% 78%, oklch(98% 0.01 240 / 0.45), transparent),
-        radial-gradient(1px 1px at 60% 90%, oklch(98% 0.01 240 / 0.40), transparent),
-        radial-gradient(1px 1px at 36% 84%, oklch(98% 0.01 240 / 0.35), transparent),
-        radial-gradient(1px 1px at 92% 8%, oklch(98% 0.01 240 / 0.70), transparent),
-        radial-gradient(70% 45% at 50% 100%, oklch(48% 0.08 245 / 0.55), transparent 70%),
-        linear-gradient(in oklch 180deg, oklch(18% 0.05 268), oklch(27% 0.07 258) 60%, oklch(34% 0.075 248));
-    --ic: "6";
-    --ink: linear-gradient(160deg, oklch(92% 0.03 230), oklch(76% 0.07 238));
-    --bc: var(--sky);
-}
-
 .nb:is(.sb, .wn):not(.g, .ex) {
-    --scene:
-        radial-gradient(9% 0.9% at 34% 79%, oklch(90% 0.04 215 / 0.5), transparent),
-        radial-gradient(12% 0.9% at 62% 82%, oklch(90% 0.04 215 / 0.42), transparent),
-        radial-gradient(14% 0.9% at 46% 86%, oklch(90% 0.04 215 / 0.35), transparent),
-        radial-gradient(10% 0.9% at 24% 90%, oklch(90% 0.04 215 / 0.3), transparent),
-        radial-gradient(16% 0.9% at 70% 91%, oklch(90% 0.04 215 / 0.28), transparent),
-        radial-gradient(18% 0.9% at 52% 95%, oklch(90% 0.04 215 / 0.22), transparent),
-        radial-gradient(60% 7% at 50% 74%, oklch(80% 0.05 215 / 0.3), transparent 72%),
-        linear-gradient(180deg, transparent 74%, oklch(43% 0.09 238) 74.3%, oklch(32% 0.085 244) 88%, oklch(23% 0.07 250)),
-        linear-gradient(in oklch 180deg, oklch(28% 0.065 250), oklch(41% 0.075 238) 48%, oklch(58% 0.07 222) 74%);
     --ic: "H";
     --ink: linear-gradient(160deg, oklch(86% 0.06 92), oklch(70% 0.065 85));
-    --bc: var(--gd);
-}
-
-.nb:is(.sb, .wn).ex {
-    --scene:
-        radial-gradient(1px 1px at 70% 10%, oklch(98% 0.01 240 / 0.80), transparent),
-        radial-gradient(1px 1px at 86% 26%, oklch(98% 0.01 240 / 0.60), transparent),
-        radial-gradient(1px 1px at 92% 8%, oklch(98% 0.01 240 / 0.70), transparent),
-        radial-gradient(1px 1px at 90% 52%, oklch(98% 0.01 240 / 0.50), transparent),
-        radial-gradient(1px 1px at 44% 20%, oklch(98% 0.01 240 / 0.50), transparent),
-        radial-gradient(9% 0.9% at 60% 79%, oklch(88% 0.08 60 / 0.5), transparent),
-        radial-gradient(12% 0.9% at 40% 82%, oklch(88% 0.08 60 / 0.42), transparent),
-        radial-gradient(14% 0.9% at 30% 86%, oklch(88% 0.08 60 / 0.35), transparent),
-        radial-gradient(10% 0.9% at 50% 90%, oklch(88% 0.08 60 / 0.3), transparent),
-        radial-gradient(16% 0.9% at 20% 91%, oklch(88% 0.08 60 / 0.28), transparent),
-        radial-gradient(18% 0.9% at 36% 95%, oklch(88% 0.08 60 / 0.22), transparent),
-        radial-gradient(9% 22% at 28% 86%, oklch(84% 0.09 70 / 0.4), transparent 72%),
-        radial-gradient(46% 12% at 28% 74%, oklch(84% 0.1 70 / 0.7), transparent 72%),
-        linear-gradient(180deg, transparent 74%, oklch(30% 0.06 275) 74.3%, oklch(22% 0.05 262) 88%, oklch(17% 0.045 258)),
-        linear-gradient(in oklch 205deg, oklch(18% 0.05 266), oklch(25% 0.06 262) 38%, oklch(34% 0.07 290) 60%, oklch(48% 0.08 335) 68%, oklch(60% 0.1 40));
-    --ic: "Y";
-    --ink: linear-gradient(100deg, oklch(84% 0.06 238) 25%, oklch(80% 0.06 88) 75%);
-    --bc: oklch(80% 0.03 180);
 }
 
 .nb:is(.sb, .wn) .nb-st > div:first-child {
     position: relative;
     align-items: flex-start;
     justify-content: flex-end;
-    padding: 0 20% 9%;
 }
 
 .nb:is(.sb, .wn) .nb-st > div:first-child::before {
-    content: var(--ic);
     position: absolute;
-    top: 9%;
-    left: 50%;
     display: grid;
     place-items: center;
-    width: 60%;
-    height: auto;
-    box-sizing: border-box;
-    aspect-ratio: 1;
-    translate: -50% 0;
-    border: 0;
-    border-radius: 0;
-    font: 88px/1 'SiteSymbol';
-    color: transparent;
-    background:
-        var(--ink) text,
-        var(--scene);
-    -webkit-background-clip: text, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
-    background-clip: text, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
-    box-shadow: 0 3px 12px oklch(0% 0 0 / 0.3);
-    outline: 1px solid color-mix(in srgb, var(--bc) 32%, transparent);
     outline-offset: 5px;
 }
 
 .nb:is(.sb, .wn) .nb-st > div:first-child::after {
     content: "";
     position: absolute;
-    inset: auto 20% calc(9% + 4px) auto;
     width: 36px;
     height: 12px;
-    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--bc) 65%, transparent) 0 1px, transparent 1px 2.5px, color-mix(in srgb, var(--bc) 65%, transparent) 2.5px 4.5px, transparent 4.5px 5.5px, color-mix(in srgb, var(--bc) 65%, transparent) 5.5px 6.5px, transparent 6.5px 9px);
 }
 
 .nb:is(.sb, .wn) .nb-st .nb-lb {
-    position: static;
     translate: none;
     justify-items: start;
     gap: 3px;
@@ -14731,10 +14568,6 @@ details.tc .tc-sub {
     box-shadow: none;
 }
 
-.nb:is(.sb, .wn) .nb-st .nb-lb::before {
-    display: none;
-}
-
 .nb:is(.sb, .wn) .nb-st .nb-lb b {
     font-size: 1.08em;
     letter-spacing: 0.2em;
@@ -14743,10 +14576,7 @@ details.tc .tc-sub {
 }
 
 .nb:is(.sb, .wn) .nb-st .nb-lb b::after {
-    width: 20px;
-    height: 1.5px;
     margin: 10px 0 7px;
-    background: color-mix(in srgb, var(--bc) 80%, transparent);
 }
 
 .nb:is(.sb, .wn) .nb-st .nb-lb i {
@@ -14762,19 +14592,7 @@ details.tc .tc-sub {
     text-indent: 0;
 }
 
-.nb:is(.sb, .wn).ex .nb-st .nb-lb b::after {
-    background: linear-gradient(90deg, color-mix(in srgb, var(--sky) 85%, transparent) 50%, color-mix(in srgb, var(--gd) 85%, transparent) 50%);
-}
-
-.nb:is(.sb, .wn).ex .nb-st > div:first-child::after {
-    -webkit-mask: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 2.5px, #000 2.5px 4.5px, transparent 4.5px 5.5px, #000 5.5px 6.5px, transparent 6.5px 9px);
-    mask: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 2.5px, #000 2.5px 4.5px, transparent 4.5px 5.5px, #000 5.5px 6.5px, transparent 6.5px 9px);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--sky) 70%, transparent), color-mix(in srgb, var(--gd) 70%, transparent));
-}
-
 .nb:is(.sb, .wn).ex .nb-st .nb-lb i {
-    color: transparent;
-    background: linear-gradient(90deg, var(--sky), var(--gd));
     -webkit-background-clip: text;
     background-clip: text;
 }
@@ -15161,8 +14979,6 @@ details.tc .tc-sub {
 
 .nb.bk.ex {
     --em: "Y";
-    --foil: linear-gradient(100deg, oklch(86% 0.06 236) 20%, oklch(80% 0.065 88) 80%);
-    --glow: oklch(80% 0.04 180);
 }
 
 .nb.bk .nb-st .nb-lb b::before {
@@ -16428,10 +16244,6 @@ details.tc .tc-sub {
     transform: none;
 }
 
-.bo.bd .bo-hn {
-    margin-top: 36px;
-}
-
 .bo.bd.bn {
     --obc: oklch(31% 0.045 222);
     --pp: oklch(91.5% 0.026 82);
@@ -17181,6 +16993,13 @@ main:has(> .ck:only-child) {
     margin: 2.85em 10px;
 }
 
+main.lib > details.mv > div > .ck {
+    margin: 0.4em 0 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
 .ck-tp,
 .ck-sb {
     display: flex;
@@ -17486,9 +17305,6 @@ main:has(> .ck:only-child) {
 .ck-fc > b:nth-of-type(12) {
     left: 50.00%;
     top: 12.50%;
-}
-
-.ck-fc > b:nth-of-type(12) {
     color: var(--c);
 }
 
@@ -17646,9 +17462,6 @@ main:has(> .ck:only-child) {
     color: color-mix(in srgb, var(--black) 92%, transparent);
     opacity: 0;
     translate: 0 4px;
-}
-
-.ck-tx > p {
     display: grid;
     grid-template-columns: auto auto minmax(0, 1fr) auto;
     align-items: baseline;
@@ -17740,14 +17553,9 @@ main:has(> .ck:only-child) {
     margin-top: 1.35em;
 }
 
-
-
 .ck-tx > p {
     position: relative;
 }
-
-
-
 
 .ck:has(.ck-bt > details:nth-of-type(1)[open]):not(:has(.ck-bt > details:nth-of-type(n+2)[open])) .ck-bt::after {
     left: 30%;
