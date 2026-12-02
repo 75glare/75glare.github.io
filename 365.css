@@ -15718,7 +15718,7 @@ details.tc .tc-sub {
     grid-column: 2;
     grid-row: 1;
     margin: 0;
-    font: 400 clamp(13px, 4.6cqw, 19px)/1 "Scope One", serif;
+    font: 400 clamp(13px, 4.6cqw, 16px)/1 "Scope One", serif;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--black) 94%, transparent);
