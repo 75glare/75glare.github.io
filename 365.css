@@ -19561,21 +19561,21 @@ body>span[style*="color"] {
 }
 
 .bo.bd .bo-ms.n::after {
-    font: 400 3.8em/0.6 "Mr De Haviland", cursive;
+    font: 400 3.019em/0.755 "Mr De Haviland", cursive;
     letter-spacing: 0.02em;
 }
 
 .post:has(a.name[href="mailto:n" i]) .post-lock::before {
     font-family: "Mr De Haviland", "Snell Roundhand", cursive;
-    font-size: 23px;
+    font-size: 18.3px;
 }
 
 :is(div.ti-tr.cv, div.cv-tx, details.cv-lt) + add na {
-    font: 400 3.2em/0.8 "Mr De Haviland", cursive !important;
+    font: 400 2.542em/1.007 "Mr De Haviland", cursive !important;
 }
 
 .nb:is(.sb, .wn):not(.g, .ex) .nb-st .nb-lb i {
-    font: 400 2.24em/0.7 "Mr De Haviland", cursive;
+    font: 400 1.78em/0.881 "Mr De Haviland", cursive;
     letter-spacing: 0.02em;
 }
 
@@ -19589,7 +19589,7 @@ body>span[style*="color"] {
 }
 
 :is(div.ti-tr.cv, div.cv-tx, details.cv-lt) + add na::before {
-    font-size: 0.5em;
+    font-size: 0.629em;
 }
 
 main:has(> .il.sg) > .ti-tr {
