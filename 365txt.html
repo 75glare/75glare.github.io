@@ -1897,7 +1897,7 @@ label[for="cw-date"],
 <script>
 (() => {
     const LIMIT = 20000;
-    const LINKS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@400&family=Open+Sans:wght@300;400;500&family=Playwrite+DE+LA:wght@200&family=Scope+One&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/style.css" rel="stylesheet"><link href="https://75glare.github.io/365.css" rel="stylesheet">';
+    const LINKS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@400&family=Open+Sans:wght@300;400;500&family=Scope+One&family=Corinthia&family=Mr+De+Haviland&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/style.css" rel="stylesheet"><link href="https://75glare.github.io/365.css" rel="stylesheet">';
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
@@ -4177,7 +4177,7 @@ label[for="cw-date"],
         if (done && (after || '').trim()) {
             const [y, m, d] = (date || '').split('-').map(Number);
             const day = y ? `(<i class="ph">&#xED8E;</i>${y}.${m}.${d})` : '';
-            ad = `<span class="sw-ad">${paragraphs(after, false)}${day}</span>`;
+            ad = `<span class="sw-af">${paragraphs(after, false)}${day}</span>`;
         }
         return `<li class="sw-it${done ? ' done' : ''}"><details><summary><span class="sw-nm"${(en || '').trim() ? ` data-en="${attr(en.trim())}"` : ''}>${name}</span>${lk}</summary>${nt}${ad}</details></li>`;
     }
@@ -4193,7 +4193,7 @@ label[for="cw-date"],
     function swRead(li) {
         const nm = li.querySelector('.sw-nm');
         const lk = li.querySelector('a.sw-nm, a.sw-lk');
-        const ad = li.querySelector('.sw-ad');
+        const ad = li.querySelector('.sw-ad, .sw-af');
         let after = '';
         let date = '';
         if (ad) {

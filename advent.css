@@ -45,7 +45,7 @@ main.lib.xm > .ti-tr.cv::before {
 }
 
 main.lib.xm > .ti-tr.cv span {
-    font-family: 'TangerineHd', 'Playwrite DE LA', cursive;
+    font-family: "Mr De Haviland", cursive;
     font-size: 3.4em;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -55,7 +55,7 @@ main.lib.xm > .ti-tr.cv span {
 
 main.lib.xm > .ti-tr.cv small {
     margin-top: 0.25em;
-    font-family: 'TangerineHd', cursive;
+    font-family: "Mr De Haviland", cursive;
     font-weight: 400;
     letter-spacing: 0.03em;
 }
@@ -88,7 +88,7 @@ main.lib.xm > .ti-tr.cv small::after {
     content: "— Satoru";
     display: block;
     margin: 16px 0 0;
-    font: 200 1.35em/1 "Playwrite DE LA", cursive;
+    font: 400 2.363em/0.571 "Corinthia", cursive;
     color: color-mix(in srgb, var(--gjo) 85%, transparent);
 }
 
@@ -113,7 +113,7 @@ main.lib.xm > .ti-tr.cv small::after {
 .xm-om::before {
     display: block;
     margin: 0 0 2px;
-    font: 400 2.05em/1.2 'TangerineHd', cursive;
+    font: 400 2.05em/1.2 "Mr De Haviland", cursive;
     letter-spacing: 0.02em;
     color: color-mix(in srgb, var(--gjo) 72%, transparent);
 }
@@ -199,7 +199,7 @@ main.lib.xm > add:first-child small {
 }
 
 main.lib.xm > add:not(:first-child) {
-    font: 400 1.6em/1 'TangerineHd', cursive !important;
+    font: 400 1.6em/1 "Mr De Haviland", cursive !important;
     letter-spacing: 0.02em !important;
     text-transform: none !important;
     color: oklch(86% 0.06 85 / 0.85) !important;
@@ -1824,4 +1824,104 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.mv[open]::before {
 
 main.lib.xm > .ti-tr.cv::before {
     filter: drop-shadow(0 0 3px oklch(88% 0.07 88 / 0.4));
+}
+
+@media (max-width: 767px) {
+    main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(n):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(n):not([open]) > summary:hover {
+        background:
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) left 0 top 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) left 4px top 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) left 0 bottom 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) left 4px bottom 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) right 0 top 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) right 4px top 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) right 0 bottom 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) right 4px bottom 0 / 1px 11px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 2px 4px / calc(100% - 4px) 1px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 2px calc(100% - 4px) / calc(100% - 4px) 1px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 4px 2px / 1px calc(100% - 4px) no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) calc(100% - 4px) 2px / 1px calc(100% - 4px) no-repeat,
+            radial-gradient(1px 1px at 22% 70%, oklch(100% 0 0 / 0.35), transparent),
+            radial-gradient(1px 1px at 80% 30%, oklch(100% 0 0 / 0.3), transparent),
+            linear-gradient(165deg, oklch(30% 0.055 246), oklch(26% 0.052 250)) !important;
+    }
+
+    main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary:hover, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary:hover, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary:hover, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary:hover, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary:hover, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary:hover, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary:hover {
+        background:
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) left 0 top 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) left 4px top 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) left 0 bottom 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) left 4px bottom 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) right 0 top 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) right 4px top 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) right 0 bottom 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) right 4px bottom 0 / 1px 11px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 2px 4px / calc(100% - 4px) 1px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 2px calc(100% - 4px) / calc(100% - 4px) 1px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 4px 2px / 1px calc(100% - 4px) no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) calc(100% - 4px) 2px / 1px calc(100% - 4px) no-repeat,
+            linear-gradient(165deg, oklch(84% 0.018 84), oklch(80% 0.021 80)) !important;
+    }
+
+    main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(n):last-of-type:not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(n):last-of-type:not([open]) > summary:hover {
+        background:
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) left 0 top 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) left 4px top 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) left 0 bottom 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) left 4px bottom 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) right 0 top 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) right 4px top 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) right 0 bottom 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) right 4px bottom 0 / 1px 11px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 2px 4px / calc(100% - 4px) 1px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 2px calc(100% - 4px) / calc(100% - 4px) 1px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 4px 2px / 1px calc(100% - 4px) no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) calc(100% - 4px) 2px / 1px calc(100% - 4px) no-repeat,
+            linear-gradient(165deg, oklch(33% 0.08 22), oklch(27% 0.07 20)) !important;
+    }
+
+    main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary:hover {
+        background:
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) left 0 top 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) left 4px top 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) left 0 bottom 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) left 4px bottom 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) right 0 top 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) right 4px top 0 / 1px 11px no-repeat,
+            linear-gradient(90deg, transparent, var(--sp2) 50%, transparent) right 0 bottom 4px / 11px 1px no-repeat,
+            linear-gradient(transparent, var(--sp2) 50%, transparent) right 4px bottom 0 / 1px 11px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 2px 4px / calc(100% - 4px) 1px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 2px calc(100% - 4px) / calc(100% - 4px) 1px no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) 4px 2px / 1px calc(100% - 4px) no-repeat,
+            linear-gradient(var(--tg2), var(--tg2)) calc(100% - 4px) 2px / 1px calc(100% - 4px) no-repeat,
+            radial-gradient(1px 1px at 22% 70%, oklch(85% 0.05 84 / 0.5), transparent),
+            linear-gradient(165deg, oklch(25% 0.05 250), oklch(21.5% 0.048 254)) !important;
+    }
+}
+
+main.lib.xm > .ti-tr.cv small {
+    font: 400 0.438em/0.914 "Corinthia", cursive !important;
+    opacity: 0.82;
+}
+
+main.lib.xm > add:not(:first-child) {
+    font: 400 1.575em/0.914 "Corinthia", cursive !important;
+}
+
+main.lib.xm > add:not(:first-child):last-child {
+    font: 400 1.435em/0.914 "Corinthia", cursive !important;
+}
+
+.xm-om::before {
+    font: 400 1.838em/0.914 "Corinthia", cursive !important;
+}
+
+.xm-tx.n > p:last-of-type::after {
+    font: 400 2.7em/0.5 "Mr De Haviland", cursive;
+    letter-spacing: 0.02em;
+}
+
+.xm-tx.n .xm-om::before {
+    font: 400 2.1em/0.762 "Mr De Haviland", cursive !important;
+    letter-spacing: 0.02em;
 }
