@@ -6076,6 +6076,14 @@ details.cv-lt:has(+ add) > :is(summary, .cv-tx) {
     margin-bottom: 0;
 }
 
+:is(div.ti-tr.cv, div.cv-tx, details.cv-lt) + add:has(> go) {
+    padding-top: 9px;
+}
+
+:is(div.ti-tr.cv, div.cv-tx, details.cv-lt) + add:has(> na) {
+    padding-top: 14px;
+}
+
 :is(.g_box, .n_box):not(:has(> h2[data-date])):has(> :is(div.ti-tr.cv, div.cv-tx, details.cv-lt, :is(div.ti-tr.cv, div.cv-tx, details.cv-lt) + add):last-child) {
     padding-bottom: 3.5em !important;
 }
@@ -12597,7 +12605,12 @@ details.tc .tc-sub {
 
     :is(details.tc, details.ss) .tc-tx > p.tc-to,
     details.cv-lt.l > .cv-tx > p.cv-to {
-        font-size: calc((100cqi - 1px) / 25.44 * 1.35);
+        font-size: calc((100cqi - 1px) / 25.44 * 2.599);
+    }
+
+    :is(details.tc, details.ss).n .tc-tx > p.tc-to,
+    details.cv-lt.l.n > .cv-tx > p.cv-to {
+        font-size: calc((100cqi - 1px) / 25.44 * 1.95);
     }
 }
 
@@ -15688,6 +15701,588 @@ details.tc .tc-sub {
         opacity: 0.8;
         transform: scale(1);
     }
+}
+
+.fm {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 320px);
+    grid-template-rows: auto auto auto;
+    justify-content: center;
+    column-gap: 16px;
+    text-align: left;
+}
+
+.fm > .fm-bt {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0 14px 0 0;
+    border-right: 1px solid color-mix(in srgb, var(--black) 18%, transparent);
+}
+
+.fm-bt > details > summary {
+    padding: 9px 0;
+    border: 0;
+    border-radius: 0;
+    font: 500 0.74em/1 var(--en-font);
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--black) 42%, transparent);
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 5px;
+    transition: color 0.4s ease, text-decoration-color 0.4s ease;
+}
+
+.fm-bt > details[open] > summary {
+    color: color-mix(in srgb, var(--black) 96%, transparent);
+    text-decoration-color: currentColor;
+}
+
+.fm > .fm-hd {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font: 500 1.6em/1.1 var(--en-font);
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--black) 94%, transparent);
+}
+
+.fm > .fm-hd::before {
+    content: "Now showing \2014  365\00D7 N";
+    display: block;
+    margin: 0 0 9px;
+    font: 400 7.5px/1 var(--en-font);
+    letter-spacing: 0.3em;
+    color: color-mix(in srgb, var(--black) 60%, transparent);
+}
+
+.fm > .fm-tx {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 7px 0 14px;
+    font: 400 0.66em/1.4 var(--en-font);
+    letter-spacing: 0.42em;
+    color: color-mix(in srgb, var(--black) 80%, transparent);
+}
+
+.fm > .fm-wd {
+    grid-column: 2;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    height: 200px;
+    aspect-ratio: auto;
+    box-sizing: border-box;
+    padding: 0 10px 10px;
+}
+
+.fm .fm-rl {
+    position: static;
+    display: flex;
+    gap: 4px;
+    width: auto;
+    margin: 0;
+    padding: 9px 6px;
+    transform: none !important;
+    background:
+        repeating-linear-gradient(90deg, oklch(72% 0.025 80 / 0.4) 0 4px, transparent 4px 9px) 4px 3px / calc(100% - 8px) 3px no-repeat,
+        repeating-linear-gradient(90deg, oklch(72% 0.025 80 / 0.4) 0 4px, transparent 4px 9px) 4px calc(100% - 3px) / calc(100% - 8px) 3px no-repeat,
+        oklch(15% 0.018 55);
+    transition: none;
+}
+
+.fm .fm-rl::before,
+.fm .fm-rl::after {
+    content: none;
+}
+
+.fm .fm-rl > div {
+    position: static;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 26px;
+    padding: 0;
+    border-radius: 2px;
+    opacity: 0.35;
+    animation: none;
+    outline: 1px solid transparent;
+    transition: opacity 0.6s ease, outline-color 0.6s ease;
+}
+
+.fm .fm-rl > div::before {
+    position: static;
+    display: block;
+    margin: 3px 0 0 4px;
+    font-size: 5.5px;
+}
+
+.fm .fm-rl > div > p {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 54px;
+    display: grid;
+    place-content: center;
+    padding: 0 20px;
+    font-size: 1.15em;
+    line-height: 1.9;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.fm .fm-ld {
+    position: absolute;
+    top: calc((100% - 54px) / 2 - 32px);
+    left: calc(50% - 32px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.fm:not(:has(.fm-bt > details[open])) .fm-rl > div:first-child,
+.fm:has(.fm-bt > details:nth-child(1)[open]):not(:has(.fm-bt > details:nth-child(n+2)[open])) .fm-rl > div:nth-child(2),
+.fm:has(.fm-bt > details:nth-child(2)[open]):not(:has(.fm-bt > details:nth-child(n+3)[open])) .fm-rl > div:nth-child(3),
+.fm:has(.fm-bt > details:nth-child(3)[open]):not(:has(.fm-bt > details:nth-child(4)[open])) .fm-rl > div:nth-child(4),
+.fm:has(.fm-bt > details:nth-child(4)[open]) .fm-rl > div:nth-child(5) {
+    opacity: 1;
+    outline-color: oklch(76% 0.12 65 / 0.7);
+    animation: none;
+}
+
+.fm:not(:has(.fm-bt > details[open])) .fm-rl > div:first-child > p,
+.fm:has(.fm-bt > details:nth-child(1)[open]):not(:has(.fm-bt > details:nth-child(n+2)[open])) .fm-rl > div:nth-child(2) > p,
+.fm:has(.fm-bt > details:nth-child(2)[open]):not(:has(.fm-bt > details:nth-child(n+3)[open])) .fm-rl > div:nth-child(3) > p,
+.fm:has(.fm-bt > details:nth-child(3)[open]):not(:has(.fm-bt > details:nth-child(4)[open])) .fm-rl > div:nth-child(4) > p,
+.fm:has(.fm-bt > details:nth-child(4)[open]) .fm-rl > div:nth-child(5) > p,
+.fm:not(:has(.fm-bt > details[open])) .fm-rl > div:first-child .fm-ld {
+    opacity: 1;
+}
+
+.fm > .fm-bt::before {
+    content: "Auto";
+    padding: 9px 0;
+    font: 500 0.62em/1 var(--en-font);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 42%, transparent);
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 5px;
+    transition: color 0.4s ease, text-decoration-color 0.4s ease;
+}
+
+.fm:not(:has(.fm-bt > details[open])) > .fm-bt::before {
+    color: color-mix(in srgb, var(--black) 96%, transparent);
+    text-decoration-color: currentColor;
+}
+
+.fm > .fm-pl {
+    display: contents;
+}
+
+.fm-pl > details > summary {
+    display: block;
+    width: 0;
+    height: 0;
+    padding: 0;
+    overflow: visible;
+    font-size: 0;
+    list-style: none;
+}
+
+:is(.g_box, .n_box, main) .fm-pl > details > summary:not(.cl-sm)::before {
+    content: none;
+}
+
+.fm .fm-bt > details {
+    z-index: 2;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details[open])) .fm-pl > details:nth-child(1) > summary::after,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-pl > details:nth-child(2) > summary::after,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-pl > details:nth-child(1) > summary::after,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-pl > details:nth-child(1) > summary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details[open])) > .fm-bt::before {
+    color: color-mix(in srgb, var(--black) 42%, transparent);
+    text-decoration-color: transparent;
+}
+
+:is(.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])), .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]), .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open])) > .fm-bt::before {
+    color: color-mix(in srgb, var(--black) 96%, transparent);
+    text-decoration-color: currentColor;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:first-child {
+    animation: fm-pfA 3.2s linear both;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span {
+    opacity: 0;
+    animation: fm-ptA 3.2s linear both;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx {
+    display: grid;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span {
+    display: block;
+    grid-area: 1 / 1;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(1),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(1) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(1) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(2),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(2) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(2) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(2) {
+    animation-delay: 3.2s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(3),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(3) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(3) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(3) {
+    animation-delay: 6.4s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(4),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(4) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(4) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(4) {
+    animation-delay: 9.6s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(5),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(5) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(5) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(5) {
+    animation-delay: 12.8s;
+}
+
+@keyframes fm-ptA {
+    0% { opacity: 0; }
+    12%, 88% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes fm-pfA {
+    0%, 100% { opacity: 0.35; outline-color: transparent; }
+    12%, 88% { opacity: 1; outline-color: oklch(76% 0.12 65 / 0.7); }
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:first-child {
+    animation: fm-pfB 3.2s linear both;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span {
+    opacity: 0;
+    animation: fm-ptB 3.2s linear both;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx {
+    display: grid;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span {
+    display: block;
+    grid-area: 1 / 1;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(1),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(1) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(1) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(2) {
+    animation-delay: 3.2s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(3),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(3) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(3) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(3) {
+    animation-delay: 6.4s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(4),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(4) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(4) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(4) {
+    animation-delay: 9.6s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(5),
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(5) > p,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(5) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(5) {
+    animation-delay: 12.8s;
+}
+
+@keyframes fm-ptB {
+    0% { opacity: 0; }
+    12%, 88% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes fm-pfB {
+    0%, 100% { opacity: 0.35; outline-color: transparent; }
+    12%, 88% { opacity: 1; outline-color: oklch(76% 0.12 65 / 0.7); }
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:first-child {
+    animation: fm-pfC 3.2s linear both;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div > p,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span {
+    opacity: 0;
+    animation: fm-ptC 3.2s linear both;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx {
+    display: grid;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span {
+    display: block;
+    grid-area: 1 / 1;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(1),
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(1) > p,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(1) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2),
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2) > p,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(2) {
+    animation-delay: 3.2s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(3),
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(3) > p,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(3) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(3) {
+    animation-delay: 6.4s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(4),
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(4) > p,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(4) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(4) {
+    animation-delay: 9.6s;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(5),
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(5) > p,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(5) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(5) {
+    animation-delay: 12.8s;
+}
+
+@keyframes fm-ptC {
+    0% { opacity: 0; }
+    12%, 88% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes fm-pfC {
+    0%, 100% { opacity: 0.35; outline-color: transparent; }
+    12%, 88% { opacity: 1; outline-color: oklch(76% 0.12 65 / 0.7); }
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(1) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(1) {
+    animation: fm-ptA 3.2s linear 0s both, fm-endA 0.6s linear 16s forwards;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:first-child {
+    animation: fm-pfA 3.2s linear 0s both, fm-endfA 0.6s linear 16s forwards;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) > .fm-bt::before {
+    animation: fm-endauA 0.6s linear 16s forwards;
+}
+
+@keyframes fm-endA {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fm-endfA {
+    from { opacity: 0.35; outline-color: transparent; }
+    to { opacity: 1; outline-color: oklch(76% 0.12 65 / 0.7); }
+}
+
+@keyframes fm-endauA {
+    to { color: color-mix(in srgb, var(--black) 42%, transparent); text-decoration-color: transparent; }
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(1) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(1) {
+    animation: fm-ptB 3.2s linear 0s both, fm-endB 0.6s linear 16s forwards;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:first-child {
+    animation: fm-pfB 3.2s linear 0s both, fm-endfB 0.6s linear 16s forwards;
+}
+
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) > .fm-bt::before {
+    animation: fm-endauB 0.6s linear 16s forwards;
+}
+
+@keyframes fm-endB {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fm-endfB {
+    from { opacity: 0.35; outline-color: transparent; }
+    to { opacity: 1; outline-color: oklch(76% 0.12 65 / 0.7); }
+}
+
+@keyframes fm-endauB {
+    to { color: color-mix(in srgb, var(--black) 42%, transparent); text-decoration-color: transparent; }
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(1) .fm-ld,
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(1) {
+    animation: fm-ptC 3.2s linear 0s both, fm-endC 0.6s linear 16s forwards;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:first-child {
+    animation: fm-pfC 3.2s linear 0s both, fm-endfC 0.6s linear 16s forwards;
+}
+
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) > .fm-bt::before {
+    animation: fm-endauC 0.6s linear 16s forwards;
+}
+
+@keyframes fm-endC {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fm-endfC {
+    from { opacity: 0.35; outline-color: transparent; }
+    to { opacity: 1; outline-color: oklch(76% 0.12 65 / 0.7); }
+}
+
+@keyframes fm-endauC {
+    to { color: color-mix(in srgb, var(--black) 42%, transparent); text-decoration-color: transparent; }
+}
+
+.fm {
+    container-type: inline-size;
+    grid-template-columns: auto minmax(0, 420px);
+}
+
+.fm > .fm-bt {
+    align-items: center;
+}
+
+.fm > .fm-bt::before {
+    font-size: 0.62em;
+}
+
+.fm > .fm-hd {
+    font-size: clamp(14px, 5.3cqw, 22px);
+}
+
+.fm > .fm-hd::before {
+    font-size: 7.5px;
+}
+
+.fm > .fm-tx {
+    margin: 8px 0 14px;
+}
+
+.fm > .fm-wd {
+    height: auto;
+    aspect-ratio: 3 / 2;
+}
+
+.fm {
+    --fh: clamp(26px, 7cqw, 36px);
+}
+
+.fm-bt > details > summary {
+    padding: clamp(9px, 2.4cqw, 13px) 0;
+    font-size: clamp(7.7px, 1.75cqw, 9.6px);
+}
+
+.fm > .fm-bt::before {
+    padding: clamp(9px, 2.4cqw, 13px) 0;
+    font-size: clamp(6.5px, 1.45cqw, 8px);
+}
+
+.fm .fm-rl > div {
+    height: var(--fh);
+}
+
+.fm .fm-rl > div::before {
+    font-size: clamp(5.5px, 1.3cqw, 7px);
+}
+
+.fm .fm-rl > div > p {
+    bottom: calc(var(--fh) + 28px);
+    font-size: clamp(11.5px, 2.9cqw, 14.5px);
+}
+
+.fm .fm-ld {
+    top: calc((100% - var(--fh) - 28px) / 2 - 32px);
+}
+
+.fm:not(:has(.fm-pl)) > .fm-bt::before,
+.fm:not(:has(.fm-pl)) .fm-ld::after {
+    content: none;
+}
+
+.fm-bt > details[open]:has(~ details[open]) > summary {
+    color: color-mix(in srgb, var(--black) 42%, transparent);
+    text-decoration-color: transparent;
+}
+
+.fm .fm-rl > div:last-child::after {
+    background:
+        radial-gradient(346px 198px at 62.5% 37.5%, oklch(86% 0.1 72 / 0.6), oklch(72% 0.14 55 / 0.5) 22%, oklch(50% 0.14 38 / 0.32) 45%, transparent 68%),
+        radial-gradient(390px 228px at 55% 45%, oklch(62% 0.13 40 / 0.25), transparent 40%);
+    transform-origin: 62.5% 37.5%;
 }
 
 /* =======================================

@@ -2546,7 +2546,7 @@ label[for="cw-date"],
             return `<div>${a || b ? `<p>${a ? `<span>${a}</span>` : ''}${b ? `<span>${b}</span>` : ''}</p>` : ''}</div>`;
         }).join('');
         const bt = ['01', '02', '03', '04'].map((l) => `<details class="fm-n"><summary>${l}</summary></details>`).join('');
-        return `<div class="fm ${stWho()}"><div class="fm-hd">${skyV('fm-hd')}</div><div class="fm-wd"><div class="fm-rl"><div><span class="fm-ld"></span></div>${fr}</div></div><p class="fm-tx"><span>${skyV('fm-hn')}</span><span>Scene one</span><span>Scene two</span><span>Scene three</span><span>To be continued</span></p><div class="fm-bt">${bt}</div></div>`;
+        return `<div class="fm ${stWho()}"><div class="fm-hd">${skyV('fm-hd')}</div><div class="fm-wd"><div class="fm-rl"><div><span class="fm-ld"></span></div>${fr}</div></div><p class="fm-tx"><span>${skyV('fm-hn')}</span><span>Scene one</span><span>Scene two</span><span>Scene three</span><span>To be continued</span></p><div class="fm-pl"><details class="fm-p"><summary></summary></details><details class="fm-p"><summary></summary></details></div><div class="fm-bt">${bt}</div></div>`;
     }
 
     function bookHTML() {
