@@ -7936,29 +7936,33 @@ details.gm .cl-li::before {
 }
 
 .gf-it::before {
-    content: "N";
+    content: "K";
     position: absolute;
-    top: 0.067em;
+    top: 0.075em;
     left: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 1.432em;
-    height: 1.432em;
-    padding: 0 0.067em 0 0;
+    width: 1.6em;
+    height: 1.6em;
+    padding: 0.27em 0.274em 0 0;
     border: 0.5px solid color-mix(in srgb, var(--g) 60%, transparent);
     border-radius: 50%;
     background: radial-gradient(circle closest-side, transparent calc(100% - 3.6px), color-mix(in srgb, var(--g) 40%, transparent) calc(100% - 3.4px) calc(100% - 2.8px), transparent calc(100% - 2.6px));
-    font: 400 1.832em/0.665 "Waterfall", cursive;
-    color: color-mix(in srgb, var(--g) 85%, transparent);
-    opacity: 0.9;
-    rotate: -12deg;
+    font: 400 1.64em/1 "Mr De Haviland", cursive;
+    color: var(--g);
 }
 
 .gf-it[data-ch="na"]::before {
-    content: "G";
-    padding: 0.14em 0.141em 0 0;
+    content: "S";
+    top: 0.062em;
+    width: 1.322em;
+    height: 1.322em;
+    padding: 0 0.15em 0.032em 0;
+    font: 400 1.985em/1 "Waterfall", cursive;
+    color: color-mix(in srgb, var(--g) 85%, transparent);
+    opacity: 0.9;
 }
 
 .gf-it:not(:last-child)::after {
@@ -19024,8 +19028,4 @@ body>span[style*="color"] {
 .nb:is(.sb, .wn):not(.g, .ex) .nb-st .nb-lb i {
     font: 400 2.24em/0.7 "Mr De Haviland", cursive;
     letter-spacing: 0.02em;
-}
-
-.gf-it[data-ch="na"]::before {
-    font-family: "Mr De Haviland", cursive;
 }
