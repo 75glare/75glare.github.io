@@ -3044,7 +3044,7 @@ label[for="cw-date"],
     const adCalendar = () => {
         let t = '';
         for (let d = 1; d <= 25; d++) t += adTile(d, 'g', [], '', '', '', '');
-        return `${AD_LINK}<main class="lib xm"><add>Advent — for the two of us<small>Twenty-five nights, one door at a time.</small></add><div class="ti-tr cv"><span>Advent<small>Until the twenty-fifth night.</small></span></div><add>Open one door, every night.</add>${t}${AD_END}</main>`;
+        return `${AD_LINK}<main class="lib xm"><div class="ti-tr cv"><span>Advent<small>Until the twenty-fifth night.</small></span></div><add>Open one door, every night.</add>${t}${AD_END}</main>`;
     };
     const AD_LINK = '<link rel="stylesheet" href="https://75glare.github.io/advent.css">';
     const AD_END = '<add>Merry Christmas<small>Gojo &amp; Nanami — 2026</small></add>';
