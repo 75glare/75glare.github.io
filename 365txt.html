@@ -235,6 +235,18 @@ textarea.short {
     margin: 8px 0 0;
 }
 
+#xm-ok {
+    margin-top: 0;
+}
+
+#xm-ot-row {
+    margin-top: 10px;
+}
+
+.tools:has(> #xm-put) {
+    margin-top: 18px;
+}
+
 .tools button {
     padding: 6px 10px;
     font-size: 0.8em;
@@ -520,7 +532,7 @@ iframe {
 }
 
 .icons .tools button[aria-pressed="true"],
-:is(#np-who, #np-ic) button[aria-pressed="true"] {
+:is(#np-who, #np-ic, #xm-who, #xm-ok) button[aria-pressed="true"] {
     border-color: var(--accent);
     background: color-mix(in oklch, var(--accent) 25%, var(--field));
 }
@@ -3068,10 +3080,8 @@ label[for="cw-date"],
                 <div><p>七海の言葉</p><textarea id="xm-cn" class="short" placeholder="例：毎日、楽しみにしていました。&#10;来年は私から始めます。"></textarea></div>
             </div>
             <div class="xm-norm"><p>言葉（改行で行が分かれる。2〜4 行くらい）</p><textarea id="xm-text" class="short" placeholder="例：今日から毎日、ひとつずつ開けていこう。&#10;二十五個目まで、隣でね。"></textarea></div>
-            <div class="xm-norm"><p>前の日の質問への答え（質問があった日だけ。なくてもOK）</p><input id="xm-an" type="text" autocomplete="off" placeholder="例：天体望遠鏡です。"></div>
-            <p class="xm-norm">もう 1 つ添える（どれか 1 つ。なくてもOK）</p>
-            <div class="tools xm-norm" id="xm-ok"><button type="button" data-v="">なし</button><button type="button" data-v="mm">小さな思い出</button><button type="button" data-v="gf">贈り物</button><button type="button" data-v="qs">質問</button></div>
-            <div id="xm-ot-row"><input id="xm-ot" type="text" autocomplete="off" placeholder="1 行で"></div>
+            <div class="xm-norm"><p>前の日の質問への答え（質問があった日だけ。なくてもOK）</p><input id="xm-an" type="text" autocomplete="off" placeholder="ここに質問の答え！"></div>
+            <div class="xm-norm"><p>もう 1 つ添える（どれか 1 つ。なくてもOK）</p><div class="tools" id="xm-ok"><button type="button" data-v="">なし</button><button type="button" data-v="mm">小さな思い出</button><button type="button" data-v="gf">贈り物</button><button type="button" data-v="qs">質問</button></div><div id="xm-ot-row"><input id="xm-ot" type="text" autocomplete="off" placeholder="1 行で"></div></div>
             <div class="xm-norm"><p>開いたページの上の英語（なくてもOK）</p><input id="xm-en" type="text" autocomplete="off" placeholder="例：The first night of December."></div>
             <div class="tools"><button type="button" id="xm-put">カレンダーに、この日を書き込む</button><button type="button" id="xm-read">貼った中身からこの日を読み込む</button></div>
             <p class="hint" id="xm-msg"></p>
