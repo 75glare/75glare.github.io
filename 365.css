@@ -5049,8 +5049,9 @@ main.lib:has(> .ti-tr.cv) > details.mv[open] {
 
 @supports (animation-timeline: view()) {
     main.lib:has(> .ti-tr.cv) > details.mv[open] {
-        animation: box-on linear, gl-in 0.45s ease;
-        animation-timeline: view(), auto;
+        --box-ps: running;
+        animation: gl-in 0.45s ease;
+        animation-timeline: auto;
     }
 }
 
