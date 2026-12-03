@@ -3042,17 +3042,12 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv[open] > summary::before {
     margin: 0 auto 6px !important;
     font: 20px/1 "Phosphor-Light" !important;
     text-align: center;
-    color: color-mix(in srgb, var(--gjo) 85%, transparent) !important;
+    color: var(--ag) !important;
     background: none !important;
     opacity: 1 !important;
     transform: none !important;
     translate: none !important;
     animation: none !important;
-}
-
-main.lib.xm:has(> .ti-tr.cv) > details.mv[open]:has(> .xm-tx.n) > summary::before,
-main.lib.xm:has(> .ti-tr.cv) > details.mv[open]:has(> .xm-cd) > summary::before {
-    color: color-mix(in srgb, var(--nanami) 85%, transparent) !important;
 }
 
 main.lib.xm:has(> .ti-tr.cv) > details.mv[open] > summary {

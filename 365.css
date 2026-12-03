@@ -5773,14 +5773,16 @@ details.cv-lt > summary.ti-tr.cv::after {
 }
 
 .ti-tr.cv.at::before {
+    --at-ag: repeating-radial-gradient(circle at 0 100%, transparent 0 4.1px, oklch(80% 0.07 84) 4.65px, transparent 5.2px 6.5px);
+    --at-cg: repeating-conic-gradient(from -90deg at 50% 100%, transparent 0 5.3deg, oklch(80% 0.07 84) 5.9deg, transparent 6.5deg 11.25deg);
     --at-rg: radial-gradient(ellipse 30px 16px at 50% 100%, transparent 0 3.30px, oklch(80% 0.07 84) 3.85px, transparent 4.40px 9.30px, oklch(80% 0.07 84) 9.85px, transparent 10.40px 15.30px, oklch(80% 0.07 84) 15.85px, transparent 16.40px 21.30px, oklch(80% 0.07 84) 21.85px, transparent 22.40px 27.30px, oklch(80% 0.07 84) 27.85px, transparent 28.40px 33.30px, oklch(80% 0.07 84) 33.85px, transparent 34.40px 39.30px, oklch(80% 0.07 84) 39.85px, transparent 40.40px);
     width: 164px;
     height: 64px;
     margin: 6px 0 24px;
     background:
-        repeating-radial-gradient(circle at 0 100%, transparent 0 4.1px, oklch(80% 0.07 84) 4.65px, transparent 5.2px 6.5px) 0px 0px / 24px 64px no-repeat,
+        var(--at-ag) 0px 0px / 24px 64px no-repeat,
         radial-gradient(circle 8.4px at 50% 100%, oklch(80% 0.07 84) 0 7.6px, transparent 8.3px) 35px 0px / 24px 64px no-repeat,
-        repeating-conic-gradient(from -90deg at 50% 100%, transparent 0 5.3deg, oklch(80% 0.07 84) 5.9deg, transparent 6.5deg 11.25deg) 35px 0px / 24px 64px no-repeat,
+        var(--at-cg) 35px 0px / 24px 64px no-repeat,
         radial-gradient(circle 10px at 50% 0, oklch(80% 0.07 84) 0 9.4px, transparent 10.1px) 70px 0px / 24px 64px no-repeat,
         linear-gradient(oklch(80% 0.07 84), oklch(80% 0.07 84)) 81.65px 16px / 0.7px 46px no-repeat,
         radial-gradient(circle 2.4px at 50% 22px, oklch(80% 0.07 84) 0 1.8px, transparent 2.5px) 70px 0px / 24px 64px no-repeat,
@@ -5804,6 +5806,8 @@ details.cv-lt > summary.ti-tr.cv::after {
 
 @media (max-resolution: 1.99dppx) {
     .ti-tr.cv.at::before {
+        --at-ag: repeating-radial-gradient(circle at 0 100%, transparent 0 3.75px, oklch(80% 0.07 84) 4.65px, transparent 5.55px 6.5px);
+        --at-cg: repeating-conic-gradient(from -90deg at 50% 100%, transparent 0 4.85deg, oklch(80% 0.07 84) 5.9deg, transparent 6.95deg 11.25deg);
         --at-rg: radial-gradient(ellipse 30px 16px at 50% 100%, transparent 0 2.85px, oklch(80% 0.07 84) 3.85px, transparent 4.85px 8.85px, oklch(80% 0.07 84) 9.85px, transparent 10.85px 14.85px, oklch(80% 0.07 84) 15.85px, transparent 16.85px 20.85px, oklch(80% 0.07 84) 21.85px, transparent 22.85px 26.85px, oklch(80% 0.07 84) 27.85px, transparent 28.85px 32.85px, oklch(80% 0.07 84) 33.85px, transparent 34.85px 38.85px, oklch(80% 0.07 84) 39.85px, transparent 40.85px);
     }
 }
