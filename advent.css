@@ -2945,10 +2945,6 @@ main.lib.xm .xm-tx.n .xm-om::before {
     color: color-mix(in srgb, var(--nanami) 92%, transparent);
 }
 
-main.lib.xm:has(> .ti-tr.cv) {
-    container-type: inline-size;
-}
-
 main.lib.xm:has(> .ti-tr.cv):has(> details.mv[open]) {
     z-index: 9999 !important;
     min-height: 800px;
@@ -2983,7 +2979,7 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.mv[open] {
     left: auto !important;
     z-index: 9999;
     box-sizing: border-box;
-    width: calc(100cqw + 60px) !important;
+    width: min(calc(90vw - 30px), 596px) !important;
     max-width: none !important;
     max-height: calc(100dvh - 48px);
     margin: 0 !important;
@@ -3137,4 +3133,16 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(24) {
 
 main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(4) {
     --sm-icon: "\E0E6";
+}
+
+@media (min-width: 768px) {
+    main.lib.xm:has(> .ti-tr.cv) > details.mv.mv[open] {
+        width: 600px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not(:last-of-type):not([open]) > summary {
+        scale: 0.92;
+    }
 }
