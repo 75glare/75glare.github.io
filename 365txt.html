@@ -627,6 +627,23 @@ iframe {
     margin: 4px 0 0 calc(4.2em + 6px);
 }
 
+.chat-qrow {
+    margin: 4px 0 0 calc(4.2em + 6px);
+}
+
+.chat-qtext {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line);
+    border-radius: 4px 12px 12px 4px;
+    background: var(--field);
+    color: inherit;
+    font: inherit;
+    font-size: 0.85em;
+}
+
 .chat-quote {
     flex: 1;
     min-width: 0;
@@ -3247,7 +3264,8 @@ label[for="cw-date"],
     function quoteOptions(i) {
         const c = state.chat[i];
         return '<option value="">引用しない</option>' + state.chat.slice(0, i).filter((q) => q.text.trim()).map((q) =>
-            `<option value="${chatId(q)}"${c.quote === q.id ? ' selected' : ''}>引用：${q.who === 'g' ? '五条' : '七海'}「${attr(shortText(q.text))}」</option>`).join('');
+            `<option value="${chatId(q)}"${c.quote === q.id ? ' selected' : ''}>引用：${q.who === 'g' ? '五条' : '七海'}「${attr(shortText(q.text))}」</option>`).join('')
+            + `<option value="tg"${c.qWho === 'g' ? ' selected' : ''}>引用を手で書く：五条の言葉</option><option value="tn"${c.qWho === 'n' ? ' selected' : ''}>引用を手で書く：七海の言葉</option>`;
     }
     let reactOpen = -1;
 
@@ -3267,6 +3285,7 @@ label[for="cw-date"],
                     <input type="text" class="chat-time" autocomplete="off" value="${attr(c.time || '')}" placeholder="時間" aria-label="時間（例 0:59）">
                     ${c.who === chatView() ? `<button type="button" class="chat-read${c.read ? ' on' : ''}" aria-pressed="${!!c.read}">既読</button>` : ''}
                 </div>
+                ${c.qWho ? `<div class="chat-qrow"><input type="text" class="chat-qtext" autocomplete="off" value="${attr(c.qText || '')}" placeholder="引用する${c.qWho === 'g' ? '五条' : '七海'}の言葉（前の会話など）" aria-label="引用する言葉"></div>` : ''}
                 ${reactOpen === i ? `<div class="chat-react">${REACTIONS.map(([v, l]) => `<button type="button" data-react="${v}" title="${l}"${c.react === v ? ' class="on"' : ''}><i class="ph-light ph-${v}"></i></button>`).join('')}<button type="button" data-react="" class="chat-react-none">なし</button></div>` : ''}
             </div>`).join('');
         if (focusIndex != null) {
@@ -3337,11 +3356,28 @@ label[for="cw-date"],
     $('chat-list').addEventListener('change', (ev) => {
         if (!ev.target.matches('.chat-quote')) return;
         const row = ev.target.closest('.chat-row');
-        state.chat[Number(row.dataset.i)].quote = Number(ev.target.value) || null;
+        const c = state.chat[Number(row.dataset.i)];
+        const v = ev.target.value;
+        if (v === 'tg' || v === 'tn') {
+            c.quote = null;
+            c.qWho = v === 'tg' ? 'g' : 'n';
+            drawChat();
+            const qi = $('chat-list').querySelectorAll('.chat-row')[Number(row.dataset.i)].querySelector('.chat-qtext');
+            if (qi) qi.focus();
+        } else {
+            c.qWho = null;
+            c.quote = Number(v) || null;
+            drawChat();
+        }
         render();
     });
 
     $('chat-list').addEventListener('input', (ev) => {
+        if (ev.target.matches('.chat-qtext')) {
+            state.chat[Number(ev.target.closest('.chat-row').dataset.i)].qText = ev.target.value;
+            renderSoon();
+            return;
+        }
         if (ev.target.matches('.chat-time')) {
             state.chat[Number(ev.target.closest('.chat-row').dataset.i)].time = ev.target.value;
             renderSoon();
@@ -3376,7 +3412,8 @@ label[for="cw-date"],
         const rev = chatView() === 'n' ? ' rev' : '';
         const msgs = state.chat.filter((c) => c.text.trim()).map((c) => {
             const q = c.quote && state.chat.find((x) => x.id === c.quote && x.text.trim());
-            const quote = q ? `<span class="rq ${q.who}">${safe(q.text.trim().replace(/\s+/g, ' '))}</span>` : '';
+            const own = !q && c.qWho && (c.qText || '').trim();
+            const quote = q ? `<span class="rq ${q.who}">${safe(q.text.trim().replace(/\s+/g, ' '))}</span>` : own ? `<span class="rq ${c.qWho}">${safe(c.qText.trim().replace(/\s+/g, ' '))}</span>` : '';
             const react = c.react ? `<i class="rx ph-light ph-${c.react}"></i>` : '';
             const read = c.read && c.who === chatView() ? ' data-r="既読"' : '';
             const time = (c.time || '').trim() ? ` data-t="${attr(c.time.trim())}"` : '';
