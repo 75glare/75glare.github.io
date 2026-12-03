@@ -5792,7 +5792,7 @@ details.cv-lt > summary.ti-tr.cv::after {
         radial-gradient(circle 7.3px at 50% 37px, transparent 5.55px, oklch(80% 0.07 84) 6.15px, transparent 6.80px) 105px 0px / 24px 64px no-repeat,
         radial-gradient(circle 5.3999999999999995px at 50% 52px, transparent 3.65px, oklch(80% 0.07 84) 4.25px, transparent 4.90px) 105px 0px / 24px 64px no-repeat,
         radial-gradient(circle 1.6px at 50% 37px, oklch(80% 0.07 84) 0 1.2px, transparent 1.9px) 105px 0px / 24px 64px no-repeat,
-        repeating-radial-gradient(ellipse 30px 16px at 50% 100%, transparent 0 3.3px, oklch(80% 0.07 84) 3.85px, transparent 4.4px 6px) 140px 22px / 24px 42px no-repeat,
+        radial-gradient(ellipse 30px 16px at 50% 100%, transparent 0 3.3px, oklch(80% 0.07 84) 3.85px, transparent 4.4px 9.3px, oklch(80% 0.07 84) 9.85px, transparent 10.4px 15.3px, oklch(80% 0.07 84) 15.85px, transparent 16.4px 21.3px, oklch(80% 0.07 84) 21.85px, transparent 22.4px 27.3px, oklch(80% 0.07 84) 27.85px, transparent 28.4px 33.3px, oklch(80% 0.07 84) 33.85px, transparent 34.4px 39.3px, oklch(80% 0.07 84) 39.85px, transparent 40.4px) 140px 22px / 24px 42px no-repeat,
         radial-gradient(circle 4.6px at 50% 9px, oklch(80% 0.07 84) 0 4px, transparent 4.7px) 140px 0px / 24px 64px no-repeat !important;
 }
 
