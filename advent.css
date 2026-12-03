@@ -3146,3 +3146,38 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(4) {
         scale: 0.92;
     }
 }
+
+@media (min-width: 768px) {
+    main.lib.xm:has(> .ti-tr.cv) {
+        padding-top: 30px !important;
+        padding-bottom: 28px !important;
+    }
+
+    main.lib.xm > .ti-tr.cv {
+        zoom: 1.02;
+    }
+
+    main.lib.xm:has(> .ti-tr.cv) {
+        row-gap: 10px !important;
+    }
+
+    main.lib.xm > .ti-tr.cv + add {
+        padding-top: 13px !important;
+        padding-bottom: 13px !important;
+    }
+
+    main.lib.xm:has(> .ti-tr.cv) > add:last-child {
+        padding-top: 18px !important;
+    }
+}
+
+@media (min-width: 768px) {
+    main.lib.xm > details.mv:not([open]) {
+        flex: 0 0 64px !important;
+        max-width: 64px !important;
+    }
+
+    main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary {
+        zoom: 0.889;
+    }
+}
