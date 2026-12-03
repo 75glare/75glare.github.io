@@ -1001,6 +1001,13 @@ header {
     translate: 0 1.7px;
 }
 
+@media (max-resolution: 1.99dppx) {
+    .hv-top > em::before {
+        font-size: 28px;
+        translate: 0 1.5px;
+    }
+}
+
 .hv-top {
     margin-bottom: 10px;
 }
@@ -4068,14 +4075,12 @@ details.ic-flower { --sm-icon: "\E75E"; }
 details.ic-drop { --sm-icon: "\E210"; }
 details.ic-lightning { --sm-icon: "\E2DE"; }
 details.ic-signpost { --sm-icon: "\E89C"; }
-details.ic-film { --sm-icon: "\E792"; }
 details.ic-slate { --sm-icon: "\E8C2"; }
 details.ic-pop { --sm-icon: "\EB4E"; }
 details.ic-binoculars { --sm-icon: "\EA64"; }
 details.ic-planet { --sm-icon: "\E652"; }
 details.ic-notebook { --sm-icon: "\E34E"; }
 details.ic-notepad { --sm-icon: "\E63E"; }
-details.ic-cheers { --sm-icon: "\EA4A"; }
 details.ic-magnifier { --sm-icon: "\E30C"; }
 details.ic-sun { --sm-icon: "\E472"; }
 details.ic-reel { --sm-icon: "\E8C0"; }
@@ -5768,6 +5773,7 @@ details.cv-lt > summary.ti-tr.cv::after {
 }
 
 .ti-tr.cv.at::before {
+    --at-rg: radial-gradient(ellipse 30px 16px at 50% 100%, transparent 0 3.30px, oklch(80% 0.07 84) 3.85px, transparent 4.40px 9.30px, oklch(80% 0.07 84) 9.85px, transparent 10.40px 15.30px, oklch(80% 0.07 84) 15.85px, transparent 16.40px 21.30px, oklch(80% 0.07 84) 21.85px, transparent 22.40px 27.30px, oklch(80% 0.07 84) 27.85px, transparent 28.40px 33.30px, oklch(80% 0.07 84) 33.85px, transparent 34.40px 39.30px, oklch(80% 0.07 84) 39.85px, transparent 40.40px);
     width: 164px;
     height: 64px;
     margin: 6px 0 24px;
@@ -5790,10 +5796,16 @@ details.cv-lt > summary.ti-tr.cv::after {
         radial-gradient(circle 6.3px at 50% 9px, transparent 4.55px, oklch(80% 0.07 84) 5.15px, transparent 5.80px) 105px 0px / 24px 64px no-repeat,
         radial-gradient(circle 4.8px at 50% 24px, transparent 3.05px, oklch(80% 0.07 84) 3.65px, transparent 4.30px) 105px 0px / 24px 64px no-repeat,
         radial-gradient(circle 7.3px at 50% 37px, transparent 5.55px, oklch(80% 0.07 84) 6.15px, transparent 6.80px) 105px 0px / 24px 64px no-repeat,
-        radial-gradient(circle 5.3999999999999995px at 50% 52px, transparent 3.65px, oklch(80% 0.07 84) 4.25px, transparent 4.90px) 105px 0px / 24px 64px no-repeat,
+        radial-gradient(circle 5.4px at 50% 52px, transparent 3.65px, oklch(80% 0.07 84) 4.25px, transparent 4.90px) 105px 0px / 24px 64px no-repeat,
         radial-gradient(circle 1.6px at 50% 37px, oklch(80% 0.07 84) 0 1.2px, transparent 1.9px) 105px 0px / 24px 64px no-repeat,
-        radial-gradient(ellipse 30px 16px at 50% 100%, transparent 0 3.3px, oklch(80% 0.07 84) 3.85px, transparent 4.4px 9.3px, oklch(80% 0.07 84) 9.85px, transparent 10.4px 15.3px, oklch(80% 0.07 84) 15.85px, transparent 16.4px 21.3px, oklch(80% 0.07 84) 21.85px, transparent 22.4px 27.3px, oklch(80% 0.07 84) 27.85px, transparent 28.4px 33.3px, oklch(80% 0.07 84) 33.85px, transparent 34.4px 39.3px, oklch(80% 0.07 84) 39.85px, transparent 40.4px) 140px 22px / 24px 42px no-repeat,
+        var(--at-rg) 140px 22px / 24px 42px no-repeat,
         radial-gradient(circle 4.6px at 50% 9px, oklch(80% 0.07 84) 0 4px, transparent 4.7px) 140px 0px / 24px 64px no-repeat !important;
+}
+
+@media (max-resolution: 1.99dppx) {
+    .ti-tr.cv.at::before {
+        --at-rg: radial-gradient(ellipse 30px 16px at 50% 100%, transparent 0 2.85px, oklch(80% 0.07 84) 3.85px, transparent 4.85px 8.85px, oklch(80% 0.07 84) 9.85px, transparent 10.85px 14.85px, oklch(80% 0.07 84) 15.85px, transparent 16.85px 20.85px, oklch(80% 0.07 84) 21.85px, transparent 22.85px 26.85px, oklch(80% 0.07 84) 27.85px, transparent 28.85px 32.85px, oklch(80% 0.07 84) 33.85px, transparent 34.85px 38.85px, oklch(80% 0.07 84) 39.85px, transparent 40.85px);
+    }
 }
 
 .ti-tr.cv.at::after {
@@ -15447,7 +15459,6 @@ details.tc .tc-sub {
     --c: var(--gjo);
     --fw: 196px;
     margin: 0.4em 0 1.8em;
-    text-align: center;
 }
 
 .fm-wd {
@@ -19661,10 +19672,6 @@ main:has(> .il.sg) > add {
     color: color-mix(in srgb, var(--black) 72%, transparent);
 }
 
-main:has(> .il.sg) > .ti-tr + add {
-    margin-top: 2.2em;
-}
-
 main:has(> .il.sg) > add small {
     display: block;
     margin-top: 0.2em;
@@ -19742,7 +19749,6 @@ main:has(> .il.sg) > details.plf > summary .ln {
 main:has(> .il.sg) > details.plf > summary::after,
 main:has(> .il.sg) > details.plf[open] > summary::after {
     content: attr(data-n) "\00A0\00A0\E136";
-    position: static;
     order: 1;
     margin-left: auto;
     padding: 0;
@@ -19809,15 +19815,10 @@ main:has(> .il.sg) > dl.il:not(.sg) .il-ds {
     font-size: 0.85em;
 }
 
-main:has(> .il.sg) > .pg-now.up {
-    margin-top: 3.2em;
-}
-
 @media (max-width: 767px) {
     main:has(> .il.sg) > add:has(+ .il.sg)::after {
         content: "Swipe\2002\E12A";
         position: absolute;
-        top: 0;
         right: 0.2em;
         font: 300 1em/1.6 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
         letter-spacing: 0.3em;
