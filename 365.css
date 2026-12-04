@@ -8258,7 +8258,7 @@ details.gm .cl-li::before {
         radial-gradient(circle at 278px 307px, oklch(96% 0.01 240 / 0.6) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
         radial-gradient(circle at 31px 331px, oklch(96% 0.01 240 / 0.45) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
         radial-gradient(circle at 187px 349px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        linear-gradient(0deg, oklch(50% 0.07 206), oklch(40% 0.068 226) 35%, oklch(29% 0.05 244) 70%, oklch(19.5% 0.034 258));
+        linear-gradient(0deg, oklch(50% 0.07 224), oklch(40% 0.068 234) 35%, oklch(29% 0.05 246) 70%, oklch(19.5% 0.034 258));
 }
 
 .hs::before,
