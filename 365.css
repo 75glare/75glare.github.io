@@ -2946,6 +2946,10 @@ main.at .lg-sq + br {
     display: none;
 }
 
+main.at > p.at-li {
+    padding-top: 0.5em;
+}
+
 main.at > p.at-li > span {
     display: block;
     position: relative;
