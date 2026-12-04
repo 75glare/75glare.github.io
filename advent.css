@@ -3181,3 +3181,50 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.mv[open] {
     animation: gl-in 0.45s ease;
     animation-timeline: auto;
 }
+
+main.lib.xm.xm {
+    border-radius: 14px !important;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv:not([open]) {
+    --fl: var(--tg2);
+}
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv:not([open]) > summary {
+    --tg2: transparent !important;
+    --sp2: transparent !important;
+    position: relative;
+}
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv:not([open]) > summary > span::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--fl);
+    pointer-events: none;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not(:has(> .xm-tx)):not(:last-of-type):not([open]) > summary,
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not(:has(> .xm-tx)):not(:last-of-type):not([open]) > summary:hover {
+    background: linear-gradient(165deg, oklch(30% 0.055 246), oklch(26% 0.052 250)) !important;
+}
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary,
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary:hover {
+    background: linear-gradient(165deg, oklch(25% 0.05 250), oklch(21.5% 0.048 254)) !important;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary,
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary:hover {
+    border-radius: 6px !important;
+}
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary > span::before {
+    border-radius: 3px;
+}
+
+@media (max-width: 767px) {
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary,
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary:hover {
+        border-radius: 4px !important;
+    }
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary > span::before {
+        border-radius: 2px;
+    }
+}
