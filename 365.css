@@ -2946,6 +2946,25 @@ main.at .lg-sq + br {
     display: none;
 }
 
+main.at > p.at-li > span {
+    display: block;
+    position: relative;
+    padding-left: 1.3em;
+}
+
+main.at > p.at-li > span::before {
+    content: "";
+    position: absolute;
+    left: 0.25em;
+    top: calc(0.5lh - 2px);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 4px 1px oklch(85% 0.04 240 / 0.45);
+    opacity: 0.5;
+}
+
 main.at details {
     margin-bottom: 0;
 }
