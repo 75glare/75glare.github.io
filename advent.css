@@ -400,7 +400,7 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.xm-lk > summary {
 
 @media (max-width: 767px) {
     main.lib.xm {
-        padding: 46px 22px 34px !important;
+        padding: 42px 22px 34px !important;
     }
 
     
