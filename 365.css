@@ -19934,3 +19934,465 @@ main:has(> .il.sg) > .ti-tr + add + .il.sg {
         bottom: 0;
     }
 }
+
+/* =======================================
+    Bookshelf (.bf)
+======================================= */
+main .bf-wr {
+    margin: 0.4em 0 0.2em;
+    counter-reset: bf-all var(--n);
+}
+
+main .bf-wr > add.bf-hd {
+    display: block;
+    margin: 0.6em 0 0;
+    padding: 0 0.2em 1.1em;
+    font: 300 0.72em/1.6 var(--en-font);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: left;
+    color: color-mix(in srgb, var(--black) 72%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
+}
+
+main .bf-wr > add.bf-hd small {
+    display: block;
+    margin-top: 0.2em;
+    font-size: 1em;
+    letter-spacing: 0.12em;
+    text-transform: none;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+main .bf {
+    --k: 11;
+    --pt: 12px;
+    --rh: 28px;
+    --rows: round(up, calc(var(--n) / var(--k)), 1);
+    --top: calc(var(--rows) * var(--rh) + 34px);
+    --bf-ln: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
+    position: relative;
+    margin: 0 auto;
+    padding: var(--top) 0 18px;
+    box-sizing: border-box;
+    counter-reset: bf;
+}
+
+main .bf::before {
+    content: "";
+    position: absolute;
+    top: var(--top);
+    right: 0;
+    left: 0;
+    border-top: var(--bf-ln);
+}
+
+main .bf::after {
+    content: counter(bf-all) " stars kept";
+    position: absolute;
+    top: 16px;
+    left: 0;
+    display: flex;
+    align-items: flex-end;
+    height: 26px;
+    padding-bottom: 4px;
+    box-sizing: border-box;
+    font: 300 10px/1 var(--en-font);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+main .bf:has(> .bf-it[open]) > .bf-ph {
+    display: none;
+}
+
+main .bf > details.bf-it {
+    counter-increment: bf;
+    position: static;
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+main .bf > details.bf-it::details-content {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+}
+
+main .bf > details.bf-it > :not(summary) {
+    animation: none;
+    transition: none !important;
+}
+
+main .bf > details.bf-it:not([open]) > :not(summary) {
+    opacity: 0;
+}
+
+main .bf > details.bf-it[open] > :not(summary) {
+    opacity: 1;
+}
+
+main .bf > details.bf-it > summary {
+    position: absolute;
+    top: calc(16px + round(down, calc(var(--i) / var(--k)), 1) * var(--rh));
+    left: calc(100% - min(var(--n), var(--k)) * var(--pt) + mod(var(--i), var(--k)) * var(--pt));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: var(--pt) !important;
+    height: 26px !important;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    cursor: pointer;
+    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main .bf > details.bf-it > summary::-webkit-details-marker {
+    display: none;
+}
+
+main .bf > details.bf-it > summary::before {
+    content: "" !important;
+    width: 6px;
+    height: var(--h, 17px);
+    margin: 0;
+    border: 1px solid color-mix(in srgb, var(--bk) 80%, oklch(95% 0.01 240));
+    border-radius: 1.5px;
+    background: color-mix(in srgb, var(--bk) 62%, oklch(90% 0.012 240 / 0.6));
+    opacity: 0.55;
+    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+main .bf > details.bf-it > summary::after {
+    content: none !important;
+}
+
+main .bf > details.bf-it:nth-of-type(3n) > summary {
+    --h: 19px;
+}
+
+main .bf > details.bf-it:nth-of-type(4n) > summary {
+    --h: 15px;
+}
+
+main .bf > details.bf-it[open] > summary {
+    translate: 0 -3px;
+}
+
+main .bf > details.bf-it[open] > summary::before {
+    height: 23px;
+    border-color: color-mix(in srgb, var(--bk) 40%, white);
+    background: color-mix(in srgb, var(--bk) 84%, oklch(92% 0.012 240));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--bk) 70%, transparent);
+    opacity: 1;
+}
+
+main .bf .bf-pn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main .bf .bf-pn > * {
+    animation: bf-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main .bf .bf-go {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 22px auto 0;
+    text-decoration: none !important;
+    border: 0 !important;
+}
+
+main .bf .bf-ph .bf-go {
+    cursor: default;
+}
+
+main .bf .bf-go > .nb.sb.g {
+    --paper: oklch(85% 0.012 245);
+    --cov:
+        radial-gradient(1px 1px at 18% 74%, oklch(98% 0.01 240 / 0.7), transparent),
+        radial-gradient(1px 1px at 82% 66%, oklch(98% 0.01 240 / 0.55), transparent),
+        radial-gradient(1px 1px at 62% 90%, oklch(98% 0.01 240 / 0.5), transparent),
+        radial-gradient(1px 1px at 90% 84%, oklch(98% 0.01 240 / 0.4), transparent),
+        radial-gradient(80% 55% at 0% 0%, oklch(48% 0.07 248 / 0.55), transparent 70%),
+        radial-gradient(90% 60% at 100% 100%, oklch(20% 0.05 262 / 0.6), transparent 70%),
+        linear-gradient(165deg, oklch(33% 0.065 254), oklch(27% 0.062 258) 55%, oklch(22% 0.058 262));
+    margin: 0 auto;
+}
+
+main .bf .bf-it .bf-go > .nb.sb.g {
+    --sw1: oklch(from var(--bk) calc(l + 0.14) calc(c * 0.4) calc(h - var(--hs, 0)));
+    --sw2: oklch(from var(--bk) calc(l + 0.07) calc(c * 0.5) calc(h - var(--hs, 0)));
+    --sw3: oklch(from var(--bk) l calc(c * 0.6) calc(h - var(--hs, 0)));
+    --sw4: oklch(from var(--bk) calc(l - 0.07) calc(c * 0.6) calc(h - var(--hs, 0)));
+    --sw5: oklch(from var(--bk) calc(l - 0.14) calc(c * 0.6) calc(h - var(--hs, 0)));
+}
+
+main .bf .bf-ph .bf-go > .nb.sb.g {
+    --sw1: oklch(26% 0.065 264);
+    --sw2: oklch(36% 0.07 256);
+    --sw3: oklch(from var(--bk) calc(l - 0.12) c h);
+    --sw4: var(--bk);
+    --sw5: oklch(from var(--bk) calc(l + 0.14) calc(c * 0.6) h);
+}
+
+main .bf .bf-go > .nb.sb.g .nb-pg {
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st > div:first-child {
+    aspect-ratio: 1 / 1.09;
+    padding-bottom: calc(9% + 8px);
+    border-radius: 4px;
+    box-shadow:
+        inset 0 1px 0 oklch(92% 0.02 240 / 0.3),
+        inset 1px 0 0 oklch(92% 0.02 240 / 0.14),
+        0 0 0 1px oklch(75% 0.04 245 / 0.25),
+        0 0 24px -8px oklch(75% 0.05 240 / 0.3),
+        0 16px 32px -16px oklch(5% 0.02 255 / 0.8);
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st > div:first-child::before {
+    --stars:
+        radial-gradient(1px 1px at 14% 12%, oklch(99% 0.005 240 / 0.8), transparent),
+        radial-gradient(1px 1px at 30% 22%, oklch(99% 0.005 240 / 0.55), transparent),
+        radial-gradient(1px 1px at 52% 8%, oklch(99% 0.005 240 / 0.7), transparent),
+        radial-gradient(1px 1px at 76% 16%, oklch(99% 0.005 240 / 0.8), transparent),
+        radial-gradient(1px 1px at 88% 34%, oklch(99% 0.005 240 / 0.5), transparent),
+        radial-gradient(1px 1px at 20% 44%, oklch(99% 0.005 240 / 0.45), transparent);
+    content: var(--icon);
+    top: calc(7% + 8px);
+    width: 48%;
+    padding: 24% 0;
+    font: 46px/1 var(--font);
+    color: oklch(99% 0.005 240);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+}
+
+main .bf .bf-it .bf-go > .nb.sb.g .nb-st > div:first-child::before {
+    background:
+        var(--stars),
+        radial-gradient(130% 60% at 50% 118%, oklch(from var(--bk) calc(l + 0.1) calc(c * 0.4) calc(h - var(--hs, 0)) / 0.55), transparent 75%),
+        linear-gradient(180deg, var(--sw4), var(--sw3) 55%, var(--sw2));
+    box-shadow: inset 0 0 16px oklch(from var(--bk) calc(l - 0.2) c h / 0.22), 0 6px 16px oklch(5% 0.02 255 / 0.35);
+    text-shadow: 0 0 1px oklch(from var(--bk) calc(l - 0.3) c h / 0.6), 0 1px 3px oklch(from var(--bk) calc(l - 0.35) c h / 0.45), 0 0 14px oklch(from var(--bk) calc(l + 0.1) c h / 0.7);
+}
+
+main .bf .bf-ph .bf-go > .nb.sb.g .nb-st > div:first-child::before {
+    background:
+        var(--stars),
+        radial-gradient(130% 70% at 50% 120%, oklch(50% 0.06 240 / 0.4), transparent 75%),
+        linear-gradient(180deg, oklch(22% 0.06 264), oklch(30% 0.068 256) 60%, oklch(37% 0.065 248));
+    box-shadow: 0 6px 16px oklch(5% 0.02 255 / 0.35);
+    text-shadow: 0 0 12px oklch(80% 0.06 235 / 0.6);
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st > div:first-child::after {
+    bottom: calc(9% + 22px);
+    background: repeating-linear-gradient(90deg, oklch(97% 0 0 / 0.85) 0 1px, transparent 1px 2.5px, oklch(97% 0 0 / 0.85) 2.5px 4.5px, transparent 4.5px 5.5px, oklch(97% 0 0 / 0.85) 5.5px 6.5px, transparent 6.5px 9px);
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st .nb-lb {
+    max-width: none;
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st .nb-lb::before {
+    top: calc(7% + 15px);
+    left: calc(74% - 3.5px);
+    padding-top: 48%;
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st .nb-lb .bf-bd {
+    margin-bottom: 0;
+    font: 400 9.5px/1 var(--hd-font);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--bk) 60%, oklch(92% 0.01 230));
+    text-shadow: none;
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st .nb-lb b {
+    margin-top: 5px;
+    white-space: nowrap;
+    color: oklch(95% 0.01 230);
+    text-shadow: none;
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st .nb-lb b::after {
+    margin: 6px 0 2px;
+    background: oklch(92% 0.015 235 / 0.55);
+}
+
+main .bf .bf-go > .nb.sb.g .nb-st .nb-lb small {
+    margin-top: 0;
+    color: oklch(88% 0.015 235 / 0.7);
+    text-shadow: none;
+}
+
+main .bf .bf-go .bf-rd {
+    position: absolute;
+    right: calc(22% - 15.5px);
+    bottom: calc(9% + 6px);
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font: 400 8.5px/1 var(--hd-font);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: oklch(92% 0.012 235 / 0.85);
+    text-shadow: none;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+main .bf .bf-go .bf-rd::after {
+    content: "\2197";
+    font-size: 11px;
+    letter-spacing: 0;
+    transition: translate 0.3s ease;
+}
+
+main .bf .bf-ph .bf-go .bf-rd::after {
+    content: "\2191";
+}
+
+main .bf .bf-ft {
+    display: flex;
+    align-items: flex-end;
+    align-self: stretch;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 13px;
+    border-top: var(--bf-ln);
+}
+
+main .bf .bf-fr {
+    font: 400 9px/1 var(--hd-font);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color) 70%, transparent);
+}
+
+main .bf .bf-fr::before {
+    content: "Last added";
+    display: block;
+    margin-bottom: 7px;
+}
+
+main .bf .bf-fr::after {
+    content: var(--last);
+    display: block;
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--black);
+}
+
+main .bf .bf-ar {
+    font: 400 9px/1 var(--hd-font);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: right;
+    color: color-mix(in srgb, var(--color) 70%, transparent);
+}
+
+main .bf .bf-ar::before {
+    content: counter(bf, decimal-leading-zero) " / " counter(bf-all, decimal-leading-zero);
+    display: block;
+    margin-bottom: 7px;
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    color: oklch(from var(--bk) 0.8 calc(c * 0.7) h);
+}
+
+main .bf .bf-ar::after {
+    content: "Archive No." counter(bf, decimal-leading-zero);
+}
+
+main .bf .bf-ar.bf-ar0::before {
+    content: "The cover";
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    color: var(--color);
+}
+
+main .bf .bf-ar.bf-ar0::after {
+    content: "Pick a star to begin";
+}
+
+@media (hover: hover) {
+    main .bf > details.bf-it > summary:hover {
+        translate: 0 -2px;
+    }
+
+    main .bf > details.bf-it > summary:hover::before {
+        opacity: 0.85;
+    }
+
+    main .bf a.bf-go:hover .bf-rd {
+        color: oklch(98% 0.01 235);
+    }
+
+    main .bf a.bf-go:hover .bf-rd::after {
+        translate: 2px -2px;
+    }
+}
+
+@media (max-width: 480px) {
+    main .bf {
+        --k: 13;
+        --pt: 11px;
+    }
+}
+
+@media (min-width: 768px) {
+    main .bf {
+        --k: 18;
+        --pt: 14px;
+    }
+
+    main .bf .bf-go {
+        max-width: 330px;
+    }
+
+    main .bf .bf-go > .nb.sb.g .nb-st > div:first-child {
+        aspect-ratio: 1 / 1.07;
+    }
+
+    main .bf .bf-go > .nb.sb.g .nb-st > div:first-child::before {
+        top: calc(8% + 8px);
+        width: 50%;
+        padding: 25% 0;
+        font-size: 54px;
+    }
+
+    main .bf .bf-go > .nb.sb.g .nb-st .nb-lb::before {
+        top: calc(8% + 15px);
+        left: calc(75% - 3.5px);
+        padding-top: 50%;
+    }
+}
+
+@keyframes bf-in {
+    from {
+        opacity: 0;
+        translate: 0 5px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
