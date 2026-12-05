@@ -20060,6 +20060,23 @@ main .bf > .bf-it > a.bf-sp::before {
     transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.3s ease;
 }
 
+main .bf > .bf-it > a.bf-bk {
+    position: absolute;
+    z-index: 1;
+    top: calc(16px + round(down, calc(var(--i) / var(--k)), 1) * var(--rh));
+    left: calc(100% - min(var(--n), var(--k)) * var(--pt) + mod(var(--i), var(--k)) * var(--pt));
+    display: none;
+    width: var(--pt);
+    height: 26px;
+    text-decoration: none !important;
+    border: 0 !important;
+    cursor: pointer;
+}
+
+main .bf > .bf-it > .bf-tg:has(> :target) ~ a.bf-bk {
+    display: block;
+}
+
 main .bf > .bf-it:nth-of-type(3n) > a.bf-sp {
     --h: 19px;
 }
