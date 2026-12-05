@@ -1314,9 +1314,10 @@ header h1 a {
     display: grid;
     justify-items: center;
     gap: 11px;
-    font: 400 13.5px/1 var(--hd-font) !important;
-    letter-spacing: 0.22em;
+    font: 400 13px/1 var(--hd-font) !important;
+    letter-spacing: 0.2em;
     text-shadow: none;
+    -webkit-text-stroke: 0.3px oklch(24% 0.045 252);
 }
 
 header h1 a:is(:link, :visited, :active) {
@@ -1331,16 +1332,21 @@ header h1 a:is(:link, :visited, :active) {
     }
 }
 
+header h1 a:not([href]) {
+    color: oklch(99% 0.03 85) !important;
+    cursor: default;
+}
+
 header h1 a span {
     display: block;
-    margin-right: -0.22em;
+    margin-right: -0.2em;
     white-space: nowrap;
     text-transform: uppercase;
 }
 
 .hm-sc {
-    margin: 12px 0 0;
-    font: 400 25px/1.2 "Mr De Haviland", cursive;
+    margin: 11px 0 0;
+    font: 400 27px/1.2 "Mr De Haviland", cursive;
     letter-spacing: 0.01em;
     word-spacing: 0.16em;
     color: oklch(84% 0.03 80 / 0.8);
@@ -1426,28 +1432,76 @@ header h1 a span {
     filter: drop-shadow(0 0 3px oklch(92% 0.04 85 / 0.5));
 }
 
-header > a.hm-xm {
+header > .hm-dk {
     display: inline-flex;
     align-items: center;
-    gap: 0.7em;
-    margin: 22px 0 0;
-    padding: 6px 4px;
-    font: 400 9.5px/1 var(--hd-font) !important;
-    letter-spacing: 0.28em !important;
-    text-indent: 0.28em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: oklch(80% 0.07 84 / 0.8) !important;
+    gap: 14px;
+    margin: 26px 0 0;
 }
 
-header > a.hm-xm::before,
-header > a.hm-xm::after {
+header > .hm-dk > a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0 !important;
+    border-radius: 50%;
+    text-decoration: none !important;
+    color: oklch(86% 0.03 80 / 0.78) !important;
+    transition: color 0.3s ease;
+}
+
+header > .hm-dk > a + a::before {
     content: "";
+    position: absolute;
+    left: -8.5px;
+    top: 50%;
     width: 3px;
     height: 3px;
-    rotate: 45deg;
-    background: currentColor;
-    opacity: 0.7;
+    margin-top: -1.5px;
+    border-radius: 50%;
+    background: oklch(86% 0.03 80 / 0.5);
+}
+
+header > .hm-dk > a.on::before,
+header > .hm-dk > a.on + a::before {
+    left: -9.5px;
+}
+
+header > .hm-dk > a > i {
+    font-size: 17px;
+    line-height: 1;
+}
+
+header > .hm-dk > a.on {
+    --dc: 85% 0.04 240;
+    width: 38px;
+    height: 38px;
+    margin: 0 2px;
+    color: oklch(96% 0.02 85 / 0.95) !important;
+    background: radial-gradient(circle closest-side, oklch(var(--dc) / 0.16), oklch(var(--dc) / 0.05) 70%, transparent);
+    box-shadow: inset 0 0 0 0.5px oklch(var(--dc) / 0.16), 0 0 18px -2px oklch(var(--dc) / 0.22);
+}
+
+header > .hm-dk > a.on > i {
+    font-size: 18px;
+    text-shadow: 0 0 8px oklch(var(--dc) / 0.6);
+}
+
+header > .hm-dk > a.xt {
+    --dc: 85% 0.07 84;
+    color: oklch(82% 0.07 84 / 0.75) !important;
+}
+
+header > .hm-dk > a.on.xt {
+    color: oklch(90% 0.07 86) !important;
+}
+
+@media (hover: hover) {
+    header > .hm-dk > a:hover {
+        color: oklch(97% 0.02 85) !important;
+    }
 }
 
 header > * {
@@ -1486,7 +1540,7 @@ header > .hm-ft {
     animation-delay: 2.6s;
 }
 
-header > .hm-xm {
+header > .hm-dk {
     animation-delay: 2.8s;
 }
 
@@ -1518,7 +1572,7 @@ header > .hm-sp {
     }
 
     .hm-sc {
-        font-size: 24px;
+        font-size: 26px;
     }
 
     .hm-nm {
