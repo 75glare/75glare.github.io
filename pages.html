@@ -552,7 +552,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             return `<span class="pp-tg"><span id="pp${k}"></span></span><div class="pp-it pl-it" data-ch="${x.ch}" data-ic="${attr(x.ic)}"><i class="pp-vn"></i><div class="pp-ti">${x.title.trim()}${x.artist.trim() ? `<small>${x.artist.trim()}</small>` : ''}</div><div class="np-tm" data-len="${songLen(x.len) || ''}"></div>`
                 + `<div class="pp-ct"><a class="pp-pv" href="#pp${pv}" aria-label="前の曲"></a><a class="pp-go" href="${attr(x.href)}" aria-label="${name} を開く"></a><a class="pp-nx" href="#pp${nx}" aria-label="次の曲"></a></div></div>`;
         }).join('');
-        return `<add class="pp-h">Songs — ${p.title}</add><div class="pp-wr"><div class="pp">${items}</div>`
+        return `<add class="pp-h">Songs — ${p.title}<span class="pp-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></add><div class="pp-wr"><div class="pp">${items}</div>`
             + `<details class="plf pp-ls"><summary aria-label="曲の一覧"></summary><div class="pl">${plSongs(p)}</div>${plQuote(p)}${plSum(p)}</details></div>`;
     };
     // Storage のバトンの下に入れる、折りたたみのプレイリスト（前の形）
