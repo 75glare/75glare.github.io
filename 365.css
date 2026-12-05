@@ -20003,65 +20003,40 @@ main .bf::after {
     color: color-mix(in srgb, var(--black) 55%, transparent);
 }
 
-main .bf:has(> .bf-it[open]) > .bf-ph {
+main .bf:has(> .bf-it:target) > .bf-ph {
     display: none;
 }
 
-main .bf > details.bf-it {
+main .bf > .bf-it {
     counter-increment: bf;
-    position: static;
-    display: block;
-    width: auto;
-    margin: 0;
-    padding: 0;
+    scroll-margin-top: calc(var(--top) + 90px);
 }
 
-main .bf > details.bf-it::details-content {
-    animation: none !important;
-    transform: none !important;
-    filter: none !important;
-    opacity: 1 !important;
-    transition: none !important;
+main .bf > .bf-it:not(:target) > .bf-pn {
+    display: none;
 }
 
-main .bf > details.bf-it > :not(summary) {
-    animation: none;
-    transition: none !important;
-}
-
-main .bf > details.bf-it:not([open]) > :not(summary) {
-    opacity: 0;
-}
-
-main .bf > details.bf-it[open] > :not(summary) {
-    opacity: 1;
-}
-
-main .bf > details.bf-it > summary {
+main .bf > .bf-it > a.bf-sp {
     position: absolute;
     top: calc(16px + round(down, calc(var(--i) / var(--k)), 1) * var(--rh));
     left: calc(100% - min(var(--n), var(--k)) * var(--pt) + mod(var(--i), var(--k)) * var(--pt));
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    width: var(--pt) !important;
-    height: 26px !important;
+    width: var(--pt);
+    height: 26px;
     margin: 0;
     padding: 0;
-    list-style: none;
+    text-decoration: none !important;
+    border: 0 !important;
     cursor: pointer;
     transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-main .bf > details.bf-it > summary::-webkit-details-marker {
-    display: none;
-}
-
-main .bf > details.bf-it > summary::before {
-    content: "" !important;
+main .bf > .bf-it > a.bf-sp::before {
+    content: "";
     width: 6px;
     height: var(--h, 17px);
-    margin: 0;
     border: 1px solid color-mix(in srgb, var(--bk) 80%, oklch(95% 0.01 240));
     border-radius: 1.5px;
     background: color-mix(in srgb, var(--bk) 62%, oklch(90% 0.012 240 / 0.6));
@@ -20069,23 +20044,19 @@ main .bf > details.bf-it > summary::before {
     transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.3s ease;
 }
 
-main .bf > details.bf-it > summary::after {
-    content: none !important;
-}
-
-main .bf > details.bf-it:nth-of-type(3n) > summary {
+main .bf > .bf-it:nth-of-type(3n) > a.bf-sp {
     --h: 19px;
 }
 
-main .bf > details.bf-it:nth-of-type(4n) > summary {
+main .bf > .bf-it:nth-of-type(4n) > a.bf-sp {
     --h: 15px;
 }
 
-main .bf > details.bf-it[open] > summary {
+main .bf > .bf-it:target > a.bf-sp {
     translate: 0 -3px;
 }
 
-main .bf > details.bf-it[open] > summary::before {
+main .bf > .bf-it:target > a.bf-sp::before {
     height: 23px;
     border-color: color-mix(in srgb, var(--bk) 40%, white);
     background: color-mix(in srgb, var(--bk) 84%, oklch(92% 0.012 240));
@@ -20129,7 +20100,7 @@ main .bf .bf-go > .nb.sb.g {
     margin: 0 auto;
 }
 
-main .bf .bf-it .bf-go > .nb.sb.g {
+main .bf > .bf-it .bf-go > .nb.sb.g {
     --sw1: oklch(from var(--bk) calc(l + 0.14) calc(c * 0.4) calc(h - var(--hs, 0)));
     --sw2: oklch(from var(--bk) calc(l + 0.07) calc(c * 0.5) calc(h - var(--hs, 0)));
     --sw3: oklch(from var(--bk) l calc(c * 0.6) calc(h - var(--hs, 0)));
@@ -20182,7 +20153,7 @@ main .bf .bf-go > .nb.sb.g .nb-st > div:first-child::before {
     background-clip: border-box;
 }
 
-main .bf .bf-it .bf-go > .nb.sb.g .nb-st > div:first-child::before {
+main .bf > .bf-it .bf-go > .nb.sb.g .nb-st > div:first-child::before {
     background:
         var(--stars),
         radial-gradient(130% 60% at 50% 118%, oklch(from var(--bk) calc(l + 0.1) calc(c * 0.4) calc(h - var(--hs, 0)) / 0.55), transparent 75%),
@@ -20333,11 +20304,11 @@ main .bf .bf-ar.bf-ar0::after {
 }
 
 @media (hover: hover) {
-    main .bf > details.bf-it > summary:hover {
+    main .bf > .bf-it > a.bf-sp:hover {
         translate: 0 -2px;
     }
 
-    main .bf > details.bf-it > summary:hover::before {
+    main .bf > .bf-it > a.bf-sp:hover::before {
         opacity: 0.85;
     }
 
