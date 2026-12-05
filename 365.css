@@ -20678,3 +20678,176 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
         opacity: 1;
     }
 }
+
+/* =======================================
+    Starlit Cover (57/10)
+======================================= */
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at){position:relative;--z:1.05}
+
+@media screen and (max-width:767px){main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at)::before{zoom:var(--z)}
+
+}
+
+@media screen and (max-width:380px){main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at){--z:0.92}
+
+}
+
+@media screen and (min-width:768px){main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at){--z:1.5}
+
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at)::before{height:82px !important;margin-bottom:6px !important}
+
+}
+
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at)::before{width:240px !important;height:96px !important;background:radial-gradient(circle at 18px 41px, oklch(99% 0.01 90) 0 0.46px, oklch(86% 0.07 235) 0.83px, color-mix(in oklch, oklch(86% 0.07 235) 30%, transparent) 1.49px, transparent 3.49px),
+radial-gradient(circle at 32px 52px, oklch(99% 0.01 90) 0 0.63px, oklch(86% 0.07 235) 1.15px, color-mix(in oklch, oklch(86% 0.07 235) 30%, transparent) 2.06px, transparent 4.81px),
+radial-gradient(circle at 47px 36px, oklch(99% 0.01 90) 0 0.75px, oklch(86% 0.07 235) 1.37px, color-mix(in oklch, oklch(86% 0.07 235) 30%, transparent) 2.47px, transparent 5.75px),
+linear-gradient(90deg, transparent, color-mix(in oklch, oklch(86% 0.07 235) 70%, transparent) 50%, transparent) 41.5px 35.7px / 11px 0.6px no-repeat,
+linear-gradient(transparent, color-mix(in oklch, oklch(86% 0.07 235) 70%, transparent) 50%, transparent) 46.7px 30.5px / 0.6px 11px no-repeat,
+radial-gradient(circle at 62px 47px, oklch(99% 0.01 90) 0 0.75px, oklch(86% 0.07 235) 1.37px, color-mix(in oklch, oklch(86% 0.07 235) 30%, transparent) 2.47px, transparent 5.75px),
+linear-gradient(90deg, transparent, color-mix(in oklch, oklch(86% 0.07 235) 70%, transparent) 50%, transparent) 56.5px 46.7px / 11px 0.6px no-repeat,
+linear-gradient(transparent, color-mix(in oklch, oklch(86% 0.07 235) 70%, transparent) 50%, transparent) 61.7px 41.5px / 0.6px 11px no-repeat,
+radial-gradient(circle at 76px 31px, oklch(99% 0.01 90) 0 0.73px, oklch(86% 0.07 235) 1.33px, color-mix(in oklch, oklch(86% 0.07 235) 30%, transparent) 2.39px, transparent 5.57px),
+radial-gradient(circle at 164px 33px, oklch(99% 0.01 90) 0 0.85px, oklch(88% 0.08 85) 1.55px, color-mix(in oklch, oklch(88% 0.08 85) 30%, transparent) 2.79px, transparent 6.51px),
+linear-gradient(90deg, transparent, color-mix(in oklch, oklch(88% 0.08 85) 70%, transparent) 50%, transparent) 158.5px 32.7px / 11px 0.6px no-repeat,
+linear-gradient(transparent, color-mix(in oklch, oklch(88% 0.08 85) 70%, transparent) 50%, transparent) 163.7px 27.5px / 0.6px 11px no-repeat,
+radial-gradient(circle at 161px 47px, oklch(99% 0.01 90) 0 0.70px, oklch(88% 0.08 85) 1.28px, color-mix(in oklch, oklch(88% 0.08 85) 30%, transparent) 2.30px, transparent 5.38px),
+radial-gradient(circle at 175px 52px, oklch(99% 0.01 90) 0 0.70px, oklch(88% 0.08 85) 1.28px, color-mix(in oklch, oklch(88% 0.08 85) 30%, transparent) 2.30px, transparent 5.38px),
+radial-gradient(circle at 178px 40px, oklch(99% 0.01 90) 0 0.48px, oklch(88% 0.08 85) 0.88px, color-mix(in oklch, oklch(88% 0.08 85) 30%, transparent) 1.58px, transparent 3.68px),
+radial-gradient(circle at 192px 43px, oklch(99% 0.01 90) 0 0.85px, oklch(88% 0.08 85) 1.55px, color-mix(in oklch, oklch(88% 0.08 85) 30%, transparent) 2.79px, transparent 6.51px),
+linear-gradient(90deg, transparent, color-mix(in oklch, oklch(88% 0.08 85) 70%, transparent) 50%, transparent) 186.5px 42.7px / 11px 0.6px no-repeat,
+linear-gradient(transparent, color-mix(in oklch, oklch(88% 0.08 85) 70%, transparent) 50%, transparent) 191.7px 37.5px / 0.6px 11px no-repeat,
+radial-gradient(circle at 205px 49px, oklch(99% 0.01 90) 0 0.75px, oklch(88% 0.08 85) 1.37px, color-mix(in oklch, oklch(88% 0.08 85) 30%, transparent) 2.47px, transparent 5.75px),
+linear-gradient(90deg, transparent, color-mix(in oklch, oklch(88% 0.08 85) 70%, transparent) 50%, transparent) 199.5px 48.7px / 11px 0.6px no-repeat,
+linear-gradient(transparent, color-mix(in oklch, oklch(88% 0.08 85) 70%, transparent) 50%, transparent) 204.7px 43.5px / 0.6px 11px no-repeat,
+radial-gradient(circle at 222px 60px, oklch(99% 0.01 90) 0 0.83px, oklch(88% 0.08 85) 1.51px, color-mix(in oklch, oklch(88% 0.08 85) 30%, transparent) 2.71px, transparent 6.32px),
+linear-gradient(90deg, transparent, color-mix(in oklch, oklch(88% 0.08 85) 70%, transparent) 50%, transparent) 216.5px 59.7px / 11px 0.6px no-repeat,
+linear-gradient(transparent, color-mix(in oklch, oklch(88% 0.08 85) 70%, transparent) 50%, transparent) 221.7px 54.5px / 0.6px 11px no-repeat,
+radial-gradient(circle at 120px 44px, oklch(99% 0.01 90) 0 1.1px, oklch(98% 0.025 85) 1.8px, oklch(92% 0.05 85 / 0.35) 3.2px, transparent 9px),
+linear-gradient(transparent, oklch(97% 0.03 85 / 0.9) 50%, transparent) 119.65px 31px / 0.7px 26px no-repeat,
+linear-gradient(90deg, transparent, oklch(97% 0.03 85 / 0.9) 50%, transparent) 111px 43.65px / 18px 0.7px no-repeat,
+linear-gradient(to top right, transparent calc(50% - 0.32px), oklch(84% 0.05 235 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 21.3px 43.6px / 7.4px 5.8px no-repeat,
+linear-gradient(to bottom right, transparent calc(50% - 0.32px), oklch(84% 0.05 235 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 34.9px 39.1px / 9.3px 9.9px no-repeat,
+linear-gradient(to top right, transparent calc(50% - 0.32px), oklch(84% 0.05 235 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 50.4px 38.5px / 8.2px 6.0px no-repeat,
+linear-gradient(to bottom right, transparent calc(50% - 0.32px), oklch(84% 0.05 235 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 64.8px 34.2px / 8.5px 9.7px no-repeat,
+linear-gradient(to bottom right, transparent calc(50% - 0.32px), oklch(88% 0.06 85 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 161.9px 37.1px / 1.2px 5.8px no-repeat,
+linear-gradient(to top right, transparent calc(50% - 0.32px), oklch(88% 0.06 85 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 165.0px 48.4px / 6.1px 2.2px no-repeat,
+linear-gradient(oklch(88% 0.06 85 / 0.32),oklch(88% 0.06 85 / 0.32)) 175.7px 44.1px / 0.6px 3.9px no-repeat,
+linear-gradient(to top right, transparent calc(50% - 0.32px), oklch(88% 0.06 85 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 167.8px 34.9px / 6.5px 3.2px no-repeat,
+linear-gradient(to top right, transparent calc(50% - 0.32px), oklch(88% 0.06 85 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 182.1px 40.9px / 5.8px 1.2px no-repeat,
+linear-gradient(to top right, transparent calc(50% - 0.32px), oklch(88% 0.06 85 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 195.8px 44.8px / 5.4px 2.5px no-repeat,
+linear-gradient(to top right, transparent calc(50% - 0.32px), oklch(88% 0.06 85 / 0.32) calc(50% - 0.32px) calc(50% + 0.32px), transparent calc(50% + 0.32px)) 208.5px 51.3px / 9.9px 6.4px no-repeat,
+radial-gradient(circle at 10.4px 33.9px, oklch(94% 0.03 85 / 0.20) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 151.0px 56.8px, oklch(95% 0.01 250 / 0.16) 0 0.3px, transparent 0.75px),
+radial-gradient(circle at 214.0px 25.1px, oklch(95% 0.01 250 / 0.12) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 207.1px 38.3px, oklch(94% 0.03 85 / 0.34) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 89.2px 34.1px, oklch(94% 0.03 85 / 0.16) 0 0.35px, transparent 0.80px),
+radial-gradient(circle at 107.7px 41.6px, oklch(94% 0.03 85 / 0.12) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 17.6px 23.2px, oklch(95% 0.01 250 / 0.12) 0 0.6px, transparent 1.05px),
+radial-gradient(circle at 112.3px 37.5px, oklch(94% 0.03 85 / 0.12) 0 0.4px, transparent 0.85px),
+radial-gradient(circle at 85.6px 24.8px, oklch(92% 0.02 230 / 0.20) 0 0.6px, transparent 1.05px),
+radial-gradient(circle at 69.5px 12.0px, oklch(92% 0.02 230 / 0.26) 0 0.4px, transparent 0.85px),
+radial-gradient(circle at 39.5px 45.1px, oklch(94% 0.03 85 / 0.12) 0 0.3px, transparent 0.75px),
+radial-gradient(circle at 77.9px 43.7px, oklch(95% 0.01 250 / 0.16) 0 0.6px, transparent 1.05px),
+radial-gradient(circle at 203.6px 4.6px, oklch(92% 0.02 230 / 0.16) 0 0.6px, transparent 1.05px),
+radial-gradient(circle at 227.1px 35.3px, oklch(94% 0.03 85 / 0.12) 0 0.35px, transparent 0.80px),
+radial-gradient(circle at 120.1px 54.4px, oklch(92% 0.02 230 / 0.26) 0 0.35px, transparent 0.80px),
+radial-gradient(circle at 18.5px 57.3px, oklch(94% 0.03 85 / 0.12) 0 0.3px, transparent 0.75px),
+radial-gradient(circle at 203.1px 9.5px, oklch(95% 0.01 250 / 0.20) 0 0.6px, transparent 1.05px),
+radial-gradient(circle at 174.2px 24.9px, oklch(94% 0.03 85 / 0.16) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 161.4px 2.1px, oklch(94% 0.03 85 / 0.34) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 33.8px 6.6px, oklch(92% 0.02 230 / 0.12) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 7.4px 41.6px, oklch(95% 0.01 250 / 0.12) 0 0.3px, transparent 0.75px),
+radial-gradient(circle at 52.6px 13.6px, oklch(95% 0.01 250 / 0.16) 0 0.4px, transparent 0.85px),
+radial-gradient(circle at 190.5px 26.3px, oklch(92% 0.02 230 / 0.34) 0 0.3px, transparent 0.75px),
+radial-gradient(circle at 155.9px 57.3px, oklch(94% 0.03 85 / 0.16) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 217.1px 32.0px, oklch(95% 0.01 250 / 0.16) 0 0.35px, transparent 0.80px),
+radial-gradient(circle at 177.8px 3.2px, oklch(92% 0.02 230 / 0.34) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 133.8px 54.9px, oklch(95% 0.01 250 / 0.34) 0 0.4px, transparent 0.85px),
+radial-gradient(circle at 205.0px 13.3px, oklch(95% 0.01 250 / 0.20) 0 0.3px, transparent 0.75px),
+radial-gradient(circle at 221.9px 16.2px, oklch(92% 0.02 230 / 0.16) 0 0.5px, transparent 0.95px),
+radial-gradient(circle at 37.5px 18.4px, oklch(94% 0.03 85 / 0.20) 0 0.35px, transparent 0.80px),
+radial-gradient(circle at 157.6px 35.6px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 155.2px 36.2px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 152.8px 36.8px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 150.5px 37.5px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 148.1px 38.1px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 145.7px 38.7px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 143.3px 39.3px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 140.9px 39.9px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 138.5px 40.5px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 136.2px 41.2px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 133.8px 41.8px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 131.4px 42.4px, oklch(88% 0.06 85 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 83.3px 34.7px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 85.6px 35.4px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 87.9px 36.1px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 90.2px 36.8px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 92.5px 37.5px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 94.8px 38.2px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 97.2px 38.8px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 99.5px 39.5px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 101.8px 40.2px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 104.1px 40.9px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 106.4px 41.6px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px),
+radial-gradient(circle at 108.7px 42.3px, oklch(84% 0.05 235 / 0.24) 0 0.3px, transparent 0.65px) !important;filter:none !important}
+
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at)::after{content:none !important}
+
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) span::before{content:"CASSIOPEIA \00B7  GOJO";position:absolute;left:calc(50% - var(--z) * 120.0px + var(--z) * 50px);top:calc(30.1px + var(--z) * 72px);translate:-50% 0;white-space:nowrap;font:300 calc(var(--z) * 6.5px)/1 var(--en-font);letter-spacing:0.24em;text-indent:0.24em;color:color-mix(in srgb, var(--black) 50%, transparent);pointer-events:none}
+
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) span::after{content:"URSA MAJOR \00B7  NANAMI";position:absolute;left:calc(50% - var(--z) * 120.0px + var(--z) * 189px);top:calc(30.1px + var(--z) * 72px);translate:-50% 0;white-space:nowrap;font:300 calc(var(--z) * 6.5px)/1 var(--en-font);letter-spacing:0.24em;text-indent:0.24em;color:color-mix(in srgb, var(--black) 50%, transparent);pointer-events:none}
+
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) small::before{content:"POLARIS";position:absolute;left:calc(50% - var(--z) * 120.0px + var(--z) * 120px);top:calc(30.1px + var(--z) * 20px);translate:-50% 0;white-space:nowrap;font:300 calc(var(--z) * 6.5px)/1 var(--en-font);letter-spacing:0.24em;text-indent:0.24em;color:color-mix(in srgb, var(--black) 50%, transparent);pointer-events:none}
+
+@media screen and (max-width:767px){main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) span::before{content:"CASSIOPEIA\A GOJO"}
+
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) span::after{content:"URSA MAJOR\A NANAMI"}
+
+main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) span::before,main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) span::after{white-space:pre;text-align:center;line-height:1.7}
+
+}
+
+main.lib:has(> .ti-tr.cv) details.mv:where([class*=" ic-"]):not([open])>summary{padding:10px 4px 8px;gap:0}
+
+main.lib:has(> .ti-tr.cv) details.mv:where([class*=" ic-"]):not([open])>summary::before{margin:0 0 9px !important;font-size:1.65em;color:oklch(84% 0.07 84);text-shadow:0 0 8px color-mix(in srgb, oklch(84% 0.07 84) 40%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-moon:not([open]) > summary::after{content:"Polaris";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-star:not([open]) > summary::after{content:"Dubhe";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-sparkle:not([open]) > summary::after{content:"Merak";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-rain:not([open]) > summary::after{content:"Phecda";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-snow:not([open]) > summary::after{content:"Megrez";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-wave:not([open]) > summary::after{content:"Alioth";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-drop:not([open]) > summary::after{content:"Mizar";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-flower:not([open]) > summary::after{content:"Alkaid";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-moon-stars:not([open]) > summary::after{content:"Schedar";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-sun:not([open]) > summary::after{content:"Ruchbah";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > add ~ add ~ add ~ details.mv.ic-star:not([open]) > summary::after{content:"Caph"}
+
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-notebook:not([open]) > summary::after{content:"Notebook";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-notepad:not([open]) > summary::after{content:"Sketchbook";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-bookmark:not([open]) > summary::after{content:"Book";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-binoculars:not([open]) > summary::after{content:"Telescope";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-clock:not([open]) > summary::after{content:"Clock";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-reel:not([open]) > summary::after{content:"Film";display:block !important;position:static !important;translate:none !important;margin-top:6px;font:300 0.6em/1 var(--en-font);letter-spacing:0.26em;text-indent:0.26em;color:color-mix(in srgb, var(--black) 60%, transparent)}
+
+@media screen and (min-width: 768px) {
+    main.lib:has(> .ti-tr.cv) details.mv:where([class*=" ic-"]):not([open]) > summary::before {
+        font-size: 1.9em;
+    }
+}
