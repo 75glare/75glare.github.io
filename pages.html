@@ -119,9 +119,10 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
 </head>
 <body>
 <h1>ページの編集室</h1>
-<p class="lead">Attention・Storage・愛読書・Playlist・デザインノートのページを作るところ。書き換えると下に貼る用の HTML ができるから、コピーして書き込みの本文をまるごと貼り替えてね。</p>
+<p class="lead">表紙・Attention・Storage・愛読書・Playlist・デザインノートのページを作るところ。書き換えると下に貼る用の HTML ができるから、コピーして書き込みの本文をまるごと貼り替えてね。</p>
 
 <div class="tabs" id="tabs">
+    <button type="button" data-tab="hd">表紙（1）</button>
     <button type="button" data-tab="at">Attention（2）</button>
     <button type="button" data-tab="st">Storage（41）</button>
     <button type="button" data-tab="bs">愛読書（7）</button>
@@ -131,7 +132,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
 
 <div class="panel import">
     <h2>今のページを読み取る</h2>
-    <p class="hint">掲示板の書き込みの編集画面から、本文をまるごとコピーして貼ってね。「読み取る」を押すと、Attention・Storage・愛読書・Playlist・デザインノートのどれかを見分けて、下の入力欄に今の内容を入れるよ。</p>
+    <p class="hint">掲示板の書き込みの編集画面から、本文をまるごとコピーして貼ってね。「読み取る」を押すと、表紙・Attention・Storage・愛読書・Playlist・デザインノートのどれかを見分けて、下の入力欄に今の内容を入れるよ。</p>
     <textarea id="imp-src" placeholder="ここに貼る"></textarea>
     <div class="acts">
         <button type="button" class="btn" id="imp-go">読み取る</button>
@@ -141,6 +142,22 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
 
 <div class="wrap">
     <div id="forms">
+        <section data-form="hd" hidden>
+            <div class="panel">
+                <h2>表紙の下のアイコン</h2>
+                <label for="hd-season">時期</label>
+                <select id="hd-season" data-k="hd.season">
+                    <option value="xmas">12 月（真ん中がツリー：アドベントへ）</option>
+                    <option value="after">クリスマス後（真ん中が呟き・右が本棚）</option>
+                </select>
+                <p class="hint">12 月：ⓘ Attention・ツリー（アドベント 57/153）・呟き。<br>クリスマス後：ⓘ Attention・呟き（真ん中で光る）・本棚（愛読書 57/7）。</p>
+                <label for="hd-wh">最新の呟きの番号</label>
+                <input type="text" id="hd-wh" data-k="hd.whisper" inputmode="numeric" placeholder="151">
+                <p class="hint">「151」でも「57/151」でも、書き込みの URL をそのまま貼っても大丈夫。新しく呟いたら、ここを書き換えて 57/1 を貼り替えてね。</p>
+                <p class="hint" id="hd-to"></p>
+            </div>
+        </section>
+
         <section data-form="at" hidden>
             <div class="panel">
                 <h2>見出しとアイコン</h2>
@@ -368,12 +385,14 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         ['oklch(66% 0.08 155)', '緑'],
         ['oklch(66% 0.050 75)', '砂色'],
     ];
+    const HD_TOP = "<header><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hv hv-top\"><s></s><b></b><i></i><i></i><b></b><em></em><b></b></i><i class=\"hm-mn\"><i></i><i></i></i><i class=\"hm-ln hv hv-mid\"><b></b><s></s><b></b></i><h1><a><span>the sky is yours,</span><span>the hours are mine —</span></a></h1><p class=\"hm-sc\">tonight, both are ours.</p><i class=\"hm-st\"></i><p class=\"hm-nm\">365 <span>×</span> N DAYS</p><p class=\"hm-ft\"><b></b><i></i><i></i><u></u><i></i><i></i><b></b></p>";
     const KEY = 'pages-gen-v1';
     const $ = (id) => document.getElementById(id);
     const clone = (o) => JSON.parse(JSON.stringify(o));
     const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     const text = (s) => String(s).replace(/\r/g, '').replace(/^\n+|\n+$/g, '');
 
+    DEFAULTS.hd = { season: 'xmas', whisper: '151' };
     let state;
     try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { state = null; }
     if (!state || !state.at || !state.st || !state.bs) state = { tab: 'at', ...clone(DEFAULTS) };
@@ -392,6 +411,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         });
         state.bs = nb;
     }
+    if (!state.hd) state.hd = clone(DEFAULTS.hd);
     if (!state.pl) state.pl = clone(DEFAULTS.pl);
     if (state.pl.qEn === undefined && state.pl.title === 'Playlist') state.pl.title = DEFAULTS.pl.title;
     ['qEn', 'qJa', 'qBy'].forEach((k) => { if (state.pl[k] === undefined) state.pl[k] = DEFAULTS.pl[k]; });
@@ -639,7 +659,21 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         const h = b && b.querySelector('h2');
         return h && h.dataset.name === 'Nanami Kento' ? 'n' : 'g';
     };
-    const build = () => (state.tab === 'at' ? buildAt(state.at) : state.tab === 'st' ? buildSt(state.st) : state.tab === 'pl' ? buildSt(state.st) : state.tab === 'dn' ? buildDn(state.dn) : buildBs(state.bs));
+    const hdNo = (v) => { const m = String(v || '').replace(/[?#].*$/, '').match(/(\d+)\D*$/); return m ? m[1] : ''; };
+    function buildHd(h) {
+        const ic = (cls, href, label, icon) => `<a${cls ? ` class="${cls}"` : ''} href="${href}" aria-label="${label}"><i class="ph-light ${icon}"></i></a>`;
+        const wh = `https://black.colorless.fyi/57/${hdNo(h.whisper) || '151'}`;
+        const at = ic('', 'https://black.colorless.fyi/57/2', 'Attention', 'ph-info');
+        const row = h.season === 'after'
+            ? at + ic('on', wh, 'Whisper', 'ph-chats-teardrop') + ic('', 'https://black.colorless.fyi/57/7', 'Shelf', 'ph-books')
+            : at + ic('on xt', 'https://black.colorless.fyi/57/153', 'Advent', 'ph-tree-evergreen') + ic('', wh, 'Whisper', 'ph-chat-teardrop-text');
+        return `${HD_TOP}<div class="hm-dk">${row}</div></header>`;
+    }
+    function readHd(hd) {
+        const w = hd.querySelector('.hm-dk a[aria-label="Whisper"]');
+        return { season: hd.querySelector('.hm-dk .ph-tree-evergreen') ? 'xmas' : 'after', whisper: w ? hdNo(w.getAttribute('href')) : '151' };
+    }
+    const build = () => (state.tab === 'hd' ? buildHd(state.hd) : state.tab === 'at' ? buildAt(state.at) : state.tab === 'st' ? buildSt(state.st) : state.tab === 'pl' ? buildSt(state.st) : state.tab === 'dn' ? buildDn(state.dn) : buildBs(state.bs));
 
     // ---- 一覧の入力欄
     const moveBtns = (list, i, n) => `<button type="button" class="btn small" data-mv="${list}:${i}:-1" ${i === 0 ? 'disabled' : ''} aria-label="上へ">↑</button><button type="button" class="btn small" data-mv="${list}:${i}:1" ${i === n - 1 ? 'disabled' : ''} aria-label="下へ">↓</button>`;
@@ -804,6 +838,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         const limit = state.board === 'new' ? 20000 : LIMIT;
         $('count').textContent = `${n.toLocaleString()} / ${limit.toLocaleString()} 文字`;
         $('count').classList.toggle('over', n > limit);
+        $('hd-to').textContent = `呟きのアイコンの行き先：https://black.colorless.fyi/57/${hdNo(state.hd.whisper) || '（番号を入れてね）'}`;
         const changed = JSON.stringify(state.st.items) !== stItemsAt && state.st.date !== today();
         $('st-nudge').hidden = !changed;
         clearTimeout(pvTimer);
@@ -948,23 +983,25 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         const d = new DOMParser().parseFromString(src, 'text/html');
         const m = d.querySelector('main');
         let tab = '';
-        if (m && (m.matches('.at') || m.querySelector('.int'))) tab = 'at';
+        const hdEl = d.querySelector('header');
+        if (!m && hdEl && hdEl.querySelector('.hm-mn, .hm-dk')) tab = 'hd';
+        else if (m && (m.matches('.at') || m.querySelector('.int'))) tab = 'at';
         else if (m && m.querySelector('dl.il.sg')) tab = 'st';
         else if (m && (m.querySelector('dl.il.bs') || m.querySelector('.bf-wr'))) tab = 'bs';
         else if (m && m.matches('.pl')) tab = 'pl';
         else if (m && m.querySelector(':scope > details.mv')) tab = 'dn';
         if (!tab) {
-            msg.textContent = 'Attention・Storage・愛読書・Playlist・デザインノートのどれか分からなかったよ。<main> から </main> までまるごと貼ってね。';
+            msg.textContent = '表紙・Attention・Storage・愛読書・Playlist・デザインノートのどれか分からなかったよ。表紙は <header> から </header> まで、ほかは <main> から </main> までまるごと貼ってね。';
             return;
         }
-        const read = tab === 'at' ? readAt(m) : tab === 'st' ? readSt(m) : tab === 'pl' ? readPl(m) : tab === 'dn' ? readDn(m) : readBs(m);
+        const read = tab === 'hd' ? readHd(hdEl) : tab === 'at' ? readAt(m) : tab === 'st' ? readSt(m) : tab === 'pl' ? readPl(m) : tab === 'dn' ? readDn(m) : readBs(m);
         state[tab] = read;
         state.tab = tab;
         if (tab === 'st' && m.querySelector('details.plf')) state.pl = readPl(m.querySelector('details.plf'));
         if (tab === 'st') stItemsAt = JSON.stringify(read.items);
         renderForms();
         render();
-        const names = { at: 'Attention', st: 'Storage', bs: '愛読書', pl: 'Playlist', dn: 'デザインノート' };
+        const names = { hd: '表紙', at: 'Attention', st: 'Storage', bs: '愛読書', pl: 'Playlist', dn: 'デザインノート' };
         const again = (tab === 'pl' ? buildPl(state.pl) : build()).replace(/\n/g, '') === $('imp-src').value.replace(/<link[^>]*>/gi, '').replace(/<br\s*\/?>/gi, '').replace(/\n/g, '').trim();
         msg.textContent = `${names[tab]} として読み取ったよ。` + (again ? '貼ったものと同じ HTML が出ているよ。' : '貼ったものと少し違う所があるから、下の入力欄とプレビューを確かめてね。');
     });
@@ -1118,6 +1155,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 if (!st || !st.at || !st.st || !st.bs) throw new Error('形が違う');
                 state = st;
                 if (!state.pl) state.pl = clone(DEFAULTS.pl);
+                if (!state.hd) state.hd = clone(DEFAULTS.hd);
                 if (!state.dn) state.dn = clone(DEFAULTS.dn);
                 if (!state.dnNew) state.dnNew = { kind: 'mz', who: 'g', title: '', date: '', body: '', klee: false, song: '', artist: '' };
                 stItemsAt = JSON.stringify(state.st.items);
@@ -1144,7 +1182,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         setTimeout(() => { $('copy').textContent = 'コピー'; }, 1800);
     });
     $('reset').addEventListener('click', () => {
-        const names = { at: 'Attention', st: 'Storage', bs: '愛読書', pl: 'Playlist', dn: 'デザインノート' };
+        const names = { hd: '表紙', at: 'Attention', st: 'Storage', bs: '愛読書', pl: 'Playlist', dn: 'デザインノート' };
         if (!$('reset').dataset.armed) {
             $('reset').dataset.armed = '1';
             $('reset').textContent = `もう一度押すと ${names[state.tab]} を最初に戻すよ`;
@@ -1194,7 +1232,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
     $('links').checked = state.links !== undefined ? state.links : state.board !== 'new';
     renderForms();
     render();
-    window.__build = { buildAt, buildSt, buildBs, buildPl, DEFAULTS };
+    window.__build = { buildAt, buildSt, buildBs, buildPl, buildHd, DEFAULTS };
 })();
 </script>
 </body>
