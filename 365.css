@@ -1505,47 +1505,47 @@ header > .hm-dk > a.on.xt {
 }
 
 header > * {
-    animation: hm-in 1.8s ease-out both;
+    animation: hm-in 1.2s ease-out both;
 }
 
 header > .hv-top {
-    animation-delay: 0.2s;
+    animation-delay: 0.1s;
 }
 
 header > .hm-mn {
-    animation-delay: 0.6s;
+    animation-delay: 0.35s;
 }
 
 header > .hm-ln {
-    animation-delay: 1s;
+    animation-delay: 0.6s;
 }
 
 header > h1 {
-    animation-delay: 1.3s;
+    animation-delay: 0.8s;
 }
 
 header > .hm-sc {
-    animation-delay: 1.8s;
+    animation-delay: 1s;
 }
 
 header > .hm-st {
-    animation-delay: 2.2s;
+    animation-delay: 1.15s;
 }
 
 header > .hm-nm {
-    animation-delay: 2.4s;
+    animation-delay: 1.25s;
 }
 
 header > .hm-ft {
-    animation-delay: 2.6s;
+    animation-delay: 1.35s;
 }
 
 header > .hm-dk {
-    animation-delay: 2.8s;
+    animation-delay: 1.45s;
 }
 
 header > .hm-sp {
-    animation: hm-in 1.8s ease-out 1s both, hm-tw 4.5s ease-in-out 2.8s infinite;
+    animation: hm-in 1.2s ease-out 0.6s both, hm-tw 4.5s ease-in-out 1.8s infinite;
 }
 
 @keyframes hm-in {
