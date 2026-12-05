@@ -1310,7 +1310,7 @@ header h1 {
     line-height: 1;
 }
 
-header h1 a {
+header h1 :is(a, b) {
     display: grid;
     justify-items: center;
     gap: 11px;
@@ -1332,12 +1332,12 @@ header h1 a:is(:link, :visited, :active) {
     }
 }
 
-header h1 a:not([href]) {
+header h1 :is(a:not([href]), b) {
     color: oklch(99% 0.03 85) !important;
     cursor: default;
 }
 
-header h1 a span {
+header h1 :is(a, b) span {
     display: block;
     margin-right: -0.2em;
     white-space: nowrap;
@@ -1567,7 +1567,7 @@ header > .hm-sp {
         margin: 36px auto 64px;
     }
 
-    header h1 a {
+    header h1 :is(a, b) {
         font-size: 13px !important;
     }
 
