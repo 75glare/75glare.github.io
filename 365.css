@@ -19806,6 +19806,11 @@ main:has(> .il.sg) > details.plf[open] > summary::after {
     line-height: 1.6;
 }
 
+main:has(> .il.sg) > details.plf > summary:not(:has(small))::after,
+main:has(> .il.sg) > details.plf[open] > summary:not(:has(small))::after {
+    position: static;
+}
+
 @media (max-width: 767px) {
     main:has(> .il.sg) > add:has(+ .il.sg)::after {
         top: auto;
