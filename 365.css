@@ -10733,7 +10733,7 @@ main:has(> .np:only-child) {
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.06em;
     color: color-mix(in srgb, var(--black) 75%, transparent);
-    animation: np-w var(--d) linear var(--o) infinite;
+    animation: np-w var(--d) steps(var(--len, 240)) var(--o) infinite;
 }
 
 .np[data-ch="na"] .np-tm {
@@ -11098,10 +11098,6 @@ details.plf > .pg-qt {
 }
 
 @media (max-width: 767px) {
-    .il.sg+details.plf {
-        margin-top: 3.4em;
-    }
-
     details.plf[open] > .pl {
         margin-top: 0;
         padding: 0 0.7em;
@@ -11109,22 +11105,6 @@ details.plf > .pg-qt {
         border-top: 0;
         border-radius: 0 0 10px 10px;
         background: oklch(100% 0 0 / 0.04);
-    }
-
-    .il.sg+details.plf > summary .ln {
-        display: block;
-        position: absolute;
-        right: 0;
-        bottom: calc(100% + 2.83em);
-        font: 300 0.736em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: color-mix(in srgb, var(--color) 65%, transparent);
-        pointer-events: none;
-    }
-
-    .il.sg+details.plf > summary .ln::before {
-        content: "Swipe\2002\E12A";
     }
 }
 
@@ -19653,76 +19633,8 @@ main:has(> .il.sg) .sg .il-ti::before {
     text-transform: none;
 }
 
-main:has(> .il.sg) > details.plf {
-    margin-top: 2.8em;
-}
-
-main:has(> .il.sg) > details.plf > summary {
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0;
-    padding: 0 0.2em 0.9em;
-    border-radius: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
-    background: none;
-    box-shadow: none;
-    font: 300 0.72em/1.6 var(--en-font);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--black) 72%, transparent);
-}
-
-main:has(> .il.sg) > details.plf > summary:not(.cl-sm)::before,
-main:has(> .il.sg) > details.plf[open] > summary:not(.cl-sm)::before {
-    content: none;
-}
-
-main:has(> .il.sg) > details.plf > summary small {
-    flex: 0 0 100%;
-    order: 2;
-    margin-top: 0.2em;
-    font-size: 1em;
-    letter-spacing: 0.12em;
-    text-transform: none;
-    color: color-mix(in srgb, var(--black) 55%, transparent);
-}
-
-main:has(> .il.sg) > details.plf > summary small::before {
-    content: none;
-}
-
-main:has(> .il.sg) > details.plf > summary .ln {
-    display: none;
-}
-
-main:has(> .il.sg) > details.plf > summary::after,
-main:has(> .il.sg) > details.plf[open] > summary::after {
-    content: attr(data-n) "\00A0\00A0\E136";
-    order: 1;
-    margin-left: auto;
-    padding: 0;
-    border: 0;
-    font: 300 1em/1.6 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
-    letter-spacing: 0.12em;
-    text-transform: none;
-    color: color-mix(in srgb, var(--black) 80%, transparent);
-    background: none;
-    transform: none;
-}
-
-main:has(> .il.sg) > details.plf[open] > summary::after {
-    content: attr(data-n) "\00A0\00A0\E13C";
-}
-
-main:has(> .il.sg) > details.plf[open] > .pl {
-    margin-top: 0.4em;
-    padding: 0;
-    border: 0;
-    background: none;
-}
-
 main:has(> .il.sg) > dl.il:not(.sg) {
-    margin: 16px 0 0;
+    margin: var(--sg-in) 0 0;
     padding: 0 0.2em;
 }
 
@@ -19773,41 +19685,28 @@ main:has(> .il.sg) > dl.il:not(.sg) .il-ds {
         letter-spacing: 0.3em;
         color: color-mix(in srgb, var(--color) 55%, transparent);
     }
-
-    main:has(> .il.sg) > .il.sg + details.plf {
-        margin-top: 2.6em;
-    }
 }
 
 main:has(> .il.sg) > .il.sg {
     padding-bottom: 0;
 }
 
-main:has(> .il.sg) > add,
-main:has(> .il.sg) > details.plf,
-main:has(> .il.sg) > .il.sg + details.plf {
-    margin-top: 34px;
+main:has(> .il.sg) {
+    --sg-gap: 34px;
+    --sg-in: 16px;
+    --sg-top: 22px;
+}
+
+main:has(> .il.sg) > add {
+    margin-top: var(--sg-gap);
 }
 
 main:has(> .il.sg) > .ti-tr + add {
-    margin-top: 22px;
+    margin-top: var(--sg-top);
 }
 
 main:has(> .il.sg) > .pg-now.up {
-    margin-top: 34px;
-}
-
-main:has(> .il.sg) > details.plf > summary::after,
-main:has(> .il.sg) > details.plf[open] > summary::after {
-    position: absolute;
-    right: 0.2em;
-    bottom: 0.9em;
-    line-height: 1.6;
-}
-
-main:has(> .il.sg) > details.plf > summary:not(:has(small))::after,
-main:has(> .il.sg) > details.plf[open] > summary:not(:has(small))::after {
-    position: static;
+    margin-top: var(--sg-gap);
 }
 
 @media (max-width: 767px) {
@@ -19823,7 +19722,7 @@ main:has(> .il.sg) > .ti-tr + add {
 }
 
 main:has(> .il.sg) > .ti-tr + add + .il.sg {
-    margin-top: 16px;
+    margin-top: var(--sg-in);
 }
 
 @media (max-width: 767px) {
@@ -20365,7 +20264,7 @@ main .bf .bf-ar.bf-ar0::after {
 .pp-wr {
     position: relative;
     width: 100%;
-    margin: 16px auto 0;
+    margin: var(--sg-in, 16px) auto 0;
     border-radius: 12px;
     background: oklch(100% 0 0 / 0.02);
     box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.1);
