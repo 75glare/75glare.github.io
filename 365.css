@@ -19613,8 +19613,7 @@ main:has(> .il.sg) > .ti-tr {
 main:has(> .il.sg) > add {
     position: relative;
     margin: 2.8em 0 0;
-    padding: 0 0.2em 0.9em;
-    border-bottom: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
+    padding: 0 0.2em;
     font: 300 0.72em/1.6 var(--en-font);
     letter-spacing: 0.3em;
     text-transform: uppercase;
@@ -19723,7 +19722,7 @@ main:has(> .il.sg) > details.plf[open] > .pl {
 }
 
 main:has(> .il.sg) > dl.il:not(.sg) {
-    margin: 1.3em 0 0;
+    margin: 16px 0 0;
     padding: 0 0.2em;
 }
 
@@ -19795,7 +19794,7 @@ main:has(> .il.sg) > .ti-tr + add {
 }
 
 main:has(> .il.sg) > .pg-now.up {
-    margin-top: 40px;
+    margin-top: 34px;
 }
 
 main:has(> .il.sg) > details.plf > summary::after,
@@ -20296,5 +20295,329 @@ main .bf .bf-ar.bf-ar0::after {
     to {
         opacity: 1;
         translate: 0 0;
+    }
+}
+
+/* =======================================
+    Song Player (.pp)
+======================================= */
+main:has(> .il.sg) > add.pp-h::after {
+    --b: color-mix(in srgb, var(--black) 55%, transparent);
+    content: "";
+    position: absolute;
+    right: 0.2em;
+    top: 0.25em;
+    width: 30px;
+    height: 10px;
+    background:
+        linear-gradient(var(--b), var(--b)) 0 100% / 1.5px 40% no-repeat,
+        linear-gradient(var(--b), var(--b)) 5px 100% / 1.5px 85% no-repeat,
+        linear-gradient(var(--b), var(--b)) 10px 100% / 1.5px 60% no-repeat,
+        linear-gradient(var(--b), var(--b)) 15px 100% / 1.5px 100% no-repeat,
+        linear-gradient(var(--b), var(--b)) 20px 100% / 1.5px 45% no-repeat,
+        radial-gradient(circle 1.2px, var(--b) 0 0.9px, transparent 1.3px) 24px 100% / 3px 3px no-repeat,
+        radial-gradient(circle 1.2px, var(--b) 0 0.9px, transparent 1.3px) 29px 100% / 3px 3px no-repeat;
+}
+
+.pp-wr {
+    position: relative;
+    width: 100%;
+    margin: 16px auto 0;
+    border-radius: 12px;
+    background: oklch(100% 0 0 / 0.02);
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.1);
+}
+
+@media screen and (min-width: 768px) {
+    .pp-wr {
+        width: calc((100% - 2em) / 3 * 2 + 1em);
+        margin-left: 0;
+    }
+
+    main:has(> .il.sg) > add.pp-h::after {
+        right: calc(100% - ((100% - 2em / 0.72) / 3 * 2 + 1em / 0.72) + 0.2em);
+    }
+}
+
+.pp {
+    position: relative;
+    box-sizing: border-box;
+    height: 81px;
+    padding: 13px 14px 0;
+}
+
+.pp > .pp-tg {
+    position: absolute;
+    top: -300vh;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    pointer-events: none;
+}
+
+.pp > .pp-tg > span {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 1px;
+}
+
+.pp > .pp-it {
+    --c: var(--gjo);
+    display: none;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    padding-right: 19px;
+    font-size: 12px;
+    text-align: left;
+    animation: pp-in 0.6s ease both;
+}
+
+.pp > .pp-it[data-ch="na"] {
+    --c: var(--nanami);
+}
+
+.pp > .pp-tg:first-of-type + .pp-it,
+.pp > .pp-tg:has(> :target) + .pp-it {
+    display: grid;
+}
+
+.pp:has(> .pp-tg:not(:first-of-type) > :target) > .pp-tg:first-of-type + .pp-it {
+    display: none;
+}
+
+.pp > .pp-it::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: radial-gradient(40% 90% at 6% 40%, color-mix(in srgb, var(--c) 12%, transparent), transparent 75%);
+    pointer-events: none;
+}
+
+.pp-vn {
+    position: relative;
+    display: block;
+    grid-row: 1 / span 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 24%, transparent), transparent 80%), oklch(100% 0 0 / 0.05);
+}
+
+.pp-vn::before {
+    content: var(--ic, "#");
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: calc(40px * var(--s, 1))/1 'SiteSymbol';
+    color: transparent;
+    background: linear-gradient(160deg, oklch(94% 0.02 235 / 0.92), oklch(86% 0.045 230 / 0.86) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 6px oklch(82% 0.05 230 / 0.4));
+    translate: calc(var(--dx, 0) * 40px * var(--s, 1)) calc(var(--dy, 0) * 40px * var(--s, 1));
+}
+
+.pp-ti {
+    overflow: hidden;
+    min-width: 0;
+    font: 400 11px/1.45 var(--en-font);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: oklch(85% 0.02 220);
+}
+
+.pp-ti small {
+    display: block;
+    overflow: hidden;
+    margin-top: 1px;
+    font: 300 8.5px/1.4 var(--en-font);
+    letter-spacing: 0.14em;
+    text-overflow: ellipsis;
+    color: color-mix(in srgb, var(--black) 62%, transparent);
+}
+
+.pp .np-tm {
+    --np-w: 0;
+    grid-row: 2;
+    grid-column: 2 / -1;
+    width: calc(100% + 19px);
+    margin-top: 10px;
+    font-size: 0.78em;
+    animation: none;
+}
+
+.pp .np-tm::before {
+    --np-s: 0;
+    animation: none;
+}
+
+.pp-ct {
+    position: relative;
+    grid-row: 1;
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+}
+
+.pp-ct > a {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 0 !important;
+    border-radius: 50%;
+    text-decoration: none !important;
+    font: 11px/1 "Phosphor-Fill";
+    color: color-mix(in srgb, var(--black) 68%, transparent) !important;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.pp-ct > a.pp-pv::before {
+    content: "\E5A4";
+}
+
+.pp-ct > a.pp-nx::before {
+    content: "\E5A6";
+}
+
+.pp-ct > a.pp-go {
+    width: 28px;
+    height: 28px;
+    background: oklch(100% 0 0 / 0.06);
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.22), 0 0 16px -4px color-mix(in srgb, var(--c) 60%, transparent);
+    font-size: 10.5px;
+    color: var(--pure-white) !important;
+}
+
+.pp-ct > a.pp-go::before {
+    content: "\E3D0";
+    translate: 1px 0;
+}
+
+@media (hover: hover) {
+    .pp-ct > a:hover {
+        color: var(--pure-white) !important;
+    }
+
+    .pp-ct > a.pp-go:hover {
+        background: oklch(100% 0 0 / 0.14);
+    }
+}
+
+main .pp-wr > details.plf.pp-ls {
+    margin: 0;
+}
+
+main .pp-wr > details.plf.pp-ls > summary {
+    position: absolute;
+    top: 19px;
+    right: 7.5px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    box-shadow: none;
+    font-size: 0;
+    list-style: none;
+}
+
+main .pp-wr > details.plf.pp-ls > summary::before,
+main .pp-wr > details.plf.pp-ls[open] > summary::before {
+    content: "\E2F0";
+    display: block;
+    margin: 0;
+    font: 11px/1 "Phosphor-Fill";
+    color: color-mix(in srgb, var(--black) 50%, transparent);
+    transition: color 0.3s ease;
+}
+
+main .pp-wr > details.plf.pp-ls[open] > summary::before {
+    color: var(--pure-white);
+}
+
+main .pp-wr > details.plf.pp-ls > summary::after,
+main .pp-wr > details.plf.pp-ls[open] > summary::after {
+    content: none;
+}
+
+main .pp-wr > details.plf.pp-ls > .pl,
+main .pp-wr > details.plf.pp-ls[open] > .pl {
+    display: block;
+    margin: 0 14px;
+    padding: 2px 0 0;
+    border: 0;
+    border-top: 1px solid oklch(100% 0 0 / 0.08);
+    border-radius: 0;
+    background: none;
+    font-size: 12px;
+}
+
+main .pp-wr > details.plf.pp-ls > .pl a.pl-it {
+    --pl-fs: 10px;
+    grid-template-columns: 44px 1fr auto;
+    column-gap: 12px;
+    padding: 11px 0 9px;
+    font-size: 11px;
+}
+
+main .pp-wr > details.plf.pp-ls > .pl a.pl-it::before {
+    justify-self: center;
+    translate: 0 -2px;
+    border-radius: 7px;
+    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 22%, transparent), transparent 80%), oklch(100% 0 0 / 0.05);
+    box-shadow: none;
+}
+
+main .pp-wr > details.plf.pp-ls > .pl a.pl-it small {
+    font-size: 8.5px;
+}
+
+main .pp-wr > details.plf.pp-ls > .pl a.pl-it::after {
+    font-size: 10px;
+}
+
+main .pp-wr > details.plf.pp-ls > .pl a.pl-it:nth-last-of-type(2):nth-of-type(odd) {
+    border-bottom: 1px dashed color-mix(in srgb, var(--color) 20%, transparent);
+}
+
+main .pp-wr > details.plf.pp-ls > .pl a.pl-it:last-of-type {
+    border-bottom: 0;
+}
+
+main .pp-wr > details.plf.pp-ls > .pg-qt {
+    margin: 0 14px;
+    padding: 14px 0 0;
+    border-top: 1px solid oklch(100% 0 0 / 0.08);
+    font-size: 11.5px;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+main .pp-wr > details.plf.pp-ls > .pl-sum {
+    margin: 10px 0 0;
+    padding: 0 0 18px;
+    font-size: 11px;
+}
+
+@keyframes pp-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
     }
 }

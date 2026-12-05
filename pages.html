@@ -206,14 +206,28 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             </div>
             <div class="panel">
                 <h2>カード</h2>
+                <div class="row" style="grid-template-columns: 1fr 1fr">
+                    <div><label for="st-bt-title">カードの上の見出し（空にすると出ないよ）</label><input type="text" id="st-bt-title" data-k="st.baton.title"></div>
+                    <div><label for="st-bt-sub">その下の小さな文</label><input type="text" id="st-bt-sub" data-k="st.baton.sub"></div>
+                </div>
                 <p class="hint">1 つが 1 枚のカードになるよ。カードの右下に、ペンと名前（Gojo Satoru／Nanami Kento）が、五条は青、七海は黄色で出る。新しいバトンはいちばん下に足してね。スマホでは横にスワイプするカードになって、いちばん下に足したものが先頭に来る（30 個まで）。パソコンでは 3 列に、上から書いた順で並ぶよ。</p>
                 <div id="st-items"></div>
                 <div class="acts"><button type="button" class="btn small" data-add="st.items">カードを足す</button></div>
             </div>
             <div class="panel">
-                <h2>プレイリスト（バトンの下）</h2>
-                <p class="hint">バトンの下の折りたたみの曲は、「Playlist」のところで書き換えてね。見出し・曲・英文がそのままここに入って、「6 songs」の数も自動で変わるよ。</p>
+                <h2>プレイヤー（バトンの下）</h2>
+                <p class="hint">バトンの下の曲を送るプレイヤーの曲は、「Playlist」のところで書き換えてね。見出し（Songs — One Earbud Each の後ろ）・曲・英文がそのままここに入るよ。◀◀ ▶▶ の行き先と曲の数は自動で入る。</p>
                 <div class="acts"><button type="button" class="btn small" data-goto="pl">Playlist で曲を書き換える</button></div>
+            </div>
+            <div class="panel">
+                <h2>Elsewhere（ほかのページへのリンク）</h2>
+                <p class="hint">プレイリストの下に、見出しと一緒に並ぶリンク。1 つも無いときは、見出しごと出ないよ。アイコンは「E6DC」のような番号でも、「tree-evergreen」のような名前でも入れられる。</p>
+                <div class="row" style="grid-template-columns: 1fr 1fr">
+                    <div><label for="st-else-title">見出し</label><input type="text" id="st-else-title" data-k="st.else.title"></div>
+                    <div><label for="st-else-sub">その下の小さな文</label><input type="text" id="st-else-sub" data-k="st.else.sub"></div>
+                </div>
+                <div id="st-else"></div>
+                <div class="acts"><button type="button" class="btn small" data-add="st.else.items">リンクを足す</button></div>
             </div>
             <div class="panel">
                 <h2>いちばん下</h2>
@@ -252,7 +266,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             <div class="panel">
                 <h2>曲</h2>
                 <p class="hint">1 つが 1 行になって、押すとその曲のプレイヤーの書き込みに移るよ。上から書いた順に並ぶ。丸の印と色は、その曲のプレイヤーと同じものを選んでね。</p>
-                <p class="hint">ここの曲は、Storage のバトンの下の折りたたみのプレイリストに入るよ。下に出るのは Storage の全文（バトン＋プレイリスト）だから、そのままコピーして Storage（57/41）を貼り替えてね。</p>
+                <p class="hint">ここの曲は、Storage のバトンの下のプレイヤーに入るよ（≡ を押すと開く一覧にも並ぶ）。下に出るのは Storage の全文（バトン＋プレイリスト）だから、そのままコピーして Storage（57/41）を貼り替えてね。</p>
                 <div class="acts"><button type="button" class="btn small" data-goto="st">Storage に切り替える</button></div>
                 <div id="pl-songs"></div>
                 <div class="acts"><button type="button" class="btn small" data-add="pl.songs">曲を足す</button></div>
@@ -352,7 +366,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
 
 <script>
 (() => {
-    const DEFAULTS = {"at": {"title": "Attention", "icons": [{"cls": "ph-fill ph-books", "href": "https://black.colorless.fyi/57/7"}, {"cls": "ph-fill ph-treasure-chest", "href": "https://black.colorless.fyi/57/41"}, {"cls": "ph-light ph-code", "href": "https://black.colorless.fyi/57/3,9"}, {"cls": "ph-fill ph-heart", "href": "https://white.colorless.fyi/73"}], "tags": ["2PL固定　半完混合　時系列混在　捏造　惚気", "同性愛表現　検索避け省略　背後透過"], "notes": "多方面に配慮しないので閲覧は自己責任で。\n記事のパスワードは非公開。僕らだけの秘密。\n何かあれば日記名か日記番号で反応しまーす。", "warnS": "背後透過などについて", "warnB": "同時視聴した映画などの感想や一緒に遊んだゲームの詳細、アダルトな話題は折りたたみで掲載してるよ。ワンタップで開くから背後にご注意を！", "thisis": "胃袋を掴み合ってるGTGと脱サラ呪術師の日常。\n去年の秋から新居でまったりと同棲中。ナチュラルに引っ越し作業を押し付けたら「<kt>喧嘩しますか？</kt>」って言われた。あの時の七海は恐かったな……。", "prevS": "前回までのあらすじ", "prevB": "目標だった73ページは書き切ったからそのまま終わりにするつもりだったけど、誰かさんが寂しそうだったので共同日記としてセカンドシーズンスタート！！\nタイトルは七海クンが考えてくれました〜！拍手〜！\n<gy>旧題：『たぶん』五条悟／『きっと』七海建人</gy>", "people": [{"ch": "gjo", "name": "五条悟", "roma": "Gojo Satoru", "tag": "na", "text": "無茶振りをして私を困らせるのが好き。(七海限定：五条談)たまに語彙が小学生。可愛いよりかっこいいと言われたい人。しかし可愛いが勝つ。スパダリ。", "old": ""}, {"ch": "na", "name": "七海建人", "roma": "Nanami Kento", "tag": "go", "text": "口下手なのに直球しか投げない。心配性。すぐ噛む。生意気。手元の本を閉じるだけで僕を呼び寄せることが出来るのはたぶん七海だけだと思う。", "old": ""}]}, "st": {"title": "Storage", "icons": [{"cls": "ph-fill ph-film-reel", "href": "https://black.colorless.fyi/57/52"}, {"cls": "ph-fill ph-game-controller", "href": "https://black.colorless.fyi/57/70"}, {"cls": "ph-fill ph-fork-knife", "href": "https://black.colorless.fyi/57/42"}, {"cls": "ph-fill ph-ticket", "href": "https://black.colorless.fyi/57/23"}, {"cls": "ph-fill ph-gift", "href": "https://black.colorless.fyi/57/32"}], "items": [{"ch": "gjo", "href": "https://black.colorless.fyi/57/16", "title": "惚気バトン(仮)", "desc": "僕が七海のために作ってあげたバトン！"}, {"ch": "gjo", "href": "https://black.colorless.fyi/57/47", "title": "好きを紡ぐ日常バトン", "desc": "僕が七海のために作ってあげたバトン第二弾！"}, {"ch": "na", "href": "https://black.colorless.fyi/57/49", "title": "好きを紡ぐ日常バトン", "desc": "おまけは後日掲載予定。"}, {"ch": "gjo", "href": "https://black.colorless.fyi/57/132", "title": "糖度高めな記念日バトン", "desc": "僕が七海のために作ってあげたバトン第三弾！"}], "date": "2026.11.12"}, "bs": {"books": [{"color": "oklch(78% 0.10 95)", "icon": "E9BA", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/20", "title": "Lemon"}, {"color": "oklch(63% 0.10 25)", "icon": "E9BA", "font": "Fill", "hs": "12", "href": "https://black.colorless.fyi/14", "title": "終のしとね"}, {"color": "oklch(64% 0.09 245)", "icon": "E6DE", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/19", "title": "まにまに"}, {"color": "oklch(60% 0.09 285)", "icon": "EC48", "font": "Fill", "hs": "", "href": "https://black.colorless.fyi/113", "title": "憎"}, {"color": "oklch(66% 0.08 155)", "icon": "E6A2", "font": "Fill", "hs": "", "href": "https://black.colorless.fyi/310", "title": "星を綴じる夜"}, {"color": "oklch(66% 0.050 75)", "icon": "E648", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/40", "title": "恩讐の彼方に"}, {"color": "oklch(72% 0.08 350)", "icon": "E74A", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/43", "title": "抱き枕の行方"}, {"color": "oklch(64% 0.09 41)", "icon": "E652", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/322", "title": "潮汐固定のランデヴー"}, {"color": "oklch(72% 0.02 68)", "icon": "E5B6", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/318", "title": "Afterglow"}, {"color": "oklch(64% 0.05 274)", "icon": "E6B2", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/309", "title": "雑記帳"}], "stored": [{"color": "oklch(58% 0.12 18)", "icon": "E8F4", "font": "Fill", "href": "https://black.colorless.fyi/36", "title": "三途の川より", "hs": "12"}, {"color": "oklch(68% 0.11 55)", "icon": "E8F4", "font": "Fill", "href": "https://black.colorless.fyi/87", "title": "地獄巡り", "hs": "8"}, {"color": "oklch(64% 0.08 305)", "icon": "E31C", "font": "Light", "href": "https://white.colorless.fyi/129", "title": "reversible", "hs": ""}, {"color": "oklch(66% 0.035 240)", "icon": "E652", "font": "Fill", "href": "https://black.colorless.fyi/15", "title": "異星交友", "hs": ""}, {"color": "", "icon": "E28A", "font": "Light", "href": "https://1colorless.nieru.net/26", "title": "SSRS"}, {"color": "", "icon": "E8C4", "font": "Light", "href": "https://1colorless.nieru.net/25", "title": "きみは守るが世界は壊す"}, {"color": "", "icon": "EDC8", "font": "Light", "href": "https://1colorless.nieru.net/55", "title": "僕にとっては君が、俺にとってはお前が…─"}, {"color": "", "icon": "E9C0", "font": "Fill", "href": "https://black.colorless.fyi/44", "title": "烏有に帰す。"}, {"color": "", "icon": "E2B8", "font": "Light", "href": "https://1colorless.nieru.net/306", "title": "すこしずつ、ふたり"}], "last": "2026.12.05"}, "pl": {"title": "One Earbud Each", "sub": "ふたりで聴いた音楽", "qEn": "Some songs only make sense with you in the other ear.", "qJa": "", "qBy": "", "songs": [{"ch": "gjo", "ic": "Y", "href": "https://black.colorless.fyi/57/53", "title": "napori", "artist": "Vaundy", "len": "3:24"}, {"ch": "na", "ic": "H", "href": "https://black.colorless.fyi/57/64", "title": "あなた", "artist": "宇多田ヒカル", "len": "4:37"}, {"ch": "gjo", "ic": "6", "href": "https://black.colorless.fyi/57/95", "title": "Wonderwall", "artist": "OASIS", "len": "4:19"}, {"ch": "gjo", "ic": "#", "href": "https://black.colorless.fyi/57/105", "title": "シャロン", "artist": "ROSSO", "len": "6:12"}, {"ch": "gjo", "ic": "?", "href": "https://black.colorless.fyi/57/115", "title": "Whistle for the Choir", "artist": "The Fratellis", "len": "3:37"}, {"ch": "gjo", "ic": "K", "href": "https://black.colorless.fyi/57/134", "title": "Wherever You Will Go", "artist": "The Calling", "len": "3:27"}]}};
+    const DEFAULTS = {"at": {"title": "Attention", "icons": [{"cls": "ph-fill ph-books", "href": "https://black.colorless.fyi/57/7"}, {"cls": "ph-fill ph-treasure-chest", "href": "https://black.colorless.fyi/57/41"}, {"cls": "ph-light ph-code", "href": "https://black.colorless.fyi/57/3,9"}, {"cls": "ph-fill ph-heart", "href": "https://white.colorless.fyi/73"}], "tags": ["2PL固定　半完混合　時系列混在　捏造　惚気", "同性愛表現　検索避け省略　背後透過"], "notes": "多方面に配慮しないので閲覧は自己責任で。\n記事のパスワードは非公開。僕らだけの秘密。\n何かあれば日記名か日記番号で反応しまーす。", "warnS": "背後透過などについて", "warnB": "同時視聴した映画などの感想や一緒に遊んだゲームの詳細、アダルトな話題は折りたたみで掲載してるよ。ワンタップで開くから背後にご注意を！", "thisis": "胃袋を掴み合ってるGTGと脱サラ呪術師の日常。\n去年の秋から新居でまったりと同棲中。ナチュラルに引っ越し作業を押し付けたら「<kt>喧嘩しますか？</kt>」って言われた。あの時の七海は恐かったな……。", "prevS": "前回までのあらすじ", "prevB": "目標だった73ページは書き切ったからそのまま終わりにするつもりだったけど、誰かさんが寂しそうだったので共同日記としてセカンドシーズンスタート！！\nタイトルは七海クンが考えてくれました〜！拍手〜！\n<gy>旧題：『たぶん』五条悟／『きっと』七海建人</gy>", "people": [{"ch": "gjo", "name": "五条悟", "roma": "Gojo Satoru", "tag": "na", "text": "無茶振りをして私を困らせるのが好き。(七海限定：五条談)たまに語彙が小学生。可愛いよりかっこいいと言われたい人。しかし可愛いが勝つ。スパダリ。", "old": ""}, {"ch": "na", "name": "七海建人", "roma": "Nanami Kento", "tag": "go", "text": "口下手なのに直球しか投げない。心配性。すぐ噛む。生意気。手元の本を閉じるだけで僕を呼び寄せることが出来るのはたぶん七海だけだと思う。", "old": ""}]}, "st": {"title": "Storage", "icons": [{"cls": "ph-fill ph-film-reel", "href": "https://black.colorless.fyi/57/52"}, {"cls": "ph-fill ph-game-controller", "href": "https://black.colorless.fyi/57/70"}, {"cls": "ph-fill ph-fork-knife", "href": "https://black.colorless.fyi/57/42"}, {"cls": "ph-fill ph-ticket", "href": "https://black.colorless.fyi/57/23"}, {"cls": "ph-fill ph-gift", "href": "https://black.colorless.fyi/57/32"}], "items": [{"ch": "gjo", "href": "https://black.colorless.fyi/57/16", "title": "惚気バトン(仮)", "desc": "僕が七海のために作ってあげたバトン！"}, {"ch": "gjo", "href": "https://black.colorless.fyi/57/47", "title": "好きを紡ぐ日常バトン", "desc": "僕が七海のために作ってあげたバトン第二弾！"}, {"ch": "na", "href": "https://black.colorless.fyi/57/49", "title": "好きを紡ぐ日常バトン", "desc": "おまけは後日掲載予定。"}, {"ch": "gjo", "href": "https://black.colorless.fyi/57/132", "title": "糖度高めな記念日バトン", "desc": "僕が七海のために作ってあげたバトン第三弾！"}], "date": "2026.11.12"}, "bs": {"books": [{"color": "oklch(78% 0.10 95)", "icon": "E9BA", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/20", "title": "Lemon"}, {"color": "oklch(63% 0.10 25)", "icon": "E9BA", "font": "Fill", "hs": "12", "href": "https://black.colorless.fyi/14", "title": "終のしとね"}, {"color": "oklch(64% 0.09 245)", "icon": "E6DE", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/19", "title": "まにまに"}, {"color": "oklch(60% 0.09 285)", "icon": "EC48", "font": "Fill", "hs": "", "href": "https://black.colorless.fyi/113", "title": "憎"}, {"color": "oklch(66% 0.08 155)", "icon": "E6A2", "font": "Fill", "hs": "", "href": "https://black.colorless.fyi/310", "title": "星を綴じる夜"}, {"color": "oklch(66% 0.050 75)", "icon": "E648", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/40", "title": "恩讐の彼方に"}, {"color": "oklch(72% 0.08 350)", "icon": "E74A", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/43", "title": "抱き枕の行方"}, {"color": "oklch(64% 0.09 41)", "icon": "E652", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/322", "title": "潮汐固定のランデヴー"}, {"color": "oklch(72% 0.02 68)", "icon": "E5B6", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/318", "title": "Afterglow"}, {"color": "oklch(64% 0.05 274)", "icon": "E6B2", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/309", "title": "雑記帳"}], "stored": [{"color": "oklch(58% 0.12 18)", "icon": "E8F4", "font": "Fill", "href": "https://black.colorless.fyi/36", "title": "三途の川より", "hs": "12"}, {"color": "oklch(68% 0.11 55)", "icon": "E8F4", "font": "Fill", "href": "https://black.colorless.fyi/87", "title": "地獄巡り", "hs": "8"}, {"color": "oklch(64% 0.08 305)", "icon": "E31C", "font": "Light", "href": "https://white.colorless.fyi/129", "title": "reversible", "hs": ""}, {"color": "oklch(66% 0.035 240)", "icon": "E652", "font": "Fill", "href": "https://black.colorless.fyi/15", "title": "異星交友", "hs": ""}, {"color": "", "icon": "E28A", "font": "Light", "href": "https://1colorless.nieru.net/26", "title": "SSRS"}, {"color": "", "icon": "E8C4", "font": "Light", "href": "https://1colorless.nieru.net/25", "title": "きみは守るが世界は壊す"}, {"color": "", "icon": "EDC8", "font": "Light", "href": "https://1colorless.nieru.net/55", "title": "僕にとっては君が、俺にとってはお前が…─"}, {"color": "", "icon": "E9C0", "font": "Fill", "href": "https://black.colorless.fyi/44", "title": "烏有に帰す。"}, {"color": "", "icon": "E2B8", "font": "Light", "href": "https://1colorless.nieru.net/306", "title": "すこしずつ、ふたり"}], "last": "2026.12.05"}, "pl": {"title": "One Earbud Each", "sub": "", "qEn": "Some songs only make sense with you in the other ear.", "qJa": "", "qBy": "", "songs": [{"ch": "gjo", "ic": "Y", "href": "https://black.colorless.fyi/57/53", "title": "napori", "artist": "Vaundy", "len": "3:24"}, {"ch": "na", "ic": "H", "href": "https://black.colorless.fyi/57/64", "title": "あなた", "artist": "宇多田ヒカル", "len": "4:37"}, {"ch": "gjo", "ic": "6", "href": "https://black.colorless.fyi/57/95", "title": "Wonderwall", "artist": "OASIS", "len": "4:19"}, {"ch": "gjo", "ic": "#", "href": "https://black.colorless.fyi/57/105", "title": "シャロン", "artist": "ROSSO", "len": "6:12"}, {"ch": "gjo", "ic": "?", "href": "https://black.colorless.fyi/57/115", "title": "Whistle for the Choir", "artist": "The Fratellis", "len": "3:37"}, {"ch": "gjo", "ic": "K", "href": "https://black.colorless.fyi/57/134", "title": "Wherever You Will Go", "artist": "The Calling", "len": "3:27"}]}};
     const PL_ICONS = [['#', '三日月'], ['O', '満ち欠け'], ['H', '月と本'], ['Y', '太陽と月'], ['6', '六芒星'], ['A', 'ひし形の星'], ['Q', '光る十字'], ['I', '宝石'], ['C', '光る目'], ['D', '三角の飾り'], ['F', '星をつかむ手'], ['G', '波の太陽'], ['K', '縞の太陽'], ['P', '星の円'], ['U', '結んだ手'], ['X', '月を持つ手'], ['Z', '水晶と手'], ['4', '月の天秤'], ['7', '星をこぼす手'], ['8', '祈る手と目'], ['9', '三角と月'], ['!', '月の輪'], ['?', '水晶玉'], ['>', '葉の枝']];
     const LIMIT = 5000;
     // デザインノート（57/10）の初期値は、公開中の書き込みをそのまま読み取って作る
@@ -386,6 +400,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         ['oklch(66% 0.050 75)', '砂色'],
     ];
     const HD_TOP = "<header><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hv hv-top\"><s></s><b></b><i></i><i></i><b></b><em></em><b></b></i><i class=\"hm-mn\"><i></i><i></i></i><i class=\"hm-ln hv hv-mid\"><b></b><s></s><b></b></i><h1><a><span>the sky is yours,</span><span>the hours are mine —</span></a></h1><p class=\"hm-sc\">tonight, both are ours.</p><i class=\"hm-st\"></i><p class=\"hm-nm\">365 <span>×</span> N DAYS</p><p class=\"hm-ft\"><b></b><i></i><i></i><u></u><i></i><i></i><b></b></p>";
+    const ST_ELSE_DEF = { title: 'Elsewhere — for the two of us', sub: '', items: [{ day: '2026.12.01', icon: 'E6DC', href: 'https://black.colorless.fyi/57/153', title: 'Advent — for the two of us', desc: '十二月の夜に、ひとつずつ開けていく窓。' }] };
     const KEY = 'pages-gen-v1';
     const $ = (id) => document.getElementById(id);
     const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -393,6 +408,8 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
     const text = (s) => String(s).replace(/\r/g, '').replace(/^\n+|\n+$/g, '');
 
     DEFAULTS.hd = { season: 'xmas', whisper: '151' };
+    DEFAULTS.st.else = JSON.parse(JSON.stringify(ST_ELSE_DEF));
+    DEFAULTS.st.baton = { title: 'Baton — for the two of us', sub: '' };
     let state;
     try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { state = null; }
     if (!state || !state.at || !state.st || !state.bs) state = { tab: 'at', ...clone(DEFAULTS) };
@@ -412,6 +429,8 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         state.bs = nb;
     }
     if (!state.hd) state.hd = clone(DEFAULTS.hd);
+    if (!state.st.else) state.st.else = clone(DEFAULTS.st.else);
+    if (!state.st.baton) state.st.baton = clone(DEFAULTS.st.baton);
     if (!state.pl) state.pl = clone(DEFAULTS.pl);
     if (state.pl.qEn === undefined && state.pl.title === 'Playlist') state.pl.title = DEFAULTS.pl.title;
     ['qEn', 'qJa', 'qBy'].forEach((k) => { if (state.pl[k] === undefined) state.pl[k] = DEFAULTS.pl[k]; });
@@ -462,10 +481,24 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             + `<div class="lg-sq">This is</div><p>${text(a.thisis)}</p><details><summary>${a.prevS}</summary><p>${text(a.prevB)}</p></details>\n`
             + `<div class="lg-sq">Who is</div>\n<div class="int">${people}</div></main>`;
     }
+    const ST_ELSE = ST_ELSE_DEF;
+    function stElse(e) {
+        const list = ((e && e.items) || []).filter((it) => String(it.title || '').trim());
+        if (!list.length) return '';
+        const sub = String(e.sub || '').trim();
+        const items = list.map((it) => {
+            const day = String(it.day || '').trim();
+            const code = iconCode(it.icon, 'Light') || 'E6DC';
+            return `<div class="il-it"${day ? ` data-day="${attr(day)}"` : ''} style="--icon: '\\${code}';--font: 'Phosphor-Light';"><dt class="il-ti"><a href="${attr(it.href)}" class="il-lk">${it.title}</a></dt><dd class="il-ds">${it.desc}</dd></div>`;
+        }).join('');
+        return `<add>${e.title}${sub ? `<small>${sub}</small>` : ''}</add><dl class="il">${items}</dl>`;
+    }
     function buildSt(s) {
         const items = s.items.map((it) => `<div class="il-it" data-ch="${it.ch}" style="--icon: '\\E58E';--font: 'Phosphor-Light';"><dt class="il-ti"><a href="${attr(it.href)}" class="il-lk">${it.title}</a></dt><dd class="il-ds">${it.desc}</dd></div>`).join('');
-        return `<main><div class="ti-tr">${s.title}<div class="ic-tr">${iconLinks(s.icons)}</div></div><dl class="il sg">${items}</dl>`
-            + plFold(state.pl) + `<p class="pg-now up">Last Updated ―<b>${s.date}</b></p></main>`;
+        const bt = s.baton || {};
+        const bh = String(bt.title || '').trim() ? `<add>${bt.title}${String(bt.sub || '').trim() ? `<small>${bt.sub.trim()}</small>` : ''}</add>` : '';
+        return `<main><div class="ti-tr">${s.title}<div class="ic-tr">${iconLinks(s.icons)}</div></div>${bh}<dl class="il sg">${items}</dl>`
+            + plPlayer(state.pl) + stElse(s.else) + `<p class="pg-now up">Last Updated ―<b>${s.date}</b></p></main>`;
     }
     // 愛読書：背表紙（#bf1 などのリンク）を押すと、その本だけが開く。光っている背表紙を押すと表紙（#bf0）に戻る
     const bookHref = (h) => String(h || '').trim().replace(/^https?:\/\/1colorless\.nieru\.net\//, 'https://white.colorless.fyi/');
@@ -506,7 +539,23 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
     const plSongs = (p) => p.songs.filter((x) => x.title.trim()).map((x) => `<a href="${attr(x.href)}" class="pl-it" data-ch="${x.ch}" data-ic="${attr(x.ic)}"${songLen(x.len) ? ` data-len="${songLen(x.len)}"` : ''}>${x.title.trim()}${x.artist.trim() ? `<small>${x.artist.trim()}</small>` : ''}</a>`).join('');
     const buildPl = (p) => `<main class="pl"><h3${p.sub.trim() ? ` data-sub="${attr(p.sub.trim())}"` : ''}>${p.title}</h3>`
         + plSongs(p) + plQuote(p) + plSum(p) + '</main>';
-    // Storage のバトンの下に入れる、折りたたみのプレイリスト
+    // Storage のバトンの下に入れる、曲を送るプレイヤー（◀◀ ▶▶ で曲が替わり、≡ で一覧が開く）
+    const plPlayer = (p) => {
+        const songs = p.songs.filter((x) => x.title.trim());
+        const n = songs.length;
+        if (!n) return '';
+        const items = songs.map((x, i) => {
+            const k = i + 1;
+            const pv = k === 1 ? n : k - 1;
+            const nx = k === n ? 1 : k + 1;
+            const name = attr(x.title.trim().replace(/<[^>]*>/g, ''));
+            return `<span class="pp-tg"><span id="pp${k}"></span></span><div class="pp-it pl-it" data-ch="${x.ch}" data-ic="${attr(x.ic)}"><i class="pp-vn"></i><div class="pp-ti">${x.title.trim()}${x.artist.trim() ? `<small>${x.artist.trim()}</small>` : ''}</div><div class="np-tm" data-len="${songLen(x.len) || ''}"></div>`
+                + `<div class="pp-ct"><a class="pp-pv" href="#pp${pv}" aria-label="前の曲"></a><a class="pp-go" href="${attr(x.href)}" aria-label="${name} を開く"></a><a class="pp-nx" href="#pp${nx}" aria-label="次の曲"></a></div></div>`;
+        }).join('');
+        return `<add class="pp-h">Songs — ${p.title}</add><div class="pp-wr"><div class="pp">${items}</div>`
+            + `<details class="plf pp-ls"><summary aria-label="曲の一覧"></summary><div class="pl">${plSongs(p)}</div>${plQuote(p)}${plSum(p)}</details></div>`;
+    };
+    // Storage のバトンの下に入れる、折りたたみのプレイリスト（前の形）
     const plFold = (p) => {
         const n = p.songs.filter((x) => x.title.trim()).length;
         if (!n) return '';
@@ -721,6 +770,26 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 <label>リンク先</label><input type="text" data-k="st.items.${i}.href" value="${attr(it.href)}">
             </div>`).join('');
     }
+    function renderStElse() {
+        if (!state.st.else) state.st.else = clone(ST_ELSE);
+        const list = state.st.else.items;
+        $('st-else').innerHTML = list.map((it, i) => `
+            <div class="item">
+                <div class="item-head">
+                    <span class="ic-prev">${glyph(iconCode(it.icon, 'Light'), 'Light')}</span>
+                    <b style="flex:1;min-width:8em;font-weight:500">${i + 1}. ${attr(it.title) || '（題名なし）'}</b>
+                    ${moveBtns('st.else.items', i, list.length)}
+                    <button type="button" class="btn small warn" data-del="st.else.items:${i}">消す</button>
+                </div>
+                <div class="row" style="grid-template-columns: 1fr 9em 10em">
+                    <div><label>題名</label><input type="text" data-k="st.else.items.${i}.title" value="${attr(it.title)}" data-rerender-blur></div>
+                    <div><label>日付</label><input type="text" data-k="st.else.items.${i}.day" value="${attr(it.day)}" placeholder="2026.12.01"></div>
+                    <div><label>アイコン</label><input type="text" data-k="st.else.items.${i}.icon" value="${attr(it.icon)}" data-rerender-blur></div>
+                </div>
+                <label>説明</label><input type="text" data-k="st.else.items.${i}.desc" value="${attr(it.desc)}">
+                <label>リンク先</label><input type="text" data-k="st.else.items.${i}.href" value="${attr(it.href)}">
+            </div>`).join('');
+    }
     function renderPl() {
         const list = state.pl.songs;
         $('pl-songs').innerHTML = list.map((x, i) => `
@@ -823,6 +892,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         renderIcons('st');
         renderPeople();
         renderSt();
+        renderStElse();
         renderBs();
         renderPl();
         renderDn();
@@ -902,7 +972,21 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             return { ch: it.dataset.ch || 'gjo', href: a ? a.getAttribute('href') || '' : '', title: inner(a), desc: inner(it.querySelector('.il-ds')) };
         });
         const date = m.querySelector('.pg-now.up b');
-        return { title: ownText(m.querySelector('.ti-tr')), icons: readIcons(m), items, date: date ? date.textContent.trim() : '' };
+        const edl = m.querySelector(':scope > dl.il:not(.sg)');
+        const eh = edl && edl.previousElementSibling && edl.previousElementSibling.matches('add') ? edl.previousElementSibling : null;
+        const el = edl ? {
+            title: eh ? ownText(eh) : ST_ELSE.title,
+            sub: eh && eh.querySelector('small') ? eh.querySelector('small').textContent.trim() : '',
+            items: [...edl.querySelectorAll('.il-it')].map((it) => {
+                const a = it.querySelector('.il-lk');
+                const ic = (it.getAttribute('style') || '').match(/--icon:\s*'\\([0-9a-fA-F]{4})'/);
+                return { day: it.dataset.day || '', icon: ic ? ic[1].toUpperCase() : 'E6DC', href: a ? a.getAttribute('href') || '' : '', title: inner(a), desc: inner(it.querySelector('.il-ds')) };
+            }),
+        } : { title: ST_ELSE.title, sub: ST_ELSE.sub, items: [] };
+        const sg = m.querySelector(':scope > dl.il.sg');
+        const bh = sg && sg.previousElementSibling && sg.previousElementSibling.matches('add') ? sg.previousElementSibling : null;
+        const baton = { title: bh ? ownText(bh) : '', sub: bh && bh.querySelector('small') ? bh.querySelector('small').textContent.trim() : '' };
+        return { title: ownText(m.querySelector('.ti-tr')), icons: readIcons(m), baton, items, else: el, date: date ? date.textContent.trim() : '' };
     }
     function readBs(m) {
         if (m.querySelector('.bf-wr')) {
@@ -998,6 +1082,10 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         state[tab] = read;
         state.tab = tab;
         if (tab === 'st' && m.querySelector('details.plf')) state.pl = readPl(m.querySelector('details.plf'));
+        if (tab === 'st' && m.querySelector(':scope > add.pp-h')) {
+            state.pl.title = ownText(m.querySelector(':scope > add.pp-h')).replace(/^Songs\s*—\s*/i, '').replace(/\s*—\s*for the two of us$/i, '');
+            state.pl.sub = '';
+        }
         if (tab === 'st') stItemsAt = JSON.stringify(read.items);
         renderForms();
         render();
@@ -1080,6 +1168,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         if (b.dataset.add) {
             const list = get(b.dataset.add);
             if (b.dataset.add.endsWith('icons')) list.push({ cls: 'ph-fill ph-star', href: 'https://black.colorless.fyi/57' });
+            if (b.dataset.add === 'st.else.items') list.push({ day: today(), icon: 'E6DC', href: 'https://black.colorless.fyi/57/', title: '', desc: '' });
             if (b.dataset.add === 'st.items') list.push({ ch: 'gjo', href: 'https://black.colorless.fyi/57/', title: '', desc: '' });
             if (b.dataset.add === 'bs.books') {
                 list.push({ color: '', icon: 'E9BA', font: 'Light', hs: '', href: 'https://black.colorless.fyi/', title: '' });
@@ -1156,6 +1245,8 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 state = st;
                 if (!state.pl) state.pl = clone(DEFAULTS.pl);
                 if (!state.hd) state.hd = clone(DEFAULTS.hd);
+                if (!state.st.else) state.st.else = clone(DEFAULTS.st.else);
+                if (!state.st.baton) state.st.baton = clone(DEFAULTS.st.baton);
                 if (!state.dn) state.dn = clone(DEFAULTS.dn);
                 if (!state.dnNew) state.dnNew = { kind: 'mz', who: 'g', title: '', date: '', body: '', klee: false, song: '', artist: '' };
                 stItemsAt = JSON.stringify(state.st.items);
