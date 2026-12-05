@@ -19620,15 +19620,66 @@ main:has(> .il.sg) > .il.sg::before {
 }
 
 main:has(> .il.sg) .sg .il-it {
+    --fl: oklch(100% 0 0 / 0.11);
+    --fb: oklch(100% 0 0 / 0.03);
+    --tw: 76px;
+    --ts: 14px;
+    --th: 14px;
     counter-increment: sg;
-    border-radius: 0;
-    border-color: oklch(100% 0 0 / 0.1);
-    background: oklch(100% 0 0 / 0.02);
+    overflow: visible;
+    padding-top: 1.15em;
+    border: 1px solid var(--fl);
+    border-top: 0;
+    border-radius: 0 12px 12px 12px;
+    background: linear-gradient(var(--fl), var(--fl)) calc(var(--tw) + var(--ts) - 2px) 0 / calc(100% - var(--tw) - var(--ts) - 10px) 1px no-repeat, var(--fb);
+    transition: none;
+}
+
+main:has(> .il.sg) .sg .il-it::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: calc(var(--th) * -1);
+    box-sizing: border-box;
+    width: var(--tw);
+    height: var(--th);
+    border: 1px solid var(--fl);
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 8px 0 0 0;
+    background: var(--fb);
+}
+
+main:has(> .il.sg) .sg .il-it[data-ch]::after {
+    bottom: 1.7em;
+}
+
+@media (hover: hover) {
+    main:has(> .il.sg) .sg .il-it:hover {
+        --fb: oklch(100% 0 0 / 0.05);
+        background: linear-gradient(var(--fl), var(--fl)) calc(var(--tw) + var(--ts) - 2px) 0 / calc(100% - var(--tw) - var(--ts) - 10px) 1px no-repeat, var(--fb);
+    }
+}
+
+main:has(> .il.sg) .sg .il-ti::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--tw) - 1px);
+    top: calc(var(--th) * -1);
+    width: var(--ts);
+    height: var(--th);
+    background:
+        linear-gradient(to top right, transparent calc(50% - 0.6px), var(--fl) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+        linear-gradient(to top right, var(--fb) 50%, transparent 50%);
 }
 
 main:has(> .il.sg) .sg .il-ti::before {
     content: "N\BA\2002" counter(sg, decimal-leading-zero);
+    position: absolute;
+    left: calc(1.2em / 0.72);
+    top: calc(var(--th) * -1);
     font: 300 0.72em/1 var(--en-font);
+    line-height: var(--th);
     letter-spacing: 0.3em;
     text-transform: none;
 }
@@ -19688,7 +19739,15 @@ main:has(> .il.sg) > dl.il:not(.sg) .il-ds {
 }
 
 main:has(> .il.sg) > .il.sg {
+    padding-top: 14px;
     padding-bottom: 0;
+}
+
+@media screen and (min-width: 768px) {
+    main:has(> .il.sg) > .il.sg {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: calc(1em + 14px);
+    }
 }
 
 main:has(> .il.sg) {
@@ -20272,12 +20331,12 @@ main .bf .bf-ar.bf-ar0::after {
 
 @media screen and (min-width: 768px) {
     .pp-wr {
-        width: calc((100% - 2em) / 3 * 2 + 1em);
+        width: calc((100% - 1em) / 2);
         margin-left: 0;
     }
 
     main:has(> .il.sg) > add.pp-h > .pp-eq {
-        right: calc(100% - ((100% - 2em / 0.72) / 3 * 2 + 1em / 0.72) + 0.2em);
+        right: calc(100% - (100% - 1em / 0.72) / 2 + 0.2em);
     }
 }
 
