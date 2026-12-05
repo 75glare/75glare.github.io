@@ -20851,3 +20851,47 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-reel:not([open]) > summary::after{cont
         font-size: 1.9em;
     }
 }
+
+/* =======================================
+    Storage Side by Side
+======================================= */
+main .pp-wr > details.plf.pp-ls > .pg-qt {
+    font-size: 10.5px;
+}
+
+main .pp-wr > details.plf.pp-ls > .pl-sum {
+    font-size: 9.5px;
+}
+
+@media screen and (min-width: 768px) {
+    main:has(> .il.sg) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1em;
+        grid-auto-flow: row dense;
+        align-items: start;
+    }
+
+    main:has(> .il.sg) > * {
+        grid-column: 1 / -1;
+    }
+
+    main:has(> .il.sg) > add.pp-h,
+    main:has(> .il.sg) > .pp-wr {
+        grid-column: 2;
+    }
+
+    main:has(> .il.sg) > add:has(+ dl.il:not(.sg)),
+    main:has(> .il.sg) > dl.il:not(.sg) {
+        grid-column: 1;
+    }
+
+    main:has(> .il.sg) > add.pp-h > .pp-eq {
+        right: 0.2em !important;
+    }
+
+    main:has(> .il.sg) > .pp-wr {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+}
