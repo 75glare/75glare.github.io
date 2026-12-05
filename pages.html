@@ -212,7 +212,8 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         <section data-form="bs" hidden>
             <div class="panel">
                 <h2>本棚</h2>
-                <p class="hint">上から順に並ぶよ（スマホでは7冊ずつ）。アイコンは「E9BA」のような番号でも、「cat」「ph-cat」のような名前でも入れられる。</p>
+                <p class="hint">上から順に、背表紙が左から並ぶよ。番号（01 / 10 など）と冊数は自動で入る。アイコンは「E9BA」のような番号でも、「cat」「ph-cat」のような名前でも入れられる。色は日記の見た目から拾うのがおすすめ。</p>
+                <div class="row" style="grid-template-columns: 12em 1fr"><div><label>最後に本を足した日</label><input type="text" data-k="bs.last" value="" id="bs-last" placeholder="2026.12.05"></div><div class="hint" style="align-self:end">本を足したり、しまった本を戻したりすると、今日の日付になるよ。</div></div>
                 <div id="bs-books"></div>
                 <div class="acts"><button type="button" class="btn small" data-add="bs.books">本を足す</button></div>
             </div>
@@ -334,7 +335,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
 
 <script>
 (() => {
-    const DEFAULTS = {"at": {"title": "Attention", "icons": [{"cls": "ph-fill ph-books", "href": "https://black.colorless.fyi/57/7"}, {"cls": "ph-fill ph-treasure-chest", "href": "https://black.colorless.fyi/57/41,126"}, {"cls": "ph-light ph-code", "href": "https://black.colorless.fyi/57/3"}, {"cls": "ph-fill ph-heart", "href": "https://white.colorless.fyi/73"}], "tags": ["2PL固定　半完混合　時系列混在　捏造　惚気", "同性愛表現　検索避け省略　背後透過"], "notes": "多方面に配慮しないため閲覧は自己責任で。\n有事の際は日記名もしくは日記番号で反応しまーす。", "warnS": "背後透過などについて", "warnB": "同時視聴した映画などの感想や一緒に遊んだゲームの詳細な内容は折りたたみにて、アダルトな話題などはモザイクで配慮してまーす。ワンタップで表示されるからご注意！", "thisis": "胃袋を掴み合ってるGTGと脱サラ呪術師の日常。\n去年の秋から新居でまったりと同棲中。ナチュラルに引っ越し作業を押し付けたら「<kt>喧嘩しますか？<\/kt>」って言われた。あの時の七海は恐かったな……。", "prevS": "前回までのあらすじ", "prevB": "目標だった73ページは書き切ったからそのまま終わりにするつもりだったけど、誰かさんが寂しそうだったので共同日記としてセカンドシーズンスタート！！\nタイトルは七海クンが考えてくれました〜！拍手〜！\n<gy>旧題：『たぶん』五条悟／『きっと』七海建人<\/gy>", "people": [{"ch": "gjo", "name": "五条悟", "roma": "Gojo Satoru", "tag": "na", "text": "無茶振りをして私を困らせるのが好き。(七海限定：五条談)たまに語彙が小学生。可愛いよりかっこいいと言われたい人。しかし可愛いが勝つ。スパダリ。"}, {"ch": "na", "name": "七海建人", "roma": "Nanami Kento", "tag": "go", "text": "口下手なのに直球しか投げない。心配性。すぐ噛む。生意気。手元の本を閉じるだけで僕を呼び寄せることが出来るのはたぶん七海だけだと思う。"}]}, "st": {"title": "Storage", "icons": [{"cls": "ph-fill ph-film-reel", "href": "https://black.colorless.fyi/57/52"}, {"cls": "ph-fill ph-game-controller", "href": "https://black.colorless.fyi/57/70"}, {"cls": "ph-fill ph-fork-knife", "href": "https://black.colorless.fyi/57/42"}, {"cls": "ph-fill ph-ticket", "href": "https://black.colorless.fyi/57/23"}, {"cls": "ph-fill ph-gift", "href": "https://black.colorless.fyi/57/32"}], "items": [{"ch": "gjo", "href": "https://black.colorless.fyi/57/16", "title": "惚気バトン(仮)", "desc": "僕が七海のために作ってあげたバトン！"}, {"ch": "gjo", "href": "https://black.colorless.fyi/57/47", "title": "好きを紡ぐ日常バトン", "desc": "僕が七海のために作ってあげたバトン第二弾！"}, {"ch": "na", "href": "https://black.colorless.fyi/57/49", "title": "好きを紡ぐ日常バトン", "desc": "おまけは後日掲載予定。"}, {"ch": "gjo", "href": "https://black.colorless.fyi/57/132", "title": "糖度高めな記念日バトン", "desc": "僕が七海のために作ってあげたバトン第三弾！"}], "date": "2026.11.12"}, "bs": {"books": [{"color": "oklch(78% 0.10 95)", "icon": "E9BA", "font": "Light", "href": "https://1colorless.nieru.net/20", "title": "Lemon"}, {"color": "oklch(63% 0.10 25)", "icon": "E9BA", "font": "Fill", "href": "https://black.colorless.fyi/14", "title": "終のしとね"}, {"color": "oklch(64% 0.09 245)", "icon": "E6DE", "font": "Light", "href": "https://1colorless.nieru.net/19", "title": "まにまに"}, {"color": "oklch(60% 0.09 285)", "icon": "EC48", "font": "Fill", "href": "https://black.colorless.fyi/113", "title": "憎"}, {"color": "oklch(58% 0.12 18)", "icon": "E8F4", "font": "Fill", "href": "https://black.colorless.fyi/36", "title": "三途の川より"}, {"color": "oklch(68% 0.11 55)", "icon": "E8F4", "font": "Fill", "href": "https://black.colorless.fyi/87", "title": "地獄巡り"}, {"color": "oklch(66% 0.08 155)", "icon": "E6A2", "font": "Fill", "href": "https://black.colorless.fyi/156", "title": "星を綴じる夜"}, {"color": "oklch(64% 0.08 305)", "icon": "E31C", "font": "Light", "href": "https://1colorless.nieru.net/129", "title": "reversible"}, {"color": "oklch(66% 0.035 240)", "icon": "E652", "font": "Fill", "href": "https://black.colorless.fyi/15", "title": "異星交友"}, {"color": "oklch(66% 0.050 75)", "icon": "E648", "font": "Light", "href": "https://1colorless.nieru.net/40", "title": "恩讐の彼方に"}, {"color": "oklch(72% 0.08 350)", "icon": "E74A", "font": "Light", "href": "https://1colorless.nieru.net/43", "title": "抱き枕の行方"}], "stored": [{"color": "", "icon": "E28A", "font": "Light", "href": "https://1colorless.nieru.net/26", "title": "SSRS"}, {"color": "", "icon": "E8C4", "font": "Light", "href": "https://1colorless.nieru.net/25", "title": "きみは守るが世界は壊す"}, {"color": "", "icon": "EDC8", "font": "Light", "href": "https://1colorless.nieru.net/55", "title": "僕にとっては君が、俺にとってはお前が…─"}, {"color": "", "icon": "E9C0", "font": "Fill", "href": "https://black.colorless.fyi/44", "title": "烏有に帰す。"}, {"color": "", "icon": "E2B8", "font": "Light", "href": "https://1colorless.nieru.net/306", "title": "すこしずつ、ふたり"}]}, "pl": {"title": "One Earbud Each", "sub": "ふたりで聴いた音楽", "qEn": "Some songs only make sense with you in the other ear.", "qJa": "", "qBy": "", "songs": [{"ch": "gjo", "ic": "Y", "href": "https://black.colorless.fyi/57/53", "title": "napori", "artist": "Vaundy", "len": "3:24"}, {"ch": "na", "ic": "H", "href": "https://black.colorless.fyi/57/64", "title": "あなた", "artist": "宇多田ヒカル", "len": "4:37"}, {"ch": "gjo", "ic": "6", "href": "https://black.colorless.fyi/57/95", "title": "Wonderwall", "artist": "OASIS", "len": "4:19"}, {"ch": "gjo", "ic": "#", "href": "https://black.colorless.fyi/57/105", "title": "シャロン", "artist": "ROSSO", "len": "6:12"}, {"ch": "gjo", "ic": "?", "href": "https://black.colorless.fyi/57/115", "title": "Whistle for the Choir", "artist": "The Fratellis", "len": "3:37"}, {"ch": "gjo", "ic": "K", "href": "https://black.colorless.fyi/57/134", "title": "Wherever You Will Go", "artist": "The Calling", "len": "3:27"}]}};
+    const DEFAULTS = {"at": {"title": "Attention", "icons": [{"cls": "ph-fill ph-books", "href": "https://black.colorless.fyi/57/7"}, {"cls": "ph-fill ph-treasure-chest", "href": "https://black.colorless.fyi/57/41"}, {"cls": "ph-light ph-code", "href": "https://black.colorless.fyi/57/3,9"}, {"cls": "ph-fill ph-heart", "href": "https://white.colorless.fyi/73"}], "tags": ["2PL固定　半完混合　時系列混在　捏造　惚気", "同性愛表現　検索避け省略　背後透過"], "notes": "多方面に配慮しないので閲覧は自己責任で。\n記事のパスワードは非公開。僕らだけの秘密。\n何かあれば日記名か日記番号で反応しまーす。", "warnS": "背後透過などについて", "warnB": "同時視聴した映画などの感想や一緒に遊んだゲームの詳細、アダルトな話題は折りたたみで掲載してるよ。ワンタップで開くから背後にご注意を！", "thisis": "胃袋を掴み合ってるGTGと脱サラ呪術師の日常。\n去年の秋から新居でまったりと同棲中。ナチュラルに引っ越し作業を押し付けたら「<kt>喧嘩しますか？</kt>」って言われた。あの時の七海は恐かったな……。", "prevS": "前回までのあらすじ", "prevB": "目標だった73ページは書き切ったからそのまま終わりにするつもりだったけど、誰かさんが寂しそうだったので共同日記としてセカンドシーズンスタート！！\nタイトルは七海クンが考えてくれました〜！拍手〜！\n<gy>旧題：『たぶん』五条悟／『きっと』七海建人</gy>", "people": [{"ch": "gjo", "name": "五条悟", "roma": "Gojo Satoru", "tag": "na", "text": "無茶振りをして私を困らせるのが好き。(七海限定：五条談)たまに語彙が小学生。可愛いよりかっこいいと言われたい人。しかし可愛いが勝つ。スパダリ。", "old": ""}, {"ch": "na", "name": "七海建人", "roma": "Nanami Kento", "tag": "go", "text": "口下手なのに直球しか投げない。心配性。すぐ噛む。生意気。手元の本を閉じるだけで僕を呼び寄せることが出来るのはたぶん七海だけだと思う。", "old": ""}]}, "st": {"title": "Storage", "icons": [{"cls": "ph-fill ph-film-reel", "href": "https://black.colorless.fyi/57/52"}, {"cls": "ph-fill ph-game-controller", "href": "https://black.colorless.fyi/57/70"}, {"cls": "ph-fill ph-fork-knife", "href": "https://black.colorless.fyi/57/42"}, {"cls": "ph-fill ph-ticket", "href": "https://black.colorless.fyi/57/23"}, {"cls": "ph-fill ph-gift", "href": "https://black.colorless.fyi/57/32"}], "items": [{"ch": "gjo", "href": "https://black.colorless.fyi/57/16", "title": "惚気バトン(仮)", "desc": "僕が七海のために作ってあげたバトン！"}, {"ch": "gjo", "href": "https://black.colorless.fyi/57/47", "title": "好きを紡ぐ日常バトン", "desc": "僕が七海のために作ってあげたバトン第二弾！"}, {"ch": "na", "href": "https://black.colorless.fyi/57/49", "title": "好きを紡ぐ日常バトン", "desc": "おまけは後日掲載予定。"}, {"ch": "gjo", "href": "https://black.colorless.fyi/57/132", "title": "糖度高めな記念日バトン", "desc": "僕が七海のために作ってあげたバトン第三弾！"}], "date": "2026.11.12"}, "bs": {"books": [{"color": "oklch(78% 0.10 95)", "icon": "E9BA", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/20", "title": "Lemon"}, {"color": "oklch(63% 0.10 25)", "icon": "E9BA", "font": "Fill", "hs": "12", "href": "https://black.colorless.fyi/14", "title": "終のしとね"}, {"color": "oklch(64% 0.09 245)", "icon": "E6DE", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/19", "title": "まにまに"}, {"color": "oklch(60% 0.09 285)", "icon": "EC48", "font": "Fill", "hs": "", "href": "https://black.colorless.fyi/113", "title": "憎"}, {"color": "oklch(66% 0.08 155)", "icon": "E6A2", "font": "Fill", "hs": "", "href": "https://black.colorless.fyi/310", "title": "星を綴じる夜"}, {"color": "oklch(66% 0.050 75)", "icon": "E648", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/40", "title": "恩讐の彼方に"}, {"color": "oklch(72% 0.08 350)", "icon": "E74A", "font": "Light", "hs": "", "href": "https://white.colorless.fyi/43", "title": "抱き枕の行方"}, {"color": "oklch(64% 0.09 41)", "icon": "E652", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/322", "title": "潮汐固定のランデヴー"}, {"color": "oklch(72% 0.02 68)", "icon": "E5B6", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/318", "title": "Afterglow"}, {"color": "oklch(64% 0.05 274)", "icon": "E6B2", "font": "Light", "hs": "", "href": "https://black.colorless.fyi/309", "title": "雑記帳"}], "stored": [{"color": "oklch(58% 0.12 18)", "icon": "E8F4", "font": "Fill", "href": "https://black.colorless.fyi/36", "title": "三途の川より", "hs": "12"}, {"color": "oklch(68% 0.11 55)", "icon": "E8F4", "font": "Fill", "href": "https://black.colorless.fyi/87", "title": "地獄巡り", "hs": "8"}, {"color": "oklch(64% 0.08 305)", "icon": "E31C", "font": "Light", "href": "https://white.colorless.fyi/129", "title": "reversible", "hs": ""}, {"color": "oklch(66% 0.035 240)", "icon": "E652", "font": "Fill", "href": "https://black.colorless.fyi/15", "title": "異星交友", "hs": ""}, {"color": "", "icon": "E28A", "font": "Light", "href": "https://1colorless.nieru.net/26", "title": "SSRS"}, {"color": "", "icon": "E8C4", "font": "Light", "href": "https://1colorless.nieru.net/25", "title": "きみは守るが世界は壊す"}, {"color": "", "icon": "EDC8", "font": "Light", "href": "https://1colorless.nieru.net/55", "title": "僕にとっては君が、俺にとってはお前が…─"}, {"color": "", "icon": "E9C0", "font": "Fill", "href": "https://black.colorless.fyi/44", "title": "烏有に帰す。"}, {"color": "", "icon": "E2B8", "font": "Light", "href": "https://1colorless.nieru.net/306", "title": "すこしずつ、ふたり"}], "last": "2026.12.05"}, "pl": {"title": "One Earbud Each", "sub": "ふたりで聴いた音楽", "qEn": "Some songs only make sense with you in the other ear.", "qJa": "", "qBy": "", "songs": [{"ch": "gjo", "ic": "Y", "href": "https://black.colorless.fyi/57/53", "title": "napori", "artist": "Vaundy", "len": "3:24"}, {"ch": "na", "ic": "H", "href": "https://black.colorless.fyi/57/64", "title": "あなた", "artist": "宇多田ヒカル", "len": "4:37"}, {"ch": "gjo", "ic": "6", "href": "https://black.colorless.fyi/57/95", "title": "Wonderwall", "artist": "OASIS", "len": "4:19"}, {"ch": "gjo", "ic": "#", "href": "https://black.colorless.fyi/57/105", "title": "シャロン", "artist": "ROSSO", "len": "6:12"}, {"ch": "gjo", "ic": "?", "href": "https://black.colorless.fyi/57/115", "title": "Whistle for the Choir", "artist": "The Fratellis", "len": "3:37"}, {"ch": "gjo", "ic": "K", "href": "https://black.colorless.fyi/57/134", "title": "Wherever You Will Go", "artist": "The Calling", "len": "3:27"}]}};
     const PL_ICONS = [['#', '三日月'], ['O', '満ち欠け'], ['H', '月と本'], ['Y', '太陽と月'], ['6', '六芒星'], ['A', 'ひし形の星'], ['Q', '光る十字'], ['I', '宝石'], ['C', '光る目'], ['D', '三角の飾り'], ['F', '星をつかむ手'], ['G', '波の太陽'], ['K', '縞の太陽'], ['P', '星の円'], ['U', '結んだ手'], ['X', '月を持つ手'], ['Z', '水晶と手'], ['4', '月の天秤'], ['7', '星をこぼす手'], ['8', '祈る手と目'], ['9', '三角と月'], ['!', '月の輪'], ['?', '水晶玉'], ['>', '葉の枝']];
     const LIMIT = 5000;
     // デザインノート（57/10）の初期値は、公開中の書き込みをそのまま読み取って作る
@@ -376,6 +377,21 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
     let state;
     try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { state = null; }
     if (!state || !state.at || !state.st || !state.bs) state = { tab: 'at', ...clone(DEFAULTS) };
+    // 前の本棚（12/05 より前の下書き）は、今の本棚（10 冊）に入れ替える。前の本棚にあって今ない本と、しまってあった本は「しまってある本」に残す
+    if (state.bs && state.bs.last === undefined) {
+        const old = state.bs;
+        const nb = clone(DEFAULTS.bs);
+        const key = (x) => String(x.href || '').trim().replace(/^https?:\/\/1colorless\.nieru\.net\//, 'https://white.colorless.fyi/');
+        const name = (x) => String(x.title || '').replace(/<[^>]*>/g, '').trim();
+        const seen = new Set([...nb.books, ...nb.stored].flatMap((x) => [key(x), name(x)]));
+        [...(old.books || []), ...(old.stored || [])].forEach((x) => {
+            if (seen.has(key(x)) || seen.has(name(x))) return;
+            nb.stored.push({ ...x, href: key(x) });
+            seen.add(key(x));
+            seen.add(name(x));
+        });
+        state.bs = nb;
+    }
     if (!state.pl) state.pl = clone(DEFAULTS.pl);
     if (state.pl.qEn === undefined && state.pl.title === 'Playlist') state.pl.title = DEFAULTS.pl.title;
     ['qEn', 'qJa', 'qBy'].forEach((k) => { if (state.pl[k] === undefined) state.pl[k] = DEFAULTS.pl[k]; });
@@ -422,7 +438,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         }).join('');
         return `<main class="at"><div class="ti-tr">${a.title}<div class="ic-tr">${iconLinks(a.icons)}</div></div>`
             + `<div class="at-tg">${a.tags.map(tagRow).join('')}</div>`
-            + `<p>${text(a.notes)}</p><details><summary>${a.warnS}</summary><p>${text(a.warnB)}</p></details>\n`
+            + `<p class="at-li">${text(a.notes).split('\n').filter((l) => l.trim()).map((l) => `<span>${l}</span>`).join('')}</p><details><summary>${a.warnS}</summary><p>${text(a.warnB)}</p></details>\n`
             + `<div class="lg-sq">This is</div><p>${text(a.thisis)}</p><details><summary>${a.prevS}</summary><p>${text(a.prevB)}</p></details>\n`
             + `<div class="lg-sq">Who is</div>\n<div class="int">${people}</div></main>`;
     }
@@ -431,8 +447,22 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         return `<main><div class="ti-tr">${s.title}<div class="ic-tr">${iconLinks(s.icons)}</div></div><dl class="il sg">${items}</dl>`
             + plFold(state.pl) + `<p class="pg-now up">Last Updated ―<b>${s.date}</b></p></main>`;
     }
-    const bookHTML = (b) => `<div class="il-it" style="${b.color ? `--bk: ${b.color};` : ''}--icon: '\\${b.icon}';--font: 'Phosphor-${b.font}';"><dt class="il-ti"><a href="${attr(b.href)}" class="il-lk">${b.title}</a></dt></div>`;
-    const buildBs = (b) => `<main><div class="ti-tr"><span>Bookshelf<small>愛読書</small></span></div><dl class="il bs">${b.books.map(bookHTML).join('')}</dl></main>`;
+    // 愛読書：背表紙（#bf1 などのリンク）を押すと、その本だけが開く。光っている背表紙を押すと表紙（#bf0）に戻る
+    const bookHref = (h) => String(h || '').trim().replace(/^https?:\/\/1colorless\.nieru\.net\//, 'https://white.colorless.fyi/');
+    const bookBoard = (h) => {
+        const m = bookHref(h).match(/\/\/(white|black)\.colorless\.fyi\/(\d+)/);
+        return m ? `${m[1] === 'white' ? 'White' : 'Black'} No.${m[2]}` : '';
+    };
+    const bookHTML = (b, i) => {
+        const n = i + 1;
+        const hs = Number(b.hs) ? `--hs:${Number(b.hs)};` : '';
+        const st = `--bk: ${b.color || 'oklch(66% 0.05 240)'};--icon: '\\${b.icon}';--font: 'Phosphor-${b.font}';${hs}--i:${i}`;
+        return `<div class="bf-it" style="${st}"><span class="bf-tg"><span id="bf${n}"></span></span><a class="bf-sp" href="#bf${n}" aria-label="${attr(text(b.title).replace(/<[^>]*>/g, ''))}"></a><a class="bf-bk" href="#bf0" aria-label="表紙に戻る"></a>`
+            + `<div class="bf-pn"><a href="${attr(bookHref(b.href))}" class="bf-go"><div class="nb sb g"><div class="nb-pg"><div class="nb-st"><div><span class="nb-lb"><span class="bf-bd">${bookBoard(b.href)}</span><b>${b.title}</b><small>Borrowed light</small></span><span class="bf-rd">Open</span></div></div></div></div></a>`
+            + `<div class="bf-ft"><span class="bf-fr"></span><span class="bf-ar"></span></div></div></div>`;
+    };
+    const BS_COVER = `<div class="bf-ph" style="--bk: oklch(72% 0.06 238);--icon: '\\E0E6';--font: 'Phosphor-Light'"><div class="bf-pn"><div class="bf-go"><div class="nb sb g"><div class="nb-pg"><div class="nb-st"><div><span class="nb-lb"><span class="bf-bd">Bookshelf</span><b>愛読書</b><small>Choose a spine</small></span><span class="bf-rd">Select</span></div></div></div></div></div><div class="bf-ft"><span class="bf-fr"></span><span class="bf-ar bf-ar0"></span></div></div></div>`;
+    const buildBs = (b) => `<main><div class="bf-wr" style="--n:${b.books.length};--last:'${attr(b.last || today())}'"><add class="bf-hd">Stars from other skies — Bookshelf<small>A book is a dream that you hold in your hand.</small></add><div class="bf">${BS_COVER}${b.books.map(bookHTML).join('')}</div></div></main>`;
     const songLen = (v) => {
         const m = String(v || '').trim().replace(/[：]/g, ':').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).match(/^(\d{1,2}):(\d{1,2})$/);
         return m ? `${Number(m[1])}:${m[2].padStart(2, '0')}` : '';
@@ -731,17 +761,19 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                     <div><label>題名</label><input type="text" data-k="bs.books.${i}.title" value="${attr(b.title)}"></div>
                     <div><label>リンク先</label><input type="text" data-k="bs.books.${i}.href" value="${attr(b.href)}"></div>
                 </div>
-                <div class="row" style="grid-template-columns: 1fr 7em 1fr">
+                <div class="row" style="grid-template-columns: 1fr 7em 1fr 7em">
                     <div><label>アイコン</label><input type="text" data-icon="${i}" value="${attr(b.icon)}"></div>
                     <div><label>書体</label><select data-k="bs.books.${i}.font" data-rerender>
                         <option value="Light" ${b.font === 'Light' ? 'selected' : ''}>Light</option>
                         <option value="Fill" ${b.font === 'Fill' ? 'selected' : ''}>Fill</option>
                     </select></div>
                     <div><label>色 <span class="swatch" style="background:${attr(b.color || 'transparent')}"></span></label><select data-color="${i}">${colorOptions(b.color)}</select></div>
+                    <div><label title="赤や橙が茶色っぽく見えるときに 8〜12 を入れると、少しピンク寄りになるよ">色味ずらし</label><input type="text" inputmode="numeric" data-k="bs.books.${i}.hs" value="${attr(b.hs || '')}" placeholder="0"></div>
                 </div>
                 <div ${known ? 'hidden' : ''}><label>色（oklch などで入力）</label><input type="text" data-k="bs.books.${i}.color" data-rerender-blur value="${attr(b.color)}"></div>
             </div>`;
         }).join('');
+        $('bs-last').value = state.bs.last || '';
         $('bs-stored').innerHTML = state.bs.stored.length
             ? state.bs.stored.map((b, i) => `<button type="button" class="btn small" data-restore="${i}">${glyph(b.icon, b.font)}${attr(b.title)}</button>`).join('')
             : '<p class="hint">しまってある本はないよ。</p>';
@@ -820,7 +852,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             title: ownText(m.querySelector('.ti-tr')),
             icons: readIcons(m),
             tags: [tags[0] || '', tags[1] || ''],
-            notes: inner(tp),
+            notes: tp && tp.matches('.at-li') ? [...tp.querySelectorAll(':scope > span')].map((x) => x.innerHTML.trim()).join('\n') : inner(tp),
             warnS: td ? inner(td.querySelector('summary')) : '',
             warnB: td ? inner(td.querySelector('p')) : '',
             thisis: inner(mp),
@@ -838,6 +870,25 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         return { title: ownText(m.querySelector('.ti-tr')), icons: readIcons(m), items, date: date ? date.textContent.trim() : '' };
     }
     function readBs(m) {
+        if (m.querySelector('.bf-wr')) {
+            const wr = m.querySelector('.bf-wr');
+            const lt = (wr.getAttribute('style') || '').match(/--last:\s*['"]([^'"]*)['"]/);
+            const books = [...m.querySelectorAll('.bf > .bf-it')].map((it) => {
+                const st = it.getAttribute('style') || '';
+                const a = it.querySelector('a.bf-go');
+                const bk = st.match(/--bk:\s*([^;]+);/);
+                const ic = st.match(/--icon:\s*['"]\\?([0-9a-f]{4})['"]/i);
+                const fn = st.match(/--font:\s*['"]Phosphor-(Light|Fill)['"]/);
+                const hs = st.match(/--hs:\s*([-\d.]+)/);
+                return { color: bk ? bk[1].trim() : '', icon: ic ? ic[1].toUpperCase() : 'E9BA', font: fn ? fn[1] : 'Light', hs: hs ? hs[1] : '', href: a ? a.getAttribute('href') || '' : '', title: inner(it.querySelector('.nb-lb b')) };
+            });
+            // 前の本棚にあって、貼った本文にない本は「しまってある本」へ（同じリンクの本は重ねない）
+            const key = (x) => bookHref(x.href);
+            const plain = (x) => String(x.title || '').replace(/<[^>]*>/g, '').trim();
+            const have = new Set([...books, ...(state.bs.stored || [])].flatMap((x) => [key(x), plain(x)]));
+            const gone = (state.bs.books || []).filter((x) => !have.has(key(x)) && !have.has(plain(x))).map((x) => ({ ...clone(x), href: bookHref(x.href) }));
+            return { books, stored: [...gone, ...clone(state.bs.stored || [])], last: lt ? lt[1] : (state.bs.last || '') };
+        }
         const books = [...m.querySelectorAll('dl.il.bs .il-it')].map((it) => {
             const st = it.getAttribute('style') || '';
             const a = it.querySelector('.il-lk');
@@ -846,7 +897,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             const fn = st.match(/--font:\s*['"]Phosphor-(Light|Fill)['"]/);
             return { color: bk ? bk[1].trim() : '', icon: ic ? ic[1].toUpperCase() : 'E9BA', font: fn ? fn[1] : 'Light', href: a ? a.getAttribute('href') || '' : '', title: inner(a) };
         });
-        return { books, stored: clone(state.bs.stored || []) };
+        return { books, stored: clone(state.bs.stored || []), last: state.bs.last || '' };
     }
     function readPl(m) {
         const h = m.matches('details.plf') ? m.querySelector(':scope > summary') : m.querySelector(':scope > h3');
@@ -899,7 +950,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         let tab = '';
         if (m && (m.matches('.at') || m.querySelector('.int'))) tab = 'at';
         else if (m && m.querySelector('dl.il.sg')) tab = 'st';
-        else if (m && m.querySelector('dl.il.bs')) tab = 'bs';
+        else if (m && (m.querySelector('dl.il.bs') || m.querySelector('.bf-wr'))) tab = 'bs';
         else if (m && m.matches('.pl')) tab = 'pl';
         else if (m && m.querySelector(':scope > details.mv')) tab = 'dn';
         if (!tab) {
@@ -993,7 +1044,10 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             const list = get(b.dataset.add);
             if (b.dataset.add.endsWith('icons')) list.push({ cls: 'ph-fill ph-star', href: 'https://black.colorless.fyi/57' });
             if (b.dataset.add === 'st.items') list.push({ ch: 'gjo', href: 'https://black.colorless.fyi/57/', title: '', desc: '' });
-            if (b.dataset.add === 'bs.books') list.push({ color: '', icon: 'E9BA', font: 'Light', href: 'https://', title: '' });
+            if (b.dataset.add === 'bs.books') {
+                list.push({ color: '', icon: 'E9BA', font: 'Light', hs: '', href: 'https://black.colorless.fyi/', title: '' });
+                state.bs.last = today();
+            }
             if (b.dataset.add === 'pl.songs') list.push({ ch: 'gjo', ic: '#', href: 'https://black.colorless.fyi/57/', title: '', artist: '', len: '' });
             if (b.dataset.add === 'dn.items') {
                 list.push(dnFromNew(state.dnNew));
@@ -1014,6 +1068,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             state.bs.stored.push(...state.bs.books.splice(Number(b.dataset.store), 1));
         } else if (b.dataset.restore !== undefined) {
             state.bs.books.push(...state.bs.stored.splice(Number(b.dataset.restore), 1));
+            state.bs.last = today();
         } else if (b.dataset.toOld !== undefined) {
             const p = state.at.people[Number(b.dataset.toOld)];
             p.old = p.text;
