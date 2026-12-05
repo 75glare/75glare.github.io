@@ -1120,155 +1120,155 @@ header {
 }
 
 @keyframes hm-orbit-g {
-    0.00% { translate: 107.5px -50.3px; scale: 1.00; opacity: 0.60; z-index: 1; }
-    1.39% { translate: 108.4px -46.7px; scale: 1.02; opacity: 0.95; z-index: 5; }
-    2.78% { translate: 108.4px -42.7px; scale: 1.03; opacity: 0.95; z-index: 5; }
-    4.17% { translate: 107.4px -38.4px; scale: 1.05; opacity: 0.95; z-index: 5; }
-    5.56% { translate: 105.5px -33.8px; scale: 1.07; opacity: 0.95; z-index: 5; }
-    6.94% { translate: 102.6px -28.9px; scale: 1.08; opacity: 0.95; z-index: 5; }
-    8.33% { translate: 98.8px -23.9px; scale: 1.10; opacity: 0.95; z-index: 5; }
-    9.72% { translate: 94.1px -18.6px; scale: 1.11; opacity: 0.95; z-index: 5; }
-    11.11% { translate: 88.6px -13.2px; scale: 1.13; opacity: 0.95; z-index: 5; }
-    12.50% { translate: 82.3px -7.7px; scale: 1.14; opacity: 0.95; z-index: 5; }
-    13.89% { translate: 75.2px -2.2px; scale: 1.15; opacity: 0.95; z-index: 5; }
-    15.28% { translate: 67.5px 3.4px; scale: 1.16; opacity: 0.95; z-index: 5; }
-    16.67% { translate: 59.0px 9.0px; scale: 1.17; opacity: 0.95; z-index: 5; }
-    18.06% { translate: 50.1px 14.5px; scale: 1.18; opacity: 0.95; z-index: 5; }
-    19.44% { translate: 40.5px 19.8px; scale: 1.19; opacity: 0.95; z-index: 5; }
-    20.83% { translate: 30.6px 25.0px; scale: 1.19; opacity: 0.95; z-index: 5; }
-    22.22% { translate: 20.3px 30.1px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    23.61% { translate: 9.7px 34.9px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    25.00% { translate: -1.1px 39.4px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    26.39% { translate: -12.0px 43.6px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    27.78% { translate: -22.9px 47.5px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    29.17% { translate: -33.9px 51.1px; scale: 1.19; opacity: 0.95; z-index: 5; }
-    30.56% { translate: -44.6px 54.2px; scale: 1.19; opacity: 0.95; z-index: 5; }
-    31.94% { translate: -55.2px 57.0px; scale: 1.18; opacity: 0.95; z-index: 5; }
-    33.33% { translate: -65.5px 59.3px; scale: 1.17; opacity: 0.95; z-index: 5; }
-    34.72% { translate: -75.4px 61.1px; scale: 1.16; opacity: 0.95; z-index: 5; }
-    36.11% { translate: -84.8px 62.5px; scale: 1.15; opacity: 0.95; z-index: 5; }
-    37.50% { translate: -93.8px 63.4px; scale: 1.14; opacity: 0.95; z-index: 5; }
-    38.89% { translate: -102.2px 63.9px; scale: 1.13; opacity: 0.95; z-index: 5; }
-    40.28% { translate: -109.9px 63.8px; scale: 1.11; opacity: 0.95; z-index: 5; }
-    41.67% { translate: -116.9px 63.3px; scale: 1.10; opacity: 0.95; z-index: 5; }
-    43.06% { translate: -123.1px 62.2px; scale: 1.08; opacity: 0.95; z-index: 5; }
-    44.44% { translate: -128.6px 60.8px; scale: 1.07; opacity: 0.95; z-index: 5; }
-    45.83% { translate: -133.2px 58.8px; scale: 1.05; opacity: 0.95; z-index: 5; }
-    47.22% { translate: -136.9px 56.4px; scale: 1.03; opacity: 0.95; z-index: 5; }
-    48.61% { translate: -139.7px 53.6px; scale: 1.02; opacity: 0.95; z-index: 5; }
-    50.00% { translate: -141.5px 50.3px; scale: 1.00; opacity: 0.95; z-index: 5; }
-    51.39% { translate: -142.4px 46.7px; scale: 0.98; opacity: 0.60; z-index: 1; }
-    52.78% { translate: -142.4px 42.7px; scale: 0.97; opacity: 0.60; z-index: 1; }
-    54.17% { translate: -141.4px 38.4px; scale: 0.95; opacity: 0.60; z-index: 1; }
-    55.56% { translate: -139.5px 33.8px; scale: 0.93; opacity: 0.60; z-index: 1; }
-    56.94% { translate: -136.6px 28.9px; scale: 0.92; opacity: 0.60; z-index: 1; }
-    58.33% { translate: -132.8px 23.9px; scale: 0.90; opacity: 0.60; z-index: 1; }
-    59.72% { translate: -128.1px 18.6px; scale: 0.89; opacity: 0.60; z-index: 1; }
-    61.11% { translate: -122.6px 13.2px; scale: 0.87; opacity: 0.60; z-index: 1; }
-    62.50% { translate: -116.3px 7.7px; scale: 0.86; opacity: 0.60; z-index: 1; }
-    63.89% { translate: -109.2px 2.2px; scale: 0.85; opacity: 0.60; z-index: 1; }
-    65.28% { translate: -101.5px -3.4px; scale: 0.84; opacity: 0.60; z-index: 1; }
-    66.67% { translate: -93.0px -9.0px; scale: 0.83; opacity: 0.60; z-index: 1; }
-    68.06% { translate: -84.1px -14.5px; scale: 0.82; opacity: 0.49; z-index: 1; }
-    69.44% { translate: -74.5px -19.8px; scale: 0.81; opacity: 0.24; z-index: 1; }
-    70.83% { translate: -64.6px -25.0px; scale: 0.81; opacity: 0.01; z-index: 1; }
-    72.22% { translate: -54.3px -30.1px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    73.61% { translate: -43.7px -34.9px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    75.00% { translate: -32.9px -39.4px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    76.39% { translate: -22.0px -43.6px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    77.78% { translate: -11.1px -47.5px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    79.17% { translate: -0.1px -51.1px; scale: 0.81; opacity: 0.00; z-index: 1; }
-    80.56% { translate: 10.6px -54.2px; scale: 0.81; opacity: 0.00; z-index: 1; }
-    81.94% { translate: 21.2px -57.0px; scale: 0.82; opacity: 0.00; z-index: 1; }
-    83.33% { translate: 31.5px -59.3px; scale: 0.83; opacity: 0.00; z-index: 1; }
-    84.72% { translate: 41.4px -61.1px; scale: 0.84; opacity: 0.14; z-index: 1; }
-    86.11% { translate: 50.8px -62.5px; scale: 0.85; opacity: 0.35; z-index: 1; }
-    87.50% { translate: 59.8px -63.4px; scale: 0.86; opacity: 0.55; z-index: 1; }
-    88.89% { translate: 68.2px -63.9px; scale: 0.87; opacity: 0.60; z-index: 1; }
-    90.28% { translate: 75.9px -63.8px; scale: 0.89; opacity: 0.60; z-index: 1; }
-    91.67% { translate: 82.9px -63.3px; scale: 0.90; opacity: 0.60; z-index: 1; }
-    93.06% { translate: 89.1px -62.2px; scale: 0.92; opacity: 0.60; z-index: 1; }
-    94.44% { translate: 94.6px -60.8px; scale: 0.93; opacity: 0.60; z-index: 1; }
-    95.83% { translate: 99.2px -58.8px; scale: 0.95; opacity: 0.60; z-index: 1; }
-    97.22% { translate: 102.9px -56.4px; scale: 0.97; opacity: 0.60; z-index: 1; }
-    98.61% { translate: 105.7px -53.6px; scale: 0.98; opacity: 0.60; z-index: 1; }
-    100.00% { translate: 107.5px -50.3px; scale: 1.00; opacity: 0.60; z-index: 1; }
+    0.00% { translate: 107.5px -50.3px; scale: 1.00; opacity: 0.60; }
+    1.39% { translate: 108.4px -46.7px; scale: 1.02; opacity: 0.95; }
+    2.78% { translate: 108.4px -42.7px; scale: 1.03; opacity: 0.95; }
+    4.17% { translate: 107.4px -38.4px; scale: 1.05; opacity: 0.95; }
+    5.56% { translate: 105.5px -33.8px; scale: 1.07; opacity: 0.95; }
+    6.94% { translate: 102.6px -28.9px; scale: 1.08; opacity: 0.95; }
+    8.33% { translate: 98.8px -23.9px; scale: 1.10; opacity: 0.95; }
+    9.72% { translate: 94.1px -18.6px; scale: 1.11; opacity: 0.95; }
+    11.11% { translate: 88.6px -13.2px; scale: 1.13; opacity: 0.95; }
+    12.50% { translate: 82.3px -7.7px; scale: 1.14; opacity: 0.95; }
+    13.89% { translate: 75.2px -2.2px; scale: 1.15; opacity: 0.95; }
+    15.28% { translate: 67.5px 3.4px; scale: 1.16; opacity: 0.95; }
+    16.67% { translate: 59.0px 9.0px; scale: 1.17; opacity: 0.95; }
+    18.06% { translate: 50.1px 14.5px; scale: 1.18; opacity: 0.95; }
+    19.44% { translate: 40.5px 19.8px; scale: 1.19; opacity: 0.95; }
+    20.83% { translate: 30.6px 25.0px; scale: 1.19; opacity: 0.95; }
+    22.22% { translate: 20.3px 30.1px; scale: 1.20; opacity: 0.95; }
+    23.61% { translate: 9.7px 34.9px; scale: 1.20; opacity: 0.95; }
+    25.00% { translate: -1.1px 39.4px; scale: 1.20; opacity: 0.95; }
+    26.39% { translate: -12.0px 43.6px; scale: 1.20; opacity: 0.95; }
+    27.78% { translate: -22.9px 47.5px; scale: 1.20; opacity: 0.95; }
+    29.17% { translate: -33.9px 51.1px; scale: 1.19; opacity: 0.95; }
+    30.56% { translate: -44.6px 54.2px; scale: 1.19; opacity: 0.95; }
+    31.94% { translate: -55.2px 57.0px; scale: 1.18; opacity: 0.95; }
+    33.33% { translate: -65.5px 59.3px; scale: 1.17; opacity: 0.95; }
+    34.72% { translate: -75.4px 61.1px; scale: 1.16; opacity: 0.95; }
+    36.11% { translate: -84.8px 62.5px; scale: 1.15; opacity: 0.95; }
+    37.50% { translate: -93.8px 63.4px; scale: 1.14; opacity: 0.95; }
+    38.89% { translate: -102.2px 63.9px; scale: 1.13; opacity: 0.95; }
+    40.28% { translate: -109.9px 63.8px; scale: 1.11; opacity: 0.95; }
+    41.67% { translate: -116.9px 63.3px; scale: 1.10; opacity: 0.95; }
+    43.06% { translate: -123.1px 62.2px; scale: 1.08; opacity: 0.95; }
+    44.44% { translate: -128.6px 60.8px; scale: 1.07; opacity: 0.95; }
+    45.83% { translate: -133.2px 58.8px; scale: 1.05; opacity: 0.95; }
+    47.22% { translate: -136.9px 56.4px; scale: 1.03; opacity: 0.95; }
+    48.61% { translate: -139.7px 53.6px; scale: 1.02; opacity: 0.95; }
+    50.00% { translate: -141.5px 50.3px; scale: 1.00; opacity: 0.95; }
+    51.39% { translate: -142.4px 46.7px; scale: 0.98; opacity: 0.60; }
+    52.78% { translate: -142.4px 42.7px; scale: 0.97; opacity: 0.60; }
+    54.17% { translate: -141.4px 38.4px; scale: 0.95; opacity: 0.60; }
+    55.56% { translate: -139.5px 33.8px; scale: 0.93; opacity: 0.60; }
+    56.94% { translate: -136.6px 28.9px; scale: 0.92; opacity: 0.60; }
+    58.33% { translate: -132.8px 23.9px; scale: 0.90; opacity: 0.60; }
+    59.72% { translate: -128.1px 18.6px; scale: 0.89; opacity: 0.60; }
+    61.11% { translate: -122.6px 13.2px; scale: 0.87; opacity: 0.60; }
+    62.50% { translate: -116.3px 7.7px; scale: 0.86; opacity: 0.60; }
+    63.89% { translate: -109.2px 2.2px; scale: 0.85; opacity: 0.60; }
+    65.28% { translate: -101.5px -3.4px; scale: 0.84; opacity: 0.60; }
+    66.67% { translate: -93.0px -9.0px; scale: 0.83; opacity: 0.60; }
+    68.06% { translate: -84.1px -14.5px; scale: 0.82; opacity: 0.49; }
+    69.44% { translate: -74.5px -19.8px; scale: 0.81; opacity: 0.24; }
+    70.83% { translate: -64.6px -25.0px; scale: 0.81; opacity: 0.01; }
+    72.22% { translate: -54.3px -30.1px; scale: 0.80; opacity: 0.00; }
+    73.61% { translate: -43.7px -34.9px; scale: 0.80; opacity: 0.00; }
+    75.00% { translate: -32.9px -39.4px; scale: 0.80; opacity: 0.00; }
+    76.39% { translate: -22.0px -43.6px; scale: 0.80; opacity: 0.00; }
+    77.78% { translate: -11.1px -47.5px; scale: 0.80; opacity: 0.00; }
+    79.17% { translate: -0.1px -51.1px; scale: 0.81; opacity: 0.00; }
+    80.56% { translate: 10.6px -54.2px; scale: 0.81; opacity: 0.00; }
+    81.94% { translate: 21.2px -57.0px; scale: 0.82; opacity: 0.00; }
+    83.33% { translate: 31.5px -59.3px; scale: 0.83; opacity: 0.00; }
+    84.72% { translate: 41.4px -61.1px; scale: 0.84; opacity: 0.14; }
+    86.11% { translate: 50.8px -62.5px; scale: 0.85; opacity: 0.35; }
+    87.50% { translate: 59.8px -63.4px; scale: 0.86; opacity: 0.55; }
+    88.89% { translate: 68.2px -63.9px; scale: 0.87; opacity: 0.60; }
+    90.28% { translate: 75.9px -63.8px; scale: 0.89; opacity: 0.60; }
+    91.67% { translate: 82.9px -63.3px; scale: 0.90; opacity: 0.60; }
+    93.06% { translate: 89.1px -62.2px; scale: 0.92; opacity: 0.60; }
+    94.44% { translate: 94.6px -60.8px; scale: 0.93; opacity: 0.60; }
+    95.83% { translate: 99.2px -58.8px; scale: 0.95; opacity: 0.60; }
+    97.22% { translate: 102.9px -56.4px; scale: 0.97; opacity: 0.60; }
+    98.61% { translate: 105.7px -53.6px; scale: 0.98; opacity: 0.60; }
+    100.00% { translate: 107.5px -50.3px; scale: 1.00; opacity: 0.60; }
 }
 
 @keyframes hm-orbit-n {
-    0.00% { translate: 87.8px -48.6px; scale: 1.00; opacity: 0.60; z-index: 1; }
-    1.39% { translate: 88.5px -46.2px; scale: 1.02; opacity: 0.95; z-index: 5; }
-    2.78% { translate: 88.5px -43.4px; scale: 1.03; opacity: 0.95; z-index: 5; }
-    4.17% { translate: 87.8px -40.3px; scale: 1.05; opacity: 0.95; z-index: 5; }
-    5.56% { translate: 86.3px -36.9px; scale: 1.07; opacity: 0.95; z-index: 5; }
-    6.94% { translate: 84.1px -33.3px; scale: 1.08; opacity: 0.95; z-index: 5; }
-    8.33% { translate: 81.2px -29.4px; scale: 1.10; opacity: 0.95; z-index: 5; }
-    9.72% { translate: 77.6px -25.3px; scale: 1.11; opacity: 0.95; z-index: 5; }
-    11.11% { translate: 73.4px -21.0px; scale: 1.13; opacity: 0.95; z-index: 5; }
-    12.50% { translate: 68.5px -16.5px; scale: 1.14; opacity: 0.95; z-index: 5; }
-    13.89% { translate: 63.1px -12.0px; scale: 1.15; opacity: 0.95; z-index: 5; }
-    15.28% { translate: 57.1px -7.4px; scale: 1.16; opacity: 0.95; z-index: 5; }
-    16.67% { translate: 50.6px -2.7px; scale: 1.17; opacity: 0.95; z-index: 5; }
-    18.06% { translate: 43.7px 2.0px; scale: 1.18; opacity: 0.95; z-index: 5; }
-    19.44% { translate: 36.3px 6.7px; scale: 1.19; opacity: 0.95; z-index: 5; }
-    20.83% { translate: 28.7px 11.2px; scale: 1.19; opacity: 0.95; z-index: 5; }
-    22.22% { translate: 20.7px 15.7px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    23.61% { translate: 12.5px 20.1px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    25.00% { translate: 4.2px 24.3px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    26.39% { translate: -4.3px 28.3px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    27.78% { translate: -12.7px 32.0px; scale: 1.20; opacity: 0.95; z-index: 5; }
-    29.17% { translate: -21.2px 35.5px; scale: 1.19; opacity: 0.95; z-index: 5; }
-    30.56% { translate: -29.5px 38.8px; scale: 1.19; opacity: 0.95; z-index: 5; }
-    31.94% { translate: -37.7px 41.7px; scale: 1.18; opacity: 0.95; z-index: 5; }
-    33.33% { translate: -45.7px 44.3px; scale: 1.17; opacity: 0.95; z-index: 5; }
-    34.72% { translate: -53.3px 46.5px; scale: 1.16; opacity: 0.95; z-index: 5; }
-    36.11% { translate: -60.7px 48.4px; scale: 1.15; opacity: 0.95; z-index: 5; }
-    37.50% { translate: -67.6px 49.9px; scale: 1.14; opacity: 0.95; z-index: 5; }
-    38.89% { translate: -74.1px 51.0px; scale: 1.13; opacity: 0.95; z-index: 5; }
-    40.28% { translate: -80.1px 51.7px; scale: 1.11; opacity: 0.95; z-index: 5; }
-    41.67% { translate: -85.5px 51.9px; scale: 1.10; opacity: 0.95; z-index: 5; }
-    43.06% { translate: -90.4px 51.8px; scale: 1.08; opacity: 0.95; z-index: 5; }
-    44.44% { translate: -94.6px 51.3px; scale: 1.07; opacity: 0.95; z-index: 5; }
-    45.83% { translate: -98.2px 50.4px; scale: 1.05; opacity: 0.95; z-index: 5; }
-    47.22% { translate: -101.1px 49.0px; scale: 1.03; opacity: 0.95; z-index: 5; }
-    48.61% { translate: -103.3px 47.3px; scale: 1.02; opacity: 0.95; z-index: 5; }
-    50.00% { translate: -104.8px 45.2px; scale: 1.00; opacity: 0.95; z-index: 5; }
-    51.39% { translate: -105.5px 42.8px; scale: 0.98; opacity: 0.60; z-index: 1; }
-    52.78% { translate: -105.5px 40.0px; scale: 0.97; opacity: 0.60; z-index: 1; }
-    54.17% { translate: -104.8px 36.9px; scale: 0.95; opacity: 0.60; z-index: 1; }
-    55.56% { translate: -103.3px 33.5px; scale: 0.93; opacity: 0.60; z-index: 1; }
-    56.94% { translate: -101.1px 29.9px; scale: 0.92; opacity: 0.60; z-index: 1; }
-    58.33% { translate: -98.2px 26.0px; scale: 0.90; opacity: 0.60; z-index: 1; }
-    59.72% { translate: -94.6px 21.9px; scale: 0.89; opacity: 0.60; z-index: 1; }
-    61.11% { translate: -90.4px 17.6px; scale: 0.87; opacity: 0.60; z-index: 1; }
-    62.50% { translate: -85.5px 13.1px; scale: 0.86; opacity: 0.53; z-index: 1; }
-    63.89% { translate: -80.1px 8.6px; scale: 0.85; opacity: 0.35; z-index: 1; }
-    65.28% { translate: -74.1px 4.0px; scale: 0.84; opacity: 0.16; z-index: 1; }
-    66.67% { translate: -67.6px -0.7px; scale: 0.83; opacity: 0.00; z-index: 1; }
-    68.06% { translate: -60.7px -5.4px; scale: 0.82; opacity: 0.00; z-index: 1; }
-    69.44% { translate: -53.3px -10.1px; scale: 0.81; opacity: 0.00; z-index: 1; }
-    70.83% { translate: -45.7px -14.6px; scale: 0.81; opacity: 0.00; z-index: 1; }
-    72.22% { translate: -37.7px -19.1px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    73.61% { translate: -29.5px -23.5px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    75.00% { translate: -21.2px -27.7px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    76.39% { translate: -12.7px -31.7px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    77.78% { translate: -4.3px -35.4px; scale: 0.80; opacity: 0.00; z-index: 1; }
-    79.17% { translate: 4.2px -38.9px; scale: 0.81; opacity: 0.00; z-index: 1; }
-    80.56% { translate: 12.5px -42.2px; scale: 0.81; opacity: 0.00; z-index: 1; }
-    81.94% { translate: 20.7px -45.1px; scale: 0.82; opacity: 0.00; z-index: 1; }
-    83.33% { translate: 28.7px -47.7px; scale: 0.83; opacity: 0.00; z-index: 1; }
-    84.72% { translate: 36.3px -49.9px; scale: 0.84; opacity: 0.00; z-index: 1; }
-    86.11% { translate: 43.7px -51.8px; scale: 0.85; opacity: 0.00; z-index: 1; }
-    87.50% { translate: 50.6px -53.3px; scale: 0.86; opacity: 0.13; z-index: 1; }
-    88.89% { translate: 57.1px -54.4px; scale: 0.87; opacity: 0.30; z-index: 1; }
-    90.28% { translate: 63.1px -55.1px; scale: 0.89; opacity: 0.44; z-index: 1; }
-    91.67% { translate: 68.5px -55.3px; scale: 0.90; opacity: 0.57; z-index: 1; }
-    93.06% { translate: 73.4px -55.2px; scale: 0.92; opacity: 0.60; z-index: 1; }
-    94.44% { translate: 77.6px -54.7px; scale: 0.93; opacity: 0.60; z-index: 1; }
-    95.83% { translate: 81.2px -53.8px; scale: 0.95; opacity: 0.60; z-index: 1; }
-    97.22% { translate: 84.1px -52.4px; scale: 0.97; opacity: 0.60; z-index: 1; }
-    98.61% { translate: 86.3px -50.7px; scale: 0.98; opacity: 0.60; z-index: 1; }
-    100.00% { translate: 87.8px -48.6px; scale: 1.00; opacity: 0.60; z-index: 1; }
+    0.00% { translate: 87.8px -48.6px; scale: 1.00; opacity: 0.60; }
+    1.39% { translate: 88.5px -46.2px; scale: 1.02; opacity: 0.95; }
+    2.78% { translate: 88.5px -43.4px; scale: 1.03; opacity: 0.95; }
+    4.17% { translate: 87.8px -40.3px; scale: 1.05; opacity: 0.95; }
+    5.56% { translate: 86.3px -36.9px; scale: 1.07; opacity: 0.95; }
+    6.94% { translate: 84.1px -33.3px; scale: 1.08; opacity: 0.95; }
+    8.33% { translate: 81.2px -29.4px; scale: 1.10; opacity: 0.95; }
+    9.72% { translate: 77.6px -25.3px; scale: 1.11; opacity: 0.95; }
+    11.11% { translate: 73.4px -21.0px; scale: 1.13; opacity: 0.95; }
+    12.50% { translate: 68.5px -16.5px; scale: 1.14; opacity: 0.95; }
+    13.89% { translate: 63.1px -12.0px; scale: 1.15; opacity: 0.95; }
+    15.28% { translate: 57.1px -7.4px; scale: 1.16; opacity: 0.95; }
+    16.67% { translate: 50.6px -2.7px; scale: 1.17; opacity: 0.95; }
+    18.06% { translate: 43.7px 2.0px; scale: 1.18; opacity: 0.95; }
+    19.44% { translate: 36.3px 6.7px; scale: 1.19; opacity: 0.95; }
+    20.83% { translate: 28.7px 11.2px; scale: 1.19; opacity: 0.95; }
+    22.22% { translate: 20.7px 15.7px; scale: 1.20; opacity: 0.95; }
+    23.61% { translate: 12.5px 20.1px; scale: 1.20; opacity: 0.95; }
+    25.00% { translate: 4.2px 24.3px; scale: 1.20; opacity: 0.95; }
+    26.39% { translate: -4.3px 28.3px; scale: 1.20; opacity: 0.95; }
+    27.78% { translate: -12.7px 32.0px; scale: 1.20; opacity: 0.95; }
+    29.17% { translate: -21.2px 35.5px; scale: 1.19; opacity: 0.95; }
+    30.56% { translate: -29.5px 38.8px; scale: 1.19; opacity: 0.95; }
+    31.94% { translate: -37.7px 41.7px; scale: 1.18; opacity: 0.95; }
+    33.33% { translate: -45.7px 44.3px; scale: 1.17; opacity: 0.95; }
+    34.72% { translate: -53.3px 46.5px; scale: 1.16; opacity: 0.95; }
+    36.11% { translate: -60.7px 48.4px; scale: 1.15; opacity: 0.95; }
+    37.50% { translate: -67.6px 49.9px; scale: 1.14; opacity: 0.95; }
+    38.89% { translate: -74.1px 51.0px; scale: 1.13; opacity: 0.95; }
+    40.28% { translate: -80.1px 51.7px; scale: 1.11; opacity: 0.95; }
+    41.67% { translate: -85.5px 51.9px; scale: 1.10; opacity: 0.95; }
+    43.06% { translate: -90.4px 51.8px; scale: 1.08; opacity: 0.95; }
+    44.44% { translate: -94.6px 51.3px; scale: 1.07; opacity: 0.95; }
+    45.83% { translate: -98.2px 50.4px; scale: 1.05; opacity: 0.95; }
+    47.22% { translate: -101.1px 49.0px; scale: 1.03; opacity: 0.95; }
+    48.61% { translate: -103.3px 47.3px; scale: 1.02; opacity: 0.95; }
+    50.00% { translate: -104.8px 45.2px; scale: 1.00; opacity: 0.95; }
+    51.39% { translate: -105.5px 42.8px; scale: 0.98; opacity: 0.60; }
+    52.78% { translate: -105.5px 40.0px; scale: 0.97; opacity: 0.60; }
+    54.17% { translate: -104.8px 36.9px; scale: 0.95; opacity: 0.60; }
+    55.56% { translate: -103.3px 33.5px; scale: 0.93; opacity: 0.60; }
+    56.94% { translate: -101.1px 29.9px; scale: 0.92; opacity: 0.60; }
+    58.33% { translate: -98.2px 26.0px; scale: 0.90; opacity: 0.60; }
+    59.72% { translate: -94.6px 21.9px; scale: 0.89; opacity: 0.60; }
+    61.11% { translate: -90.4px 17.6px; scale: 0.87; opacity: 0.60; }
+    62.50% { translate: -85.5px 13.1px; scale: 0.86; opacity: 0.53; }
+    63.89% { translate: -80.1px 8.6px; scale: 0.85; opacity: 0.35; }
+    65.28% { translate: -74.1px 4.0px; scale: 0.84; opacity: 0.16; }
+    66.67% { translate: -67.6px -0.7px; scale: 0.83; opacity: 0.00; }
+    68.06% { translate: -60.7px -5.4px; scale: 0.82; opacity: 0.00; }
+    69.44% { translate: -53.3px -10.1px; scale: 0.81; opacity: 0.00; }
+    70.83% { translate: -45.7px -14.6px; scale: 0.81; opacity: 0.00; }
+    72.22% { translate: -37.7px -19.1px; scale: 0.80; opacity: 0.00; }
+    73.61% { translate: -29.5px -23.5px; scale: 0.80; opacity: 0.00; }
+    75.00% { translate: -21.2px -27.7px; scale: 0.80; opacity: 0.00; }
+    76.39% { translate: -12.7px -31.7px; scale: 0.80; opacity: 0.00; }
+    77.78% { translate: -4.3px -35.4px; scale: 0.80; opacity: 0.00; }
+    79.17% { translate: 4.2px -38.9px; scale: 0.81; opacity: 0.00; }
+    80.56% { translate: 12.5px -42.2px; scale: 0.81; opacity: 0.00; }
+    81.94% { translate: 20.7px -45.1px; scale: 0.82; opacity: 0.00; }
+    83.33% { translate: 28.7px -47.7px; scale: 0.83; opacity: 0.00; }
+    84.72% { translate: 36.3px -49.9px; scale: 0.84; opacity: 0.00; }
+    86.11% { translate: 43.7px -51.8px; scale: 0.85; opacity: 0.00; }
+    87.50% { translate: 50.6px -53.3px; scale: 0.86; opacity: 0.13; }
+    88.89% { translate: 57.1px -54.4px; scale: 0.87; opacity: 0.30; }
+    90.28% { translate: 63.1px -55.1px; scale: 0.89; opacity: 0.44; }
+    91.67% { translate: 68.5px -55.3px; scale: 0.90; opacity: 0.57; }
+    93.06% { translate: 73.4px -55.2px; scale: 0.92; opacity: 0.60; }
+    94.44% { translate: 77.6px -54.7px; scale: 0.93; opacity: 0.60; }
+    95.83% { translate: 81.2px -53.8px; scale: 0.95; opacity: 0.60; }
+    97.22% { translate: 84.1px -52.4px; scale: 0.97; opacity: 0.60; }
+    98.61% { translate: 86.3px -50.7px; scale: 0.98; opacity: 0.60; }
+    100.00% { translate: 87.8px -48.6px; scale: 1.00; opacity: 0.60; }
 }
 
 @keyframes orbitPulse {
@@ -1545,7 +1545,7 @@ header > .hm-dk {
 }
 
 header > .hm-sp {
-    animation: hm-in 1.2s ease-out 0.6s both, hm-tw 4.5s ease-in-out 1.8s infinite;
+    animation: hm-tw 4.5s ease-in-out infinite;
 }
 
 @keyframes hm-in {
@@ -1874,6 +1874,12 @@ main>*:last-child,
     :is(header, .hs, .gx, .rn, .yu, .um, .aj, .mz, .bgm, details:has(> :is(.hs, .gx, .rn, .yu, .um, .aj, .bgm, .mz))):not(:is(.hs, .gx, .rn, .yu, .um, .aj, details:has(> :is(.hs, .gx, .rn, .yu, .um, .aj, .bgm, .mz))) *) *::before,
     :is(header, .hs, .gx, .rn, .yu, .um, .aj, .mz, .bgm, details:has(> :is(.hs, .gx, .rn, .yu, .um, .aj, .bgm, .mz))):not(:is(.hs, .gx, .rn, .yu, .um, .aj, details:has(> :is(.hs, .gx, .rn, .yu, .um, .aj, .bgm, .mz))) *) *::after {
         animation-play-state: var(--box-ps) !important;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    details:not([open]):has(> :is(.hs, .gx, .rn, .yu, .um, .aj, .bgm, .mz)) {
+        animation: none !important;
     }
 }
 
@@ -3644,17 +3650,18 @@ main .line.plain:has(> i.cst) {
     width: 53px;
     height: 22px;
     background: var(--cst-cas);
+    filter: drop-shadow(0 0 3px color-mix(in oklch, currentColor 60%, transparent));
     animation: cst-glow 5s ease-in-out infinite;
 }
 
 @keyframes cst-glow {
     0%,
     100% {
-        filter: drop-shadow(0 0 1px color-mix(in oklch, currentColor 40%, transparent));
+        opacity: 0.7;
     }
 
     50% {
-        filter: drop-shadow(0 0 5px color-mix(in oklch, currentColor 75%, transparent));
+        opacity: 1;
     }
 }
 
@@ -4922,6 +4929,7 @@ main.lib > details.mv[class*=" ic-"] ~ add ~ details.mv[class*=" ic-"]:not([open
     background-repeat: no-repeat;
     aspect-ratio: 1.5;
     padding-top: 24%;
+    border-radius: 4px;
 }
 
 main.lib > details.mv[class*=" ic-"] ~ add ~ details.mv[class*=" ic-"]:not([open]):not(main.lib > details.mv[class*=" ic-"] ~ add ~ details.mv[class*=" ic-"] ~ add ~ details.mv) > summary::before {
@@ -5586,15 +5594,15 @@ main.lib details.dn-sw>:is(.hs, .gx, .rn, .yu, .um, .aj, .mz) {
 }
 
 main.lib:has(> .ti-tr.cv) details.mv:where([class*=" ic-"]):not([open])>summary {
-    border-radius: 0;
-    background: none;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--black) 16%, transparent);
+    border-radius: 12px;
+    background-color: oklch(100% 0 0 / 0.03);
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.11);
 }
 
 @media (hover: hover) {
     main.lib:has(> .ti-tr.cv) details.mv:where([class*=" ic-"]):not([open])>summary:hover {
-        background: none;
-        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--black) 34%, transparent);
+        background-color: oklch(100% 0 0 / 0.06);
+        box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.2);
     }
 }
 
@@ -7736,6 +7744,33 @@ details.gm .cl-li::before {
     .sw-it>details[open]>:is(.sw-nt, .sw-ad, .sw-af) {
         padding-right: 2.4em;
         text-wrap: pretty;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .sw {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1.4em;
+    }
+
+    .sw::before,
+    .sw::after,
+    .sw-it.done,
+    .sw-it:has(> details[open]) {
+        grid-column: 1 / -1;
+    }
+
+    .sw-it:not(.done):has(> details[open]) {
+        order: -5;
+    }
+
+    .sw-it:not(.done) .sw-nm {
+        max-width: calc(100% - 1.6em);
+    }
+
+    .sw .sw-it:not(.done) > details > summary:not(.cl-sm)::before {
+        display: none;
     }
 }
 
@@ -10851,6 +10886,15 @@ main:has(> .np:only-child) {
         font-size: calc(150px * var(--s, 1));
         translate: calc(var(--dx, 0) * 150px * var(--s, 1)) calc(var(--dy, 0) * 150px * var(--s, 1));
     }
+}
+
+body:has(.post ~ .post) .np-tm,
+body:has(.post ~ .post) .np-tm::before,
+body:has(.post ~ .post) .np-dk::before,
+body:has(.post ~ .post) .np-dk::after,
+body:has(.post ~ .post) details.ss .ss-sky::after,
+body:has(.post ~ .post) details.ss .ss-sky > i {
+    animation-play-state: paused;
 }
 
 @keyframes np-bar {
@@ -18528,6 +18572,18 @@ main.lib > details.mv > div > .ck {
     left: calc(50% - 2.3 * var(--sp) - var(--ic) / 2);
     right: calc(50% - 2.3 * var(--sp) - var(--ic) / 2);
     color: color-mix(in srgb, var(--black) 45%, transparent);
+}
+
+details:not([open]) .bgm::before,
+details:not([open]) .bgm-ti span,
+details:not([open]) .bgm-br::before,
+details.mv:not([open]) > :not(summary),
+details.mv:not([open]) > :not(summary)::before,
+details.mv:not([open]) > :not(summary)::after,
+details.mv:not([open]) > :not(summary) *,
+details.mv:not([open]) > :not(summary) *::before,
+details.mv:not([open]) > :not(summary) *::after {
+    animation-play-state: paused;
 }
 
 @keyframes bgm-wv {
