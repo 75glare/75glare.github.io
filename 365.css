@@ -1943,10 +1943,17 @@ main>*:last-child,
     }
 }
 
-.ct:has(> .tl),
-.ct:has(> .cw) {
+.ct:has(> .tl) {
     max-height: none;
     overflow-y: visible;
+}
+
+.ct > .cw .cb {
+    max-height: none;
+    overflow-y: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
 }
 
 @property --ct-f {
@@ -3734,7 +3741,7 @@ main .line.plain:has(> i.cst) {
 
 .cb {
     width: 100%;
-    height: 200px;
+    max-height: 200px;
     margin: 10px 0;
     padding: 17px 12px 15px;
     background: transparent;
@@ -3754,7 +3761,7 @@ main .line.plain:has(> i.cst) {
 
 @media (max-width: 480px) {
     .cb {
-        height: 43svh;
+        max-height: 43svh;
     }
 }
 
@@ -3904,6 +3911,60 @@ main .line.plain:has(> i.cst) {
     right: auto;
     left: calc(100% + 5px);
     text-align: left;
+}
+
+/* =======================================
+    Chat Bubbles：本文の吹き出し
+======================================= */
+.fk {
+    display: flow-root;
+    margin: 1.3em 0;
+    --g-co: oklch(78% 0.085 252 / 0.26);
+    --n-co: oklch(80% 0.11 78 / 0.22);
+}
+
+.fk :is(.nk, .gs) {
+    max-width: 78%;
+    padding: 0.5em 1.05em;
+    border-radius: 1.15em;
+    font-size: 1.05em;
+    line-height: 1.75;
+    letter-spacing: inherit;
+    box-shadow: none;
+    color: inherit;
+}
+
+.fk :is(.nk, .gs)::before {
+    content: none;
+}
+
+.fk :is(.nk, .gs):first-child {
+    margin-top: 0;
+}
+
+.fk .nk + .gs,
+.fk .gs + .nk {
+    margin-top: 12px;
+}
+
+.fk .nk + .nk,
+.fk .gs + .gs {
+    margin-top: 5px;
+}
+
+.fk.rev .nk,
+.fk:not(.rev) .gs {
+    border-bottom-right-radius: 0.35em;
+}
+
+.fk.rev .gs,
+.fk:not(.rev) .nk {
+    border-bottom-left-radius: 0.35em;
+}
+
+.fk.klee :is(.nk, .gs) {
+    font-family: var(--klee-font);
+    letter-spacing: 0.007em;
 }
 
 /* =======================================
@@ -14891,11 +14952,11 @@ details.tc .tc-sub {
         linear-gradient(to top right, transparent 49%, var(--sky) 51%) calc(50% - 2.675px) calc(100% - 14.15px) / 5.35px 1.85px no-repeat,
         linear-gradient(to top left, transparent 49%, var(--sky) 51%) calc(50% + 2.675px) calc(100% - 14.15px) / 5.35px 1.85px no-repeat,
         radial-gradient(circle, oklch(86% 0.03 160) 1.05px, transparent 1.75px) 14.1px calc(50% - 1.9px) / 3.9px 3.9px no-repeat,
-        radial-gradient(circle, oklch(86% 0.03 160) 1.05px, transparent 1.75px) calc(100% - 17.9px) calc(50% - 1.9px) / 3.9px 3.9px no-repeat,
+        radial-gradient(circle, oklch(86% 0.03 160) 1.05px, transparent 1.75px) right 14.1px top calc(50% - 1.9px) / 3.9px 3.9px no-repeat,
         radial-gradient(circle, var(--sky) 0.9px, transparent 1.6px) 23px 23px / 3.6px 3.6px no-repeat,
-        radial-gradient(circle, var(--sky) 0.9px, transparent 1.6px) calc(100% - 25.6px) calc(100% - 25.6px) / 3.6px 3.6px no-repeat,
-        radial-gradient(circle, var(--gd) 0.9px, transparent 1.6px) calc(100% - 25.6px) 23px / 3.6px 3.6px no-repeat,
-        radial-gradient(circle, var(--gd) 0.9px, transparent 1.6px) 23px calc(100% - 25.6px) / 3.6px 3.6px no-repeat,
+        radial-gradient(circle, var(--sky) 0.9px, transparent 1.6px) right 23px bottom 23px / 3.6px 3.6px no-repeat,
+        radial-gradient(circle, var(--gd) 0.9px, transparent 1.6px) right 23px top 23px / 3.6px 3.6px no-repeat,
+        radial-gradient(circle, var(--gd) 0.9px, transparent 1.6px) left 23px bottom 23px / 3.6px 3.6px no-repeat,
         linear-gradient(to top right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--gd) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 50% 13px / 20px 6px no-repeat,
         linear-gradient(to bottom right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 50% 13px / 20px 6px no-repeat,
         linear-gradient(to bottom right, transparent calc(50% - 0.95px), color-mix(in srgb, var(--sky) 85%, transparent) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.95px)) 50% calc(100% - 13px) / 20px 6px no-repeat,
@@ -15617,6 +15678,9 @@ details.tc .tc-sub {
 
 .nb.bk.g .nb-st > div:first-child {
     background:
+        radial-gradient(1px 1px at 80% 16%, oklch(96% 0.01 240 / 0.5), transparent),
+        radial-gradient(1.2px 1.2px at 14% 74%, oklch(96% 0.01 240 / 0.4), transparent),
+        radial-gradient(1px 1px at 70% 90%, oklch(96% 0.01 240 / 0.35), transparent),
         radial-gradient(140% 60% at 50% 110%, oklch(100% 0 0 / 0.07), transparent 62%),
         linear-gradient(in oklch 25deg, oklch(36% 0.058 230), oklch(30% 0.062 238) 50%, oklch(24% 0.058 246));
 }
@@ -21713,4 +21777,10 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
     to {
         opacity: 1;
     }
+}
+
+.nb.bk:not(.g, .ex) .nb-st > div:first-child {
+    background:
+        radial-gradient(140% 60% at 50% 110%, oklch(100% 0 0 / 0.07), transparent 62%),
+        linear-gradient(in oklch 25deg, oklch(30.5% 0.032 208), oklch(25% 0.031 226) 50%, oklch(19.5% 0.03 242));
 }

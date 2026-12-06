@@ -1690,7 +1690,8 @@ label[for="cw-date"],
                     <button type="button" class="n" data-add="n">＋ 七海の発言</button>
                 </div>
                 <p class="hint">名前のボタンを押すと入れ替えられるよ。入力中に Enter を押すと、相手の発言欄が増える。発言の下で引用・リアクション・時間を選べるよ。自分の発言には「既読」もつけられる。</p>
-                <div class="tools" id="cw-insert-box"><button type="button" id="cw-insert">このトーク履歴を本文に入れる</button></div>
+                <div class="tools" id="cw-insert-box"><button type="button" id="cw-insert">このトーク履歴を本文に入れる</button><button type="button" id="fk-insert">本文の吹き出しとして入れる</button></div>
+                <p class="hint" id="fk-hint">「本文の吹き出し」は、トーク履歴の枠を付けずに、発言だけを本文の中に吹き出しで入れるよ。時間・既読・引用・リアクションは付かない。</p>
             </div>
         </div>
 
@@ -1956,6 +1957,9 @@ label[for="cw-date"],
     // タグではない半角の「<」（例：<3）は文字として表示する
     const safe = (t) => t.replace(/<(?![a-zA-Z\/!])/g, '&lt;');
 
+    // 折りたたみの「本文」の <p> の中にトーク履歴などのまとまりを入れると、掲示板で </p> が余る。<p> を外す
+    const unwrapFoldP = (s) => s.replace(/<\/summary><p>\s*(<(?:div|ul|ol|dl|details|blockquote|h[1-6])[\s>][\s\S]*?<\/(?:div|ul|ol|dl|details|blockquote|h[1-6])>)\s*<\/p>\s*<\/details>/g, (m, inner) => `</summary>${inner}</details>`);
+
     // 折りたたみなどのタグが何行かにまたがるときは、閉じるところまでを 1 行として扱う
     function joinBlocks(lines, sep) {
         const out = [];
@@ -2002,7 +2006,7 @@ label[for="cw-date"],
             flush();
             return parts.join('');
         });
-        return blocks.join(wrap ? '' : '<br><br>');
+        return unwrapFoldP(blocks.join(wrap ? '' : '<br><br>'));
     }
 
     // 七海・五条のノート用：今までの投稿と同じ書き方にそろえる
@@ -2033,7 +2037,7 @@ label[for="cw-date"],
             }
         });
         flush();
-        return parts.join('');
+        return unwrapFoldP(parts.join(''));
     }
 
     const repeat = (str, n) => Array(n).fill(str).join('');
@@ -3509,6 +3513,26 @@ label[for="cw-date"],
     $('cw-insert').addEventListener('click', () => {
         if (!state.chat.some((c) => c.text.trim())) return;
         insertAtCursor(chatHTML(), true);
+        state.chat = [{ who: 'g', text: '' }, { who: 'n', text: '' }];
+        $('cw-title').value = '';
+        $('cw-notice').value = '';
+        $('cw-date').value = '';
+        drawChat();
+        render();
+    });
+
+    // 本文の吹き出し（トーク履歴の枠なし。発言だけ）
+    function fkHTML() {
+        const rev = chatView() === 'n' ? ' rev' : '';
+        const klee = $('klee').checked ? ' klee' : '';
+        const msgs = state.chat.filter((c) => c.text.trim()).map((c) => `<div class="${c.who === 'g' ? 'gs' : 'nk'}">${safe(c.text.trim())}</div>`).join('');
+        return msgs ? `<div class="fk${rev}${klee}">${msgs}</div>` : '';
+    }
+
+    $('fk-insert').addEventListener('click', () => {
+        const html = fkHTML();
+        if (!html) return;
+        insertAtCursor(html, true);
         state.chat = [{ who: 'g', text: '' }, { who: 'n', text: '' }];
         $('cw-title').value = '';
         $('cw-notice').value = '';
@@ -5244,6 +5268,7 @@ label[for="cw-date"],
         const inCw = state.mode === 'cw';
         $(inCw ? 'cw-home' : 'cw-slot').appendChild($('chat-block'));
         $('cw-insert-box').hidden = inCw;
+        $('fk-hint').hidden = inCw;
         // デザインボックスでは、見出しの下に出す名前だけに使うので、タイトルがあるときだけ表示する
         if (state.mode === 'box') $('who-box').hidden = !$('title').value.trim();
         // デザインボックスのタグは、単体（外側の枠なし）で見出しがあるときだけ使う
