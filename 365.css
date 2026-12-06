@@ -4799,12 +4799,12 @@ main:has(>.il.sg) {
 
     main:has(> .il.sg) > add.pp-h,
     main:has(> .il.sg) > .pp-wr {
-        grid-column: 2;
+        grid-column: 1;
     }
 
     main:has(> .il.sg) > add:has(+ dl.il:not(.sg)),
     main:has(> .il.sg) > dl.il:not(.sg) {
-        grid-column: 1;
+        grid-column: 2;
     }
 }
 
