@@ -10873,6 +10873,8 @@ details.gm .cl-li::before {
         linear-gradient(to bottom, transparent 50%, oklch(82% 0.033 62 / 0.022) 64%, oklch(84% 0.033 62 / 0.05) 78%, oklch(84% 0.033 62 / 0.02) 90%, transparent 100%),
         radial-gradient(ellipse 70% 45% at 50% 38%, oklch(26% 0.064 258 / 0.4), transparent 72%),
         linear-gradient(to bottom, oklch(16% 0.04 258), oklch(18.5% 0.0544 256) 50%, oklch(22% 0.06 246) 80%, oklch(25% 0.064 238));
+    background-origin: border-box;
+    background-repeat: no-repeat;
 }
 
 .yu.yl::before {
