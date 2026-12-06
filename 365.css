@@ -16382,24 +16382,40 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 
 .eg-cp p {
     margin: 0;
-    font: 400 0.86em/2 "Shippori Mincho", serif;
-    letter-spacing: 0.08em;
+    font-size: 0.86em;
+    line-height: 2;
+    letter-spacing: 0.06em;
     color: var(--tx);
 }
 
+
 .eg-cp .eg-to {
-    font: italic 400 13px/2 "Scope One", serif;
-    letter-spacing: 0.12em;
-    color: color-mix(in srgb, var(--gd) 85%, transparent);
+    font: 400 26px/1.1 "Waterfall", cursive;
+    letter-spacing: 0.02em;
+    color: color-mix(in oklch, var(--c) 85%, transparent);
 }
+
 
 .eg-cp .eg-by {
-    margin-top: 6px;
-    font: italic 400 12px/2 "Scope One", serif;
-    letter-spacing: 0.14em;
-    color: color-mix(in srgb, var(--gd) 85%, transparent);
+    margin-top: 2px;
+    font: 400 26px/1.1 "Waterfall", cursive;
+    letter-spacing: 0.02em;
+    color: color-mix(in oklch, var(--c) 85%, transparent);
 }
 
+
+
+.ob.n .ob-nt :is(.ob-to, .ob-fr),
+.eg.n .eg-cp :is(.eg-to, .eg-by) {
+    font: 400 21px/1.3 "Mr De Haviland", cursive;
+    letter-spacing: 0.01em;
+}
+
+.ob.n .ob-nt p:not(.ob-to, .ob-fr),
+.eg.n .eg-cp p:not(.eg-to, .eg-by) {
+    font-family: var(--klee-font);
+    letter-spacing: 0.007em;
+}
 
 @keyframes ob-in {
     from {

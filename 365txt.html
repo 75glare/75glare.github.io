@@ -1572,8 +1572,11 @@ label[for="cw-date"],
                 <button type="button" data-box="hs">星明かりの夜</button>
                 <button type="button" data-box="hs yoi">宵の星明かり</button>
                 <button type="button" data-box="gx">星の絨毯</button>
+                <button type="button" data-box="gx rs">星の絨毯（Rose Nebula）</button>
+                <button type="button" data-box="gx au">星の絨毯（Aurora）</button>
                 <button type="button" data-box="rn">雨林</button>
                 <button type="button" data-box="yu">夜雪</button>
+                <button type="button" data-box="yu yl">夜雪（Lamplight）</button>
                 <button type="button" data-box="um">凪いだ海</button>
                 <button type="button" data-box="aj">紫陽花</button>
                 <button type="button" data-box="mz">深海の光</button>
@@ -1705,8 +1708,11 @@ label[for="cw-date"],
                     <button type="button" data-tl-frame="hs">星明かりの夜</button>
                     <button type="button" data-tl-frame="hs yoi">宵の星明かり</button>
                     <button type="button" data-tl-frame="gx">星の絨毯</button>
+                    <button type="button" data-tl-frame="gx rs">星の絨毯（Rose Nebula）</button>
+                    <button type="button" data-tl-frame="gx au">星の絨毯（Aurora）</button>
                     <button type="button" data-tl-frame="rn">雨林</button>
                     <button type="button" data-tl-frame="yu">夜雪</button>
+                    <button type="button" data-tl-frame="yu yl">夜雪（Lamplight）</button>
                     <button type="button" data-tl-frame="um">凪いだ海</button>
                     <button type="button" data-tl-frame="aj">紫陽花</button>
                     <button type="button" data-tl-frame="mz">深海の光</button>
@@ -2035,8 +2041,11 @@ label[for="cw-date"],
         hs: '<span class="hs-sh"></span><span class="hs-sh"></span>',
         'hs yoi': '<span class="hs-sh"></span><span class="hs-sh"></span>',
         gx: '<div class="gx-sh"></div><div class="gx-sh"></div>',
+        'gx rs': '<div class="gx-sh"></div><div class="gx-sh"></div>',
+        'gx au': '<div class="gx-sh"></div><div class="gx-sh"></div>',
         rn: repeat('<div></div>', 25),
         yu: repeat('<div></div>', 25),
+        'yu yl': repeat('<div></div>', 25),
         um: repeat('<div></div>', 3),
         aj: repeat('<div class="aj-f"><div></div><div></div><div></div></div>', 12),
         mz: repeat('<b></b>', 4) + '<u></u>' + repeat('<i></i>', 35),
@@ -2495,19 +2504,46 @@ label[for="cw-date"],
         <div class="tools" id="st-who"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
         </div>
         <div id="ec-box">
-            <p class="hint">太陽を押すと、月が重なって光の輪が出て、そのあと窓が裏返ってメッセージカードが読めるよ。もう一度押すと表に戻る。光の輪と宛名・署名は書いた人の色。</p>
-            <div><p>言葉（改行で行が分かれる。4 行・1 行 21 字まで）</p><textarea id="ec-text" class="short" placeholder="例：七海の後ろに隠れてみた&#10;はみ出してる光は愛ってことで"></textarea></div>
-            <p class="hint" id="ec-warn" hidden></p>
-            <div><p>出典（なくてもOK。言葉の下に小さく出る）</p><input id="ec-by" type="text" autocomplete="off" placeholder="例：七海にだけ見える日食"></div>
+            <p class="hint">日食のカードは 2 種類。観測の記録カードは押すと下に手紙（Observer's note）が出る。金の版画は押すと線の月が太陽に重なって、図の下に手紙が出る。「両方」にすると Field Log / Gilt Plate で切り替えられる（57/10 のようなタイルの中だけ）。手紙の宛名・署名の色は書いた人の色。</p>
+            <div class="tools" id="ec-kind"><button type="button" data-ec="ob">観測の記録カード</button><button type="button" data-ec="eg">金の版画</button><button type="button" data-ec="both">両方（切り替え）</button></div>
             <div class="row">
                 <div><p>宛名（なくてもOK）</p><input id="ec-to" type="text" autocomplete="off" placeholder="例：Dear Nanami,"></div>
                 <div><p>署名（なくてもOK。手書きの字）</p><input id="ec-fr" type="text" autocomplete="off" placeholder="例：Satoru"></div>
             </div>
-            <div class="row">
-                <div><p>上の英文</p><input id="ec-hd" type="text" autocomplete="off" placeholder="Total eclipse"></div>
-                <div><p>最初の案内</p><input id="ec-hn" type="text" autocomplete="off" placeholder="Touch the sun"></div>
+            <div><p>手紙（改行で行が分かれる。1 行 21 字くらいまで）</p><textarea id="ec-text" class="short" placeholder="例：気に入ってくれたから追加してみたけど……。&#10;使い道がありますように。"></textarea></div>
+            <p class="hint" id="ec-warn" hidden></p>
+            <div id="ec-ob-f">
+                <p class="hint">観測の記録カードの欄（空けると薄く出ている字のまま入る）</p>
+                <div class="row">
+                    <div><p>番号</p><input id="ec-no" type="text" autocomplete="off" placeholder="No. 07"></div>
+                    <div><p>カードの題</p><input id="ec-ti" type="text" autocomplete="off" placeholder="Total solar eclipse"></div>
+                </div>
+                <div class="row">
+                    <div><p>始まりの時刻</p><input id="ec-t1" type="text" autocomplete="off" placeholder="13:52"></div>
+                    <div><p>皆既の時刻</p><input id="ec-t2" type="text" autocomplete="off" placeholder="14:31 — totality"></div>
+                    <div><p>終わりの時刻</p><input id="ec-t3" type="text" autocomplete="off" placeholder="15:08"></div>
+                </div>
+                <div class="row">
+                    <div><p>Date</p><input id="ec-dt" type="text" autocomplete="off" placeholder="2026.11.29"></div>
+                    <div><p>Place</p><input id="ec-pl" type="text" autocomplete="off" placeholder="Our window"></div>
+                    <div><p>Observer</p><input id="ec-ob" type="text" autocomplete="off" placeholder="S. Gojo"></div>
+                </div>
+                <div class="row">
+                    <div><p>上の英文</p><input id="ec-hd" type="text" autocomplete="off" placeholder="Observation log"></div>
+                    <div><p>最初の案内</p><input id="ec-hn" type="text" autocomplete="off" placeholder="Read the note"></div>
+                </div>
             </div>
-            <p class="hint">英文は空けておくと、薄く出ている字のまま入るよ。</p>
+            <div id="ec-eg-f">
+                <p class="hint">金の版画の欄（空けると薄く出ている字のまま入る。右下の年月は Date から自動でローマ数字になる）</p>
+                <div class="row">
+                    <div><p>図の番号</p><input id="ec-fg" type="text" autocomplete="off" placeholder="Fig. 1"></div>
+                    <div><p>図の題</p><input id="ec-gt" type="text" autocomplete="off" placeholder="Eclipsis solis totalis"></div>
+                </div>
+                <div class="row">
+                    <div><p>上の英文</p><input id="ec-ph" type="text" autocomplete="off" placeholder="Plate VII"></div>
+                    <div><p>最初の案内</p><input id="ec-pn" type="text" autocomplete="off" placeholder="Touch the plate"></div>
+                </div>
+            </div>
             <div class="tools"><button type="button" id="ec-insert">この日食を入れる</button></div>
         </div>
         <div id="fm-box">
@@ -2564,13 +2600,33 @@ label[for="cw-date"],
         return l.length ? l : ex;
     };
 
+    st.ec = 'both';
+    const roman = (n) => [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((o, [v, r]) => { while (n >= v) { o += r; n -= v; } return o; }, '');
     function eclipseHTML() {
-        const by = safe($('ec-by').value.trim());
         const to = safe($('ec-to').value.trim()), fr = safe($('ec-fr').value.trim());
-        const ln = stLines('ec-text', ['七海の後ろに隠れてみた', 'はみ出してる光は愛ってことで']).map((l) => `<span class="ec-ln">${l}</span>`).join('');
-        const bk = (to ? `<span class="ec-to">${to}</span>` : '') + ln + (by ? `<span class="ec-by">${by}</span>` : '') + (fr ? `<span class="ec-fr"><small>from</small><b>${fr}</b></span>` : '');
-        return `<div class="ec ${stWho()}"><div class="ec-hd">${skyV('ec-hd')}</div><details class="ec-dt"><summary><span class="ec-sk"><span class="ec-fc"><i class="ec-sn"></i><i class="ec-mn"></i><i class="ec-dm"></i></span><span class="ec-bk">${bk}</span></span><span class="ec-hn">${skyV('ec-hn')}</span></summary></details></div>`;
+        const ln = stLines('ec-text', ['気に入ってくれたから追加してみたけど……。', '使い道がありますように。']).map((l) => `<p>${l}</p>`).join('');
+        const who = stWho();
+        const dt = skyV('ec-dt');
+        const m = dt.match(/(\d{4})\D+(\d{1,2})/);
+        const rd = m ? `${roman(+m[2])} · ${roman(+m[1])}` : '';
+        const ob = `<div class="ec ob ${who}"><div class="ec-hd">${skyV('ec-hd')}</div><details class="ob-cd"><summary><span class="ob-tp"><span>${skyV('ec-no')}</span><b>${skyV('ec-ti')}</b></span><span class="ob-ph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ob-tm"><span>${skyV('ec-t1')}</span><span>${skyV('ec-t2')}</span><span>${skyV('ec-t3')}</span></span><span class="ob-fd"><span><small>Date</small>${dt}</span><span><small>Place</small>${skyV('ec-pl')}</span><span><small>Observer</small>${skyV('ec-ob')}</span></span><span class="ob-hn">${skyV('ec-hn')}</span></summary><div class="ob-nt">${to ? `<p class="ob-to">${to}</p>` : ''}${ln}${fr ? `<p class="ob-fr">${fr}</p>` : ''}</div></details></div>`;
+        const eg = `<div class="ec eg ${who}"><div class="ec-hd">${skyV('ec-ph')}</div><details class="eg-cd"><summary><span class="eg-fr"><span class="eg-fg"><i class="eg-sn"></i><i class="eg-mn"></i></span><span class="eg-lb"><small>${skyV('ec-fg')}</small><b>${skyV('ec-gt')}</b><small>${rd}</small></span></span><span class="eg-hn">${skyV('ec-pn')}</span></summary><div class="eg-cp">${to ? `<p class="eg-to">${to}</p>` : ''}${ln}${fr ? `<p class="eg-by">${fr}</p>` : ''}</div></details></div>`;
+        if (st.ec === 'ob') return ob;
+        if (st.ec === 'eg') return eg;
+        return `<details class="dn-sw dn-ec"><summary></summary><div>${eg}</div></details><div>${ob}</div>`;
     }
+    const showEc = () => {
+        document.querySelectorAll('#ec-kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ec === st.ec));
+        $('ec-ob-f').hidden = st.ec === 'eg';
+        $('ec-eg-f').hidden = st.ec === 'ob';
+    };
+    $('ec-kind').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        st.ec = b.dataset.ec;
+        showEc();
+    });
+    showEc();
 
     function filmHTML() {
         const fr = [1, 2, 3, 4].map((k) => {
@@ -2634,9 +2690,9 @@ label[for="cw-date"],
     $('ec-insert').addEventListener('click', () => insertAtCursor(eclipseHTML(), true));
     $('ec-text').addEventListener('input', () => {
         const ls = $('ec-text').value.split('\n').map((l) => l.trim()).filter((l) => l);
-        const over = ls.length > 4 || ls.some((l) => [...l].length > 21);
+        const over = ls.some((l) => [...l].length > 21);
         $('ec-warn').hidden = !over;
-        $('ec-warn').textContent = over ? '言葉が長いよ。4 行・1 行 21 字までにしないと、カードからはみ出して見えなくなる。' : '';
+        $('ec-warn').textContent = over ? '1 行が長いよ。21 字をこえると、スマホでは途中で折り返す。' : '';
     });
     $('fm-insert').addEventListener('click', () => insertAtCursor(filmHTML(), true));
     $('bo-insert').addEventListener('click', () => insertAtCursor(bookHTML(), true));
