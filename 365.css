@@ -3919,7 +3919,8 @@ main .line.plain:has(> i.cst) {
 ======================================= */
 .fk {
     display: flow-root;
-    margin: 1.3em 0;
+    max-width: 34em;
+    margin: 2em auto;
     --g-co: oklch(78% 0.085 252 / 0.26);
     --n-co: oklch(80% 0.11 78 / 0.22);
 }

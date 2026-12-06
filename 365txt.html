@@ -101,7 +101,8 @@ h1 {
 }
 
 .modes button[aria-pressed="true"],
-.who button[aria-pressed="true"] {
+.who button[aria-pressed="true"],
+.ck-who button[aria-pressed="true"] {
     border-color: var(--accent);
     background: color-mix(in oklch, var(--accent) 25%, var(--field));
 }
@@ -1304,6 +1305,57 @@ label[for="cw-date"],
 
 /* スマホでは、指で押しやすいようにボタンを高さ 36px 以上にして、説明の文字を少し大きくする */
 @media (max-width: 520px) {
+    /* 道具のタブは 1 行に詰めず 3 列に（文字が小さく、押しにくかった） */
+    .tool-tabs {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .tool-tabs button {
+        font-size: 0.82em;
+    }
+
+    /* トーク履歴：引用の選び欄が既読などに押されて切れるので、選び欄だけ 1 行にする */
+    .chat-sub {
+        flex-wrap: wrap;
+    }
+
+    .chat-sub .chat-quote {
+        flex: 1 1 100%;
+    }
+
+    /* 本文の見出しが長いときは、戻す・やり直すなどのボタンを次の行に回す */
+    .body-head {
+        flex-wrap: wrap;
+    }
+
+    .body-head label {
+        flex: 1 0 auto;
+        max-width: 100%;
+    }
+
+    .body-head .mini {
+        margin-left: auto;
+    }
+
+    /* 時計の「言った人」をほかの選び方と同じ 2 つ並びの大きさに */
+    .ck-who {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .ck-who button {
+        text-align: center;
+    }
+
+    /* チェックの行は、文字のところを押しても切り替わるので、押せる高さを取る */
+    .check {
+        min-height: 36px;
+        margin-top: 4px;
+    }
+
     .tools button,
     .tool-tabs button,
     .mini button,
@@ -1428,6 +1480,72 @@ label[for="cw-date"],
     padding-bottom: 18px;
     margin-bottom: 4px;
     border-bottom: 1px solid var(--line);
+}
+
+/* 時計：4 組を 1 組ずつ折りたためるように */
+details.ck-row {
+    padding-bottom: 0;
+}
+
+details.ck-row[open] {
+    padding-bottom: 18px;
+}
+
+details.ck-row > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 2px;
+    cursor: pointer;
+    list-style: none;
+}
+
+details.ck-row > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.ck-row > summary::after {
+    content: "＋";
+    margin-left: auto;
+    color: var(--sub);
+}
+
+details.ck-row[open] > summary::after {
+    content: "－";
+}
+
+details.ck-row > summary b {
+    font-weight: 500;
+    color: var(--accent);
+}
+
+details.ck-row > summary span {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 0.85em;
+    color: var(--sub);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* スマホ：コピーの欄まで下りなくてもコピーできるように、画面の右下にコピーのボタンを置く */
+.copy-float {
+    display: none;
+}
+
+@media (max-width: 520px) {
+    .copy-float {
+        position: fixed;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        z-index: 50;
+        display: block;
+        box-shadow: 0 4px 14px oklch(0% 0 0 / 0.45);
+    }
+
+    .copy-float[hidden] {
+        display: none !important;
+    }
 }
 </style>
 </head>
@@ -1690,8 +1808,7 @@ label[for="cw-date"],
                     <button type="button" class="n" data-add="n">＋ 七海の発言</button>
                 </div>
                 <p class="hint">名前のボタンを押すと入れ替えられるよ。入力中に Enter を押すと、相手の発言欄が増える。発言の下で引用・リアクション・時間を選べるよ。自分の発言には「既読」もつけられる。</p>
-                <div class="tools" id="cw-insert-box"><button type="button" id="cw-insert">このトーク履歴を本文に入れる</button><button type="button" id="fk-insert">本文の吹き出しとして入れる</button></div>
-                <p class="hint" id="fk-hint">「本文の吹き出し」は、トーク履歴の枠を付けずに、発言だけを本文の中に吹き出しで入れるよ。時間・既読・引用・リアクションは付かない。</p>
+                <div class="tools" id="cw-insert-box"><button type="button" id="cw-insert">このトーク履歴を本文に入れる</button></div>
             </div>
         </div>
 
@@ -1853,7 +1970,8 @@ label[for="cw-date"],
                         <button type="button" class="n" data-add="n">＋ 七海の発言</button>
                         <button type="button" class="g" data-add="g">＋ 五条の発言</button>
                     </div>
-                    <div class="tools"><button type="button" id="dl-insert">この会話ログを本文に入れる</button></div>
+                    <div class="tools"><button type="button" id="dl-insert">この会話ログを本文に入れる</button><button type="button" id="fk-insert">本文の吹き出しとして入れる</button></div>
+                    <p class="hint">「本文の吹き出し」は、発言だけを枠なしの吹き出しで本文に入れるよ（見出しとアイコンは使わない）。七海のノートなら七海が右、僕のノートなら僕が右に来る。</p>
                 </div>
             </div>
             <div class="tool-panel" data-panel="vs">
@@ -1929,6 +2047,7 @@ label[for="cw-date"],
             <button type="button" id="clear">全部消す</button>
         </div>
     </section>
+    <button type="button" class="copy copy-float" id="copy-float">コピー</button>
 
 </div>
 
@@ -2718,21 +2837,35 @@ label[for="cw-date"],
     const ck = { who: CK_EX.map((x) => x[2]) };
     $('st-section').insertAdjacentHTML('afterend', `
         <div id="ck-section">
-            <p class="hint">時刻を押すと、針がその時刻まで回って言葉が出るよ。何も押していないとき（AUTO）は、針が今の時計みたいに回って、4 つの言葉が 6 秒ずつ順番に出る。時刻は早い順に書いてね（21:00 → 00:00 → 03:00 のように、夜をまたいでもいい）。</p>
-            ${[1, 2, 3, 4].map((k) => `<div class="ck-row">
-            <div class="row"><div><p>${k} つ目の日付（なくてもOK）</p><input id="ck-d${k}" type="text" autocomplete="off" placeholder="例：2025.12.31"></div><div><p>時刻</p><input id="ck-t${k}" type="text" autocomplete="off" inputmode="numeric" placeholder="例：${CK_EX[k - 1][0]}"></div></div>
-            <div class="row"><div><p>見出し</p><input id="ck-j${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][1]}"></div><div><p>見出しの英訳（なくてもOK）</p><input id="ck-e${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][4]}"></div></div>
+            <p class="hint">時刻を押すと、針がその時刻まで回って言葉が出るよ。何も押していないとき（AUTO）は、針が今の時計みたいに回って、4 つの言葉が 6 秒ずつ順番に出る。時刻は早い順に書いてね（21:00 → 00:00 → 03:00 のように、夜をまたいでもいい）。「1 つ目」〜「4 つ目」を押すと、その組の欄が開くよ。</p>
+            ${[1, 2, 3, 4].map((k) => `<details class="ck-row"${k === 1 ? ' open' : ''}>
+            <summary><b>${k} つ目</b><span id="ck-sum${k}"></span></summary>
+            <div class="row"><div><p>日付（なくてもOK。時刻の横に小さく出る）</p><input id="ck-d${k}" type="text" autocomplete="off" placeholder="例：2025.12.31"></div><div><p>時刻（針がここで止まる）</p><input id="ck-t${k}" type="text" autocomplete="off" inputmode="numeric" placeholder="例：${CK_EX[k - 1][0]}"></div></div>
+            <div class="row"><div><p>見出し（時刻の下に出る）</p><input id="ck-j${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][1]}"></div><div><p>見出しの英訳（なくてもOK）</p><input id="ck-e${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][4]}"></div></div>
             <div><p>言葉（1 行。20 字くらいまで）</p><input id="ck-s${k}" type="text" autocomplete="off" placeholder="例：${CK_EX[k - 1][3]}"></div>
             <p>言った人</p>
             <div class="tools ck-who" data-k="${k}"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
-            <div><p>返事（なくてもOK。言った人の相手の言葉として 2 行目に出る）</p><input id="ck-r${k}" type="text" autocomplete="off"></div>
-            </div>`).join('')}
+            <div><p>返事（なくてもOK。言った人の相手の言葉として 2 行目に出る）</p><input id="ck-r${k}" type="text" autocomplete="off" placeholder="空けると、言葉の 1 行だけになるよ"></div>
+            </details>`).join('')}
             <div><p>いちばん下の英文</p><input id="ck-ft" type="text" autocomplete="off" placeholder="Every second after six is yours."></div>
             <p class="hint">空けたところは例の言葉、いちばん下の英文は薄く出ている字のまま入るよ。言葉と時刻の色は、言った人の色になる。</p>
         </div>
     `);
 
+    // 折りたたんだ組の見出しに、入れた時刻と見出し（空なら例）を出す
+    function ckSum() {
+        [1, 2, 3, 4].forEach((k) => {
+            const t = $('ck-t' + k).value.trim() || CK_EX[k - 1][0];
+            const j = $('ck-j' + k).value.trim() || ($('ck-t' + k).value.trim() ? '' : CK_EX[k - 1][1]);
+            $('ck-sum' + k).textContent = [t, j].filter((x) => x).join('　');
+        });
+    }
+    $('ck-section').addEventListener('input', ckSum);
+    // パソコンでは最初から全部開いておく
+    if (matchMedia('(min-width: 521px)').matches) document.querySelectorAll('details.ck-row').forEach((d) => { d.open = true; });
+
     function showCk() {
+        ckSum();
         document.querySelectorAll('.ck-who').forEach((w) => w.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === ck.who[w.dataset.k - 1])));
     }
     $('ck-section').addEventListener('click', (ev) => {
@@ -3521,11 +3654,11 @@ label[for="cw-date"],
         render();
     });
 
-    // 本文の吹き出し（トーク履歴の枠なし。発言だけ）
+    // 本文の吹き出し（会話ログの発言を、枠なしの吹き出しで）
     function fkHTML() {
         const rev = chatView() === 'n' ? ' rev' : '';
         const klee = $('klee').checked ? ' klee' : '';
-        const msgs = state.chat.filter((c) => c.text.trim()).map((c) => `<div class="${c.who === 'g' ? 'gs' : 'nk'}">${safe(c.text.trim())}</div>`).join('');
+        const msgs = state.dlog.items.filter((c) => c.text.trim()).map((c) => `<div class="${c.who === 'g' ? 'gs' : 'nk'}">${safe(c.text.trim())}</div>`).join('');
         return msgs ? `<div class="fk${rev}${klee}">${msgs}</div>` : '';
     }
 
@@ -3533,12 +3666,10 @@ label[for="cw-date"],
         const html = fkHTML();
         if (!html) return;
         insertAtCursor(html, true);
-        state.chat = [{ who: 'g', text: '' }, { who: 'n', text: '' }];
-        $('cw-title').value = '';
-        $('cw-notice').value = '';
-        $('cw-date').value = '';
-        drawChat();
-        render();
+        state.dlog.items = [{ who: 'n', text: '' }, { who: 'g', text: '' }];
+        $('dl-title').value = '';
+        drawDlog();
+        save();
     });
 
     $('cw-notice-who').addEventListener('click', (ev) => {
@@ -5151,6 +5282,7 @@ label[for="cw-date"],
     const PREVIEW_EXTRA_CSS = `.rq{display:block;margin:2px -4px 7px;padding:5px 10px 6px;border-left:3px solid;border-radius:4px 12px 12px 4px;background:oklch(0% 0 0 / 0.22);color:oklch(94% 0.005 240 / 0.6);font-size:0.92em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rq::before{display:block;margin-bottom:1px;color:oklch(94% 0.005 240 / 0.95);font-weight:700}.rq.g{border-color:var(--gjo)}.rq.g::before{content:"五条悟"}.rq.n{border-color:var(--nanami)}.rq.n::before{content:"七海建人"}.rx{display:inline-flex;align-items:center;justify-content:center;clear:both;margin:3px 6px 0;padding:2px 8px;border:1px solid oklch(100% 0 0 / 0.14);border-radius:999px;color:oklch(94% 0.005 240 / 0.75);font-size:11px;font-style:normal;line-height:1}.gs+.rx,.rev .nk+.rx{float:right}.nk+.rx,.rev .gs+.rx{float:left}.rx+.nk,.rx+.gs{margin-top:8px}.cw .pn{position:relative;z-index:5;margin:0 0 6px;border-radius:10px;background:oklch(100% 0 0 / 0.07);font-size:10px;word-break:normal}.cw .pn>summary{display:block;width:auto;padding:9px 32px 9px 12px;color:oklch(94% 0.005 240 / 0.85);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cw details.pn>summary::before,.cw details.pn[open]>summary::before{content:"お知らせ";display:inline;width:auto;margin-right:8px;font-family:inherit;font-weight:700;color:var(--nanami);animation:none}.cw details.pn.g>summary::before,.cw details.pn.g[open]>summary::before{color:var(--gjo)}.cw .pn>summary::after{content:"\\E136";position:absolute;top:9px;right:11px;font-family:"Phosphor-Light";font-size:1.25em;line-height:1.3;color:oklch(94% 0.005 240 / 0.5)}.cw .pn[open]>summary{white-space:normal}.cw .pn[open]>summary::after{content:"\\E13C"}.tl .tl-ac {display: block;margin: 8px 0 6px;text-align: left !important;}.tl .tl-ac .tl-rb {display: inline-flex;align-items: center;gap: 4px;padding: 2px 8px;border: 1px solid oklch(100% 0 0 / 0.14);border-radius: 999px;color: oklch(94% 0.005 240 / 0.75);font-family: var(--en-font);font-size: 0.72em;font-style: normal;line-height: 1.4;vertical-align: middle;}.tl details.tl-ac > summary {display: block;width: auto;padding: 0;cursor: pointer;}.tl details.tl-ac > summary::before,.tl details.tl-ac[open] > summary::before {content: none;display: none;animation: none;}.tl .tl-ac .tl-rb::before {content: "\\E168";font-family: "Phosphor-Light";font-size: 1.15em;}.tl details.tl-ac[open] .tl-rb {border-color: oklch(100% 0 0 / 0.3);color: oklch(94% 0.005 240 / 0.95);}.tl .tl-it.lk:not(:has(> details.tl-ac)) > .tl-tx::after,.tl .tl-it.lk > details.tl-ac > summary::after {content: "\\E2A8";display: inline-flex;align-items: center;padding: 2px 8px;border: 1px solid oklch(100% 0 0 / 0.14);border-radius: 999px;font-family: "Phosphor-Fill";font-size: 0.82em;line-height: 1.4;vertical-align: middle;}.tl .tl-it.lk:not(:has(> details.tl-ac)) > .tl-tx::after {display: block;width: fit-content;margin: 8px 0 6px;}.tl .tl-it.lk > details.tl-ac > summary::after {margin-left: 6px;}.tl .tl-it.lk.n > .tl-tx::after,.tl .tl-it.lk.n > details.tl-ac > summary::after {color: oklch(from var(--gjo) l c h / 0.85);}.tl .tl-it.lk.g > .tl-tx::after,.tl .tl-it.lk.g > details.tl-ac > summary::after {color: oklch(from var(--nanami) l c h / 0.85);}.tl .tl-cm {margin: 10px 0 2px;padding: 9px 14px;border-radius: 10px;background: oklch(100% 0 0 / 0.05);}.tl .tl-cm > p {display: grid;grid-template-columns: auto 1fr;column-gap: 8px;margin: 0;font-size: 0.85em;line-height: 1.8;color: var(--black);}.tl .tl-cm > p + p {margin-top: 9px;padding-top: 9px;border-top: 1px dotted oklch(100% 0 0 / 0.16);}.tl .tl-cm b {font-weight: 500;}.tl .tl-cm .g b {color: oklch(from var(--gjo) l c h / 0.8);}.tl .tl-cm .n b {color: oklch(from var(--nanami) l c h / 0.8);}.tl .tl-cm small {align-self: center;font-family: var(--en-font);font-size: 0.8em;color: color-mix(in srgb, var(--black) 45%, transparent);}.tl .tl-cm > p > span {grid-column: 1 / -1;}`;
 
     function render() {
+        if (state.mode === 'ck') ckSum();
         const html = build();
         const PARTS = ['review', 'tl', 'sw', 'cw'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
@@ -5268,7 +5400,6 @@ label[for="cw-date"],
         const inCw = state.mode === 'cw';
         $(inCw ? 'cw-home' : 'cw-slot').appendChild($('chat-block'));
         $('cw-insert-box').hidden = inCw;
-        $('fk-hint').hidden = inCw;
         // デザインボックスでは、見出しの下に出す名前だけに使うので、タイトルがあるときだけ表示する
         if (state.mode === 'box') $('who-box').hidden = !$('title').value.trim();
         // デザインボックスのタグは、単体（外側の枠なし）で見出しがあるときだけ使う
@@ -5587,6 +5718,11 @@ label[for="cw-date"],
         $('copy').textContent = '全部選んだよ。出てきた「コピー」を押してね';
         setTimeout(() => { $('copy').textContent = 'コピー'; }, 4000);
     }
+
+    // スマホの右下のコピー：押すと下の「コピー」と同じことをして、表示もそろえる
+    $('copy-float').addEventListener('click', () => $('copy').click());
+    new MutationObserver(() => { $('copy-float').textContent = $('copy').textContent; }).observe($('copy'), { childList: true, characterData: true, subtree: true });
+    new IntersectionObserver((es) => { $('copy-float').hidden = es[0].isIntersecting; }).observe($('copy').closest('.step'));
 
     $('copy').addEventListener('click', () => {
         clearTimeout(renderTimer);
