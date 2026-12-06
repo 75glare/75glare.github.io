@@ -1943,8 +1943,8 @@ main>*:last-child,
     }
 }
 
-.ct:has(.tl),
-.ct:has(.cw) {
+.ct:has(> .tl),
+.ct:has(> .cw) {
     max-height: none;
     overflow-y: visible;
 }
