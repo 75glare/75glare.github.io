@@ -1948,7 +1948,8 @@ main>*:last-child,
     overflow-y: visible;
 }
 
-.ct > .cw .cb {
+.ct > .cw .cb,
+.ct > details > .cw .cb {
     max-height: none;
     overflow-y: visible;
     -webkit-mask-image: none;
