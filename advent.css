@@ -3236,3 +3236,11 @@ main.lib.xm .xm-tx .xm-om.gf {
     display: block;
     gap: 0;
 }
+
+@media (min-width: 768px) {
+    main.lib.xm .xm-tx > p {
+        max-width: 340px;
+        margin-inline: auto;
+        word-break: auto-phrase;
+    }
+}
