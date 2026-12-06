@@ -2742,6 +2742,24 @@ h3.pin + add + p {
     margin-top: 0;
 }
 
+:is(.g_box, .n_box):has(> h3.pin) {
+    counter-reset: bq;
+}
+
+h3.pin ~ em {
+    counter-increment: bq;
+}
+
+h3.pin ~ em::before {
+    content: "Q." counter(bq, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.5em;
+    font: 300 0.78em/1 var(--en-font);
+    font-style: normal;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color) 80%, transparent);
+}
+
 @media screen and (min-width: 768px) {
     h3.pin,
     h3.pin + add {
@@ -8258,17 +8276,17 @@ details.gm .cl-li::before {
     counter-increment: tk;
     position: relative;
     display: grid;
-    grid-template-columns: var(--x) 1fr;
+    grid-template-columns: 1fr var(--x);
     border-radius: 5px;
     background:
-        linear-gradient(105deg, oklch(100% 0 0 / 0.05), transparent 45%),
+        linear-gradient(255deg, oklch(100% 0 0 / 0.05), transparent 45%),
         oklch(100% 0 0 / 0.045);
     -webkit-mask:
-        radial-gradient(circle at var(--x) 0, transparent 7px, black 7.5px) top / 100% 51% no-repeat,
-        radial-gradient(circle at var(--x) 100%, transparent 7px, black 7.5px) bottom / 100% 51% no-repeat;
+        radial-gradient(circle at calc(100% - var(--x)) 0, transparent 7px, black 7.5px) top / 100% 51% no-repeat,
+        radial-gradient(circle at calc(100% - var(--x)) 100%, transparent 7px, black 7.5px) bottom / 100% 51% no-repeat;
     mask:
-        radial-gradient(circle at var(--x) 0, transparent 7px, black 7.5px) top / 100% 51% no-repeat,
-        radial-gradient(circle at var(--x) 100%, transparent 7px, black 7.5px) bottom / 100% 51% no-repeat;
+        radial-gradient(circle at calc(100% - var(--x)) 0, transparent 7px, black 7.5px) top / 100% 51% no-repeat,
+        radial-gradient(circle at calc(100% - var(--x)) 100%, transparent 7px, black 7.5px) bottom / 100% 51% no-repeat;
 }
 
 .dt-it[data-ch="na"] {
@@ -8282,11 +8300,12 @@ details.gm .cl-li::before {
 .dt-it time,
 .dt-it:not(.done)::before {
     grid-row: 1 / span 3;
+    grid-column: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1em 0;
-    background: radial-gradient(circle, color-mix(in srgb, var(--c) 55%, transparent) 0.9px, transparent 1.3px) right center / 3px 7px repeat-y;
+    background: radial-gradient(circle, color-mix(in srgb, var(--c) 55%, transparent) 0.9px, transparent 1.3px) left center / 3px 7px repeat-y;
     writing-mode: vertical-rl;
     font-family: var(--hd-font);
     font-size: 0.76em;
@@ -8303,14 +8322,14 @@ details.gm .cl-li::before {
     content: "";
     position: absolute;
     top: 1.15em;
-    right: 1.2em;
+    right: calc(var(--x) + 1.2em);
     width: 30px;
     height: 9px;
     background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent) 0 1px, transparent 1px 3px, color-mix(in srgb, var(--c) 45%, transparent) 3px 5px, transparent 5px 6px, color-mix(in srgb, var(--c) 45%, transparent) 6px 7px, transparent 7px 9px);
 }
 
 .dt-nm {
-    grid-column: 2;
+    grid-column: 1;
     padding: 0.5em 1.35em 0;
     font-size: 1.04em;
     line-height: 1.6;
@@ -8333,7 +8352,7 @@ details.gm .cl-li::before {
 }
 
 .dt-nt {
-    grid-column: 2;
+    grid-column: 1;
     padding: 0.45em 1.35em 1.25em;
     font-size: 0.88em;
     line-height: 1.8;
@@ -8414,6 +8433,7 @@ details.gm .cl-li::before {
 }
 
 .dt-it.done .dt-nm {
+    position: relative;
     padding-right: 4.4em;
 }
 
