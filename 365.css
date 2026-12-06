@@ -723,9 +723,7 @@ body::before {
         67vw calc(75 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
         67vw calc(75 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
         67vw calc(75 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent);
-    animation:
-        starDrift 90s ease-in-out -45s infinite alternate,
-        starBreath1 6.3s ease-in-out infinite;
+    animation: starBreath1 6.3s ease-in-out 3 both;
 }
 
 body::after {
@@ -804,19 +802,7 @@ body::after {
         42vw calc(15 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(29.8% * var(--lift)), transparent),
         42vw calc(15 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(16.3% * var(--lift)), transparent),
         42vw calc(15 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(8.9% * var(--lift)), transparent);
-    animation:
-        starDrift 70s ease-in-out -35s infinite alternate,
-        starBreath2 4.7s ease-in-out -2s infinite;
-}
-
-@keyframes starDrift {
-    from {
-        transform: translateY(calc(6 * var(--svu))) translateZ(0);
-    }
-
-    to {
-        transform: translateY(calc(-6 * var(--svu))) translateX(0.8vw) translateZ(0);
-    }
+    animation: starBreath2 4.7s ease-in-out -2s 4 both;
 }
 
 @keyframes starBreath1 {
@@ -5007,11 +4993,19 @@ main.lib details:is(.gm, .mv:where([class*=" ic-"])):not([open])>summary::after 
 
 main.lib details[open]:is(.gm, .mv:where([class*=" ic-"]))>summary {
     padding: 0.7em 2em 0.7em 0.8em;
-    border-radius: 10px 10px 0 0;
-    background: oklch(100% 0 0 / 0.04);
-    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.09);
+    border-radius: 10px;
+    background: oklch(100% 0 0 / 0.075);
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.2);
     font-family: var(--en-font);
     letter-spacing: 0.06em;
+}
+
+main.lib:not(:has(> .ti-tr.cv)) details[open].mv:where([class*=" ic-"])>summary + * {
+    margin-top: 8px;
+}
+
+main.lib:not(:has(> .ti-tr.cv)) details[open].gm>summary + * {
+    margin-top: 4px;
 }
 
 main.lib details[open]:is(.gm, .mv:where([class*=" ic-"]))>summary small {
@@ -5085,8 +5079,13 @@ main.lib .gl[open] {
     }
 }
 
+main.lib .gl[open] {
+    --gx: 34px;
+}
+
 main.lib .gl[open]>summary {
-    column-gap: 0.6em;
+    grid-template-columns: var(--gx) 1fr;
+    column-gap: 0;
     margin-bottom: 0.4em;
     padding: 0 0 1em;
     border-bottom: 1px dotted color-mix(in srgb, var(--color) 50%, transparent);
@@ -5142,13 +5141,16 @@ main.lib details.gm .gl-in .cl> :last-child {
 
 main.lib .gl-in .cl-sm {
     gap: 0;
+    padding-left: 0;
     font-family: var(--en-font);
     font-weight: 400;
     letter-spacing: 0.05em;
 }
 
 main.lib .gl-in .cl-sm::before {
-    margin-right: 1.05em;
+    flex: none;
+    width: var(--gx);
+    margin-right: 0;
 }
 
 main.lib .gl-in .cl-nnm>.cl-sm {
@@ -5159,7 +5161,7 @@ main.lib .gl-in .cl-nnm>.cl-sm {
 }
 
 main.lib .gl-in .cl-tx {
-    margin: 2px 0 0 calc(14px + 1.05em);
+    margin: 2px 0 0 var(--gx);
     padding: 0 0 6px;
     border: 0;
     border-radius: 0;
@@ -5845,9 +5847,13 @@ main.lib details.mv[class*=" ic-"] .cl-it[open]>.cl-sm small {
     -webkit-text-stroke: 0;
 }
 
+main.lib details.mv[class*=" ic-"] .cl-it[open] {
+    padding-bottom: 0;
+}
+
 main.lib details.mv[class*=" ic-"] .cl-it[open]>.cl-tx {
-    margin-left: 0;
-    padding: 10px 0;
+    margin: 4px 0 -12px;
+    padding: 10px 0 0;
     border-left: 0;
     border-radius: 0;
     background: none;
@@ -20743,6 +20749,13 @@ main:has(> .il.sg) > dl.il:not(.sg) {
     padding: 0 0.2em;
 }
 
+@media screen and (min-width: 768px) {
+    main:has(> .il.sg) > add:has(+ dl.il:not(.sg)),
+    main:has(> .il.sg) > dl.il:not(.sg) {
+        padding-left: 20px;
+    }
+}
+
 main:has(> .il.sg) > dl.il:not(.sg) .il-it {
     margin-bottom: 1.3em;
 }
@@ -21390,7 +21403,12 @@ main .bf .bf-ar.bf-ar0::after {
     }
 
     main:has(> .il.sg) > add.pp-h > .pp-eq {
-        right: 0.2em;
+        position: relative;
+        top: auto;
+        right: auto;
+        display: inline-flex;
+        margin-left: 1.2em;
+        vertical-align: -0.05em;
     }
 }
 
