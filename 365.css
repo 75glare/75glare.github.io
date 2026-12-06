@@ -6639,6 +6639,30 @@ main.lib details.mv[class]>details[open].dn-sw.dn-pl>summary::after {
     border-color: oklch(82% 0.05 235 / 0.7);
 }
 
+main.lib details.mv[class]>details.dn-sw.dn-ec>summary:not(.cl-sm)::before {
+    content: "Field Log";
+    color: oklch(82% 0.05 235);
+    border-color: oklch(82% 0.05 235 / 0.7);
+}
+
+main.lib details.mv[class]>details.dn-sw.dn-ec>summary::after {
+    content: "Gilt Plate";
+}
+
+main.lib details.mv[class]>details[open].dn-sw.dn-ec>summary:not(.cl-sm)::before {
+    color: color-mix(in srgb, var(--black) 40%, transparent);
+    border-color: transparent;
+}
+
+main.lib details.mv[class]>details[open].dn-sw.dn-ec>summary::after {
+    color: oklch(84% 0.06 84);
+    border-color: oklch(84% 0.06 84 / 0.7);
+}
+
+main.lib details.mv:has(> details.dn-sw[open]) > div:has(> .ec) {
+    display: none;
+}
+
 main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:not([open]) > summary::after {
     content: "Segin";
     display: block !important;
@@ -11818,7 +11842,8 @@ main details.mv[class][class][class] :is(.nb-bt, .fm-bt, .ec, .bo) > details > s
     content: none;
 }
 
-main details.mv > div > :is(.sc, .nb, .ec, .fm, .bo) {
+main details.mv > div > :is(.sc, .nb, .ec, .fm, .bo),
+main details.mv > details.dn-sw > div > .ec {
     margin-top: 26px;
 }
 
@@ -15975,6 +16000,411 @@ details.tc .tc-sub {
 
     .ec.n .ec-bk .ec-ln {
         font-size: 1.05em;
+    }
+}
+
+/* =======================================
+    Eclipse Cards (.ob / .eg)
+======================================= */
+main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-sm)::before {
+    content: none;
+}
+
+:is(.ob, .eg) > details > summary::before,
+:is(.ob, .eg) > details > summary::after {
+    content: none !important;
+    display: none !important;
+}
+
+:is(.ob, .eg) > details > summary {
+    display: block;
+    padding: 0;
+    list-style: none;
+    cursor: pointer;
+}
+
+:is(.ob, .eg) > details > summary::-webkit-details-marker {
+    display: none;
+}
+
+:is(.ob, .eg) {
+    --ln: color-mix(in srgb, var(--black) 22%, transparent);
+    --tx: color-mix(in srgb, var(--black) 88%, transparent);
+    --mu: color-mix(in srgb, var(--black) 52%, transparent);
+    --gd: oklch(86% 0.06 84);
+}
+
+.ob-cd {
+    width: min(100%, 300px);
+    margin: 0 auto;
+    text-align: left;
+}
+
+.ob-cd > summary {
+    padding: 16px 18px 14px !important;
+    background: oklch(16% 0.03 254 / 0.75);
+    border: 1px solid var(--ln);
+    box-shadow:
+        inset 0 0 0 4px oklch(16% 0.03 254 / 0.75),
+        inset 0 0 0 5px color-mix(in srgb, var(--black) 10%, transparent);
+}
+
+.ob-tp {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--ln);
+    font: 300 9px/1 var(--en-font);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--mu);
+}
+
+.ob-tp b {
+    font: 400 13px/1 "Scope One", serif;
+    letter-spacing: 0.12em;
+    text-transform: none;
+    color: var(--tx);
+}
+
+.ob-ph {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    margin: 12px 4px 0;
+}
+
+.ob-ph::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px dashed color-mix(in srgb, var(--black) 16%, transparent);
+}
+
+.ob-ph > i {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle 11.4px at calc(50% + var(--o)) 50%, oklch(13% 0.025 256) 99%, transparent),
+        radial-gradient(circle, oklch(97% 0.03 92), oklch(90% 0.07 82));
+    box-shadow: 0 0 6px oklch(90% 0.08 84 / 0.35);
+}
+
+.ob-ph > i:nth-child(1) {
+    --o: -23px;
+}
+
+.ob-ph > i:nth-child(2) {
+    --o: -15px;
+}
+
+.ob-ph > i:nth-child(3) {
+    --o: -7px;
+}
+
+.ob-ph > i:nth-child(4) {
+    --o: 0px;
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle 13.4px, oklch(10% 0.02 258) 99%, transparent);
+    box-shadow:
+        0 0 0 1px oklch(98% 0.02 90 / 0.85),
+        0 0 8px 2px color-mix(in oklch, var(--c) 45%, transparent),
+        0 0 18px 5px color-mix(in oklch, var(--c) 18%, transparent);
+    transition: box-shadow 1.2s ease;
+}
+
+.ob-ph > i:nth-child(5) {
+    --o: 7px;
+}
+
+.ob-ph > i:nth-child(6) {
+    --o: 15px;
+}
+
+.ob-ph > i:nth-child(7) {
+    --o: 23px;
+}
+
+.ob-tm {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0 0;
+    font: 300 8px/1 var(--en-font);
+    letter-spacing: 0.14em;
+    color: var(--mu);
+}
+
+.ob-tm > span:nth-child(2) {
+    color: color-mix(in oklch, var(--c) 80%, transparent);
+}
+
+.ob-fd {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 14px;
+    border-top: 1px solid var(--ln);
+}
+
+.ob-fd > span {
+    padding: 8px 4px 0;
+    text-align: center;
+    font: 400 10px/1.3 "Scope One", serif;
+    letter-spacing: 0.03em;
+    color: var(--tx);
+    white-space: nowrap;
+}
+
+
+.ob-fd > span + span {
+    border-left: 1px solid var(--ln);
+}
+
+
+.ob-fd small {
+    display: block;
+    margin-bottom: 4px;
+    font: 300 8px/1 var(--en-font);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--mu);
+}
+
+.ob-hn {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    font: 300 8.5px/1 var(--en-font);
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--mu);
+    transition: opacity 0.5s ease;
+}
+
+.ob-cd[open] .ob-hn {
+    opacity: 0;
+    height: 0;
+    margin: 0;
+}
+
+.ob-cd[open] .ob-ph > i:nth-child(4) {
+    box-shadow:
+        0 0 0 1px oklch(99% 0.02 90),
+        0 0 10px 3px color-mix(in oklch, var(--c) 60%, transparent),
+        0 0 24px 8px color-mix(in oklch, var(--c) 28%, transparent);
+}
+
+.ob-nt {
+    margin-top: -1px;
+    padding: 14px 18px 16px;
+    background: oklch(14% 0.028 254 / 0.75);
+    border: 1px solid var(--ln);
+    border-top: 1px dashed var(--ln);
+    animation: ob-in 0.9s ease both;
+    text-align: left;
+}
+
+.ob-nt::before {
+    content: "Observer's note";
+    display: block;
+    margin-bottom: 8px;
+    font: 300 8px/1 var(--en-font);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--mu);
+}
+
+.ob-nt p {
+    margin: 0;
+    font-size: 0.86em;
+    line-height: 1.9;
+    letter-spacing: 0.05em;
+    color: var(--tx);
+}
+
+.ob-nt .ob-to {
+    font: 400 26px/1.1 "Waterfall", cursive;
+    color: color-mix(in oklch, var(--c) 85%, transparent);
+}
+
+.ob-nt .ob-fr {
+    text-align: right;
+    font: 400 26px/1.1 "Waterfall", cursive;
+    color: color-mix(in oklch, var(--c) 85%, transparent);
+}
+
+.eg-cd {
+    width: min(100%, 300px);
+    margin: 0 auto;
+}
+
+.eg-fr {
+    position: relative;
+    display: block;
+    padding: 16px;
+    background: oklch(14% 0.025 255 / 0.8);
+    border: 1px solid color-mix(in srgb, var(--gd) 45%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--gd) 22%, transparent);
+    outline-offset: 3px;
+}
+
+.eg-fg {
+    position: relative;
+    display: block;
+    height: 150px;
+}
+
+.eg-fg::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(color-mix(in srgb, var(--gd) 55%, transparent) 0 0.6deg, transparent 0.6deg 6deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 34px, #000 35px, oklch(0% 0 0 / 0.5) 56px, transparent 75px);
+    mask: radial-gradient(circle, transparent 0 34px, #000 35px, oklch(0% 0 0 / 0.5) 56px, transparent 75px);
+    opacity: 0.35;
+    transition: opacity 1.6s ease 0.6s, transform 2.4s ease 0.6s;
+    transform: scale(0.85) rotate(-4deg);
+}
+
+.eg-fg::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 4px;
+    height: 7px;
+    background:
+        linear-gradient(color-mix(in srgb, var(--gd) 45%, transparent), color-mix(in srgb, var(--gd) 45%, transparent)) 0 0 / 100% 1px no-repeat,
+        repeating-linear-gradient(90deg, color-mix(in srgb, var(--gd) 45%, transparent) 0 1px, transparent 1px 10px) 0 0 / 100% 4px no-repeat,
+        repeating-linear-gradient(90deg, color-mix(in srgb, var(--gd) 55%, transparent) 0 1px, transparent 1px 50px) 0 0 / 100% 7px no-repeat;
+}
+
+.eg-sn,
+.eg-mn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 66px;
+    height: 66px;
+    margin: -33px 0 0 -33px;
+    border-radius: 50%;
+}
+
+.eg-sn {
+    border: 1px solid color-mix(in srgb, var(--gd) 80%, transparent);
+    background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--gd) 45%, transparent) 0 0.7px, transparent 0.7px 3.2px);
+}
+
+.eg-mn {
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border: 1px solid color-mix(in srgb, var(--gd) 70%, transparent);
+    background:
+        repeating-linear-gradient(0deg, color-mix(in srgb, var(--gd) 30%, transparent) 0 0.6px, transparent 0.6px 1.8px),
+        oklch(12% 0.022 256);
+    transform: translate(-46px, 18px);
+    transition: transform 2.4s cubic-bezier(0.25, 0.6, 0.25, 1);
+}
+
+.eg-cd[open] .eg-mn {
+    transform: none;
+}
+
+.eg-cd[open] .eg-fg::before {
+    opacity: 1;
+    transform: none;
+}
+
+.eg-lb {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 7px;
+    margin-top: 12px;
+    font: italic 400 10.5px/1 "Shippori Mincho", serif;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--gd) 75%, transparent);
+}
+
+.eg-lb > small:first-child {
+    text-align: left;
+}
+
+.eg-lb > small:last-child {
+    text-align: right;
+}
+
+.eg-lb > b {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    font-weight: 400;
+}
+
+
+.eg-lb small {
+    font: 300 8px/1 var(--en-font);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-style: normal;
+    color: var(--mu);
+}
+
+.eg-hn {
+    display: block;
+    margin-top: 12px;
+    font: 300 8.5px/1 var(--en-font);
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--mu);
+}
+
+.eg-cd[open] .eg-hn {
+    display: none;
+}
+
+.eg-cp {
+    padding: 16px 6px 0;
+    text-align: center;
+    animation: ob-in 1.2s ease 1.6s both;
+}
+
+.eg-cp p {
+    margin: 0;
+    font: 400 0.86em/2 "Shippori Mincho", serif;
+    letter-spacing: 0.08em;
+    color: var(--tx);
+}
+
+.eg-cp .eg-to {
+    font: italic 400 13px/2 "Scope One", serif;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--gd) 85%, transparent);
+}
+
+.eg-cp .eg-by {
+    margin-top: 6px;
+    font: italic 400 12px/2 "Scope One", serif;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--gd) 85%, transparent);
+}
+
+
+@keyframes ob-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
     }
 }
 
