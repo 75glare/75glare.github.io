@@ -1458,6 +1458,42 @@ label[for="cw-date"],
     color: var(--sub);
 }
 
+.save-warn {
+    color: oklch(72% 0.13 25);
+}
+
+.backup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8em;
+    color: var(--sub);
+}
+
+.backup span {
+    margin-right: auto;
+}
+
+.backup button {
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--field);
+    color: var(--sub);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* 何日も前の下書きの日付は、気づけるように色を変える */
+#date.stale {
+    outline: 1px solid oklch(78% 0.12 80);
+    outline-offset: 1px;
+}
+
 .links a {
     display: inline-block;
     padding: 6px 14px;
@@ -2048,6 +2084,13 @@ details.ck-row > summary span {
         <div class="after-copy">
             <a class="go-write" href="https://black.colorless.fyi/57/write" target="_blank" rel="noopener">書き込みページを開く</a>
             <button type="button" id="clear">全部消す</button>
+        </div>
+        <p class="hint save-warn" id="save-warn" hidden>下書きを保存できなかったよ（プライベートブラウズや容量いっぱいのときに起きるよ）。消えないように、先にコピーしておいてね。</p>
+        <div class="backup">
+            <span>下書きのバックアップ</span>
+            <button type="button" id="bk-out">書き出す</button>
+            <button type="button" id="bk-in">読み込む</button>
+            <input id="bk-file" type="file" accept=".json,application/json" hidden>
         </div>
     </section>
     <button type="button" class="copy copy-float" id="copy-float">コピー</button>
@@ -2910,6 +2953,17 @@ details.ck-row > summary span {
     }
     $('ck-home').appendChild($('ck-section'));
     fields.push(...[1, 2, 3, 4].flatMap((k) => ['d', 't', 'j', 'e', 's', 'r'].map((x) => `ck-${x}${k}`)), 'ck-ft');
+    // 区切り線・BGM・表紙・手紙・星・空・本などの入力欄も下書きに残す（iPhone はタブを切り替えると読み込み直すことがある）
+    fields.push(...[
+        'bgm-song', 'bgm-artist', 'line-free', 'line-color', 'line-count',
+        'cv-top', 'cv-top2', 'cv-title', 'cv-en', 'cv-to', 'cv-text', 'cv-sign', 'cv-date',
+        'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr',
+        'ss-title', 'ss-en', 'ss-tz-g', 'ss-tz-gs', 'ss-tz-n', 'ss-tz-ns', 'ss-nt', 'ss-to', 'ss-fr', 'ss-text',
+        'sc-text', 'sc-hd', 'sc-hn', 'sc-date', 'sc-place', 'sc-cap',
+        'ec-to', 'ec-fr', 'ec-text', 'ec-no', 'ec-ti', 'ec-t1', 'ec-t2', 'ec-t3', 'ec-dt', 'ec-pl', 'ec-ob', 'ec-hd', 'ec-hn', 'ec-fg', 'ec-gt', 'ec-ph', 'ec-pn',
+        'fm-hd', 'fm-hn',
+        'bo-r', 'bo-l', 'bo-ti', 'bo-au', 'bo-rh', 'bo-lh', 'bo-ch', 'bo-no', 'bo-ob', 'bo-tx', 'bo-hd', 'bo-hn',
+    ].filter((id) => $(id)));
     showCk();
 
     // ノート：右のタブ（日付など）を押すとページが横にすべる。紙・表紙・ページの中身を自由に決める。ひな形を選ぶと項目名などが入る
@@ -3660,7 +3714,8 @@ details.ck-row > summary span {
     // 本文の吹き出し（会話ログの発言を、枠なしの吹き出しで）
     function fkHTML() {
         const rev = chatView() === 'n' ? ' rev' : '';
-        const klee = $('klee').checked ? ' klee' : '';
+        // 「七海のフォント」はデザインボックスにしか出ていないので、ほかのモードでは使わない
+        const klee = state.mode === 'box' && $('klee').checked ? ' klee' : '';
         const msgs = state.dlog.items.filter((c) => c.text.trim()).map((c) => `<div class="${c.who === 'g' ? 'gs' : 'nk'}">${safe(c.text.trim())}</div>`).join('');
         return msgs ? `<div class="fk${rev}${klee}">${msgs}</div>` : '';
     }
@@ -4464,10 +4519,10 @@ details.ck-row > summary span {
         const lk = done && url ? `<a href="${attr(url)}" class="sw-lk"></a>` : '';
         const nt = `<span class="sw-nt">${note}</span>`;
         let ad = '';
-        if (done && (after || '').trim()) {
-            const [y, m, d] = (date || '').split('-').map(Number);
-            const day = y ? `(<i class="ph">&#xED8E;</i>${y}.${m}.${d})` : '';
-            ad = `<span class="sw-af">${paragraphs(after, false)}${day}</span>`;
+        // 作った日は、感想がなくても「作った！」なら出す。日付はほかのページと同じく 0 をつける（2026.01.05）
+        const day = done && /^\d{4}-\d{2}-\d{2}$/.test(date || '') ? `(<i class="ph">&#xED8E;</i>${dotDate(date)})` : '';
+        if (done && ((after || '').trim() || day)) {
+            ad = `<span class="sw-af">${(after || '').trim() ? paragraphs(after, false) : ''}${day}</span>`;
         }
         return `<li class="sw-it${done ? ' done' : ''}"><details><summary><span class="sw-nm"${(en || '').trim() ? ` data-en="${attr(en.trim())}"` : ''}>${name}</span>${lk}</summary>${nt}${ad}</details></li>`;
     }
@@ -5150,7 +5205,8 @@ details.ck-row > summary span {
         const title = safe($('np-song').value.trim()) || '曲名';
         const artist = safe($('np-artist').value.trim());
         const m = $('np-len').value.trim().replace(/[：]/g, ':').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).match(/^(\d{1,2}):(\d{1,2})$/);
-        const sec = m ? Number(m[1]) * 60 + Number(m[2]) : 240;
+        // 秒は 0〜59 だけ受け付ける（3:75 のような入力は、例と同じ 4:00 として扱う）
+        const sec = m && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : 240;
         const len = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
         const lines = (id) => flat($(id).value).trim().split('\n').map((l) => safe(l.trim())).join('\n');
         const ly = lines('np-ly');
@@ -5204,9 +5260,9 @@ details.ck-row > summary span {
 
         switch (state.mode) {
             case 'n_box':
-                return `<div class="n_box">${orTag()}<h2 class="klee" data-date="${date}"${tag}>${title || 'Untitled'}</h2>\n${boardParagraphs(v.body)}</div>`;
+                return `<div class="n_box">${orTag()}<h2 class="klee"${date ? ` data-date="${date}"` : ''}${tag}>${title || 'Untitled'}</h2>\n${boardParagraphs(v.body)}</div>`;
             case 'g_box':
-                return `<div class="g_box">${orTag()}<h2 data-date="${date}"${tag}>${title || 'Untitled'}</h2>\n${boardParagraphs(v.body)}</div>`;
+                return `<div class="g_box">${orTag()}<h2${date ? ` data-date="${date}"` : ''}${tag}>${title || 'Untitled'}</h2>\n${boardParagraphs(v.body)}</div>`;
             case 'main': {
                 const h2 = title ? `<h2${date ? ` data-date="${date}"` : ''}>${title}</h2>` : '';
                 return `<main>${orTag()}${h2}${paragraphs(v.body)}</main>`;
@@ -5289,6 +5345,10 @@ details.ck-row > summary span {
 
     function render() {
         if (state.mode === 'ck') ckSum();
+        // 日付が今日じゃないときは枠の色で知らせる（前の日の下書きをそのまま出さないように）
+        const stale = !!$('date').value && $('date').value !== today;
+        $('date').classList.toggle('stale', stale);
+        $('date').title = stale ? '今日の日付じゃないよ' : '';
         const html = build();
         const PARTS = ['review', 'tl', 'sw', 'cw'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
@@ -5440,24 +5500,70 @@ details.ck-row > summary span {
 
     // 下書きの保存（この端末のブラウザだけ）
     const KEY = 'diary-generator';
+    const CARD_STATES = { line, cover, moon, star, sky, st };
     function save() {
         try {
-            localStorage.setItem(KEY, JSON.stringify({ ...state, ...Object.fromEntries(fields.map((f) => [f, $(f).value])), ...Object.fromEntries(checks.map((c) => [c, $(c).checked])) }));
-        } catch (e) { }
+            localStorage.setItem(KEY, JSON.stringify({ ...state, cards: CARD_STATES, ...Object.fromEntries(fields.map((f) => [f, $(f).value])), ...Object.fromEntries(checks.map((c) => [c, $(c).checked])) }));
+            $('save-warn').hidden = true;
+        } catch (e) {
+            $('save-warn').hidden = false;
+        }
     }
+
+    // 下書きのバックアップ：書き出しはファイルに保存、読み込みは中身を確かめてから入れ替えて開き直す
+    $('bk-out').addEventListener('click', () => {
+        clearTimeout(renderTimer);
+        render();
+        save();
+        let data;
+        try { data = localStorage.getItem(KEY); } catch (e) { }
+        if (!data) { alert('書き出せる下書きがないよ。'); return; }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+        a.download = `diary-draft-${today}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    $('bk-in').addEventListener('click', () => $('bk-file').click());
+    $('bk-file').addEventListener('change', () => {
+        const file = $('bk-file').files[0];
+        $('bk-file').value = '';
+        if (!file) return;
+        file.text().then((text) => {
+            let d;
+            try { d = JSON.parse(text); } catch (e) { }
+            if (!d || typeof d !== 'object' || Array.isArray(d)) { alert('このファイルは下書きのバックアップじゃないみたい。'); return; }
+            if (!confirm('今の下書きを、このバックアップで置き換える？')) return;
+            try {
+                localStorage.setItem(KEY, JSON.stringify(d));
+            } catch (e) { alert('保存できなかったよ。'); return; }
+            location.reload();
+        });
+    });
     function load() {
         try {
             const d = JSON.parse(localStorage.getItem(KEY) || '{}');
-            if (d.mode) state.mode = d.mode === 'cw' ? 'n_box' : d.mode === 'ad' ? 'xm' : d.mode;
-            if (d.who) state.who = d.who;
+            // 古い版の下書きや壊れた下書きでも動くように、今のツールにあるものだけ使い、足りない項目は初期値で埋める
+            const str = (x, def = '') => (typeof x === 'string' ? x : def);
+            const who2 = (x, def = 'n') => (x === 'g' || x === 'n' ? x : def);
+            const rows = (a) => (Array.isArray(a) ? a.filter((r) => r && typeof r === 'object') : []);
+            if (typeof d.mode === 'string') {
+                const m = d.mode === 'cw' ? 'n_box' : d.mode === 'ad' ? 'xm' : d.mode;
+                if (document.querySelector(`#modes [data-mode="${CSS.escape(m)}"]`)) state.mode = m;
+            }
+            if (d.who === 'g' || d.who === 'n') state.who = d.who;
+            if (d.whoBack === 'g' || d.whoBack === 'n') state.whoBack = d.whoBack;
             if (Array.isArray(d.ckWho) && d.ckWho.length === 4) { ck.who = d.ckWho; state.ckWho = d.ckWho; showCk(); }
-            if (d.box) state.box = d.box;
+            if (typeof d.box === 'string' && Object.prototype.hasOwnProperty.call(BOX_PARTS, d.box)) state.box = d.box;
             if (typeof d.wrap === 'string') state.wrap = d.wrap;
             if (d.orPos && typeof d.orPos === 'object') state.orPos = d.orPos;
             if (typeof d.tlFrame === 'string') state.tlFrame = d.tlFrame;
             if (typeof d.or === 'string' && OR_CHARS.includes(d.or)) state.or = d.or;
-            if (Array.isArray(d.chat) && d.chat.length) state.chat = d.chat;
-            if (d.cwView) state.cwView = d.cwView;
+            const chat = rows(d.chat).map((c) => ({ ...c, who: who2(c.who, 'g'), text: str(c.text) }));
+            if (chat.length) state.chat = chat;
+            if (typeof d.cwView === 'string') state.cwView = d.cwView;
             if (Number.isInteger(d.rvCat)) state.rvCat = d.rvCat;
             if (Number.isInteger(d.rvIt)) state.rvIt = d.rvIt;
             if (Number.isInteger(d.rvLi)) state.rvLi = d.rvLi;
@@ -5466,13 +5572,38 @@ details.ck-row > summary span {
             if (typeof d.gmIcon === 'string') state.gmIcon = d.gmIcon;
             if (Number.isInteger(d.gmMem)) state.gmMem = d.gmMem;
             if (d.noticeWho === 'g' || d.noticeWho === 'n') state.noticeWho = d.noticeWho;
-            if (Array.isArray(d.tweets)) state.tweets = d.tweets;
-            if (d.dlog && Array.isArray(d.dlog.items)) state.dlog = d.dlog;
-            if (Array.isArray(d.vs) && d.vs.length) state.vs = d.vs;
-            if (Array.isArray(d.dtNew) && d.dtNew.length) state.dtNew = d.dtNew;
-            if (Array.isArray(d.gfNew) && d.gfNew.length) state.gfNew = d.gfNew;
-            if (d.np && typeof d.np === 'object') Object.assign(state.np, d.np);
+            if (Array.isArray(d.tweets)) {
+                state.tweets = rows(d.tweets).map((t) => {
+                    const w = who2(t.who);
+                    return { ...newTweet(w), ...t, who: w, time: str(t.time, stamp()), text: str(t.text), song: str(t.song), lk: !!t.lk,
+                        replies: rows(t.replies).map((r) => ({ ...r, who: who2(r.who, 'g'), time: str(r.time, stamp()), text: str(r.text), lk: !!r.lk })) };
+                });
+            }
+            if (d.dlog && typeof d.dlog === 'object' && Array.isArray(d.dlog.items)) {
+                state.dlog = {
+                    icon: /^[0-9a-fA-F]{4}$/.test(str(d.dlog.icon)) ? d.dlog.icon : 'E7F6',
+                    items: rows(d.dlog.items).map((c) => ({ ...c, who: who2(c.who), text: str(c.text) })),
+                };
+            }
+            const vs = rows(d.vs).map((r) => ({ ...r, k: str(r.k), s: str(r.s), n: str(r.n), g: str(r.g) }));
+            if (vs.length) state.vs = vs;
+            const dtNew = rows(d.dtNew).map((r) => ({ ...newPlace(), ...r, w: who2(r.w), name: str(r.name), note: str(r.note), done: !!r.done, date: str(r.date, today) }));
+            if (dtNew.length) state.dtNew = dtNew;
+            const gfNew = rows(d.gfNew).map((r) => ({ ...newGift(), ...r, w: who2(r.w), name: str(r.name), note: str(r.note), date: str(r.date, today) }));
+            if (gfNew.length) state.gfNew = gfNew;
+            if (d.np && typeof d.np === 'object') {
+                if (d.np.who === 'g' || d.np.who === 'n') state.np.who = d.np.who;
+                if (typeof d.np.ic === 'string') state.np.ic = d.np.ic;
+            }
             if (d.drafts && typeof d.drafts === 'object') state.drafts = d.drafts;
+            // カード類（区切り線・表紙・手紙など）の選択。今ある項目で、型が同じものだけ戻す
+            if (d.cards && typeof d.cards === 'object') {
+                Object.entries(CARD_STATES).forEach(([k, obj]) => {
+                    const c = d.cards[k];
+                    if (!c || typeof c !== 'object') return;
+                    Object.keys(obj).forEach((p) => { if (typeof c[p] === typeof obj[p]) obj[p] = c[p]; });
+                });
+            }
             fields.forEach((f) => { if (typeof d[f] === 'string') $(f).value = d[f]; });
             if (typeof d['ad-src'] === 'string' && !d['xm-src']) $('xm-src').value = adMig(d['ad-src']);
             // 読み込みタグのチェックは毎回「なし」から始める（保存した状態は使わない）
@@ -5546,8 +5677,13 @@ details.ck-row > summary span {
         const b = ev.target.closest('button');
         if (!b || b.dataset.mode === state.mode) return;
         stash(state.mode);
+        // 七海・五条のノートは書き手が決まっているので、入る前の書き手を覚えておき、出たら戻す
+        const NOTE = ['n_box', 'g_box'];
+        const wasNote = NOTE.includes(state.mode);
         state.mode = b.dataset.mode;
         unstash(state.mode);
+        if (!wasNote && NOTE.includes(state.mode)) state.whoBack = state.who;
+        if (wasNote && !NOTE.includes(state.mode) && state.whoBack) state.who = state.whoBack;
         if (state.mode === 'n_box') state.who = 'n';
         if (state.mode === 'g_box') state.who = 'g';
         show();
@@ -5792,6 +5928,13 @@ details.ck-row > summary span {
     });
 
     load();
+    // 保存してあったカード類の選択をボタンに映す
+    showLine();
+    showCover();
+    showMoon();
+    showStar();
+    showSky();
+    showSt();
     npSync();
     exLoad();
     rvLoad();
