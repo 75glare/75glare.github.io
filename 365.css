@@ -228,15 +228,11 @@ go *::selection {
 
 a:focus-visible,
 .il-lk:focus-visible {
-    outline: 1px solid color-mix(in srgb, var(--sky-moon) 40%, transparent);
-    outline-offset: 3px;
-    border-radius: 3px;
+    outline: none;
 }
 
 details summary:focus-visible {
-    outline: 1px solid color-mix(in srgb, var(--sky-moon) 40%, transparent);
-    outline-offset: 3px;
-    border-radius: 3px;
+    outline: none;
 }
 
 ::-webkit-scrollbar {
@@ -2051,6 +2047,7 @@ main>*:last-child,
     padding: 0 1.2em 0.4em;
     background: none;
     border: 0;
+    outline: none;
     color: oklch(94% 0.005 240 / 0.8);
     font: 400 18px/1 "Phosphor-Light";
     opacity: 0.65;
@@ -2064,11 +2061,6 @@ main>*:last-child,
     opacity: 0.85;
 }
 
-:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):focus-visible {
-    outline: 1px solid color-mix(in srgb, var(--sky-moon) 40%, transparent);
-    outline-offset: 1px;
-    border-radius: 3px;
-}
 
 :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):disabled {
     opacity: 0;
@@ -5378,8 +5370,9 @@ main.lib .gl-in .cl-sm {
     gap: 0;
     padding-left: 0;
     font-family: var(--en-font);
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: 0.05em;
+    color: oklch(94% 0.015 235);
 }
 
 main.lib .gl-in .cl-sm::before {
@@ -5396,11 +5389,23 @@ main.lib .gl-in .cl-nnm>.cl-sm {
 }
 
 main.lib .gl-in .cl-tx {
-    margin: 2px 0 0 var(--gx);
-    padding: 0 0 6px;
+    margin: 12px 36px 0 var(--gx);
+    padding: 0 0 2px;
     border: 0;
     border-radius: 0;
     background: none;
+}
+
+main.lib .gl-in .cl-tx > p:not(.dl-it) {
+    font-size: 0.93em;
+    line-height: 1.95;
+    color: color-mix(in srgb, var(--black) 68%, transparent);
+}
+
+@media (max-width: 767px) {
+    main.lib .gl-in .cl-tx {
+        margin-right: 0;
+    }
 }
 
 main.lib:has(> .ti-tr.cv):has(> details.mv[open]) > :not(details.mv[open]) {
