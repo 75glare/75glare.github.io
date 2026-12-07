@@ -1619,14 +1619,14 @@ main.lib.xm > details.mv:not([open]):nth-of-type(5n) {
 
 .xm-tx > p,
 .xm-tx .xm-om {
-    font: 400 1em/var(--base-line-height) var(--en-font) !important;
+    font: 400 0.93em/var(--base-line-height) var(--en-font) !important;
     font-feature-settings: "palt" !important;
     letter-spacing: var(--base-letter-spacing) !important;
 }
 
 .xm-tx.n > p,
 .xm-tx.n .xm-om {
-    font: 400 calc(1em / 0.95)/1.94 var(--klee-font) !important;
+    font: 400 calc(0.93em / 0.95)/1.94 var(--klee-font) !important;
     font-feature-settings: normal !important;
     letter-spacing: 0.007em !important;
     -webkit-text-stroke: 0.065px currentColor;
@@ -2618,11 +2618,11 @@ main.lib.xm > .ti-tr.cv + add {
 
 .xm-tx > p:last-of-type::after {
     margin-top: 14px;
-    font-size: 2.25em;
+    font-size: calc(2.25em / 0.93);
 }
 
 .xm-tx.n > p:last-of-type::after {
-    font-size: 1.7em;
+    font-size: calc(1.7em / 0.93);
 }
 
 main.lib.xm details.mv[open] .xm-cd .xm-cv[open] {
@@ -2870,7 +2870,7 @@ main.lib.xm details.mv[open] .xm-cd .xm-cv:not([open]) .xm-pg.n {
 
 main.lib.xm .xm-tx .xm-om::before {
     margin: 0 0 8px;
-    font: 300 0.66em/1.6 var(--en-font) !important;
+    font: 300 calc(0.66em / 0.93)/1.6 var(--en-font) !important;
     letter-spacing: 0.32em !important;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--gjo) 92%, transparent);
@@ -2993,7 +2993,13 @@ main.lib.xm .xm-tx .xm-om {
     box-sizing: border-box;
     width: min(100%, 340px);
     margin-inline: auto;
+    padding-right: calc(min(100%, 340px) * 0.07);
     text-align: left;
+}
+
+main.lib.xm .xm-tx > p {
+    width: 93%;
+    margin-inline: auto;
 }
 
 main.lib.xm .xm-tx .xm-om::before {
@@ -3174,7 +3180,8 @@ main.lib.xm .xm-tx .xm-om.gf {
 
 @media (min-width: 768px) {
     main.lib.xm .xm-tx > p {
-        max-width: 340px;
+        width: auto;
+        max-width: 316px;
         margin-inline: auto;
         word-break: auto-phrase;
     }

@@ -13557,7 +13557,7 @@ details.tc.n .tc-ti {
 
 :is(details.tc, details.ss).n .tc-tx > p:not(.tc-to, .tc-fr) {
     font-family: var(--klee-font);
-    font-size: 1.053em;
+    line-height: 1.94;
     font-feature-settings: normal;
     letter-spacing: 0.007em;
     -webkit-text-stroke: 0.065px currentColor;
@@ -13599,29 +13599,27 @@ details.tc .tc-sub {
 }
 
 @media (max-width: 767px) {
-    .tc-tx,
     details.cv-lt.l > .cv-tx {
         container-type: inline-size;
     }
 
-    :is(details.tc, details.ss, details.cv-lt) :is(.tc-tx, .cv-tx) > p:not([class]) {
+    details.cv-lt :is(.tc-tx, .cv-tx) > p:not([class]) {
         font-size: calc((100cqi - 1px) / 25.44);
         letter-spacing: 0.06em;
     }
 
-    :is(details.tc, details.ss).n .tc-tx > p:not([class]) {
-        font-size: calc((100cqi - 1px) / 24.168);
-        letter-spacing: 0.007em;
-    }
-
-    :is(details.tc, details.ss) .tc-tx > p.tc-to,
     details.cv-lt.l > .cv-tx > p.cv-to {
         font-size: calc((100cqi - 1px) / 25.44 * 2.599);
     }
 
-    :is(details.tc, details.ss).n .tc-tx > p.tc-to,
     details.cv-lt.l.n > .cv-tx > p.cv-to {
         font-size: calc((100cqi - 1px) / 25.44 * 1.95);
+    }
+
+    details.tc > .tc-tx,
+    details.ss > .ss-tx {
+        padding-left: 0;
+        padding-right: 0;
     }
 }
 
@@ -14634,15 +14632,6 @@ details.tc .tc-sub {
     padding-left: 39px;
 }
 
-@media (max-width: 767px) {
-    .nb,
-    .nb-st > div.n {
-        --nfs: 1.053em;
-    }
-
-    
-    }
-
 .nb:has(.nb-bt > details:nth-child(8)[open]) .nb-st {
     transform: translateX(-800%);
 }
@@ -14656,16 +14645,13 @@ details.tc .tc-sub {
 }
 
 @media (max-width: 767px) {
-    .nb {
+    .nb,
+    .nb-st > div.n {
         --nfs: 0.98em;
     }
 
     :is(.nb.g, .nb-st > div.g) {
         --nfs: 0.9em;
-    }
-
-    .nb-st > div.n {
-        --nfs: 0.98em;
     }
 
     .nb-st > div > b {
@@ -20609,9 +20595,13 @@ body>span[style*="color"] {
         padding: 6px 0;
     }
 
+    .rc:has(> .rc-cm) {
+        container-type: inline-size;
+    }
+
     .rc-cm {
-        font-size: 9px;
-        padding: 1.2em 1.5em 66px;
+        font-size: calc((100cqi - 29px) / 25.44);
+        padding: 1.2em 13.5px 66px;
     }
 
     .icon {
@@ -20916,6 +20906,48 @@ main:has(> .il.sg) > dl.il:not(.sg) .il-ds {
         font: 300 1em/1.6 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
         letter-spacing: 0.3em;
         color: color-mix(in srgb, var(--color) 55%, transparent);
+    }
+}
+
+@media screen and (min-width: 768px) {
+    main:has(> .il.sg) > add:has(+ .il.sg)::after {
+        --ac: var(--sky-moon);
+        --mc: var(--ac);
+        --md: color-mix(in srgb, var(--ac) 22%, oklch(20% 0.03 250));
+        content: "";
+        position: absolute;
+        top: calc(50% - 5.5px);
+        right: 0;
+        width: 91px;
+        height: 11px;
+        opacity: 0.85;
+        background:
+            radial-gradient(circle closest-side, transparent 80%, color-mix(in srgb, var(--ac) 45%, var(--md)) 86% 92%, transparent) 0 0 / 11px 11px no-repeat,
+            radial-gradient(circle 5.5px at 2.9px 5.5px, transparent 96%, var(--mc)) 16px 0 / 11px 11px no-repeat,
+            radial-gradient(circle 5.5px at 0.9px 5.5px, transparent 96%, var(--mc)) 32px 0 / 11px 11px no-repeat,
+            linear-gradient(90deg, transparent 50%, var(--mc) 50%) 48px 0 / 11px 11px no-repeat,
+            radial-gradient(2.75px 5.5px at 50% 50%, var(--mc) 92%, transparent) 64px 0 / 11px 11px no-repeat,
+            linear-gradient(90deg, transparent 50%, var(--mc) 50%) 64px 0 / 11px 11px no-repeat,
+            linear-gradient(var(--mc), var(--mc)) 80px 0 / 11px 11px no-repeat,
+            linear-gradient(var(--md), var(--md)) 0 0 / 11px 11px no-repeat,
+            linear-gradient(var(--md), var(--md)) 16px 0 / 11px 11px no-repeat,
+            linear-gradient(var(--md), var(--md)) 32px 0 / 11px 11px no-repeat,
+            linear-gradient(var(--md), var(--md)) 48px 0 / 11px 11px no-repeat,
+            linear-gradient(var(--md), var(--md)) 64px 0 / 11px 11px no-repeat;
+        -webkit-mask:
+            radial-gradient(circle closest-side, #000 92%, transparent) 0 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 16px 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 32px 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 48px 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 64px 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
+        mask:
+            radial-gradient(circle closest-side, #000 92%, transparent) 0 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 16px 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 32px 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 48px 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 64px 0 / 11px 11px no-repeat,
+            radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
     }
 }
 
