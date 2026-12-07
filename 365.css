@@ -2818,7 +2818,7 @@ h3.pin + add {
     --ac: var(--gjo);
 }
 
-.n_box > :is(h3.pin, h3.pin + add) {
+.n_box :is(h3.pin, h3.pin + add) {
     --ac: var(--nanami);
 }
 
@@ -2837,7 +2837,7 @@ h3.pin + add:has(go):has(na) {
     --ac: var(--gjo);
 }
 
-.n_box > :is(h3.pin:has(+ add go):has(+ add na), h3.pin + add:has(go):has(na)) {
+.n_box :is(h3.pin:has(+ add go):has(+ add na), h3.pin + add:has(go):has(na)) {
     --ac: var(--nanami);
 }
 
@@ -3047,8 +3047,12 @@ h3.pin + add + p {
     margin-top: 0;
 }
 
-:is(.g_box, .n_box):has(> h3.pin) {
+:is(.g_box, .n_box, .bt):has(> h3.pin) {
     counter-reset: bq;
+}
+
+.bt {
+    display: contents;
 }
 
 h3.pin ~ em {

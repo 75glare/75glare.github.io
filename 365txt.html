@@ -623,6 +623,35 @@ iframe {
     }
 }
 
+.bt-q {
+    margin-top: 10px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.bt-qh {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bt-qh b {
+    flex: none;
+    font-weight: 400;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.bt-qh input {
+    flex: 1;
+    min-width: 0;
+}
+
+.bt-q .tools {
+    margin-top: 6px;
+}
+
 .chat-main {
     display: flex;
     align-items: center;
@@ -1978,6 +2007,7 @@ details.ck-row > summary span {
                 <button type="button" data-for="n_box g_box main box" data-tab="talk">トーク履歴</button>
                 <button type="button" data-for="n_box g_box main" data-tab="bgm">BGM</button>
                 <button type="button" data-for="n_box g_box main box" data-tab="dlog">会話ログ</button>
+                <button type="button" data-for="n_box g_box main box" data-tab="bt">バトン</button>
                 <button type="button" data-for="n_box g_box main box" data-tab="vs">表</button>
                 <button type="button" data-for="main box" data-tab="tweet">呟き</button>
                 <button type="button" data-for="n_box g_box main box" data-tab="icon">アイコン・線</button>
@@ -2011,6 +2041,28 @@ details.ck-row > summary span {
                     </div>
                     <div class="tools"><button type="button" id="dl-insert">この会話ログを本文に入れる</button><button type="button" id="fk-insert">本文の吹き出しとして入れる</button></div>
                     <p class="hint">「本文の吹き出し」は、発言だけを枠なしの吹き出しで本文に入れるよ（見出しとアイコンは使わない）。七海のノートなら七海が右、僕のノートなら僕が右に来る。</p>
+                </div>
+            </div>
+            <div class="tool-panel" data-panel="bt">
+                <div class="icons-body">
+                    <p>バトンの名前</p>
+                    <input id="bt-title" type="text" autocomplete="off" placeholder="例：好きを紡ぐ日常バトン">
+                    <p>名前の下の英文（空けると「Written by us, answered by you.」になるよ）</p>
+                    <input id="bt-en" type="text" autocomplete="off" placeholder="Written by us, answered by you.">
+                    <p>番号（Storage のカードと同じ番号。なくてもOK）</p>
+                    <input id="bt-no" type="text" inputmode="numeric" autocomplete="off" placeholder="例：05">
+                    <p>答えた人</p>
+                    <div class="tools" id="bt-who"><button type="button" data-w="g">僕</button><button type="button" data-w="n">七海</button><button type="button" data-w="both">二人</button></div>
+                    <p>質問と答え</p>
+                    <div id="bt-list"></div>
+                    <div class="tools" id="bt-addq"><button type="button">＋ 質問を足す</button></div>
+                    <label class="check"><input id="bt-take" type="checkbox">お持ち帰りの欄をつける（質問だけを並べた、コピー用の欄）</label>
+                    <div id="bt-take-box" hidden>
+                        <p>お持ち帰りの欄の上の一言（なくてもOK）</p>
+                        <input id="bt-note" type="text" autocomplete="off" placeholder="例：答えたくない質問は消してくれて構わないよ。">
+                    </div>
+                    <div class="tools"><button type="button" id="bt-insert">このバトンを本文に入れる</button></div>
+                    <p class="hint">質問の上の「Q.01」は日記で自動で付くから、質問には番号を書かなくていいよ。答えの欄で Enter を押すと、次の答えの欄が増える。判子は答えた人で変わるよ（僕はサングラス、七海は時計、二人は三日月）。</p>
                 </div>
             </div>
             <div class="tool-panel" data-panel="vs">
@@ -2104,10 +2156,10 @@ details.ck-row > summary span {
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
-    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src'];
-    const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more'];
+    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note'];
+    const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more', 'bt-take'];
     const PER_MODE = ['title', 'date', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
-    const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }] };
+    const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }], bt: { who: 'g', qs: [{ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] }] } };
 
     const pad = (n) => String(n).padStart(2, '0');
     const now = new Date();
@@ -5110,6 +5162,128 @@ details.ck-row > summary span {
         save();
     });
 
+    // バトン（見出しのラベル・質問と答え・お持ち帰りの欄）。日記では質問の上に Q.01 が自動で付く
+    const btNewQ = () => ({ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] });
+    function drawBt(focus) {
+        document.querySelectorAll('#bt-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === state.bt.who));
+        $('bt-take-box').hidden = !$('bt-take').checked;
+        $('bt-list').innerHTML = state.bt.qs.map((q, i) => `
+            <div class="bt-q" data-q="${i}">
+                <div class="bt-qh"><b>Q.${String(i + 1).padStart(2, '0')}</b><input type="text" class="bt-qt" autocomplete="off" value="${attr(q.q)}" placeholder="質問"><button type="button" class="chat-del bt-qdel" aria-label="この質問を消す">×</button></div>
+                ${q.a.map((c, j) => `
+                <div class="chat-row chat-main" data-a="${j}">
+                    <button type="button" class="chat-who ${c.who}">${c.who === 'g' ? '僕' : '七海'}</button>
+                    <input type="text" class="bt-at" autocomplete="off" value="${attr(c.text)}" placeholder="${c.who === 'g' ? '僕' : '七海'}の答え">
+                    <button type="button" class="chat-del" aria-label="この答えを消す">×</button>
+                </div>`).join('')}
+                <div class="tools"><button type="button" class="n" data-add="n">＋ 七海の答え</button><button type="button" class="g" data-add="g">＋ 僕の答え</button></div>
+            </div>`).join('');
+        if (focus) {
+            const box = $('bt-list').querySelector(`.bt-q[data-q="${focus.q}"]`);
+            const el = box && (focus.a == null ? box.querySelector('.bt-qt') : box.querySelectorAll('.bt-at')[focus.a]);
+            if (el) el.focus();
+        }
+    }
+
+    function btHTML() {
+        const title = safe($('bt-title').value.trim());
+        const qs = state.bt.qs.filter((q) => q.q.trim());
+        if (!title || !qs.length) return '';
+        const en = safe($('bt-en').value.trim()) || 'Written by us, answered by you.';
+        const num = $('bt-no').value.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '');
+        const no = num ? ` data-no="${num.padStart(2, '0')}"` : '';
+        const klee = state.mode === 'n_box' ? ' klee' : '';
+        const add = { g: '<add><go>Gojo Satoru</go></add>', n: '<add><na>Nanami Kento</na></add>', both: '<add><go>Gojo</go> &amp; <na>Nanami</na></add>' }[state.bt.who];
+        const lines = [`<div class="bt"><h3 class="pin${klee}"${no}>${title}<small>${en}</small></h3>${add}`];
+        qs.forEach((q, i) => {
+            if (i) lines.push('');
+            lines.push(`<em>${safe(q.q.trim())}</em>`);
+            q.a.filter((c) => c.text.trim()).forEach((c) => {
+                const tag = c.who === 'g' ? 'go' : 'na';
+                lines.push(`<${tag}>${safe(c.text.trim())}</${tag}>`);
+            });
+        });
+        if ($('bt-take').checked) {
+            lines.push('', '<mark>お持ち帰りはこちら</mark>');
+            const note = safe($('bt-note').value.trim());
+            if (note) lines.push(note);
+            lines.push(`<textarea cols="50" rows="3" readonly="readonly">【${title}】${qs.map((q) => `Q．${safe(q.q.trim())}`).join('／')}</textarea>`);
+        }
+        lines[lines.length - 1] += '</div>';
+        return lines.join('\n');
+    }
+
+    $('bt-who').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        state.bt.who = b.dataset.w;
+        drawBt();
+        save();
+    });
+    $('bt-take').addEventListener('change', () => { drawBt(); save(); });
+    $('bt-addq').addEventListener('click', () => {
+        state.bt.qs.push(btNewQ());
+        drawBt({ q: state.bt.qs.length - 1 });
+        save();
+    });
+    $('bt-list').addEventListener('click', (ev) => {
+        const box = ev.target.closest('.bt-q');
+        if (!box) return;
+        const q = state.bt.qs[Number(box.dataset.q)];
+        const add = ev.target.closest('[data-add]');
+        if (add) {
+            q.a.push({ who: add.dataset.add, text: '' });
+            drawBt({ q: Number(box.dataset.q), a: q.a.length - 1 });
+            save();
+            return;
+        }
+        if (ev.target.closest('.bt-qdel')) {
+            state.bt.qs.splice(Number(box.dataset.q), 1);
+            if (!state.bt.qs.length) state.bt.qs.push(btNewQ());
+            drawBt();
+            save();
+            return;
+        }
+        const row = ev.target.closest('.chat-row');
+        if (!row) return;
+        const j = Number(row.dataset.a);
+        if (ev.target.closest('.chat-who')) q.a[j].who = q.a[j].who === 'g' ? 'n' : 'g';
+        if (ev.target.closest('.chat-del')) q.a.splice(j, 1);
+        if (ev.target.closest('.chat-who, .chat-del')) { drawBt(); save(); }
+    });
+    $('bt-list').addEventListener('input', (ev) => {
+        const box = ev.target.closest('.bt-q');
+        if (!box) return;
+        const q = state.bt.qs[Number(box.dataset.q)];
+        if (ev.target.classList.contains('bt-qt')) q.q = ev.target.value;
+        const row = ev.target.closest('.chat-row');
+        if (row) q.a[Number(row.dataset.a)].text = ev.target.value;
+        save();
+    });
+    $('bt-list').addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229) return;
+        const row = ev.target.closest('.chat-row');
+        const box = ev.target.closest('.bt-q');
+        if (!row || !box) return;
+        ev.preventDefault();
+        const qi = Number(box.dataset.q);
+        const q = state.bt.qs[qi];
+        const j = Number(row.dataset.a);
+        q.a.splice(j + 1, 0, { who: q.a[j].who === 'g' ? 'n' : 'g', text: '' });
+        drawBt({ q: qi, a: j + 1 });
+        save();
+    });
+    $('bt-insert').addEventListener('click', () => {
+        const html = btHTML();
+        if (!html) { alert('バトンの名前と、質問を 1 つ以上書いてね。'); return; }
+        insertAtCursor(html, true);
+        state.bt.qs = [btNewQ()];
+        ['bt-title', 'bt-en', 'bt-no', 'bt-note'].forEach((id) => { $(id).value = ''; });
+        $('bt-take').checked = false;
+        drawBt();
+        save();
+    });
+
     // 表（七海と五条を項目ごとに並べる）
     const VS_FIELDS = [['k', '項目'], ['s', '項目の説明（なくてもOK）'], ['n', '七海'], ['g', '五条']];
     function drawVs(focusIndex) {
@@ -5585,6 +5759,10 @@ details.ck-row > summary span {
                     items: rows(d.dlog.items).map((c) => ({ ...c, who: who2(c.who), text: str(c.text) })),
                 };
             }
+            if (d.bt && typeof d.bt === 'object') {
+                const qs = rows(d.bt.qs).map((q) => ({ q: str(q.q), a: rows(q.a).map((c) => ({ who: who2(c.who, 'g'), text: str(c.text) })) }));
+                state.bt = { who: ['g', 'n', 'both'].includes(d.bt.who) ? d.bt.who : 'g', qs: qs.length ? qs : [btNewQ()] };
+            }
             const vs = rows(d.vs).map((r) => ({ ...r, k: str(r.k), s: str(r.s), n: str(r.n), g: str(r.g) }));
             if (vs.length) state.vs = vs;
             const dtNew = rows(d.dtNew).map((r) => ({ ...newPlace(), ...r, w: who2(r.w), name: str(r.name), note: str(r.note), done: !!r.done, date: str(r.date, today) }));
@@ -5884,7 +6062,8 @@ details.ck-row > summary span {
         // 書きかけの描き直しが後から走って、消した内容を戻さないように止める
         clearTimeout(renderTimer);
         remember();
-        ['title', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-note', 'sw-after', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'dl-title', 'dl-code', 'vs-title', 'bgm-song', 'bgm-artist', 'line-free', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'cv-title', 'cv-en', 'cv-text', 'cv-top', 'cv-top2', 'cv-sign', 'cv-date', 'cv-to', 'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr'].forEach((f) => { if ($(f)) $(f).value = ''; });
+        ['title', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-note', 'sw-after', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'dl-title', 'dl-code', 'vs-title', 'bgm-song', 'bgm-artist', 'line-free', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'cv-title', 'cv-en', 'cv-text', 'cv-top', 'cv-top2', 'cv-sign', 'cv-date', 'cv-to', 'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr', 'bt-title', 'bt-en', 'bt-no', 'bt-note'].forEach((f) => { if ($(f)) $(f).value = ''; });
+        $('bt-take').checked = false;
         $('date').value = today;
         $('sw-date').value = today;
         $('time').value = stamp();
@@ -5896,6 +6075,7 @@ details.ck-row > summary span {
         state.tweets = [newTweet(state.who === 'g' ? 'g' : 'n')];
         state.dlog.items = [{ who: 'n', text: '' }, { who: 'g', text: '' }];
         state.vs = [{ k: '', s: '', n: '', g: '' }];
+        state.bt = { who: 'g', qs: [btNewQ()] };
         state.noticeWho = 'n';
         exOpen = -1;
         state.rvIt = -1;
@@ -5915,6 +6095,7 @@ details.ck-row > summary span {
         drawTweets();
         drawDlog();
         drawVs();
+        drawBt();
         document.querySelectorAll('textarea').forEach(grow);
         show();
         render();
@@ -5949,6 +6130,7 @@ details.ck-row > summary span {
     drawTweets();
     drawDlog();
     drawVs();
+    drawBt();
     show();
     render();
     document.querySelectorAll('textarea').forEach(grow);
