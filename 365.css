@@ -2026,13 +2026,13 @@ main>*:last-child,
     position: absolute;
     position-anchor: --ct-more;
     inset: auto;
-    bottom: anchor(bottom);
+    top: calc(anchor(bottom) - 5px);
     left: anchor(left);
     right: anchor(right);
     width: fit-content;
     margin: 0 auto;
     z-index: 3;
-    padding: 0.35em 1.2em 0.15em;
+    padding: 0 1.2em 0.4em;
     background: none;
     border: 0;
     color: oklch(94% 0.005 240 / 0.8);
