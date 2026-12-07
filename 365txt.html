@@ -1702,6 +1702,9 @@ details.ck-row > summary span {
             </div>
             <label class="check"><input id="klee" type="checkbox">七海のフォントにする（見出しと本文）</label>
             <label class="check"><input id="scroll" type="checkbox">本文をスクロールボックスにする</label>
+            <div id="scroll-opts" hidden>
+                <label class="check"><input id="ct-more" type="checkbox">続きの矢印をつける（iPhone用・長い日記だけ）</label>
+            </div>
             <div id="aj-opts" hidden>
                 <label class="check"><input id="aj-rain" type="checkbox">雨を降らせる</label>
                 <label class="check"><input id="aj-petal" type="checkbox" checked>花びらを降らせる</label>
@@ -2059,7 +2062,7 @@ details.ck-row > summary span {
 
     const $ = (id) => document.getElementById(id);
     const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src'];
-    const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk'];
+    const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more'];
     const PER_MODE = ['title', 'date', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }] };
 
@@ -5225,7 +5228,10 @@ details.ck-row > summary span {
                 const h2 = title ? `<h2${klee ? ' class="klee"' : ''}${date ? ` data-date="${date}"` : ''} data-name="${name}"${boxTag}>${title}</h2>` : '';
                 // 今までの投稿と同じく、見出しのあとと音楽プレイヤーの前で改行し、本文の改行はそのまま
                 let content = boardParagraphs(v.body, klee ? 'klee' : '');
-                if (content && $('scroll').checked && !NO_SCROLL.includes(state.box)) content = `<div class="ct">${content}</div>`;
+                if (content && $('scroll').checked && !NO_SCROLL.includes(state.box)) {
+                    // iPhone 用の続きの矢印は .ct のすぐ後ろ（365.css が .ct + .ct-more で合わせる）
+                    content = `<div class="ct">${content}</div>${$('ct-more').checked ? '<span class="ct-more"></span>' : ''}`;
+                }
                 const bgm = bgmHTML(v.song, v.artist);
                 const inner = [h2, content, bgm].filter(Boolean).join('\n');
                 let parts = BOX_PARTS[state.box];
@@ -5427,6 +5433,7 @@ details.ck-row > summary span {
         const noScroll = NO_SCROLL.includes(state.box);
         $('scroll').disabled = noScroll;
         $('scroll-note').hidden = !noScroll;
+        $('scroll-opts').hidden = noScroll || !$('scroll').checked;
         $('aj-opts').hidden = state.box !== 'aj';
         $('um-opts').hidden = state.box !== 'um';
     }
