@@ -2805,40 +2805,146 @@ h3.food::before {
     -moz-osx-font-smoothing: grayscale;
 }
 
+h3.pin,
+h3.pin + add {
+    --bl: color-mix(in srgb, var(--black) 30%, transparent);
+    --ac: var(--gjo);
+}
+
+.n_box > :is(h3.pin, h3.pin + add) {
+    --ac: var(--nanami);
+}
+
+h3.pin:has(+ add go),
+h3.pin + add:has(go) {
+    --ac: var(--gjo);
+}
+
+h3.pin:has(+ add na),
+h3.pin + add:has(na) {
+    --ac: var(--nanami);
+}
+
 h3.pin {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6em;
+    --rh: 2.7em;
+    display: grid;
+    grid-template-columns: 1fr 6.4em;
+    grid-template-rows: auto var(--rh) var(--rh);
+    align-items: center;
+    gap: 0;
     width: auto;
-    margin: 2.1em 0 0;
-    padding: 1.3em 0.9em 0.5em;
+    margin: 4.6em 0 0;
+    padding: 0;
     font-size: 1em;
-    letter-spacing: 0.1em;
-    border-top: 1px solid color-mix(in srgb, var(--black) 10%, transparent);
-    border-bottom: none;
+    letter-spacing: 0.06em;
+    border: 0;
 }
 
 h3.pin::before {
-    content: "\E6A4\00A0 Baton";
-    font: 300 0.8em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
-    letter-spacing: 0.32em;
+    content: "Baton";
+    grid-column: 1 / -1;
+    align-self: stretch;
+    padding: 2px 0 0.85em;
+    border-bottom: 1px solid var(--bl);
+    font: 400 0.72em/1 var(--en-font);
+    letter-spacing: 0.42em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--color) 75%, transparent);
+    color: color-mix(in srgb, var(--black) 85%, transparent);
+    background:
+        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 85%, transparent) 90%, transparent) right 0 top calc(2px + 0.5em - 5px) / 10px 10px no-repeat,
+        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 70%, transparent) 90%, transparent) right 13px top calc(2px + 0.5em - 4.25px) / 8.5px 8.5px no-repeat,
+        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 58%, transparent) 90%, transparent) right 24.5px top calc(2px + 0.5em - 3.5px) / 7px 7px no-repeat,
+        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 46%, transparent) 90%, transparent) right 34.5px top calc(2px + 0.5em - 2.75px) / 5.5px 5.5px no-repeat,
+        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 36%, transparent) 90%, transparent) right 43px top calc(2px + 0.5em - 2.25px) / 4.5px 4.5px no-repeat,
+        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 28%, transparent) 90%, transparent) right 50.5px top calc(2px + 0.5em - 1.75px) / 3.5px 3.5px no-repeat;
+}
+
+h3.pin::after {
+    content: attr(data-no);
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid var(--bl);
+    font: 300 2.5em/1 var(--en-font);
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--ac) 90%, transparent);
+}
+
+h3.pin:not([data-no]) {
+    grid-template-columns: 1fr;
+}
+
+h3.pin:not([data-no])::after {
+    display: none;
 }
 
 h3.pin small {
-    font: 300 0.8em/1.4 var(--en-font);
-    letter-spacing: 0.08em;
-    color: color-mix(in srgb, var(--black) 72%, transparent);
+    grid-column: 1;
+    grid-row: 3;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--bl);
+    font: 400 0.62em/1 var(--en-font);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 62%, transparent);
 }
 
 h3.pin + add {
-    margin: 0 0 4.1em;
-    padding: 0 1.125em 1.625em;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    height: calc(2.7em / 0.82);
+    margin: 0 0 3.9em;
+    padding: 0;
     font: 400 0.82em/1.4 var(--en-font);
     letter-spacing: 0.08em;
-    text-align: right;
-    border-bottom: 1px solid color-mix(in srgb, var(--black) 10%, transparent);
+    border-top: 1px solid var(--bl);
+    border-bottom: 1px solid var(--bl);
+}
+
+h3.pin + add::before {
+    content: "Answered by";
+    font: 400 0.76em/1 var(--en-font);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+h3.pin + add::after {
+    content: "Baton\A 365×N";
+    position: absolute;
+    right: calc(4.6em - 30px);
+    bottom: -21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 44px;
+    border: 1px solid color-mix(in srgb, var(--ac) 44%, transparent);
+    border-radius: 50%;
+    outline: 0.8px solid color-mix(in srgb, var(--ac) 30%, transparent);
+    outline-offset: -4.5px;
+    font: 400 0.85em/1.5 'EllipsisFix', "Open Sans", sans-serif;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: pre;
+    color: color-mix(in srgb, var(--ac) 55%, transparent);
+    -webkit-mask-image: linear-gradient(115deg, #000 40%, rgb(0 0 0 / 0.55) 58%, #000 72%, rgb(0 0 0 / 0.75) 92%);
+    mask-image: linear-gradient(115deg, #000 40%, rgb(0 0 0 / 0.55) 58%, #000 72%, rgb(0 0 0 / 0.75) 92%);
+    transform: rotate(-10deg);
+    pointer-events: none;
+}
+
+h3.pin:not([data-no]) + add::after {
+    right: 4px;
 }
 
 h3.pin + add :is(na, go) {
@@ -2858,17 +2964,12 @@ h3.pin + add go {
 }
 
 h3.pin + add :is(na, go)::before {
-    content: "\E3AC";
-    display: inline-block;
-    margin-right: 0.7em;
-    font-family: "Phosphor-Light";
-    font-size: 1.15em;
-    vertical-align: -0.1em;
+    content: none;
 }
 
 h3.pin:not(:has(+ add)) {
-    padding-bottom: 1.3em;
-    border-bottom: 1px solid color-mix(in srgb, var(--black) 10%, transparent);
+    margin-bottom: 3.2em;
+    border-bottom: 1px solid var(--bl);
 }
 
 br:is(:has(+ h3.pin), :has(+ br + h3.pin)),
@@ -13111,7 +13212,7 @@ details.tc > summary {
 .tc-moon {
     position: absolute;
     top: 1.4em;
-    left: 2.6em;
+    left: 3.3em;
     width: 5em;
     height: 5em;
     border-radius: 50%;
@@ -13307,6 +13408,8 @@ details.tc[open] > .tc-tx {
 }
 
 details.tc.ln > summary {
+    padding-top: calc(2.6em + 8px);
+    overflow: visible clip;
     border-top: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
     border-bottom: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
 }
