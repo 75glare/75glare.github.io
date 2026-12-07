@@ -16125,6 +16125,7 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
     opacity: 0;
     height: 0;
     margin: 0;
+    transition: none;
 }
 
 .ob-cd[open] .ob-ph > i:nth-child(4) {
@@ -16135,11 +16136,10 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .ob-nt {
-    margin-top: -1px;
     padding: 14px 18px 16px;
     background: oklch(14% 0.028 254 / 0.75);
     border: 1px solid var(--ln);
-    border-top: 1px dashed var(--ln);
+    border-top: 0;
     animation: ob-in 0.9s ease both;
     text-align: left;
 }
@@ -16191,14 +16191,14 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 .eg-fg {
     position: relative;
     display: block;
-    height: 150px;
+    height: 172px;
 }
 
 .eg-fg::before {
     content: "";
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 75px;
     width: 150px;
     height: 150px;
     margin: -75px 0 0 -75px;
@@ -16228,7 +16228,7 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 .eg-mn {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 75px;
     width: 66px;
     height: 66px;
     margin: -33px 0 0 -33px;
