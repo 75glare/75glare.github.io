@@ -234,7 +234,9 @@ a:focus-visible,
 }
 
 details summary:focus-visible {
-    outline: none;
+    outline: 1px solid color-mix(in srgb, var(--sky-moon) 40%, transparent);
+    outline-offset: 3px;
+    border-radius: 3px;
 }
 
 ::-webkit-scrollbar {
@@ -1869,6 +1871,13 @@ main>*:last-child,
     }
 }
 
+/* 登録しておくと、どのブラウザでも running / paused の切り替えとして確実にアニメーションする */
+@property --box-ps {
+    syntax: "running | paused";
+    inherits: true;
+    initial-value: running;
+}
+
 @keyframes box-on {
     from,
     to {
@@ -2054,7 +2063,12 @@ main>*:last-child,
 :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):hover,
 :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):focus-visible {
     opacity: 0.85;
-    outline: none;
+}
+
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):focus-visible {
+    outline: 1px solid color-mix(in srgb, var(--sky-moon) 40%, transparent);
+    outline-offset: 1px;
+    border-radius: 3px;
 }
 
 :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):disabled {
@@ -5506,8 +5520,6 @@ main.lib:has(> .ti-tr.cv) > details.mv[open] > summary {
     padding-inline: 0 !important;
     margin-bottom: 1.6em;
     padding-block: 0.9em;
-    font-size: 1em;
-    letter-spacing: 0.14em;
 }
 
 main.lib:has(> .ti-tr.cv) > details.mv[open]::after {
@@ -15523,7 +15535,7 @@ details.tc .tc-sub {
     font: 66px/1 'SiteSymbol';
     color: transparent;
     background:
-        var(--ink) text,
+        var(--ink),
         var(--pic);
     -webkit-background-clip: text, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
     background-clip: text, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
