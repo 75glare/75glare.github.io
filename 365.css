@@ -2805,6 +2805,13 @@ h3.food::before {
     -moz-osx-font-smoothing: grayscale;
 }
 
+@font-face {
+    font-family: "BtMark";
+    src: url("data:font/woff2;base64,d09GMgABAAAAAATIAA0AAAAAB3AAAAR4AAIZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGxAcGgZgAEwRCAqJcIh3ATYCJAMUCwwABCAFBgcgGwgGIMZ/oDN7fxDMRCsj2xOTlWvkkGmdFMwWRHoAgwoYupz+R5899tZY4lnAEfxo3TVxD5oTuEACDmysYUXL0wAzNxY3QxN63XOTCmghCIAAFTQAAJShvvAHDWgbMQgKHPNZ9iXNBg8wi5g/AMxS26OryCIlIE+HjuVn06/MZb95+Q3K2U4AIAATBR6OaDYYwAJ4N0gqAQ75/xCgAAPmbPq5C5d8r8x9+RIovwT/GxTsd91nGAiXlUBEqJWDwAMABACeAH0JMKNg4FQrAx5fKCuOSfPzC/HNUsqV8ihWFMNDTLb1gsXiLTocwnSD64LBxUpuo3ePRNJ/gmW+NznOfeDtOITxdYfPt51WW88avd0XjX5SD0nLfUc4TuV5jhrhjrv9VjrYFrdRyCXzO5smHDEI9S6XIEmkGSIWxwdUGytkxh/+UKxzOsWKaqmMCmpwH2XHSRu8haJ1AajO5RLOsN9Y8/w5vOuJ6nMp8Xi3Wwwc8s4lyeh2c0Xrh06nFMj8gcPhMZm/EMRs+WrFeenryJcgRq1MNln+gflfkaxOkGycXHJb8P8XXkgWB2is+bxovUjEahnjKJPkGsOO/MMhWFzkYXak0yjtWJd27A6YM2ZSGWz7n5ClC+z1/kA1W5pTJJPVPUt8t/bDD2Xmjf0BNl/qHmbs2zl/vmDZTDTGJG0RSc1JEpmdr9K6fSJ9kLgkot5jdSRgSptCOlPXJqdI1gNx+N29XUi82roJZD+VfuKIp0IzjDMGfBfS2+NO951+nZ19tbN1vYN/CmnIzdTKY7Ji2LMd3MVXx3tZD0TOOrDs7xcFI7U3c8/C/lndiPwXf6/6fGbW57O0n7x6NlZRwnme2tz3x3Vj5s067X2n343uPn26b3Tf0Z229ny0juuYwv1rq1hzRZjyWs5Ir1me5zUi91WrukIQ9Sv/5Se0Z2ESDeWv27+dxRrcysrehhoAawHU9DYoK2Fw/zDrup3nLx/8kSPLhbrKDvK1PgpBJQQPZeXPBJS91ZR0KGXksGMZrYntGbXfCs8PHILaXPpmwOxMBXJ0jaT3N+rtK2tWVN66WblSv9Ju11velbdurWjkwlmhX1lJiWeFHXYQNSuvXetUE3h3ROSJSPhF3hiRCLJ6IvDzz954rBili46IQc9oDOjpGQD96lboDUpATB+z99mzvQCf/qyt7dnz1iGCUkXpMxU+d9EhitJlWffpvOXLdePiKvgd2yvixt5nk5JG5EaURrDwsdi+p9aMlTdWWBq/FTZXeZXTuSXUC8C3ALw0nzudVQaTyQAorqotU9JhdJ3xKi3Kcww+kDVlcrQYKXJrsvDnjBtbJk8enQlr1hrO7UWobyCdNu6gvQmgvLLzVcQ98QOAhKoAGzBaD9nxU2Kk5ZZIBCcdm43Sr68JiEXgb4lsQVVnOQDc1MTr/6PvYQIW/8jc2tqiLb6vEDkAwJlkjQ0ALhYbjIh/ukvcKM8AoAADACDgH2mB+DcBQ1wjkDh4DjArRg+0igm9GaKAx2zImjK4FJeBBQAA") format("woff2");
+    unicode-range: U+E816, U+E4E6, U+EA92, U+E330;
+    font-display: block;
+}
+
 h3.pin,
 h3.pin + add {
     --bl: color-mix(in srgb, var(--black) 30%, transparent);
@@ -2825,8 +2832,18 @@ h3.pin + add:has(na) {
     --ac: var(--nanami);
 }
 
+h3.pin:has(+ add go):has(+ add na),
+h3.pin + add:has(go):has(na) {
+    --ac: var(--gjo);
+}
+
+.n_box > :is(h3.pin:has(+ add go):has(+ add na), h3.pin + add:has(go):has(na)) {
+    --ac: var(--nanami);
+}
+
 h3.pin {
     --rh: 2.7em;
+    position: relative;
     display: grid;
     grid-template-columns: 1fr 6.4em;
     grid-template-rows: auto var(--rh) var(--rh);
@@ -2850,13 +2867,6 @@ h3.pin::before {
     letter-spacing: 0.42em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--black) 85%, transparent);
-    background:
-        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 85%, transparent) 90%, transparent) right 0 top calc(2px + 0.5em - 5px) / 10px 10px no-repeat,
-        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 70%, transparent) 90%, transparent) right 13px top calc(2px + 0.5em - 4.25px) / 8.5px 8.5px no-repeat,
-        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 58%, transparent) 90%, transparent) right 24.5px top calc(2px + 0.5em - 3.5px) / 7px 7px no-repeat,
-        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 46%, transparent) 90%, transparent) right 34.5px top calc(2px + 0.5em - 2.75px) / 5.5px 5.5px no-repeat,
-        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 36%, transparent) 90%, transparent) right 43px top calc(2px + 0.5em - 2.25px) / 4.5px 4.5px no-repeat,
-        radial-gradient(circle closest-side, color-mix(in srgb, var(--ac) 28%, transparent) 90%, transparent) right 50.5px top calc(2px + 0.5em - 1.75px) / 3.5px 3.5px no-repeat;
 }
 
 h3.pin::after {
@@ -2894,6 +2904,46 @@ h3.pin small {
     color: color-mix(in srgb, var(--black) 62%, transparent);
 }
 
+h3.pin small::before {
+    --mc: var(--ac);
+    --md: color-mix(in srgb, var(--ac) 22%, oklch(20% 0.03 250));
+    content: "";
+    position: absolute;
+    top: calc(2px + 0.36em - 5.5px);
+    right: 0;
+    width: 91px;
+    height: 11px;
+    font-size: 1.6129em;
+    opacity: 0.85;
+    background:
+        radial-gradient(circle closest-side, transparent 80%, color-mix(in srgb, var(--ac) 45%, var(--md)) 86% 92%, transparent) 0 0 / 11px 11px no-repeat,
+        radial-gradient(circle 5.5px at 2.9px 5.5px, transparent 96%, var(--mc)) 16px 0 / 11px 11px no-repeat,
+        radial-gradient(circle 5.5px at 0.9px 5.5px, transparent 96%, var(--mc)) 32px 0 / 11px 11px no-repeat,
+        linear-gradient(90deg, transparent 50%, var(--mc) 50%) 48px 0 / 11px 11px no-repeat,
+        radial-gradient(2.75px 5.5px at 50% 50%, var(--mc) 92%, transparent) 64px 0 / 11px 11px no-repeat,
+        linear-gradient(90deg, transparent 50%, var(--mc) 50%) 64px 0 / 11px 11px no-repeat,
+        linear-gradient(var(--mc), var(--mc)) 80px 0 / 11px 11px no-repeat,
+        linear-gradient(var(--md), var(--md)) 0 0 / 11px 11px no-repeat,
+        linear-gradient(var(--md), var(--md)) 16px 0 / 11px 11px no-repeat,
+        linear-gradient(var(--md), var(--md)) 32px 0 / 11px 11px no-repeat,
+        linear-gradient(var(--md), var(--md)) 48px 0 / 11px 11px no-repeat,
+        linear-gradient(var(--md), var(--md)) 64px 0 / 11px 11px no-repeat;
+    -webkit-mask:
+        radial-gradient(circle closest-side, #000 92%, transparent) 0 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 16px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 32px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 48px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 64px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
+    mask:
+        radial-gradient(circle closest-side, #000 92%, transparent) 0 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 16px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 32px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 48px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 64px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
+}
+
 h3.pin + add {
     position: relative;
     display: flex;
@@ -2917,22 +2967,24 @@ h3.pin + add::before {
 }
 
 h3.pin + add::after {
-    content: "Baton\A 365×N";
+    content: "Answered";
     position: absolute;
-    right: calc(4.6em - 30px);
-    bottom: -21px;
+    right: calc(5.74em - 35px);
+    bottom: -25px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 60px;
-    height: 44px;
+    box-sizing: border-box;
+    width: 70px;
+    height: 50px;
+    padding-top: 5px;
     border: 1px solid color-mix(in srgb, var(--ac) 44%, transparent);
     border-radius: 50%;
     outline: 0.8px solid color-mix(in srgb, var(--ac) 30%, transparent);
     outline-offset: -4.5px;
-    font: 400 0.85em/1.5 'EllipsisFix', "Open Sans", sans-serif;
-    letter-spacing: 0.28em;
-    text-indent: 0.28em;
+    font: 400 0.68em/2.3 'EllipsisFix', "Open Sans", "BtMark", sans-serif;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
     text-transform: uppercase;
     text-align: center;
     white-space: pre;
@@ -2941,6 +2993,18 @@ h3.pin + add::after {
     mask-image: linear-gradient(115deg, #000 40%, rgb(0 0 0 / 0.55) 58%, #000 72%, rgb(0 0 0 / 0.75) 92%);
     transform: rotate(-10deg);
     pointer-events: none;
+}
+
+h3.pin + add:has(go)::after {
+    content: "\E816\A Answered";
+}
+
+h3.pin + add:has(na)::after {
+    content: "\E4E6\A Answered";
+}
+
+h3.pin + add:has(go):has(na)::after {
+    content: "\E330\A Answered";
 }
 
 h3.pin:not([data-no]) + add::after {
