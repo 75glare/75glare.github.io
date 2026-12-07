@@ -2066,8 +2066,57 @@ main>*:last-child,
     }
 }
 
+/* --- Fallback: <span class="ct-more"></span> right after .ct (iPhone / Safari etc.) --- */
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct+.ct-more {
+    display: block;
+    height: 0;
+    overflow: visible;
+    text-align: center;
+    pointer-events: none;
+}
+
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct+.ct-more::before {
+    content: "\E136";
+    display: inline-block;
+    margin-top: 8px;
+    color: oklch(94% 0.005 240 / 0.8);
+    font: 400 18px/1 "Phosphor-Light";
+    opacity: 0.65;
+    animation: ct-more 2.8s ease-in-out infinite;
+}
+
+@supports (timeline-scope: --a) and (animation-timeline: scroll()) {
+    :is(.hs, .gx, .rn, .yu, .um, .aj, .mz):has(> .ct + .ct-more) {
+        timeline-scope: --box-scroll;
+    }
+
+    :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct+.ct-more {
+        opacity: 0;
+        animation: ct-more-fade linear both;
+        animation-timeline: --box-scroll;
+    }
+}
+
+@keyframes ct-more-fade {
+    0%,
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@supports selector(::scroll-button(down)) {
+    :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct+.ct-more {
+        display: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down) {
+    :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down),
+    :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct+.ct-more::before {
         animation: none;
     }
 }
