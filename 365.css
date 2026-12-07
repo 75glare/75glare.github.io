@@ -2010,6 +2010,68 @@ main>*:last-child,
     }
 }
 
+/* =======================================
+    .ct Scroll Hint (caret-down)
+======================================= */
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz):has(> .ct) {
+    anchor-scope: --ct-more;
+}
+
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct {
+    anchor-name: --ct-more;
+}
+
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down) {
+    content: "\E136" / "続きを読む";
+    position: absolute;
+    position-anchor: --ct-more;
+    inset: auto;
+    bottom: anchor(bottom);
+    left: anchor(left);
+    right: anchor(right);
+    width: fit-content;
+    margin: 0 auto;
+    z-index: 3;
+    padding: 0.35em 1.2em 0.15em;
+    background: none;
+    border: 0;
+    color: oklch(94% 0.005 240 / 0.8);
+    font: 400 18px/1 "Phosphor-Light";
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+    animation: ct-more 2.8s ease-in-out infinite;
+}
+
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):hover,
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):focus-visible {
+    opacity: 0.85;
+    outline: none;
+}
+
+:is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):disabled {
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+}
+
+@keyframes ct-more {
+    0%,
+    100% {
+        translate: 0 -1px;
+    }
+
+    50% {
+        translate: 0 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down) {
+        animation: none;
+    }
+}
+
 main {
     overflow: hidden;
     overflow: clip;
