@@ -15978,13 +15978,23 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
     text-align: left;
 }
 
-.ob-cd > summary {
-    padding: 16px 18px 14px !important;
+.ob-cd > summary,
+.ob-cd[open] {
     background: oklch(16% 0.03 254 / 0.75);
     border: 1px solid var(--ln);
     box-shadow:
         inset 0 0 0 4px oklch(16% 0.03 254 / 0.75),
         inset 0 0 0 5px color-mix(in srgb, var(--black) 10%, transparent);
+}
+
+.ob-cd > summary {
+    padding: 16px 18px 14px !important;
+}
+
+.ob-cd[open] > summary {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
 }
 
 .ob-tp {
@@ -16141,10 +16151,9 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .ob-nt {
-    padding: 14px 18px 16px;
-    background: oklch(14% 0.028 254 / 0.75);
-    border: 1px solid var(--ln);
-    border-top: 0;
+    margin: 0 18px;
+    padding: 14px 0 18px;
+    border-top: 1px solid var(--ln);
     animation: ob-in 0.9s ease both;
     text-align: left;
 }
