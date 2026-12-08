@@ -21945,7 +21945,7 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
 ======================================= */
 details.fs {
     display: block;
-    position: static;
+    position: static !important;
     margin: 0;
     transition: none !important;
 }
