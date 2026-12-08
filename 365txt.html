@@ -1948,6 +1948,9 @@ details.ck-row > summary span {
             <label for="fs-text">相手のメモ（なくてもOK）</label>
             <textarea id="fs-text" class="short" rows="2" placeholder="誤字じゃなくて、舞ってたことにしてもいいですよ。"></textarea>
             <p class="hint">右上の封筒を押すと開く、相手からのひとこと。七海のノートなら五条から、五条のノートなら七海から。「。」のあとで折り返すよ。</p>
+            <label for="fs-src">相手の日記に足すとき</label>
+            <textarea id="fs-src" class="short" rows="2" placeholder="相手の書き込みの、編集画面の本文をまるごと貼る"></textarea>
+            <p class="hint" id="fs-hint">相手の書き込みの編集画面の本文をまるごと貼ると、メモを入れたページが出てくるよ。できたものを、編集画面の本文とまるごと入れ替えてね。前のメモは入れ替わる。メモを空にすると、メモを外したページになるよ。</p>
         </div>
 
         <div data-for="n_box g_box main review box gm">
@@ -2163,9 +2166,9 @@ details.ck-row > summary span {
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
-    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text'];
+    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'];
     const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more', 'bt-take'];
-    const PER_MODE = ['title', 'date', 'tag', 'body', 'fs-text', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
+    const PER_MODE = ['title', 'date', 'tag', 'body', 'fs-text', 'fs-src', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }], bt: { who: 'g', qs: [{ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] }] } };
 
     const pad = (n) => String(n).padStart(2, '0');
@@ -3039,6 +3042,9 @@ details.ck-row > summary span {
     $('sky-section').insertAdjacentHTML('afterend', `
         <div id="nb-section">
         <p class="hint">タブを押すと、ページが横にすべってめくれるノートだよ。最初は表紙が出ていて、ページはタブが右なら 10 枚、上なら 8 枚、方眼の点と無地なら 10 枚まで足せる。</p>
+        <p>相手の日記に落書きするとき</p>
+        <textarea id="nb-src" class="short" rows="2" placeholder="相手の書き込みの、編集画面の本文をまるごと貼る"></textarea>
+        <p class="hint">ここに貼ってから「本文のノートを読み込む」を押して、ページの「落書き」に書いて「読み込んだノートを書き直す」を押すと、落書きを入れたページが出てくるよ。できたものを、編集画面の本文とまるごと入れ替えてね。</p>
         <div class="tools" id="nb-load-row"><button type="button" id="nb-load">本文のノートを読み込む</button><span id="nb-load-pick" style="display: contents;"></span></div>
         <p class="hint" id="nb-load-hint">前に書いたノートを直すときは、投稿の本文をまるごと本文の欄に貼ってから「本文のノートを読み込む」を押してね。表紙もページも全部この欄に出てくるよ。</p>
         <p>ひな形</p>
@@ -3316,7 +3322,7 @@ details.ck-row > summary span {
         showNb();
     }
     $('nb-load').addEventListener('click', () => {
-        const list = nbFind(target().value);
+        const list = nbFind(nbOn() ? $('nb-src').value : target().value);
         $('nb-load-pick').innerHTML = '';
         if (!list.length) {
             $('nb-load-hint').textContent = '本文の欄にノートが見つからなかったよ。投稿の本文をまるごと本文の欄に貼ってから押してね。';
@@ -3333,9 +3339,10 @@ details.ck-row > summary span {
         $('nb-load-pick').innerHTML = '';
         nbLoad(nb.found[+b.dataset.i]);
     });
+    const nbOn = () => $('nb-section').offsetParent !== null && !!$('nb-src').value.trim();
     $('nb-insert').addEventListener('click', () => {
         const html = nbHTML();
-        const t = target();
+        const t = nbOn() ? $('nb-src') : target();
         if (nb.src && t.value.includes(nb.src)) {
             remember();
             const at = t.value.indexOf(nb.src);
@@ -5460,8 +5467,39 @@ details.ck-row > summary span {
         return `<details class="fs ${w}"><summary aria-label="${name} のメモ"></summary><div class="fs-sh"><p>${parts.map((x) => `<span>${safe(x.trim())}</span>`).join('')}</p><b>From ${name}</b></div></details>`;
     };
 
+    // 貼った日記にメモを入れる（前のメモは外す）。書いた人は日記の持ち主の相手
+    const FS_RE = /<details class="fs [ng]">[\s\S]*?<\/details>/g;
+    const fsOwner = (src) => {
+        const head = src.slice(0, Math.max(0, src.indexOf('<h2')) + 400);
+        if (/class="n_box|data-name="Nanami Kento"/.test(head)) return 'n_box';
+        if (/class="g_box|data-name="Gojo Satoru"/.test(head)) return 'g_box';
+        return state.mode;
+    };
+    function fsMerged(src, text) {
+        const clean = src.replace(FS_RE, '');
+        const at = clean.indexOf('<h2');
+        if (at < 0) return null;
+        return clean.slice(0, at) + fsTag(text, fsOwner(clean)) + clean.slice(at);
+    }
+    $('fs-src').addEventListener('input', () => {
+        const src = $('fs-src').value;
+        const old = src.match(FS_RE);
+        if (old && !$('fs-text').value.trim()) {
+            const d = new DOMParser().parseFromString(old[0], 'text/html').querySelector('.fs-sh > p');
+            if (d) $('fs-text').value = [...d.children].map((x) => x.textContent.trim()).join('') || d.textContent.trim();
+        }
+        $('fs-hint').textContent = !src.trim() ? '相手の書き込みの編集画面の本文をまるごと貼ると、メモを入れたページが出てくるよ。できたものを、編集画面の本文とまるごと入れ替えてね。前のメモは入れ替わる。メモを空にすると、メモを外したページになるよ。'
+            : src.indexOf('<h2') < 0 ? '題名（h2）が見つからなかったよ。編集画面の本文をまるごと貼ってね。'
+            : `${fsOwner(src) === 'n_box' ? '七海' : '五条'}の日記に、${fsOwner(src) === 'n_box' ? '五条' : '七海'}からのメモを入れるよ。できたものを、編集画面の本文とまるごと入れ替えてね。`;
+    });
+
     function build() {
         const v = Object.fromEntries(fields.map((f) => [f, $(f).value]));
+        if (nbOn()) return v['nb-src'];
+        if ((state.mode === 'n_box' || state.mode === 'g_box') && v['fs-src'].trim()) {
+            const merged = fsMerged(v['fs-src'], v['fs-text']);
+            if (merged !== null) return merged;
+        }
         const date = v.date.replace(/-/g, '');
         const tag = v.tag.trim() ? ` data-tag="${attr(v.tag.trim())}"` : '';
         const title = safe(v.title.trim());
@@ -5560,7 +5598,7 @@ details.ck-row > summary span {
         const html = build();
         const PARTS = ['review', 'tl', 'sw', 'cw'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
-        const withLinks = $('links').checked && !isPart && state.mode !== 'xm';
+        const withLinks = $('links').checked && !isPart && state.mode !== 'xm' && !((state.mode === 'n_box' || state.mode === 'g_box') && $('fs-src').value.trim()) && !nbOn();
         const out = (withLinks ? LINKS : '') + html;
         $('out').value = out;
 
