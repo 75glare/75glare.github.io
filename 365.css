@@ -4221,6 +4221,10 @@ main .line.plain:has(> i.cst) {
     letter-spacing: 0.007em;
 }
 
+:has(> h2.klee) .cw :is(.nk, .gs) {
+    font-size: calc(10px * 1.053);
+}
+
 /* =======================================
     Chat Bubbles：本文の吹き出し
 ======================================= */
