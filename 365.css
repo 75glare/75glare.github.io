@@ -2854,17 +2854,17 @@ h3.pin + add:has(go):has(na) {
 }
 
 h3.pin {
-    --rh: 2.7em;
     position: relative;
     display: grid;
     grid-template-columns: 1fr 6.4em;
-    grid-template-rows: auto var(--rh) var(--rh);
+    grid-template-rows: auto auto auto;
     align-items: center;
     gap: 0;
     width: auto;
     margin: 4.6em 0 0;
     padding: 0;
     font-size: 1em;
+    line-height: 1.5;
     letter-spacing: 0.06em;
     border: 0;
 }
@@ -2873,6 +2873,7 @@ h3.pin::before {
     content: "Baton";
     grid-column: 1 / -1;
     align-self: stretch;
+    margin-bottom: 0.95em;
     padding: 2px 0 0.85em;
     border-bottom: 1px solid var(--bl);
     font: 400 0.72em/1 var(--en-font);
@@ -2885,12 +2886,11 @@ h3.pin::after {
     content: attr(data-no);
     grid-column: 2;
     grid-row: 2 / span 2;
-    align-self: stretch;
+    align-self: center;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-left: 1px solid var(--bl);
-    font: 300 2.5em/1 var(--en-font);
+    font: 300 2em/1 var(--en-font);
     letter-spacing: 0.04em;
     color: color-mix(in srgb, var(--ac) 90%, transparent);
 }
@@ -2906,26 +2906,23 @@ h3.pin:not([data-no])::after {
 h3.pin small {
     grid-column: 1;
     grid-row: 3;
-    align-self: stretch;
+    align-self: start;
     display: flex;
     align-items: center;
-    border-top: 1px solid var(--bl);
-    font: 400 0.62em/1 var(--en-font);
+    padding-top: 0.55em;
+    font: 400 0.62em/1.4 var(--en-font);
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--black) 62%, transparent);
 }
 
-h3.pin small::before {
+h3.pin small::before,
+.bpk-no {
     --mc: var(--ac);
     --md: color-mix(in srgb, var(--ac) 22%, oklch(20% 0.03 250));
-    content: "";
     position: absolute;
-    top: calc(2px + 0.36em - 5.5px);
-    right: 0;
     width: 91px;
     height: 11px;
-    font-size: 1.6129em;
     opacity: 0.85;
     background:
         radial-gradient(circle closest-side, transparent 80%, color-mix(in srgb, var(--ac) 45%, var(--md)) 86% 92%, transparent) 0 0 / 11px 11px no-repeat,
@@ -2956,17 +2953,22 @@ h3.pin small::before {
         radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
 }
 
+h3.pin small::before {
+    content: "";
+    top: calc(2px + 0.36em - 5.5px);
+    right: 0;
+    font-size: 1.6129em;
+}
+
 h3.pin + add {
     position: relative;
     display: flex;
     align-items: center;
     gap: 0.9em;
-    height: calc(2.7em / 0.82);
     margin: 0 0 3.9em;
-    padding: 0;
+    padding: 1.15em 0 1.05em;
     font: 400 0.82em/1.4 var(--en-font);
     letter-spacing: 0.08em;
-    border-top: 1px solid var(--bl);
     border-bottom: 1px solid var(--bl);
 }
 
@@ -3079,13 +3081,6 @@ h3.pin ~ em::before {
     font-style: normal;
     letter-spacing: 0.12em;
     color: color-mix(in srgb, var(--color) 80%, transparent);
-}
-
-@media screen and (min-width: 768px) {
-    h3.pin,
-    h3.pin + add {
-        width: 62%;
-    }
 }
 
 h3.trip::before {
@@ -4888,10 +4883,6 @@ details[open]:has(> summary > mark)::details-content {
 /* =======================================
     Storage Cards (.il.sg)
 ======================================= */
-.ti-tr:has(+ .il.sg) {
-    margin-bottom: 0;
-}
-
 .il.sg {
     display: grid;
     grid-auto-flow: column;
@@ -4909,38 +4900,16 @@ details[open]:has(> summary > mark)::details-content {
     display: none;
 }
 
-.il.sg+.pg-qt {
-    margin-top: 0.4em;
-}
-
-.il.sg+.pg-qt::before {
-    content: "Swipe\2002\E12A";
-    display: block;
-    margin-bottom: 3em;
-    font: 300 0.72em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
-    letter-spacing: 0.3em;
-    text-align: right;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--color) 65%, transparent);
-}
-
-.il.sg+.pg-qt+.pg-now {
-    margin-top: 0.6em;
-}
-
-main:has(>.il.sg) {
+main:has(> .bpk) {
     padding-bottom: 3.8em !important;
 }
 
 .sg .il-it {
     --c: var(--sky-moon);
     position: relative;
-    overflow: hidden;
     margin: 0;
-    padding: 1.5em 1.2em 3.4em;
-    border: 1px solid oklch(100% 0 0 / 0.11);
+    padding: 1.15em 1.2em 3.4em;
     scroll-snap-align: start;
-    transition: background-color 0.3s ease;
 }
 
 .sg .il-it[data-ch="gjo"] {
@@ -4968,25 +4937,10 @@ main:has(>.il.sg) {
     content: "\EBC6\00A0 Nanami Kento";
 }
 
-@media (hover: hover) {
-    .sg .il-it:hover {
-        background: oklch(100% 0 0 / 0.03);
-    }
-}
-
 .sg .il-ti {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.9em;
-}
-
-.sg .il-ti::before {
-    content: "\E6A4\00A0 Baton";
-    margin: 0;
-    font: 300 0.72em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--color) 75%, transparent);
 }
 
 .sg .il-lk,
@@ -5141,41 +5095,10 @@ main:has(>.il.sg) {
 @media screen and (min-width: 768px) {
     .il.sg {
         grid-auto-flow: row;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1em;
-        margin-top: 0.6em;
+        grid-template-columns: repeat(2, 1fr);
+        gap: calc(1em + 14px) 1em;
         overflow: visible;
         scroll-snap-type: none;
-        counter-reset: sg;
-    }
-
-    .il.sg::before {
-        content: "\E6A4\00A0 Baton\2003—\2003Questions we passed to each other";
-        grid-column: 1 / -1;
-        margin: 1.8em 0 0.7em;
-        font: 300 0.76em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-        color: color-mix(in srgb, var(--color) 80%, transparent);
-    }
-
-    .sg .il-it {
-        counter-increment: sg;
-    }
-
-    .sg .il-ti::before {
-        content: "No." counter(sg, decimal-leading-zero);
-        font: 300 0.72em/1 var(--en-font);
-        letter-spacing: 0.12em;
-        text-transform: none;
-    }
-
-    .il.sg+.pg-qt {
-        margin-top: 2.6em;
-    }
-
-    .il.sg+.pg-qt::before {
-        content: none;
     }
 }
 
@@ -5183,26 +5106,65 @@ main:has(>.il.sg) {
     Storage Side by Side
 ======================================= */
 @media screen and (min-width: 768px) {
-    main:has(> .il.sg) {
+    main:has(> .bpk) {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        column-gap: 1em;
+        column-gap: 2em;
         grid-auto-flow: row dense;
         align-items: start;
     }
 
-    main:has(> .il.sg) > * {
+    main:has(> .bpk) > * {
         grid-column: 1 / -1;
     }
 
-    main:has(> .il.sg) > add.pp-h,
-    main:has(> .il.sg) > .pp-wr {
+    main:has(> .bpk) > add.pp-h,
+    main:has(> .bpk) > .pp-wr {
         grid-column: 1;
     }
 
-    main:has(> .il.sg) > add:has(+ dl.il:not(.sg)),
-    main:has(> .il.sg) > dl.il:not(.sg) {
+    main:has(> .bpk) > add:has(+ dl.il:not(.sg)),
+    main:has(> .bpk) > dl.il:not(.sg) {
         grid-column: 2;
+    }
+
+    main:has(> .bpk:not([open])) {
+        grid-template-rows: auto auto auto auto 1fr auto;
+    }
+
+    main:has(> .bpk:not([open])) > .ti-tr {
+        grid-row: 1;
+    }
+
+    main > .bpk:not([open]) {
+        grid-column: 1;
+        grid-row: 2 / 4;
+    }
+
+    main:has(> .bpk:not([open])) > add.pp-h {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    main:has(> .bpk:not([open])) > .pp-wr {
+        grid-column: 2;
+        grid-row: 3 / 6;
+        align-self: start;
+    }
+
+    main:has(> .bpk:not([open])) > add:has(+ dl.il:not(.sg)) {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    main:has(> .bpk:not([open])) > dl.il:not(.sg) {
+        grid-column: 1;
+        grid-row: 5;
+        align-self: start;
+    }
+
+    main:has(> .bpk:not([open])) > .pg-now {
+        grid-row: 6;
     }
 }
 
@@ -8998,16 +8960,6 @@ details.gm .cl-li::before {
 .dt-it time,
 .dt-it:not(.done)::before {
     color: color-mix(in srgb, var(--c) 90%, white);
-}
-
-@media screen and (max-width: 767px) {
-    .sg .il-it {
-        border: 0;
-        border-radius: 10px;
-        background: oklch(100% 0 0 / 0.04);
-        box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.09);
-    }
-
 }
 
 /* =======================================
@@ -20766,13 +20718,18 @@ body>span[style*="color"] {
     font-size: 0.629em;
 }
 
-main:has(> .il.sg) > .ti-tr {
+main:has(> .bpk) {
+    --sg-gap: 34px;
+    --sg-in: 16px;
+}
+
+main:has(> .bpk) > .ti-tr {
     margin-bottom: 0;
 }
 
-main:has(> .il.sg) > add {
+main:has(> .bpk) > add {
     position: relative;
-    margin: 2.8em 0 0;
+    margin: var(--sg-gap) 0 0;
     padding: 0 0.2em;
     font: 300 0.72em/1.6 var(--en-font);
     letter-spacing: 0.3em;
@@ -20781,7 +20738,7 @@ main:has(> .il.sg) > add {
     color: color-mix(in srgb, var(--black) 72%, transparent);
 }
 
-main:has(> .il.sg) > add small {
+main:has(> .bpk) > add small {
     display: block;
     margin-top: 0.2em;
     font-size: 1em;
@@ -20790,18 +20747,216 @@ main:has(> .il.sg) > add small {
     color: color-mix(in srgb, var(--black) 55%, transparent);
 }
 
-main:has(> .il.sg) > .il.sg {
-    margin-top: 1.3em;
+main:has(> .bpk) > .pg-now.up {
+    margin-top: var(--sg-gap);
+}
+
+.bpk {
+    --fl: oklch(100% 0 0 / 0.11);
+    --fb: oklch(100% 0 0 / 0.03);
+    --ac: oklch(90% 0.012 240);
+    display: block;
+    margin: var(--sg-gap) 0 0;
+}
+
+.bpk > summary {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: auto;
+    height: 160px;
+    margin: 0;
+    padding: 16px 14px 0;
+    border: 1px solid var(--fl);
+    border-radius: 12px;
+    background: var(--fb);
+    overflow: hidden;
+    list-style: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.bpk > summary::-webkit-details-marker {
+    display: none;
+}
+
+main details.bpk > summary::before {
+    display: none;
+}
+
+.bpk > summary > b {
+    display: block;
+    font: 300 0.72em/1.6 var(--en-font);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 72%, transparent);
+}
+
+.bpk[open] > summary > b::after {
+    content: "\2002—\2002 for the two of us";
+}
+
+.bpk-no {
+    top: 19px;
+    right: 14px;
+}
+
+.bpk-pp {
+    position: absolute;
+    inset: 46px 0 0;
+}
+
+.bpk-pp::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 70px;
+    border-top: 1px solid var(--fl);
+    background: var(--fb);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.bpk-pp > i {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    box-sizing: border-box;
+    width: min(64%, 220px);
+    height: 92px;
+    padding: 12px 13px;
+    border: 1px solid var(--fl);
+    border-radius: 10px;
+    background: linear-gradient(oklch(100% 0 0 / 0.045), oklch(100% 0 0 / 0.045)), oklch(24% 0.045 256);
+    box-shadow: 0 4px 14px oklch(0% 0 0 / 0.3);
+    font-style: normal;
+    overflow: hidden;
+}
+
+.bpk-pp > i:nth-child(1) {
+    translate: -66% 12px;
+    rotate: -6deg;
+    filter: brightness(0.85);
+}
+
+.bpk-pp > i:nth-child(2) {
+    translate: -34% 8px;
+    rotate: 5deg;
+    filter: brightness(0.9);
+}
+
+.bpk-pp > i:nth-child(3) {
+    height: 104px;
+    translate: -50% -2px;
+    rotate: 0.5deg;
+    transition: translate 0.35s ease;
+}
+
+@media (hover: hover) {
+    .bpk > summary:hover .bpk-pp > i:nth-child(3) {
+        translate: -50% -10px;
+    }
+}
+
+.bpk-pp > i[data-no]::before {
+    content: "N\BA\2002" attr(data-no);
+    display: block;
+    margin-bottom: 7px;
+    font: 300 0.62em/1 var(--en-font);
+    letter-spacing: 0.3em;
+    color: color-mix(in srgb, var(--black) 62%, transparent);
+}
+
+.bpk-pp > i b {
+    display: block;
+    font-weight: inherit;
+    font-size: 0.86em;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--black) 90%, transparent);
+}
+
+.bpk-pp > i span {
+    display: none;
+    margin-top: 0.7em;
+    font-size: 0.72em;
+    line-height: 1.7;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--black) 58%, transparent);
+}
+
+.bpk[open] > summary {
+    height: auto;
+    padding: 0 0.2em;
+    border: 0;
+    background: none;
+    overflow: visible;
+}
+
+.bpk[open] .bpk-no {
+    top: 0;
+    right: 0.2em;
+}
+
+.bpk[open] .bpk-pp {
+    display: none;
+}
+
+.bpk > .il.sg {
+    margin-top: var(--sg-in);
+    padding: 14px 0 0;
     counter-reset: sg;
 }
 
-main:has(> .il.sg) > .il.sg::before {
-    content: none;
+@media (max-width: 767px) {
+    .bpk > summary,
+    .bpk[open] > summary {
+        height: auto;
+        padding: 0 0.2em;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        overflow: visible;
+    }
+
+    .bpk > summary > b::after {
+        content: "\2002—\2002 for the two of us";
+    }
+
+    .bpk-no {
+        top: 0;
+        right: 0.2em;
+    }
+
+    .bpk-pp {
+        position: relative;
+        inset: auto;
+        display: block;
+        height: 178px;
+        margin: 16px -0.2em 0;
+        border: 1px solid var(--fl);
+        border-radius: 12px;
+        background: var(--fb);
+        overflow: hidden;
+    }
+
+    .bpk-pp > i {
+        top: 26px;
+        height: 126px;
+    }
+
+    .bpk-pp > i:nth-child(3) {
+        height: 136px;
+    }
+
+    .bpk-pp > i span {
+        display: block;
+    }
 }
 
-main:has(> .il.sg) .sg .il-it {
-    --fl: oklch(100% 0 0 / 0.11);
-    --fb: oklch(100% 0 0 / 0.03);
+.bpk .sg .il-it {
     --tw: 76px;
     --ts: 14px;
     --th: 14px;
@@ -20815,7 +20970,7 @@ main:has(> .il.sg) .sg .il-it {
     transition: none;
 }
 
-main:has(> .il.sg) .sg .il-it::before {
+.bpk .sg .il-it::before {
     content: "";
     position: absolute;
     left: -1px;
@@ -20830,18 +20985,18 @@ main:has(> .il.sg) .sg .il-it::before {
     background: var(--fb);
 }
 
-main:has(> .il.sg) .sg .il-it[data-ch]::after {
+.bpk .sg .il-it[data-ch]::after {
     bottom: 1.7em;
 }
 
 @media (hover: hover) {
-    main:has(> .il.sg) .sg .il-it:hover {
+    .bpk .sg .il-it:hover {
         --fb: oklch(100% 0 0 / 0.05);
         background: linear-gradient(var(--fl), var(--fl)) calc(var(--tw) + var(--ts) - 2px) 0 / calc(100% - var(--tw) - var(--ts) - 10px) 1px no-repeat, var(--fb);
     }
 }
 
-main:has(> .il.sg) .sg .il-ti::after {
+.bpk .sg .il-ti::after {
     content: "";
     position: absolute;
     left: calc(var(--tw) - 1px);
@@ -20853,7 +21008,7 @@ main:has(> .il.sg) .sg .il-ti::after {
         linear-gradient(to top right, var(--fb) 50%, transparent 50%);
 }
 
-main:has(> .il.sg) .sg .il-ti::before {
+.bpk .sg .il-ti::before {
     content: "N\BA\2002" counter(sg, decimal-leading-zero);
     position: absolute;
     left: calc(1.2em / 0.72);
@@ -20862,29 +21017,30 @@ main:has(> .il.sg) .sg .il-ti::before {
     line-height: var(--th);
     letter-spacing: 0.3em;
     text-transform: none;
+    color: color-mix(in srgb, var(--color) 75%, transparent);
 }
 
-main:has(> .il.sg) > dl.il:not(.sg) {
+main:has(> .bpk) > dl.il:not(.sg) {
     margin: var(--sg-in) 0 0;
     padding: 0 0.2em;
 }
 
 @media screen and (min-width: 768px) {
-    main:has(> .il.sg) > add:has(+ dl.il:not(.sg)),
-    main:has(> .il.sg) > dl.il:not(.sg) {
+    main:has(> .bpk) > add:has(+ dl.il:not(.sg)),
+    main:has(> .bpk) > dl.il:not(.sg) {
         padding-left: 20px;
     }
 }
 
-main:has(> .il.sg) > dl.il:not(.sg) .il-it {
+main:has(> .bpk) > dl.il:not(.sg) .il-it {
     margin-bottom: 1.3em;
 }
 
-main:has(> .il.sg) > dl.il:not(.sg) .il-it:last-child {
+main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
     margin-bottom: 0;
 }
 
-main:has(> .il.sg) > dl.il:not(.sg) .il-it[data-day]::before {
+main:has(> .bpk) > dl.il:not(.sg) .il-it[data-day]::before {
     content: attr(data-day);
     display: block;
     margin: 0 0 0.45em calc(2.45em + 2px);
@@ -20893,130 +21049,25 @@ main:has(> .il.sg) > dl.il:not(.sg) .il-it[data-day]::before {
     color: color-mix(in srgb, var(--sky-text) 50%, transparent);
 }
 
-main:has(> .il.sg) > dl.il:not(.sg) .il-ti {
+main:has(> .bpk) > dl.il:not(.sg) .il-ti {
     gap: 0.5em;
     font-size: 0.9em;
 }
 
-main:has(> .il.sg) > dl.il:not(.sg) .il-ti::before {
+main:has(> .bpk) > dl.il:not(.sg) .il-ti::before {
     font-size: 1.25em;
     color: color-mix(in srgb, var(--lightblue) 75%, transparent);
 }
 
-main:has(> .il.sg) > dl.il:not(.sg) .il-lk {
+main:has(> .bpk) > dl.il:not(.sg) .il-lk {
     padding: 0 0.6em 2px 0.5em;
     color: color-mix(in srgb, var(--sky-text) 80%, transparent) !important;
     border-bottom-color: color-mix(in srgb, var(--sky-text) 18%, transparent) !important;
 }
 
-main:has(> .il.sg) > dl.il:not(.sg) .il-ds {
+main:has(> .bpk) > dl.il:not(.sg) .il-ds {
     margin-top: 0.55em;
     font-size: 0.85em;
-}
-
-@media (max-width: 767px) {
-    main:has(> .il.sg) > add:has(+ .il.sg)::after {
-        content: "Swipe\2002\E12A";
-        position: absolute;
-        right: 0.2em;
-        font: 300 1em/1.6 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
-        letter-spacing: 0.3em;
-        color: color-mix(in srgb, var(--color) 55%, transparent);
-    }
-}
-
-@media screen and (min-width: 768px) {
-    main:has(> .il.sg) > add:has(+ .il.sg)::after {
-        --ac: var(--sky-moon);
-        --mc: var(--ac);
-        --md: color-mix(in srgb, var(--ac) 22%, oklch(20% 0.03 250));
-        content: "";
-        position: absolute;
-        top: calc(50% - 5.5px);
-        right: 0;
-        width: 91px;
-        height: 11px;
-        opacity: 0.85;
-        background:
-            radial-gradient(circle closest-side, transparent 80%, color-mix(in srgb, var(--ac) 45%, var(--md)) 86% 92%, transparent) 0 0 / 11px 11px no-repeat,
-            radial-gradient(circle 5.5px at 2.9px 5.5px, transparent 96%, var(--mc)) 16px 0 / 11px 11px no-repeat,
-            radial-gradient(circle 5.5px at 0.9px 5.5px, transparent 96%, var(--mc)) 32px 0 / 11px 11px no-repeat,
-            linear-gradient(90deg, transparent 50%, var(--mc) 50%) 48px 0 / 11px 11px no-repeat,
-            radial-gradient(2.75px 5.5px at 50% 50%, var(--mc) 92%, transparent) 64px 0 / 11px 11px no-repeat,
-            linear-gradient(90deg, transparent 50%, var(--mc) 50%) 64px 0 / 11px 11px no-repeat,
-            linear-gradient(var(--mc), var(--mc)) 80px 0 / 11px 11px no-repeat,
-            linear-gradient(var(--md), var(--md)) 0 0 / 11px 11px no-repeat,
-            linear-gradient(var(--md), var(--md)) 16px 0 / 11px 11px no-repeat,
-            linear-gradient(var(--md), var(--md)) 32px 0 / 11px 11px no-repeat,
-            linear-gradient(var(--md), var(--md)) 48px 0 / 11px 11px no-repeat,
-            linear-gradient(var(--md), var(--md)) 64px 0 / 11px 11px no-repeat;
-        -webkit-mask:
-            radial-gradient(circle closest-side, #000 92%, transparent) 0 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 16px 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 32px 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 48px 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 64px 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
-        mask:
-            radial-gradient(circle closest-side, #000 92%, transparent) 0 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 16px 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 32px 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 48px 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 64px 0 / 11px 11px no-repeat,
-            radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
-    }
-}
-
-main:has(> .il.sg) > .il.sg {
-    padding-top: 14px;
-    padding-bottom: 0;
-}
-
-@media screen and (min-width: 768px) {
-    main:has(> .il.sg) > .il.sg {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: calc(1em + 14px);
-    }
-}
-
-main:has(> .il.sg) {
-    --sg-gap: 34px;
-    --sg-in: 16px;
-    --sg-top: 22px;
-}
-
-main:has(> .il.sg) > add {
-    margin-top: var(--sg-gap);
-}
-
-main:has(> .il.sg) > .ti-tr + add {
-    margin-top: var(--sg-top);
-}
-
-main:has(> .il.sg) > .pg-now.up {
-    margin-top: var(--sg-gap);
-}
-
-@media (max-width: 767px) {
-    main:has(> .il.sg) > add:has(+ .il.sg)::after {
-        top: auto;
-        bottom: 0.9em;
-    }
-}
-
-main:has(> .il.sg) > .ti-tr + add {
-    padding-bottom: 0;
-    border-bottom: 0;
-}
-
-main:has(> .il.sg) > .ti-tr + add + .il.sg {
-    margin-top: var(--sg-in);
-}
-
-@media (max-width: 767px) {
-    main:has(> .il.sg) > .ti-tr + add:has(+ .il.sg)::after {
-        bottom: 0;
-    }
 }
 
 /* =======================================
@@ -21564,7 +21615,7 @@ main .bf .bf-ar.bf-ar0::after {
         margin-left: 0;
     }
 
-    main:has(> .il.sg) > add.pp-h > .pp-eq {
+    main:has(> .bpk) > add.pp-h > .pp-eq {
         position: relative;
         top: auto;
         right: auto;
@@ -21734,7 +21785,7 @@ main .bf .bf-ar.bf-ar0::after {
 
 .pp-ct > a.pp-go::before {
     content: "\E3D0";
-    translate: 1px 0;
+    translate: -0.4px 0.4px;
 }
 
 @media (hover: hover) {
@@ -21845,6 +21896,24 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
     margin: 10px 0 0;
     padding: 0 0 18px;
     font-size: 9.5px;
+}
+
+@media screen and (min-width: 768px) {
+    main:has(> .bpk) .pp-wr > details.plf.pp-ls:not([open])::details-content {
+        content-visibility: visible;
+        display: block;
+    }
+
+    main:has(> .bpk) .pp-wr > details.plf.pp-ls:not([open]) > :is(.pl, .pg-qt) {
+        display: none;
+    }
+
+    main:has(> .bpk) .pp-wr > details.plf.pp-ls:not([open]) > .pl-sum {
+        display: block;
+        margin: 0 14px;
+        padding: 14px 0 13px;
+        border-top: 1px solid oklch(100% 0 0 / 0.08);
+    }
 }
 
 @keyframes pp-in {
