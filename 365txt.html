@@ -1548,13 +1548,11 @@ label[for="cw-date"],
 }
 
 /* 相手のメモの欄：ふだんは畳む（見出しはほかの欄の名前と同じ形） */
-#fs-wrap,
-#fs-src-wrap {
+#fs-wrap {
     margin-top: 12px;
 }
 
-#fs-wrap > summary,
-#fs-src-wrap > summary {
+#fs-wrap > summary {
     display: flex;
     align-items: baseline;
     padding: 0 0 4px;
@@ -1564,24 +1562,20 @@ label[for="cw-date"],
     color: var(--sub);
 }
 
-#fs-wrap > summary::-webkit-details-marker,
-#fs-src-wrap > summary::-webkit-details-marker {
+#fs-wrap > summary::-webkit-details-marker {
     display: none;
 }
 
-#fs-wrap > summary:focus,
-#fs-src-wrap > summary:focus {
+#fs-wrap > summary:focus {
     outline: none;
 }
 
-#fs-wrap > summary::after,
-#fs-src-wrap > summary::after {
+#fs-wrap > summary::after {
     content: "＋";
     margin-left: 0.6em;
 }
 
-#fs-wrap[open] > summary::after,
-#fs-src-wrap[open] > summary::after {
+#fs-wrap[open] > summary::after {
     content: "－";
 }
 
@@ -1636,6 +1630,36 @@ details.ck-row > summary span {
     display: none;
 }
 
+/* 前に貼った本文が残っているときの知らせ（3. の上） */
+.src-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.85em;
+    color: var(--sub);
+}
+
+.src-note[hidden] {
+    display: none;
+}
+
+.src-note button {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--field);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95em;
+    cursor: pointer;
+}
+
 @media (max-width: 520px) {
     .copy-float {
         position: fixed;
@@ -1673,6 +1697,7 @@ details.ck-row > summary span {
             <div class="modes">
                 <button type="button" data-mode="np">プレイヤー</button>
                 <button type="button" data-mode="ck">時計</button>
+                <button type="button" data-mode="nb">ノート</button>
             </div>
             <p class="mode-gp">ページに足す</p>
             <div class="modes">
@@ -1711,6 +1736,8 @@ details.ck-row > summary span {
         </div>
 
         <div data-for="ck" id="ck-home"></div>
+
+        <div data-for="nb" id="nb-home"></div>
 
         <div data-for="xm" id="xm-home"></div>
 
@@ -1982,14 +2009,14 @@ details.ck-row > summary span {
             </div>
         </div>
 
-        <div data-for="n_box g_box" id="fs-box">
+        <div data-for="n_box g_box box" id="fs-box">
             <details id="fs-wrap"><summary>相手のメモ（なくてもOK）</summary>
-            <textarea id="fs-text" class="short" rows="2" placeholder="ここに書きたいこと！"></textarea>
-            <p class="hint">右上の封筒を押すと開く、相手からのひとこと。七海のノートなら僕から、僕のノートなら七海から。「。」のあとで折り返すよ。</p>
-            <details id="fs-src-wrap"><summary>相手の日記に足すとき</summary>
-            <textarea id="fs-src" class="short" rows="2" placeholder="相手の書き込みの、編集画面の本文をまるごと貼る"></textarea>
+            <p class="tw-step">① 相手の日記に足すときは、その書き込みを貼る<span class="tw-opt">（新しく書く日記なら空けておく）</span></p>
+            <textarea id="fs-src" class="short no-grow src-paste" spellcheck="false" placeholder="相手の書き込みの、編集画面の本文をまるごと貼る"></textarea>
             <p class="hint" id="fs-hint">相手の書き込みの編集画面の本文をまるごと貼ると、メモを入れたページが出てくるよ。できたものを、編集画面の本文とまるごと入れ替えてね。前のメモは入れ替わる。メモを空にすると、メモを外したページになるよ。</p>
-            </details>
+            <p class="tw-step">② メモを書く</p>
+            <textarea id="fs-text" class="short" rows="2" placeholder="ここに書きたいこと！"></textarea>
+            <p class="hint">右上の封筒を押すと開く、相手からのひとこと。七海の日記なら僕から、僕の日記なら七海から（デザインボックスは「書いた人」で決まる）。「。」のあとで折り返すよ。</p>
             </details>
         </div>
 
@@ -2159,7 +2186,7 @@ details.ck-row > summary span {
             </div>
             <div class="tool-panel" data-panel="card">
                 <div class="icons-body" id="cards">
-                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="nb">ノート</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button></div>
+                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button></div>
                 </div>
             </div>
         </div>
@@ -2177,6 +2204,7 @@ details.ck-row > summary span {
 
     <section class="step">
         <h2>3. コピーして日記に貼る</h2>
+        <p class="src-note" id="src-note" hidden><span id="src-note-t"></span><button type="button" id="src-clear">貼った本文を消す</button></p>
         <textarea id="out" class="out" readonly></textarea>
         <label class="check"><input id="links" type="checkbox">フォントやアイコンの読み込みタグも付ける（必要なときだけオンにしてね）</label>
         <div class="bar">
@@ -3076,17 +3104,17 @@ details.ck-row > summary span {
         ex: { paper: 'bk', hd: 'Exchange diary', name: '交換日記', quote: false, items: [], line: '例：11.02 — from Satoru', title: '', sub: '', text: '例：ここに交換日記の文章が入る。', each: true },
         fr: { paper: 'bk', hd: 'Notebook', name: '自由帳', quote: false, items: [], line: '', title: '', sub: '', text: '' }
     };
-    const nb = { preset: 'ob', paper: 'bk', tab: 'side', who: 'box', quote: false, pages: [], cur: 0 };
+    const nb = { preset: 'ob', paper: 'bk', tab: 'side', who: 'g', quote: false, pages: [], cur: 0 };
     const nbTabFor = (paper) => (paper === 'bk' ? 'side' : 'top');
     const nbMax = () => (nb.paper !== 'bk' || nb.tab !== 'top' ? 10 : 8);
     $('sky-section').insertAdjacentHTML('afterend', `
         <div id="nb-section">
         <p class="hint">タブを押すと、ページが横にすべってめくれるノートだよ。最初は表紙が出ていて、ページはタブが右なら 10 枚、上なら 8 枚、方眼の点と無地なら 10 枚まで足せる。</p>
-        <p>相手の日記に落書きするとき</p>
-        <textarea id="nb-src" class="short" rows="2" placeholder="相手の書き込みの、編集画面の本文をまるごと貼る"></textarea>
-        <p class="hint">ここに貼ってから「本文のノートを読み込む」を押して、ページの「落書き」に書いて「読み込んだノートを書き直す」を押すと、落書きを入れたページが出てくるよ。できたものを、編集画面の本文とまるごと入れ替えてね。</p>
+        <p class="tw-step">① 前のノートを直す・相手のノートに落書きするときは、その書き込みを貼る<span class="tw-opt">（新しく作るなら空けておく）</span></p>
+        <textarea id="nb-src" class="short no-grow src-paste" spellcheck="false" placeholder="ノートが入った書き込みの、編集画面の本文をまるごと貼る"></textarea>
+        <p class="hint">ここに貼ってから「本文のノートを読み込む」を押して、直したり、ページの「落書き」に書いたりして「読み込んだノートを書き直す」を押すと、直したページが出てくるよ。できたものを、編集画面の本文とまるごと入れ替えてね。新しく作るときは空けておけば、ノートだけが出てくるから、本文に貼ってね。</p>
         <div class="tools" id="nb-load-row"><button type="button" id="nb-load">本文のノートを読み込む</button><span id="nb-load-pick" style="display: contents;"></span></div>
-        <p class="hint" id="nb-load-hint">前に書いたノートを直すときは、投稿の本文をまるごと本文の欄に貼ってから「本文のノートを読み込む」を押してね。表紙もページも全部この欄に出てくるよ。</p>
+        <p class="hint" id="nb-load-hint">上の欄に本文を貼ってから「本文のノートを読み込む」を押すと、表紙もページも全部この欄に出てくるよ。</p>
         <p>ひな形</p>
         <div class="tools" id="nb-preset"><button type="button" data-p="ob">観察日記</button><button type="button" data-p="ex">交換日記</button><button type="button" data-p="tw">二人で食べたもの</button><button type="button" data-p="sb">甘いもの帳</button><button type="button" data-p="fr">まっさら</button></div>
         <p>紙</p>
@@ -3095,7 +3123,7 @@ details.ck-row > summary span {
         <p id="nb-tabpos-lb" hidden>タブの位置（紙を選ぶと、罫線は右・ほかは上になる）</p>
         <div class="tools" id="nb-tabpos" hidden><button type="button" data-v="side">右に縦</button><button type="button" data-v="top">上に横</button></div>
         <p>書いた人（色と字）</p>
-        <div class="tools" id="nb-who"><button type="button" data-v="box">箱に合わせる</button><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button><button type="button" data-v="each">ページごと</button></div>
+        <div class="tools" id="nb-who"><button type="button" data-v="g">五条</button><button type="button" data-v="n">七海</button><button type="button" data-v="each">ページごと</button></div>
         <p>文章の形</p>
         <div class="tools" id="nb-quote"><button type="button" data-v="0">ふつう</button><button type="button" data-v="1">引用（左に線）</button></div>
         <div class="row">
@@ -3114,7 +3142,7 @@ details.ck-row > summary span {
         </div>
     `);
 
-    const nbBoxWho = () => (state.mode === 'n_box' ? 'n' : state.mode === 'g_box' ? 'g' : 'n');
+    const nbBoxWho = () => (state.mode === 'n_box' ? 'n' : state.mode === 'g_box' ? 'g' : '');
     const nbOwner = (w) => (w === 'g' ? 'Satoru Gojo' : 'Kento Nanami');
 
     function nbNewPage() {
@@ -3229,7 +3257,7 @@ details.ck-row > summary span {
         nb.paper = pr.paper;
         nb.tab = nbTabFor(pr.paper);
         nb.quote = pr.quote;
-        nb.who = pr.each ? 'each' : pr.owner || 'box';
+        nb.who = pr.each ? 'each' : pr.owner || 'g';
         nbSave();
         if (!nb.pages.length) nb.pages.push(nbNewPage());
         nb.pages.forEach((pg) => {
@@ -3365,7 +3393,7 @@ details.ck-row > summary span {
         const list = nbFind(nbOn() ? $('nb-src').value : target().value);
         $('nb-load-pick').innerHTML = '';
         if (!list.length) {
-            $('nb-load-hint').textContent = '本文の欄にノートが見つからなかったよ。投稿の本文をまるごと本文の欄に貼ってから押してね。';
+            $('nb-load-hint').textContent = 'ノートが見つからなかったよ。上の欄に、編集画面の本文をまるごと貼ってから押してね。';
             return;
         }
         if (list.length === 1) return nbLoad(list[0]);
@@ -3398,6 +3426,10 @@ details.ck-row > summary span {
     });
     nb.pages.push(nbNewPage());
     showNb();
+    // ノートは時計の横の「ノート」で作る（カードから独立）。書き換えたら下の出来上がりも直す
+    $('nb-home').appendChild($('nb-section'));
+    ['input', 'change'].forEach((t) => $('nb-section').addEventListener(t, () => renderSoon()));
+    $('nb-section').addEventListener('click', (ev) => { if (ev.target.closest('button')) renderSoon(); });
 
     // アドベントカレンダー：鍵をかけた投稿に 25 日分のタイルを置き、その日の分を書き足す
     const AD_ICONS = ['snow', 'star4', 'gift', 'tree', 'bell', 'moon', 'coffee', 'cookie', 'fire', 'heart', 'letter', 'music'];
@@ -3554,7 +3586,6 @@ details.ck-row > summary span {
         $('ss-section').hidden = cardKind !== 'ss';
         $('sky-section').hidden = cardKind !== 'sc';
         $('sc-box').hidden = cardKind !== 'sc';
-        $('nb-section').hidden = cardKind !== 'nb';
         $('st-section').hidden = !['ec', 'fm', 'bo'].includes(cardKind);
         $('ec-box').hidden = cardKind !== 'ec';
         $('fm-box').hidden = cardKind !== 'fm';
@@ -5513,7 +5544,7 @@ details.ck-row > summary span {
         const head = src.slice(0, Math.max(0, src.indexOf('<h2')) + 400);
         if (/class="n_box|data-name="Nanami Kento"/.test(head)) return 'n_box';
         if (/class="g_box|data-name="Gojo Satoru"/.test(head)) return 'g_box';
-        return state.mode;
+        return state.mode === 'box' ? (state.who === 'g' ? 'g_box' : 'n_box') : state.mode;
     };
     function fsMerged(src, text) {
         const clean = src.replace(FS_RE, '');
@@ -5536,7 +5567,7 @@ details.ck-row > summary span {
     function build() {
         const v = Object.fromEntries(fields.map((f) => [f, $(f).value]));
         if (nbOn()) return v['nb-src'];
-        if ((state.mode === 'n_box' || state.mode === 'g_box') && v['fs-src'].trim()) {
+        if ((state.mode === 'n_box' || state.mode === 'g_box' || state.mode === 'box') && v['fs-src'].trim()) {
             const merged = fsMerged(v['fs-src'], v['fs-text']);
             if (merged !== null) return merged;
         }
@@ -5581,7 +5612,7 @@ details.ck-row > summary span {
                     if ($('aj-rain').checked) parts += repeat('<i class="rn-d"></i>', 25);
                     if ($('aj-petal').checked) parts += `<div class="aj-p">${repeat('<i></i>', 8)}</div>`;
                 }
-                const box = `<div class="${state.box}${state.box === 'um' && $('um-yk').checked ? ' yk' : ''}">${parts}${inner}</div>`;
+                const box = `<div class="${state.box}${state.box === 'um' && $('um-yk').checked ? ' yk' : ''}">${parts}${fsTag(v['fs-text'], state.who === 'g' ? 'g_box' : 'n_box')}${inner}</div>`;
                 if (state.wrap === 'main') return `<main>${box}</main>`;
                 if (state.wrap) return `<div class="${state.wrap}">${box}</div>`;
                 return box;
@@ -5608,6 +5639,8 @@ details.ck-row > summary span {
                 return npHTML();
             case 'ck':
                 return clockHTML();
+            case 'nb':
+                return nbHTML();
             case 'xm':
                 return $('xm-src').value.trim();
             case 'cw':
@@ -5629,8 +5662,27 @@ details.ck-row > summary span {
     // 日記の CSS（365.css）に足す予定の「引用とリアクション」。足したあとも、二重になるだけで問題ない
     const PREVIEW_EXTRA_CSS = `.rq{display:block;margin:2px -4px 7px;padding:5px 10px 6px;border-left:3px solid;border-radius:4px 12px 12px 4px;background:oklch(0% 0 0 / 0.22);color:oklch(94% 0.005 240 / 0.6);font-size:0.92em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rq::before{display:block;margin-bottom:1px;color:oklch(94% 0.005 240 / 0.95);font-weight:700}.rq.g{border-color:var(--gjo)}.rq.g::before{content:"五条悟"}.rq.n{border-color:var(--nanami)}.rq.n::before{content:"七海建人"}.rx{display:inline-flex;align-items:center;justify-content:center;clear:both;margin:3px 6px 0;padding:2px 8px;border:1px solid oklch(100% 0 0 / 0.14);border-radius:999px;color:oklch(94% 0.005 240 / 0.75);font-size:11px;font-style:normal;line-height:1}.gs+.rx,.rev .nk+.rx{float:right}.nk+.rx,.rev .gs+.rx{float:left}.rx+.nk,.rx+.gs{margin-top:8px}.cw .pn{position:relative;z-index:5;margin:0 0 6px;border-radius:10px;background:oklch(100% 0 0 / 0.07);font-size:10px;word-break:normal}.cw .pn>summary{display:block;width:auto;padding:9px 32px 9px 12px;color:oklch(94% 0.005 240 / 0.85);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cw details.pn>summary::before,.cw details.pn[open]>summary::before{content:"お知らせ";display:inline;width:auto;margin-right:8px;font-family:inherit;font-weight:700;color:var(--nanami);animation:none}.cw details.pn.g>summary::before,.cw details.pn.g[open]>summary::before{color:var(--gjo)}.cw .pn>summary::after{content:"\\E136";position:absolute;top:9px;right:11px;font-family:"Phosphor-Light";font-size:1.25em;line-height:1.3;color:oklch(94% 0.005 240 / 0.5)}.cw .pn[open]>summary{white-space:normal}.cw .pn[open]>summary::after{content:"\\E13C"}.tl .tl-ac {display: block;margin: 8px 0 6px;text-align: left !important;}.tl .tl-ac .tl-rb {display: inline-flex;align-items: center;gap: 4px;padding: 2px 8px;border: 1px solid oklch(100% 0 0 / 0.14);border-radius: 999px;color: oklch(94% 0.005 240 / 0.75);font-family: var(--en-font);font-size: 0.72em;font-style: normal;line-height: 1.4;vertical-align: middle;}.tl details.tl-ac > summary {display: block;width: auto;padding: 0;cursor: pointer;}.tl details.tl-ac > summary::before,.tl details.tl-ac[open] > summary::before {content: none;display: none;animation: none;}.tl .tl-ac .tl-rb::before {content: "\\E168";font-family: "Phosphor-Light";font-size: 1.15em;}.tl details.tl-ac[open] .tl-rb {border-color: oklch(100% 0 0 / 0.3);color: oklch(94% 0.005 240 / 0.95);}.tl .tl-it.lk:not(:has(> details.tl-ac)) > .tl-tx::after,.tl .tl-it.lk > details.tl-ac > summary::after {content: "\\E2A8";display: inline-flex;align-items: center;padding: 2px 8px;border: 1px solid oklch(100% 0 0 / 0.14);border-radius: 999px;font-family: "Phosphor-Fill";font-size: 0.82em;line-height: 1.4;vertical-align: middle;}.tl .tl-it.lk:not(:has(> details.tl-ac)) > .tl-tx::after {display: block;width: fit-content;margin: 8px 0 6px;}.tl .tl-it.lk > details.tl-ac > summary::after {margin-left: 6px;}.tl .tl-it.lk.n > .tl-tx::after,.tl .tl-it.lk.n > details.tl-ac > summary::after {color: oklch(from var(--gjo) l c h / 0.85);}.tl .tl-it.lk.g > .tl-tx::after,.tl .tl-it.lk.g > details.tl-ac > summary::after {color: oklch(from var(--nanami) l c h / 0.85);}.tl .tl-cm {margin: 10px 0 2px;padding: 9px 14px;border-radius: 10px;background: oklch(100% 0 0 / 0.05);}.tl .tl-cm > p {display: grid;grid-template-columns: auto 1fr;column-gap: 8px;margin: 0;font-size: 0.85em;line-height: 1.8;color: var(--black);}.tl .tl-cm > p + p {margin-top: 9px;padding-top: 9px;border-top: 1px dotted oklch(100% 0 0 / 0.16);}.tl .tl-cm b {font-weight: 500;}.tl .tl-cm .g b {color: oklch(from var(--gjo) l c h / 0.8);}.tl .tl-cm .n b {color: oklch(from var(--nanami) l c h / 0.8);}.tl .tl-cm small {align-self: center;font-family: var(--en-font);font-size: 0.8em;color: color-mix(in srgb, var(--black) 45%, transparent);}.tl .tl-cm > p > span {grid-column: 1 / -1;}`;
 
+    // いまの形で貼った本文が残っていれば、出来上がりの上に知らせる
+    const SRC_OF = { review: ['rv-src', '感想のページ'], gm: ['gm-src', 'ゲームのページ'], sw: ['sw-src', 'スイーツメニューのページ'], dt: ['dt-src', 'おでかけ切符のページ'], gf: ['gf-src', 'プレゼントのページ'], tl: ['tw-src', 'タイムライン'], n_box: ['fs-src', 'メモを足す日記'], g_box: ['fs-src', 'メモを足す日記'], box: ['fs-src', 'メモを足す日記'], nb: ['nb-src', 'ノートの書き込み'] };
+    function srcNote() {
+        const s = SRC_OF[state.mode];
+        const on = !!(s && $(s[0]) && $(s[0]).value.trim());
+        $('src-note').hidden = !on;
+        if (on) $('src-note-t').textContent = `前に貼った${s[1]}から作っているよ。新しく書くときは消してね。`;
+    }
+    $('src-clear').addEventListener('click', () => {
+        const s = SRC_OF[state.mode];
+        if (!s || !$(s[0])) return;
+        remember();
+        $(s[0]).value = '';
+        $(s[0]).dispatchEvent(new Event('input', { bubbles: true }));
+        if (state.mode === 'nb') { nb.src = null; $('nb-insert').textContent = 'このノートを入れる'; }
+        render();
+    });
+
     function render() {
-        if ($('fs-src').value.trim()) $('fs-src-wrap').open = true;
+        srcNote();
+        $('nb-insert').parentElement.hidden = state.mode === 'nb' && !nbOn();
         if ($('fs-src').value.trim() || $('fs-text').value.trim()) $('fs-wrap').open = true;
         if (state.mode === 'ck') ckSum();
         // 日付が今日じゃないときは枠の色で知らせる（前の日の下書きをそのまま出さないように）
@@ -5640,7 +5692,7 @@ details.ck-row > summary span {
         const html = build();
         const PARTS = ['review', 'tl', 'sw', 'cw'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
-        const withLinks = $('links').checked && !isPart && state.mode !== 'xm' && !((state.mode === 'n_box' || state.mode === 'g_box') && $('fs-src').value.trim()) && !nbOn();
+        const withLinks = $('links').checked && !isPart && state.mode !== 'xm' && !((state.mode === 'n_box' || state.mode === 'g_box' || state.mode === 'box') && $('fs-src').value.trim()) && !nbOn();
         const out = (withLinks ? LINKS : '') + html;
         $('out').value = out;
 
@@ -6177,7 +6229,6 @@ details.ck-row > summary span {
         clearTimeout(renderTimer);
         remember();
         ['title', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-note', 'sw-after', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'dl-title', 'dl-code', 'vs-title', 'bgm-song', 'bgm-artist', 'line-free', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'cv-title', 'cv-en', 'cv-text', 'cv-top', 'cv-top2', 'cv-sign', 'cv-date', 'cv-to', 'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'].forEach((f) => { if ($(f)) $(f).value = ''; });
-        $('fs-src-wrap').open = false;
         $('fs-wrap').open = false;
         $('fs-src').dispatchEvent(new Event('input'));
         $('bt-take').checked = false;
