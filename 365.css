@@ -22061,7 +22061,7 @@ details.fs[open] > summary {
     top: 10px;
     right: 10px;
     left: 10px;
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     justify-content: center;
     box-sizing: border-box;
@@ -22072,10 +22072,6 @@ details.fs[open] > summary {
     box-shadow: 0 20px 44px oklch(0% 0 0 / 0.6);
     text-align: left;
     animation: fs-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-:has(> details.fs[open]) > h2 {
-    border-bottom-color: transparent;
 }
 
 .fs-sh::before {
@@ -22127,6 +22123,7 @@ details.fs[open] > summary {
 
 @media (max-width: 699px) {
     .fs-sh {
+        min-height: 110px;
         padding: 15px 20px 12px;
     }
 
