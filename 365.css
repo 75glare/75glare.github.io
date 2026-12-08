@@ -21980,13 +21980,13 @@ details.fs > summary {
     all: unset;
     position: absolute !important;
     z-index: 20;
-    top: 30px;
+    top: 26px;
     right: 30px;
     display: grid !important;
     place-items: center;
     box-sizing: border-box;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border: 1px solid var(--ring);
     border-radius: 50%;
     background: rgb(24 46 68 / 0.55);
