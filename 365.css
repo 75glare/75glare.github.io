@@ -22067,6 +22067,12 @@ details.fs > summary::before {
     color: var(--ink) !important;
 }
 
+@media (min-width: 768px) {
+    details.fs > summary {
+        right: 3em;
+    }
+}
+
 details.fs.g > summary::before {
     content: "\E5BC" !important;
 }
@@ -22143,9 +22149,13 @@ details.fs[open] > summary {
 
 .fs.g .fs-sh > p {
     font-family: var(--en-font);
-    font-size: 0.88em;
+    font-size: 0.85em;
     letter-spacing: 0.06em;
     color: color-mix(in oklch, var(--gjo) 78%, white);
+}
+
+.fs.g .fs-sh > b {
+    font-size: 0.59em;
 }
 
 .fs-sh > p > span {
