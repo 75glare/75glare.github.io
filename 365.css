@@ -1826,6 +1826,25 @@ main,
     -webkit-font-smoothing: antialiased;
 }
 
+@supports (-webkit-touch-callout: none) {
+    :is(main, .g_box, .n_box)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: oklch(24% 0.06 256);
+        pointer-events: none;
+        animation: glass-cover 0.35s ease-out 0.15s both;
+    }
+}
+
+@keyframes glass-cover {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
 .g_box {
     --glass-line: oklch(from var(--gjo) calc(l + 0.2) calc(c * 0.6) h / calc(0.12 * var(--lift)));
     --cap: "\E58E\2002 The moon was listening";
