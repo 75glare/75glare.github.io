@@ -22074,6 +22074,10 @@ details.fs[open] > summary {
     animation: fs-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+:has(> details.fs[open]) > h2 {
+    border-bottom-color: transparent;
+}
+
 .fs-sh::before {
     content: "";
     position: absolute;
@@ -22084,7 +22088,7 @@ details.fs[open] > summary {
 
 .fs-sh > p {
     margin: 0;
-    padding-right: 30px;
+    padding-right: 46px;
     font: 400 0.92em/1.9 var(--klee-font);
     letter-spacing: 0.04em;
     color: color-mix(in oklch, var(--nanami) 58%, white);
