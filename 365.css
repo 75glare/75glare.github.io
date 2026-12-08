@@ -14536,6 +14536,33 @@ details.tc .tc-sub {
     text-wrap: balance;
 }
 
+.nb-st > div > .nb-rk {
+    display: block;
+    width: fit-content;
+    max-width: 90%;
+    margin: 26px 4% 0 auto;
+    font: 400 0.9em/26px var(--klee-font);
+    letter-spacing: 0.04em;
+    text-align: right;
+    rotate: -2.5deg;
+    transform-origin: 100% 100%;
+}
+
+.nb-rk > span {
+    display: inline-block;
+}
+
+.nb-rk.n {
+    color: color-mix(in oklch, var(--nanami) 85%, white);
+}
+
+.nb-rk.g {
+    font-family: var(--en-font);
+    font-size: 0.86em;
+    letter-spacing: 0.06em;
+    color: color-mix(in oklch, var(--gjo) 85%, white);
+}
+
 .nb.tt {
     grid-template-columns: minmax(0, 1fr);
 }
@@ -21911,4 +21938,211 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
     background:
         radial-gradient(140% 60% at 50% 110%, oklch(100% 0 0 / 0.07), transparent 62%),
         linear-gradient(in oklch 25deg, oklch(30.5% 0.032 208), oklch(25% 0.031 226) 50%, oklch(19.5% 0.03 242));
+}
+
+/* =======================================
+    Memo (.fs)
+======================================= */
+details.fs {
+    display: block;
+    position: static;
+    margin: 0;
+    transition: none !important;
+}
+
+details.fs[open]::details-content {
+    animation: none !important;
+}
+
+.fs.n {
+    --c: var(--nanami);
+    --ink: rgb(196 186 140);
+    --ring: rgb(167 160 113 / 0.45);
+    --glow: rgb(167 160 113 / 0.16);
+    --edge: rgb(127 124 101 / 0.85);
+    --inner: rgb(167 160 113 / 0.14);
+}
+
+.fs.g {
+    --c: var(--gjo);
+    --ink: rgb(132 180 214);
+    --ring: rgb(108 168 196 / 0.45);
+    --glow: rgb(108 168 196 / 0.16);
+    --edge: rgb(86 124 152 / 0.85);
+    --inner: rgb(108 168 196 / 0.14);
+}
+
+details.fs > summary {
+    all: unset;
+    position: absolute !important;
+    z-index: 20;
+    top: 16px;
+    right: 30px;
+    display: grid !important;
+    place-items: center;
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--ring);
+    border-radius: 50%;
+    background: rgb(24 46 68 / 0.55);
+    box-shadow: 0 0 14px var(--glow);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.35s ease, background 0.35s ease;
+}
+
+details.fs > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.fs > summary:is(:focus, :focus-visible, :active) {
+    outline: none !important;
+}
+
+details.fs > summary::before {
+    content: "\E218" !important;
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+    translate: none !important;
+    rotate: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+    font: 400 14px/1 "Phosphor-Light" !important;
+    color: var(--ink) !important;
+}
+
+details.fs[open] > summary::before {
+    content: "\E4F6" !important;
+}
+
+details.fs > summary::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: -5px !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: 1px solid var(--ring) !important;
+    border-radius: 50% !important;
+    background: none !important;
+    opacity: 0;
+    pointer-events: none;
+    animation: fs-pulse 3.4s ease-in-out 1s 4 both;
+}
+
+details.fs[open] > summary::after {
+    animation: none;
+    opacity: 0;
+}
+
+details.fs[open] > summary {
+    background: rgb(28 52 78);
+}
+
+@media (hover: hover) {
+    details.fs > summary:hover {
+        border-color: var(--ink);
+    }
+}
+
+.fs-sh {
+    position: absolute;
+    z-index: 15;
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 85px;
+    padding: 20px 24px 16px;
+    border: 1px solid var(--edge);
+    background: rgb(24 46 68);
+    box-shadow: 0 20px 44px oklch(0% 0 0 / 0.6);
+    text-align: left;
+    animation: fs-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fs-sh::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--inner);
+    pointer-events: none;
+}
+
+.fs-sh > p {
+    margin: 0;
+    padding-right: 30px;
+    font: 400 0.92em/1.9 var(--klee-font);
+    letter-spacing: 0.04em;
+    color: color-mix(in oklch, var(--nanami) 58%, white);
+}
+
+.fs.g .fs-sh > p {
+    font-family: var(--en-font);
+    font-size: 0.88em;
+    letter-spacing: 0.06em;
+    color: color-mix(in oklch, var(--gjo) 78%, white);
+}
+
+.fs-sh > p > span {
+    display: inline-block;
+}
+
+.fs-sh > b {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    font: 400 0.62em/1 var(--en-font);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.8;
+}
+
+.fs-sh > b::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: var(--edge);
+}
+
+@media (min-width: 700px) {
+    .fs-sh {
+        left: auto;
+        width: 360px;
+    }
+}
+
+@keyframes fs-pulse {
+    0%, 100% {
+        scale: 0.95;
+        opacity: 0;
+    }
+    50% {
+        scale: 1.12;
+        opacity: 0.45;
+    }
+}
+
+@keyframes fs-in {
+    from {
+        opacity: 0;
+        translate: 0 -6px;
+        scale: 0.98;
+    }
 }

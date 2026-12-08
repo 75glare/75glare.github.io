@@ -1944,6 +1944,12 @@ details.ck-row > summary span {
             </div>
         </div>
 
+        <div data-for="n_box g_box" id="fs-box">
+            <label for="fs-text">相手のメモ（なくてもOK）</label>
+            <textarea id="fs-text" class="short" rows="2" placeholder="誤字じゃなくて、舞ってたことにしてもいいですよ。"></textarea>
+            <p class="hint">右上の封筒を押すと開く、相手からのひとこと。七海のノートなら五条から、五条のノートなら七海から。「。」のあとで折り返すよ。</p>
+        </div>
+
         <div data-for="n_box g_box main review box gm">
         <div class="body-head">
             <label for="body">本文<span data-for="review">（空にするとタイトルだけ）</span></label>
@@ -2157,9 +2163,9 @@ details.ck-row > summary span {
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
-    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note'];
+    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text'];
     const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more', 'bt-take'];
-    const PER_MODE = ['title', 'date', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
+    const PER_MODE = ['title', 'date', 'tag', 'body', 'fs-text', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }], bt: { who: 'g', qs: [{ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] }] } };
 
     const pad = (n) => String(n).padStart(2, '0');
@@ -3067,7 +3073,7 @@ details.ck-row > summary span {
 
     function nbNewPage() {
         const pr = NB_PRESET[nb.preset];
-        return { tab: '', off: false, who: nb.pages.length % 2 ? 'n' : 'g', line: '', title: '', sub: '', items: pr.items.map((k) => ({ k, v: '' })), text: '' };
+        return { tab: '', off: false, who: nb.pages.length % 2 ? 'n' : 'g', line: '', title: '', sub: '', items: pr.items.map((k) => ({ k, v: '' })), text: '', rk: '', rkw: '' };
     }
 
     function nbSave() {
@@ -3081,6 +3087,8 @@ details.ck-row > summary span {
             pg.title = q('.nb-title').value;
             pg.sub = q('.nb-sub').value;
             pg.text = q('.nb-text').value;
+            pg.rk = q('.nb-rk-tx').value;
+            pg.rkw = q('.nb-rk-w').value;
             pg.items = [...el.querySelectorAll('.nb-item')].map((r) => ({ k: r.querySelector('.nb-k').value, v: r.querySelector('.nb-v').value }));
         });
     }
@@ -3102,6 +3110,7 @@ details.ck-row > summary span {
                 <div ${pg.off ? 'hidden' : ''}><p>題名の下の小さな字</p><input class="nb-sub" type="text" autocomplete="off" value="${a(pg.sub)}" placeholder="${a(pr.sub)}"></div>
                 ${pg.items.map((it) => `<div class="row nb-item" style="flex-direction: row; gap: 8px;" ${pg.off ? 'hidden' : ''}><div><p>項目名</p><input class="nb-k" type="text" autocomplete="off" value="${a(it.k)}"></div><div><p>中身</p><input class="nb-v" type="text" autocomplete="off" value="${a(it.v)}"></div></div>`).join('')}
                 <div><p>文章（改行で次の行へ）</p><textarea class="nb-text short" placeholder="${a(pr.text)}">${(pg.text || '').replace(/</g, '&lt;')}</textarea></div>
+                <div class="row"><div><p>落書き（ページの右下に手書きの字で入る）</p><input class="nb-rk-tx" type="text" autocomplete="off" value="${a(pg.rk)}" placeholder="知ってました。直す暇がなかっただけです。"></div><div style="flex: 0 0 auto;"><p>書いた人</p><select class="nb-rk-w"><option value=""${pg.rkw ? '' : ' selected'}>ページを書いた人の相手</option><option value="g"${pg.rkw === 'g' ? ' selected' : ''}>五条</option><option value="n"${pg.rkw === 'n' ? ' selected' : ''}>七海</option></select></div></div>
                 <div class="tools"><button type="button" class="nb-item-add" ${pg.off ? 'hidden' : ''}>項目を足す</button><button type="button" class="nb-del" ${nb.pages.length > 1 ? '' : 'hidden'}>このページを消す</button></div>
             </div>`).join('');
         const lb = (pg, i) => (pg.tab || '').trim() || (pg.line || '').trim().split(/\s+[—-]\s+/)[0] || `${i + 1} 枚目`;
@@ -3136,15 +3145,23 @@ details.ck-row > summary span {
         const cls = ['nb', nb.paper, nb.tab === 'top' ? 'tt' : '', each ? 'ex' : '', w].filter((c) => c).join(' ');
         const tabs = pages.map((pg, i) => `<details class="nb-n${each ? ' ' + pg.who : ''}"><summary>${t(pg.tab) || t((pg.line || '').split(/\s+[—-]\s+/)[0]) || String(i + 1)}</summary></details>`).join('');
         const lines = (x) => flat(x || '').split('\n').map((l) => safe(l.trim())).filter((l) => l);
+        const rkOf = (pg) => {
+            const s = flat(pg.rk || '').replace(/\s+/g, ' ').trim();
+            if (!s) return '';
+            const pw = each ? pg.who : w || 'g';
+            const rw = pg.rkw || (pw === 'g' ? 'n' : 'g');
+            const parts = s.match(/[^。！？!?]+[。！？!?」』）)]*|[。！？!?]+/g) || [s];
+            return `<span class="nb-rk ${rw}">${parts.map((x) => `<span>${safe(x.trim())}</span>`).join('')}</span>`;
+        };
         const body = pages.map((pg) => {
             const pc = [pg.off ? 'nb-off' : '', each ? pg.who : ''].filter((c) => c).join(' ');
             const open = pc ? `<div class="${pc}">` : '<div>';
             const txt = lines(pg.text);
-            if (pg.off) return `${open}${t(pg.line) ? `<small>${t(pg.line)}</small>` : ''}${txt.map((l) => `<p>${l}</p>`).join('')}</div>`;
+            if (pg.off) return `${open}${t(pg.line) ? `<small>${t(pg.line)}</small>` : ''}${txt.map((l) => `<p>${l}</p>`).join('')}${rkOf(pg)}</div>`;
             const items = pg.items.filter((it) => (it.v || '').trim());
             const dl = items.length ? `<dl>${items.map((it) => `<dt>${t(it.k)}</dt><dd>${t(it.v)}</dd>`).join('')}</dl>` : '';
             const tx = txt.length ? (nb.quote ? `<blockquote>${txt.join('')}</blockquote>` : txt.map((l) => `<p>${l}</p>`).join('')) : '';
-            return `${open}${t(pg.line) ? `<small>${t(pg.line)}</small>` : ''}${t(pg.title) ? `<b>${t(pg.title)}</b>` : ''}${t(pg.sub) ? `<small>${t(pg.sub)}</small>` : ''}${dl}${tx}</div>`;
+            return `${open}${t(pg.line) ? `<small>${t(pg.line)}</small>` : ''}${t(pg.title) ? `<b>${t(pg.title)}</b>` : ''}${t(pg.sub) ? `<small>${t(pg.sub)}</small>` : ''}${dl}${tx}${rkOf(pg)}</div>`;
         }).join('');
         const cover = `<div><span class="nb-lb"><b>${v('nb-name')}</b><i>${v('nb-owner')}</i><small>${v('nb-hint')}</small></span></div>`;
         return `<div class="${cls}"><div class="nb-hd">${v('nb-hd')}</div><div class="nb-bt">${tabs}</div><div class="nb-pg"><div class="nb-st">${cover}${body}</div></div></div>`;
@@ -3270,6 +3287,7 @@ details.ck-row > summary span {
             const items = dts.map((dt) => ({ k: inner(dt), v: inner(dt.nextElementSibling && dt.nextElementSibling.tagName === 'DD' ? dt.nextElementSibling : null) }));
             const bq = pg.querySelector('blockquote');
             const text = bq ? inner(bq) : kids.filter((k) => k.tagName === 'P').map((k) => inner(k)).join('\n');
+            const rk = pg.querySelector(':scope > .nb-rk');
             const line0 = inner(line);
             const auto = line0.replace(/<[^>]*>/g, '').trim().split(/\s+[—-]\s+/)[0];
             return {
@@ -3280,7 +3298,9 @@ details.ck-row > summary span {
                 title: inner(b),
                 sub: inner(sub),
                 items: items.length ? items : [],
-                text
+                text,
+                rk: rk ? [...rk.children].map((x) => x.textContent.trim()).join('') || rk.textContent.trim() : '',
+                rkw: rk ? (rk.classList.contains('n') ? 'n' : 'g') : ''
             };
         });
         if (!nb.pages.length) nb.pages.push(nbNewPage());
@@ -5430,6 +5450,16 @@ details.ck-row > summary span {
     const orPos = () => state.orPos[state.mode] || '';
     const orTag = (ce = orPos() === 'ce') => orPos() ? `<i class="or or-bg${ce ? ' ce' : ''}" data-o="${state.or}">${state.or}</i>` : '';
 
+    // 相手のメモ（365.css の Memo）。書いた人は箱の相手
+    const fsTag = (text, mode) => {
+        const s = flat(text || '').replace(/\s+/g, ' ').trim();
+        if (!s) return '';
+        const w = mode === 'n_box' ? 'g' : 'n';
+        const name = w === 'g' ? 'Gojo' : 'Nanami';
+        const parts = s.match(/[^。！？!?]+[。！？!?」』）)]*|[。！？!?]+/g) || [s];
+        return `<details class="fs ${w}"><summary aria-label="${name} のメモ"></summary><div class="fs-sh"><p>${parts.map((x) => `<span>${safe(x.trim())}</span>`).join('')}</p><b>From ${name}</b></div></details>`;
+    };
+
     function build() {
         const v = Object.fromEntries(fields.map((f) => [f, $(f).value]));
         const date = v.date.replace(/-/g, '');
@@ -5438,9 +5468,9 @@ details.ck-row > summary span {
 
         switch (state.mode) {
             case 'n_box':
-                return `<div class="n_box">${orTag()}<h2 class="klee"${date ? ` data-date="${date}"` : ''}${tag}>${title || 'Untitled'}</h2>\n${boardParagraphs(v.body)}</div>`;
+                return `<div class="n_box">${orTag()}${fsTag(v['fs-text'], 'n_box')}<h2 class="klee"${date ? ` data-date="${date}"` : ''}${tag}>${title || 'Untitled'}</h2>\n${boardParagraphs(v.body)}</div>`;
             case 'g_box':
-                return `<div class="g_box">${orTag()}<h2${date ? ` data-date="${date}"` : ''}${tag}>${title || 'Untitled'}</h2>\n${boardParagraphs(v.body)}</div>`;
+                return `<div class="g_box">${orTag()}${fsTag(v['fs-text'], 'g_box')}<h2${date ? ` data-date="${date}"` : ''}${tag}>${title || 'Untitled'}</h2>\n${boardParagraphs(v.body)}</div>`;
             case 'main': {
                 const h2 = title ? `<h2${date ? ` data-date="${date}"` : ''}>${title}</h2>` : '';
                 return `<main>${orTag()}${h2}${paragraphs(v.body)}</main>`;
