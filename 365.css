@@ -2053,7 +2053,8 @@ main>*:last-child,
     opacity: 0.65;
     cursor: pointer;
     transition: opacity 0.5s ease;
-    animation: ct-more 2.8s ease-in-out infinite;
+    animation: ct-more 2.8s ease-in-out infinite, ct-more-end linear both;
+    animation-timeline: auto, --box-scroll;
 }
 
 :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)>.ct::scroll-button(down):hover,
@@ -2070,6 +2071,17 @@ main>*:last-child,
 
 .um>.ct::scroll-button(down) {
     top: calc(anchor(bottom) - 12px);
+}
+
+@keyframes ct-more-end {
+    0%,
+    97% {
+        filter: none;
+    }
+
+    100% {
+        filter: opacity(0);
+    }
 }
 
 @keyframes ct-more {
@@ -17002,20 +17014,20 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl {
-    animation: fm-rlA 16.6s linear both;
+    animation: fm-rlA 15s linear both;
 }
 
 @keyframes fm-rlA {
     0% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    19.28% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    24.70% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    38.55% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    43.98% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    57.83% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    63.25% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    77.11% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    82.53% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    96.39% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    10.67% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    16.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    32% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    38% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    53.33% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    59.33% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    74.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    80.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    96% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
     100% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
 }
 
@@ -17025,7 +17037,7 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:first-child {
-    animation: fm-faA 3.2s linear 0s both, fm-fbA 0.6s linear 16s forwards;
+    animation: fm-faA 1.6s linear 0s both, fm-fbA 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx {
@@ -17040,39 +17052,39 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(1) {
-    animation: fm-ltA 3.2s linear 0s both, fm-lbA 0.6s linear 16s forwards;
+    animation: fm-ltA 1.6s linear 0s both, fm-lbA 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) > .fm-bt::before {
-    animation: fm-auA 0.6s linear 16s forwards;
+    animation: fm-auA 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) > .fm-wd {
-    animation: fm-glA 16.6s linear both;
+    animation: fm-glA 15s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-wd::before {
-    animation: fm-bwA 16.6s linear both;
+    animation: fm-bwA 15s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(2),
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(2) {
-    animation-delay: 3.2s;
+    animation-delay: 1.6s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(3),
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(3) {
-    animation-delay: 6.4s;
+    animation-delay: 4.8s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(4),
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(4) {
-    animation-delay: 9.6s;
+    animation-delay: 8s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(5),
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-tx > span:nth-child(5) {
-    animation-delay: 12.8s;
+    animation-delay: 11.2s;
 }
 
 @keyframes fm-faA {
@@ -17100,32 +17112,32 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 @keyframes fm-glA {
-    0%, 82% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
-    92%, 96% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0.18); }
+    0%, 80.08% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
+    91.15%, 95.57% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0.18); }
     100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
 }
 
 @keyframes fm-bwA {
-    0%, 80.72% { opacity: 0; }
-    91.57%, 96.39% { opacity: 1; }
+    0%, 78.66% { opacity: 0; }
+    90.67%, 96% { opacity: 1; }
     100% { opacity: 0; }
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl {
-    animation: fm-rlB 16.6s linear both;
+    animation: fm-rlB 15s linear both;
 }
 
 @keyframes fm-rlB {
     0% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    19.28% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    24.70% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    38.55% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    43.98% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    57.83% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    63.25% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    77.11% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    82.53% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    96.39% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    10.67% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    16.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    32% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    38% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    53.33% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    59.33% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    74.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    80.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    96% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
     100% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
 }
 
@@ -17135,7 +17147,7 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:first-child {
-    animation: fm-faB 3.2s linear 0s both, fm-fbB 0.6s linear 16s forwards;
+    animation: fm-faB 1.6s linear 0s both, fm-fbB 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx {
@@ -17150,39 +17162,39 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(1) {
-    animation: fm-ltB 3.2s linear 0s both, fm-lbB 0.6s linear 16s forwards;
+    animation: fm-ltB 1.6s linear 0s both, fm-lbB 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) > .fm-bt::before {
-    animation: fm-auB 0.6s linear 16s forwards;
+    animation: fm-auB 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) > .fm-wd {
-    animation: fm-glB 16.6s linear both;
+    animation: fm-glB 15s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-wd::before {
-    animation: fm-bwB 16.6s linear both;
+    animation: fm-bwB 15s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2),
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(2) {
-    animation-delay: 3.2s;
+    animation-delay: 1.6s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(3),
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(3) {
-    animation-delay: 6.4s;
+    animation-delay: 4.8s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(4),
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(4) {
-    animation-delay: 9.6s;
+    animation-delay: 8s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(5),
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(5) {
-    animation-delay: 12.8s;
+    animation-delay: 11.2s;
 }
 
 @keyframes fm-faB {
@@ -17210,32 +17222,32 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 @keyframes fm-glB {
-    0%, 82% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
-    92%, 96% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0.18); }
+    0%, 80.08% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
+    91.15%, 95.57% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0.18); }
     100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
 }
 
 @keyframes fm-bwB {
-    0%, 80.72% { opacity: 0; }
-    91.57%, 96.39% { opacity: 1; }
+    0%, 78.66% { opacity: 0; }
+    90.67%, 96% { opacity: 1; }
     100% { opacity: 0; }
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl {
-    animation: fm-rlC 16.6s linear both;
+    animation: fm-rlC 15s linear both;
 }
 
 @keyframes fm-rlC {
     0% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    19.28% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    24.70% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    38.55% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    43.98% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    57.83% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    63.25% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    77.11% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    82.53% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
-    96.39% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    10.67% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    16.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    32% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 1)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    38% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    53.33% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 2)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    59.33% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    74.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 3)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    80.67% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+    96% { transform: translateX(calc(-300px - (var(--fw) + 10px) * 4)); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
     100% { transform: translateX(-300px); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
 }
 
@@ -17245,7 +17257,7 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:first-child {
-    animation: fm-faC 3.2s linear 0s both, fm-fbC 0.6s linear 16s forwards;
+    animation: fm-faC 1.6s linear 0s both, fm-fbC 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx {
@@ -17260,39 +17272,39 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(1) {
-    animation: fm-ltC 3.2s linear 0s both, fm-lbC 0.6s linear 16s forwards;
+    animation: fm-ltC 1.6s linear 0s both, fm-lbC 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) > .fm-bt::before {
-    animation: fm-auC 0.6s linear 16s forwards;
+    animation: fm-auC 0.6s linear 14.4s forwards;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) > .fm-wd {
-    animation: fm-glC 16.6s linear both;
+    animation: fm-glC 15s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-wd::before {
-    animation: fm-bwC 16.6s linear both;
+    animation: fm-bwC 15s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2),
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(2) {
-    animation-delay: 3.2s;
+    animation-delay: 1.6s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(3),
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(3) {
-    animation-delay: 6.4s;
+    animation-delay: 4.8s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(4),
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(4) {
-    animation-delay: 9.6s;
+    animation-delay: 8s;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(5),
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-tx > span:nth-child(5) {
-    animation-delay: 12.8s;
+    animation-delay: 11.2s;
 }
 
 @keyframes fm-faC {
@@ -17320,14 +17332,14 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
 }
 
 @keyframes fm-glC {
-    0%, 82% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
-    92%, 96% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0.18); }
+    0%, 80.08% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
+    91.15%, 95.57% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0.18); }
     100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 22%, transparent), inset 0 0 24px oklch(0% 0 0 / 0.8), 0 0 30px oklch(70% 0.13 55 / 0); }
 }
 
 @keyframes fm-bwC {
-    0%, 80.72% { opacity: 0; }
-    91.57%, 96.39% { opacity: 1; }
+    0%, 78.66% { opacity: 0; }
+    90.67%, 96% { opacity: 1; }
     100% { opacity: 0; }
 }
 
