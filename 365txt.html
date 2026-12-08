@@ -1547,6 +1547,44 @@ label[for="cw-date"],
     border-bottom: 1px solid var(--line);
 }
 
+/* 相手のメモの欄：ふだんは畳む（見出しはほかの欄の名前と同じ形） */
+#fs-wrap,
+#fs-src-wrap {
+    margin-top: 12px;
+}
+
+#fs-wrap > summary,
+#fs-src-wrap > summary {
+    display: flex;
+    align-items: baseline;
+    padding: 0 0 4px;
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.85em;
+    color: var(--sub);
+}
+
+#fs-wrap > summary::-webkit-details-marker,
+#fs-src-wrap > summary::-webkit-details-marker {
+    display: none;
+}
+
+#fs-wrap > summary:focus,
+#fs-src-wrap > summary:focus {
+    outline: none;
+}
+
+#fs-wrap > summary::after,
+#fs-src-wrap > summary::after {
+    content: "＋";
+    margin-left: 0.6em;
+}
+
+#fs-wrap[open] > summary::after,
+#fs-src-wrap[open] > summary::after {
+    content: "－";
+}
+
 /* 時計：4 組を 1 組ずつ折りたためるように */
 details.ck-row {
     padding-bottom: 0;
@@ -1945,12 +1983,13 @@ details.ck-row > summary span {
         </div>
 
         <div data-for="n_box g_box" id="fs-box">
-            <label for="fs-text">相手のメモ（なくてもOK）</label>
+            <details id="fs-wrap"><summary>相手のメモ（なくてもOK）</summary>
             <textarea id="fs-text" class="short" rows="2" placeholder="ここに書きたいこと！"></textarea>
             <p class="hint">右上の封筒を押すと開く、相手からのひとこと。七海のノートなら僕から、僕のノートなら七海から。「。」のあとで折り返すよ。</p>
-            <details class="ck-row" id="fs-src-wrap"><summary><b>相手の日記に足すとき</b></summary>
+            <details id="fs-src-wrap"><summary>相手の日記に足すとき</summary>
             <textarea id="fs-src" class="short" rows="2" placeholder="相手の書き込みの、編集画面の本文をまるごと貼る"></textarea>
             <p class="hint" id="fs-hint">相手の書き込みの編集画面の本文をまるごと貼ると、メモを入れたページが出てくるよ。できたものを、編集画面の本文とまるごと入れ替えてね。前のメモは入れ替わる。メモを空にすると、メモを外したページになるよ。</p>
+            </details>
             </details>
         </div>
 
@@ -5592,6 +5631,7 @@ details.ck-row > summary span {
 
     function render() {
         if ($('fs-src').value.trim()) $('fs-src-wrap').open = true;
+        if ($('fs-src').value.trim() || $('fs-text').value.trim()) $('fs-wrap').open = true;
         if (state.mode === 'ck') ckSum();
         // 日付が今日じゃないときは枠の色で知らせる（前の日の下書きをそのまま出さないように）
         const stale = !!$('date').value && $('date').value !== today;
@@ -6138,6 +6178,7 @@ details.ck-row > summary span {
         remember();
         ['title', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-note', 'sw-after', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'dl-title', 'dl-code', 'vs-title', 'bgm-song', 'bgm-artist', 'line-free', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'cv-title', 'cv-en', 'cv-text', 'cv-top', 'cv-top2', 'cv-sign', 'cv-date', 'cv-to', 'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'].forEach((f) => { if ($(f)) $(f).value = ''; });
         $('fs-src-wrap').open = false;
+        $('fs-wrap').open = false;
         $('fs-src').dispatchEvent(new Event('input'));
         $('bt-take').checked = false;
         $('date').value = today;
