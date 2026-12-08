@@ -2063,6 +2063,7 @@ details.ck-row > summary span {
                     </div>
                     <div class="tools"><button type="button" id="bt-insert">このバトンを本文に入れる</button></div>
                     <p class="hint">質問の上の「Q.01」は日記で自動で付くから、質問には番号を書かなくていいよ。答えの欄で Enter を押すと、次の答えの欄が増える。判子は答えた人で変わるよ（僕はサングラス、七海は時計、二人は三日月）。</p>
+                    <p class="hint">本文に入れたバトンは覚えておくよ。投稿したあと、ページの編集室の Storage を開くと「Storage に足す」が出るから、記事の番号を入れて足してね。</p>
                 </div>
             </div>
             <div class="tool-panel" data-panel="vs">
@@ -5277,6 +5278,9 @@ details.ck-row > summary span {
         const html = btHTML();
         if (!html) { alert('バトンの名前と、質問を 1 つ以上書いてね。'); return; }
         insertAtCursor(html, true);
+        try {
+            localStorage.setItem('storage-new-baton', JSON.stringify({ title: $('bt-title').value.trim(), ch: state.mode === 'n_box' ? 'na' : 'gjo', day: new Date().toISOString().slice(0, 10) }));
+        } catch (e) { }
         state.bt.qs = [btNewQ()];
         ['bt-title', 'bt-en', 'bt-no', 'bt-note'].forEach((id) => { $(id).value = ''; });
         $('bt-take').checked = false;

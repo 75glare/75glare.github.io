@@ -721,7 +721,7 @@ body::before {
         67vw calc(75 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
         67vw calc(75 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
         67vw calc(75 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent);
-    animation: starBreath1 6.3s ease-in-out 3 both;
+    animation: starBreath1 6.3s ease-in-out 3 both, starRise 19s ease-out both;
 }
 
 body::after {
@@ -800,7 +800,7 @@ body::after {
         42vw calc(15 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(29.8% * var(--lift)), transparent),
         42vw calc(15 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(16.3% * var(--lift)), transparent),
         42vw calc(15 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(8.9% * var(--lift)), transparent);
-    animation: starBreath2 4.7s ease-in-out -2s 4 both;
+    animation: starBreath2 4.7s ease-in-out -2s 4 both, starRise 19s ease-out both;
 }
 
 @keyframes starBreath1 {
@@ -816,6 +816,32 @@ body::after {
     30% { opacity: 1; }
     52% { opacity: 0.58; }
     74% { opacity: 0.92; }
+}
+
+@keyframes starRise {
+    to {
+        transform: translateY(calc(-1.6 * var(--svu))) translateX(0.2vw);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body::before {
+        animation: starBreath1 6.3s ease-in-out 3 both, starDrift 90s ease-in-out -45s infinite alternate;
+    }
+
+    body::after {
+        animation: starBreath2 4.7s ease-in-out -2s 4 both, starDrift 70s ease-in-out -35s infinite alternate;
+    }
+}
+
+@keyframes starDrift {
+    from {
+        transform: translateY(calc(6 * var(--svu)));
+    }
+
+    to {
+        transform: translateY(calc(-6 * var(--svu))) translateX(0.8vw);
+    }
 }
 
 @property --sky-glow {

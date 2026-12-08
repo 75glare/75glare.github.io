@@ -205,12 +205,16 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 <div class="acts"><button type="button" class="btn small" data-add="st.icons">アイコンを足す</button></div>
             </div>
             <div class="panel">
-                <h2>カード</h2>
-                <div class="row" style="grid-template-columns: 1fr 1fr">
-                    <div><label for="st-bt-title">カードの上の見出し（空にすると出ないよ）</label><input type="text" id="st-bt-title" data-k="st.baton.title"></div>
-                    <div><label for="st-bt-sub">その下の小さな文</label><input type="text" id="st-bt-sub" data-k="st.baton.sub"></div>
+                <h2>バトン（ポケット）</h2>
+                <div id="st-new" class="item" hidden>
+                    <p class="hint" id="st-new-msg"></p>
+                    <div class="row" style="grid-template-columns: 9em 1fr">
+                        <div><label for="st-new-no">記事の番号（57/〇〇）</label><input type="text" id="st-new-no" inputmode="numeric" placeholder="例：165"></div>
+                        <div><label for="st-new-desc">ひとこと（カードと手前の紙に出る）</label><input type="text" id="st-new-desc" placeholder="例：僕が七海のために作ってあげたバトン第四弾！"></div>
+                    </div>
+                    <div class="acts"><button type="button" class="btn small" id="st-new-add">Storage に足す</button><button type="button" class="btn small warn" id="st-new-skip">足さない</button></div>
                 </div>
-                <p class="hint">1 つが 1 枚のカードになるよ。カードの右下に、ペンと名前（Gojo Satoru／Nanami Kento）が、五条は青、七海は黄色で出る。新しいバトンはいちばん下に足してね。スマホでは横にスワイプするカードになって、いちばん下に足したものが先頭に来る（30 個まで）。パソコンでは 3 列に、上から書いた順で並ぶよ。</p>
+                <p class="hint">1 つが 1 枚のカードになって、ポケットを開くと並ぶよ。いちばん下のバトンが、閉じたポケットの手前の紙（番号・題名・ひとこと）になる。新しいバトンはいちばん下に足してね。カードの右下に、ペンと名前（Gojo Satoru／Nanami Kento）が、五条は青、七海は黄色で出る。スマホでは横にスワイプ（いちばん下のものが先頭、30 個まで）、パソコンでは 2 列に上から書いた順で並ぶよ。</p>
                 <div id="st-items"></div>
                 <div class="acts"><button type="button" class="btn small" data-add="st.items">カードを足す</button></div>
             </div>
@@ -752,7 +756,35 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 <div class="acts"><button type="button" class="btn small" data-to-old="${i}">今の紹介文を「前の紹介」に移す</button></div>
             </div>`).join('');
     }
+    // ジェネレーターで本文に入れたバトンを、Storage に足す
+    function renderStNew() {
+        let nb = null;
+        try { nb = JSON.parse(localStorage.getItem('storage-new-baton') || 'null'); } catch (e) { nb = null; }
+        const has = nb && state.st.items.some((it) => String(it.title).replace(/<[^>]*>/g, '').trim() === nb.title);
+        $('st-new').hidden = !nb || !nb.title || has;
+        if (!nb || has) return;
+        $('st-new').className = `item ${nb.ch === 'na' ? 'na' : 'gjo'}`;
+        $('st-new-msg').textContent = `ジェネレーターで作ったバトン「${nb.title}」（${nb.ch === 'na' ? '七海' : '五条'}）が、まだ Storage にないよ。投稿したら、記事の番号とひとことを入れて足してね。`;
+    }
+    $('st-new-add').addEventListener('click', () => {
+        let nb = null;
+        try { nb = JSON.parse(localStorage.getItem('storage-new-baton') || 'null'); } catch (e) { nb = null; }
+        if (!nb) return;
+        const no = $('st-new-no').value.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '');
+        if (!no) { $('st-new-no').focus(); return; }
+        state.st.items.push({ ch: nb.ch === 'na' ? 'na' : 'gjo', href: `https://black.colorless.fyi/57/${no}`, title: nb.title, desc: $('st-new-desc').value.trim() });
+        state.st.date = today();
+        try { localStorage.removeItem('storage-new-baton'); } catch (e) { }
+        $('st-new-no').value = ''; $('st-new-desc').value = '';
+        renderForms();
+        render();
+    });
+    $('st-new-skip').addEventListener('click', () => {
+        try { localStorage.removeItem('storage-new-baton'); } catch (e) { }
+        renderStNew();
+    });
     function renderSt() {
+        renderStNew();
         const list = state.st.items;
         $('st-items').innerHTML = list.map((it, i) => `
             <div class="item ${it.ch}">
