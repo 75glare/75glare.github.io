@@ -22067,6 +22067,10 @@ details.fs > summary::before {
     color: var(--ink) !important;
 }
 
+details.fs.g > summary::before {
+    content: "\E5BC" !important;
+}
+
 details.fs[open] > summary::before {
     content: "\E4F6" !important;
 }
