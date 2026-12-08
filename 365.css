@@ -18,6 +18,10 @@
     animation: vtFadeIn 0.7s ease-out forwards;
 }
 
+:root:active-view-transition :is(main, .g_box, .n_box) {
+    background: linear-gradient(170deg, oklch(26% 0.06 254), oklch(23% 0.058 256));
+}
+
 @keyframes vtFadeOut {
     from {
         opacity: 1;
