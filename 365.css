@@ -7780,9 +7780,9 @@ main:has(.tl),
     margin: 1.2em 0.3em;
     padding: 0;
     overflow: hidden;
-    border: 1px solid oklch(100% 0 0 / 0.09);
-    border-radius: 10px;
-    background: oklch(100% 0 0 / 0.04);
+    border: 1px solid oklch(100% 0 0 / 0.11);
+    border-radius: 12px;
+    background: oklch(100% 0 0 / 0.03);
     text-align: left;
     scroll-margin-top: 35px;
 }
