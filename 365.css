@@ -21950,6 +21950,10 @@ details.fs {
     transition: none !important;
 }
 
+:is(.g_box, .n_box) > details.fs:first-child + h2 {
+    margin-top: 0;
+}
+
 details.fs[open]::details-content {
     animation: none !important;
 }
