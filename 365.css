@@ -22121,10 +22121,24 @@ details.fs[open] > summary {
     background: var(--edge);
 }
 
+@media (max-width: 699px) {
+    .fs-sh {
+        padding: 15px 20px 12px;
+    }
+
+    .fs-sh > p {
+        line-height: 1.75;
+    }
+
+    .fs-sh > b {
+        margin-top: 8px;
+    }
+}
+
 @media (min-width: 700px) {
     .fs-sh {
         left: auto;
-        width: 360px;
+        width: 420px;
     }
 }
 
