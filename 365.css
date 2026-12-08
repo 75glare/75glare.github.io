@@ -11,15 +11,11 @@
 }
 
 ::view-transition-old(root) {
-    animation: vtFadeOut 0.45s ease-in forwards;
+    animation: vtFadeOut 0.3s ease-in forwards;
 }
 
 ::view-transition-new(root) {
-    animation: vtFadeIn 0.7s ease-out forwards;
-}
-
-:root:active-view-transition :is(main, .g_box, .n_box) {
-    background: var(--glass-bg), rgb(22 45 70 / 0.72);
+    animation: vtFadeIn 0.3s ease-out forwards;
 }
 
 @keyframes vtFadeOut {
