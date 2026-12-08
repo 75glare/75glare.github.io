@@ -19,7 +19,7 @@
 }
 
 :root:active-view-transition :is(main, .g_box, .n_box) {
-    background: linear-gradient(170deg, oklch(26% 0.06 254), oklch(23% 0.058 256));
+    background: linear-gradient(rgb(22 41 64), rgb(23 52 76));
 }
 
 @keyframes vtFadeOut {
