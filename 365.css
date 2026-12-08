@@ -4246,7 +4246,7 @@ main .line.plain:has(> i.cst) {
 
 .fk .nk + .gs,
 .fk .gs + .nk {
-    margin-top: 12px;
+    margin-top: 8px;
 }
 
 .fk .nk + .nk,
@@ -15585,21 +15585,20 @@ details.tc .tc-sub {
 .nb:is(.sb, .wn).ex {
     --ic: "Y";
     --cov:
-        radial-gradient(120% 60% at 30% 108%, oklch(66% 0.06 40 / 0.45), transparent 70%),
         radial-gradient(120% 70% at 80% -10%, oklch(32% 0.05 282 / 0.5), transparent 70%),
-        linear-gradient(in oklch 180deg, oklch(37% 0.05 286), oklch(45% 0.05 310) 50%, oklch(53% 0.055 345) 80%, oklch(58% 0.06 25));
+        linear-gradient(in oklch 180deg, oklch(37% 0.05 286), oklch(45% 0.05 310) 50%, oklch(50% 0.055 335) 80%, oklch(53% 0.055 350));
     --pic:
         radial-gradient(1px 1px at 78% 12%, oklch(98% 0.01 240 / 0.7), transparent),
         radial-gradient(1px 1px at 64% 22%, oklch(98% 0.01 240 / 0.5), transparent),
         radial-gradient(1px 1px at 88% 30%, oklch(98% 0.01 240 / 0.45), transparent),
-        radial-gradient(90% 40% at 40% 104%, oklch(82% 0.08 55 / 0.55), transparent 70%),
-        linear-gradient(in oklch 180deg, oklch(36% 0.05 282), oklch(46% 0.055 305) 40%, oklch(60% 0.06 345) 70%, oklch(74% 0.07 48));
+        radial-gradient(90% 40% at 40% 104%, oklch(80% 0.07 35 / 0.5), transparent 70%),
+        linear-gradient(in oklch 180deg, oklch(36% 0.05 282), oklch(46% 0.055 305) 40%, oklch(60% 0.06 345) 70%, oklch(72% 0.065 30));
     --ink: linear-gradient(100deg, oklch(94% 0.03 238) 25%, oklch(92% 0.05 80) 75%);
     --sw1: oklch(40% 0.055 285);
     --sw2: oklch(50% 0.055 305);
     --sw3: oklch(60% 0.055 335);
     --sw4: oklch(70% 0.06 25);
-    --sw5: oklch(80% 0.065 55);
+    --sw5: oklch(78% 0.06 35);
 }
 
 .nb:is(.sb, .wn) {
@@ -15652,11 +15651,7 @@ details.tc .tc-sub {
     border: 0;
     border-radius: 0;
     background:
-        linear-gradient(var(--sw1), var(--sw1)) 0 0 / 100% 20% no-repeat,
-        linear-gradient(var(--sw2), var(--sw2)) 0 25% / 100% 20% no-repeat,
-        linear-gradient(var(--sw3), var(--sw3)) 0 50% / 100% 20% no-repeat,
-        linear-gradient(var(--sw4), var(--sw4)) 0 75% / 100% 20% no-repeat,
-        linear-gradient(var(--sw5), var(--sw5)) 0 100% / 100% 20% no-repeat;
+        linear-gradient(var(--sw1) 0 20%, var(--sw2) 0 40%, var(--sw3) 0 60%, var(--sw4) 0 80%, var(--sw5) 0);
 }
 
 .nb:is(.sb, .wn) .nb-st .nb-lb {
