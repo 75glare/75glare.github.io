@@ -13578,17 +13578,36 @@ details.tc[open] .tc-ce {
 }
 
 .tc-ct {
-    top: 2.2em;
+    top: 3.25em;
     left: 1.38em;
     box-sizing: border-box;
     width: 0.9em;
-    height: 1.55em;
+    height: 0.5em;
     border: 0.17em solid var(--cat);
     border-top: 0;
     border-radius: 0 0 0.4em 0.5em / 0 0 0.36em 0.5em;
-    -webkit-mask: linear-gradient(#000 0 0) left top / calc(100% - 0.17em) 100% no-repeat, linear-gradient(#000 0 0) right bottom / 0.21em 0.38em no-repeat, radial-gradient(circle closest-side, #000 92%, transparent) right 0 bottom 0.295em / 0.17em 0.17em no-repeat;
-    mask: linear-gradient(#000 0 0) left top / calc(100% - 0.17em) 100% no-repeat, linear-gradient(#000 0 0) right bottom / 0.21em 0.38em no-repeat, radial-gradient(circle closest-side, #000 92%, transparent) right 0 bottom 0.295em / 0.17em 0.17em no-repeat;
-    transform-origin: 0.085em 0;
+    transform-origin: 0.085em -1.05em;
+}
+
+.tc-ct::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 0.05em);
+    left: -0.17em;
+    width: 0.17em;
+    height: 1.1em;
+    background: var(--cat);
+}
+
+.tc-ct::after {
+    content: "";
+    position: absolute;
+    top: -0.085em;
+    right: -0.17em;
+    width: 0.17em;
+    height: 0.17em;
+    border-radius: 50%;
+    background: var(--cat);
 }
 
 .tc-cat.n {
