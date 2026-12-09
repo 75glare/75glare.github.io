@@ -13427,6 +13427,165 @@ details.tc[open] > .tc-tx {
     animation: cv-unfold 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+details.tc[open]:has(.tc-cat) > .tc-tx {
+    animation: tc-rise 0.8s ease 1.1s both;
+}
+
+@keyframes tc-rise {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+}
+
+details.tc {
+    --cat: oklch(15% 0.03 262);
+    --cat-eye: var(--gold);
+    --cat-rim: color-mix(in oklch, var(--gold) 55%, transparent);
+}
+
+details.tc.g {
+    --cat: oklch(93% 0.012 240);
+    --cat-eye: oklch(62% 0.13 232);
+    --cat-rim: oklch(28% 0.05 255 / 0.9);
+}
+
+details.tc .tc-art:has(> .tc-cat) {
+    font-size: 1.2em;
+    margin-bottom: 1.3em;
+}
+
+.tc-cat {
+    position: absolute;
+    z-index: 1;
+    top: 3.8em;
+    left: 4.35em;
+    width: 1.8em;
+    height: 2.6em;
+    filter: drop-shadow(0 0 0.6px var(--cat-rim));
+}
+
+.tc-cat i {
+    position: absolute;
+    display: block;
+}
+
+.tc-cb {
+    top: 0.85em;
+    left: 0.22em;
+    width: 1.36em;
+    height: 1.75em;
+    border-radius: 50% 50% 38% 38% / 78% 78% 22% 22%;
+    background: var(--cat);
+}
+
+.tc-cb::before,
+.tc-cb::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0.78em;
+    height: 1em;
+    border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    background: var(--cat);
+}
+
+.tc-cb::before {
+    left: -0.14em;
+}
+
+.tc-cb::after {
+    right: -0.14em;
+}
+
+.tc-ch {
+    top: 0.18em;
+    left: 0.3em;
+    width: 1.2em;
+    height: 1em;
+    border-radius: 50% 50% 46% 46% / 54% 54% 46% 46%;
+    background: var(--cat);
+}
+
+.tc-ch::before,
+.tc-ch::after {
+    content: "";
+    position: absolute;
+    top: -0.32em;
+    width: 0.47em;
+    height: 0.56em;
+    background: var(--cat);
+    clip-path: polygon(45% 0, 100% 100%, 0 100%);
+}
+
+.tc-ch::before {
+    left: 0.02em;
+    rotate: -12deg;
+}
+
+.tc-ch::after {
+    right: 0.02em;
+    rotate: 12deg;
+    scale: -1 1;
+}
+
+.tc-ce {
+    top: 0.44em;
+    left: 0.32em;
+    width: 0.13em;
+    height: 0.13em;
+    border-radius: 50%;
+    background: var(--cat-eye);
+    box-shadow: 0.43em 0 0 var(--cat-eye);
+    scale: 1 0.18;
+    transition: scale 0.25s ease;
+}
+
+details.tc[open] .tc-ce {
+    scale: 1 1;
+    transition-delay: 0.35s;
+}
+
+.tc-ct {
+    top: 2.2em;
+    left: 1.38em;
+    box-sizing: border-box;
+    width: 0.62em;
+    height: 1.55em;
+    border: 0.14em solid transparent;
+    border-bottom-color: var(--cat);
+    border-left-color: var(--cat);
+    border-radius: 0 0 0 0.62em;
+    transform-origin: 0.07em 0;
+}
+
+details.tc[open] .tc-ct {
+    animation: tc-tail 1.2s ease-in-out both;
+}
+
+@keyframes tc-tail {
+    0%,
+    100% {
+        rotate: 0deg;
+    }
+
+    22% {
+        rotate: 14deg;
+    }
+
+    46% {
+        rotate: -9deg;
+    }
+
+    70% {
+        rotate: 6deg;
+    }
+
+    88% {
+        rotate: -2deg;
+    }
+}
+
 details.tc.ln > summary {
     padding-top: calc(2.6em + 8px);
     overflow: visible clip;

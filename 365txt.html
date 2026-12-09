@@ -2623,7 +2623,7 @@ details.ck-row > summary span {
         const to = v('tc-to');
         const fr = v('tc-fr');
         const paras = flat($('tc-text').value).trim().split(/\n\s*\n/).map((b) => b.split('\n').map((l) => safe(l.trim())).join('\n')).filter((b) => b);
-        const art = '<span class="tc-art"><i class="tc-moon"></i><i class="tc-sp"></i><i class="tc-sp"></i><i class="tc-sp"></i></span>';
+        const art = '<span class="tc-art"><i class="tc-moon"></i><i class="tc-sp"></i><i class="tc-sp"></i><i class="tc-sp"></i><i class="tc-cat"><i class="tc-ct"></i><i class="tc-cb"></i><i class="tc-ch"><i class="tc-ce"></i></i></i></span>';
         const head = `${art}${title ? `<span class="tc-ti">${title}</span>` : ''}${en ? `<span class="tc-sub">${en}</span>` : ''}${nt ? `<span class="tc-nt">${nt}</span>` : ''}`;
         const body = `${to ? `<p class="tc-to">${to}</p>` : ''}${paras.map((b) => `<p>${b}</p>`).join('')}${fr ? `<p class="tc-fr"><small>from</small><b>${fr}</b></p>` : ''}`;
         return `<details class="tc ${moonWho()}${moon.ln ? ' ln' : ''}"><summary>${head}</summary><div class="tc-tx">${body}</div></details>`;
