@@ -13592,7 +13592,7 @@ details.tc[open] .tc-ce {
 }
 
 .tc-art:has(.tc-cat + .tc-cat) .tc-cat {
-    top: 3.35em;
+    top: 3.55em;
     left: 3.45em;
     scale: 0.8;
     transform-origin: 50% 100%;
