@@ -22326,7 +22326,7 @@ details.fs[open] > summary::after {
 }
 
 details.fs[open] > summary {
-    background: rgb(28 52 78);
+    background: rgb(26 41 64);
 }
 
 @media (hover: hover) {
@@ -22348,7 +22348,7 @@ details.fs[open] > summary {
     min-height: 85px;
     padding: 20px 24px 16px;
     border: 1px solid var(--edge);
-    background: rgb(24 46 68);
+    background: linear-gradient(#132236, #1a2d46);
     box-shadow: 0 20px 44px oklch(0% 0 0 / 0.6);
     text-align: left;
     animation: fs-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
