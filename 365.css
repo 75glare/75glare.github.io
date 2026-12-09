@@ -2201,6 +2201,21 @@ main {
     --lk: color-mix(in oklch, var(--black), var(--nanami) 85%);
 }
 
+@media (hover: hover) {
+    :is(.g_box, .n_box) a,
+    :is(.g_box, .n_box) a:visited {
+        background-image: linear-gradient(color-mix(in oklch, var(--lk) 28%, transparent), color-mix(in oklch, var(--lk) 28%, transparent));
+        transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    :is(.g_box, .n_box) a:is(:hover, :focus-visible) {
+        background-image: linear-gradient(color-mix(in oklch, var(--lk) 80%, transparent), color-mix(in oklch, var(--lk) 80%, transparent));
+        color: color-mix(in oklch, var(--lk) 45%, white) !important;
+        text-shadow: 0 0 8px color-mix(in oklch, var(--lk) 60%, transparent), 0 0 18px color-mix(in oklch, var(--lk) 30%, transparent) !important;
+        outline: none;
+    }
+}
+
 main p,
 :is(.g_box, .n_box) p {
     margin-bottom: 1.08em;
