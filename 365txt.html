@@ -2581,7 +2581,7 @@ details.ck-row > summary span {
     showCover();
 
     // 月の手紙：三日月ときらめきの表紙に、タイトルと英文。封筒の印を押すと手紙が開く。色は書いた人の色
-    const moon = { who: 'g', ln: false };
+    const moon = { who: 'g', ln: false, cat: '' };
     const MOON_HINT = {
         g: { ti: '例：満ちる月に', en: '例：Every night, a little more of you.', nt: '例：FOR NANAMI ／ 11.16', to: '例：Dear Nanami,', fr: '例：Satoru' },
         n: { ti: '例：月影のことづて', en: '例：A few quiet words, left in the moonlight.', nt: '例：FOR SATORU ／ 11.16', to: '例：Dear Satoru,', fr: '例：Kento' }
@@ -2596,6 +2596,9 @@ details.ck-row > summary span {
         <p class="hint">三日月の表紙の下に封筒の印が出て、押すと手紙が開くよ。月と字の色は書いた人の色。</p>
         <p>上と下の線</p>
         <div class="tools" id="tc-ln"><button type="button" data-ln="0">なし</button><button type="button" data-ln="1">あり</button></div>
+        <p>月の猫</p>
+        <div class="tools" id="tc-cat"><button type="button" data-cat="n">黒猫</button><button type="button" data-cat="g">白猫</button><button type="button" data-cat="2">二匹</button></div>
+        <p class="hint">誰のカードでも選べるよ。選ばなければ、書いた人に合わせる（七海は黒猫、僕は白猫）。</p>
         <div class="row">
             <div><p>タイトル</p><input id="tc-title" type="text" autocomplete="off"></div>
             <div><p>英文</p><input id="tc-en" type="text" autocomplete="off"></div>
@@ -2614,6 +2617,7 @@ details.ck-row > summary span {
     `);
 
     const moonWho = () => (state.mode === 'n_box' ? 'n' : state.mode === 'g_box' ? 'g' : moon.who);
+    const moonCat = () => moon.cat || moonWho();
 
     function moonHTML() {
         const v = (id) => safe($(id).value.trim());
@@ -2623,7 +2627,9 @@ details.ck-row > summary span {
         const to = v('tc-to');
         const fr = v('tc-fr');
         const paras = flat($('tc-text').value).trim().split(/\n\s*\n/).map((b) => b.split('\n').map((l) => safe(l.trim())).join('\n')).filter((b) => b);
-        const art = '<span class="tc-art"><i class="tc-moon"></i><i class="tc-sp"></i><i class="tc-sp"></i><i class="tc-sp"></i><i class="tc-cat"><i class="tc-ct"></i><i class="tc-cb"></i><i class="tc-ch"><i class="tc-ce"></i></i></i></span>';
+        const cat = (c) => `<i class="tc-cat${c}"><i class="tc-ct"></i><i class="tc-cb"></i><i class="tc-ch"><i class="tc-ce"></i></i></i>`;
+        const kind = moonCat();
+        const art = `<span class="tc-art"><i class="tc-moon"></i><i class="tc-sp"></i><i class="tc-sp"></i><i class="tc-sp"></i>${kind === '2' ? cat(' n') + cat(' g') : cat(' ' + kind)}</span>`;
         const head = `${art}${title ? `<span class="tc-ti">${title}</span>` : ''}${en ? `<span class="tc-sub">${en}</span>` : ''}${nt ? `<span class="tc-nt">${nt}</span>` : ''}`;
         const body = `${to ? `<p class="tc-to">${to}</p>` : ''}${paras.map((b) => `<p>${b}</p>`).join('')}${fr ? `<p class="tc-fr"><small>from</small><b>${fr}</b></p>` : ''}`;
         return `<details class="tc ${moonWho()}${moon.ln ? ' ln' : ''}"><summary>${head}</summary><div class="tc-tx">${body}</div></details>`;
@@ -2632,6 +2638,7 @@ details.ck-row > summary span {
     function showMoon() {
         document.querySelectorAll('#tc-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === moon.who));
         document.querySelectorAll('#tc-ln button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ln === (moon.ln ? '1' : '0')));
+        document.querySelectorAll('#tc-cat button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === moonCat()));
         $('tc-title').placeholder = MOON_HINT[moonWho()].ti;
         $('tc-en').placeholder = MOON_HINT[moonWho()].en;
         $('tc-nt').placeholder = MOON_HINT[moonWho()].nt;
@@ -2649,6 +2656,12 @@ details.ck-row > summary span {
         const b = ev.target.closest('button');
         if (!b) return;
         moon.ln = b.dataset.ln === '1';
+        showMoon();
+    });
+    $('tc-cat').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        moon.cat = b.dataset.cat;
         showMoon();
     });
     $('tc-insert').addEventListener('click', () => insertAtCursor(moonHTML(), true));
