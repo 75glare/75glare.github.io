@@ -13562,13 +13562,43 @@ details.tc[open] .tc-ce {
     top: 2.2em;
     left: 1.38em;
     box-sizing: border-box;
-    width: 0.62em;
+    width: 0.9em;
     height: 1.55em;
-    border: 0.17em solid transparent;
-    border-bottom-color: var(--cat);
-    border-left-color: var(--cat);
-    border-radius: 0 0 0 0.62em;
-    transform-origin: 0.07em 0;
+    border: 0.17em solid var(--cat);
+    border-top: 0;
+    border-radius: 0 0 0.4em 0.5em / 0 0 0.36em 0.5em;
+    -webkit-mask: linear-gradient(#000 0 0) left top / calc(100% - 0.17em) 100% no-repeat, linear-gradient(#000 0 0) right bottom / 0.21em 0.38em no-repeat, radial-gradient(circle closest-side, #000 92%, transparent) right 0 bottom 0.295em / 0.17em 0.17em no-repeat;
+    mask: linear-gradient(#000 0 0) left top / calc(100% - 0.17em) 100% no-repeat, linear-gradient(#000 0 0) right bottom / 0.21em 0.38em no-repeat, radial-gradient(circle closest-side, #000 92%, transparent) right 0 bottom 0.295em / 0.17em 0.17em no-repeat;
+    transform-origin: 0.085em 0;
+}
+
+.tc-cat.n {
+    --cat: oklch(15% 0.03 262);
+    --cat-eye: oklch(from var(--nanami) 82% 0.08 h);
+    --cat-rim: color-mix(in oklch, oklch(from var(--nanami) 82% 0.08 h) 55%, transparent);
+}
+
+.tc-cat.g {
+    --cat: oklch(93% 0.012 240);
+    --cat-eye: oklch(62% 0.13 232);
+    --cat-rim: oklch(28% 0.05 255 / 0.9);
+}
+
+.tc-art:has(.tc-cat + .tc-cat) .tc-cat {
+    top: 3.35em;
+    left: 3.45em;
+    scale: 0.8;
+    transform-origin: 50% 100%;
+}
+
+.tc-art:has(.tc-cat + .tc-cat) .tc-cat + .tc-cat {
+    top: 3.8em;
+    left: 4.85em;
+}
+
+.tc-cat + .tc-cat .tc-ct {
+    left: 1.25em;
+    scale: -1 1;
 }
 
 details.tc[open] .tc-ct {
@@ -22312,7 +22342,6 @@ details.fs[open] > summary {
 
 .fs-sh > p {
     margin: 0;
-    padding-right: 46px;
     font: 400 0.92em/1.9 var(--klee-font);
     letter-spacing: 0.04em;
     color: color-mix(in oklch, var(--nanami) 58%, white);
@@ -22329,8 +22358,15 @@ details.fs[open] > summary {
     font-size: 0.59em;
 }
 
+.fs-sh > p::before {
+    content: "";
+    float: right;
+    width: 38px;
+    height: 30px;
+}
+
 .fs-sh > p > span {
-    display: inline-block;
+    display: block;
 }
 
 .fs-sh > b {
