@@ -13530,14 +13530,14 @@ details.tc .tc-art:has(> .tc-cat) {
 }
 
 .tc-ce {
-    top: 0.44em;
-    left: 0.32em;
-    width: 0.13em;
-    height: 0.13em;
+    top: 0.42em;
+    left: 0.3em;
+    width: 0.16em;
+    height: 0.16em;
     border-radius: 50%;
     background: var(--cat-eye);
-    box-shadow: 0.43em 0 0 var(--cat-eye);
-    scale: 1 0.18;
+    box-shadow: 0.44em 0 0 var(--cat-eye);
+    scale: 1.15 0.42;
     transition: scale 0.25s ease;
 }
 
@@ -13552,7 +13552,7 @@ details.tc[open] .tc-ce {
     box-sizing: border-box;
     width: 0.62em;
     height: 1.55em;
-    border: 0.14em solid transparent;
+    border: 0.17em solid transparent;
     border-bottom-color: var(--cat);
     border-left-color: var(--cat);
     border-radius: 0 0 0 0.62em;
