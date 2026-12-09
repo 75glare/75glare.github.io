@@ -13467,6 +13467,13 @@ details.tc .tc-art:has(> .tc-cat) {
     margin-bottom: 1.3em;
 }
 
+@media (min-width: 768px) {
+    details.tc .tc-art:has(> .tc-cat) {
+        font-size: 1.56em;
+        margin-bottom: 0.4em;
+    }
+}
+
 .tc-cat {
     position: absolute;
     z-index: 1;
