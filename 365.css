@@ -13468,13 +13468,11 @@ details.tc[open]:has(.tc-cat) > .tc-tx {
 details.tc {
     --cat: oklch(15% 0.03 262);
     --cat-eye: var(--gold);
-    --cat-rim: color-mix(in oklch, var(--gold) 55%, transparent);
 }
 
 details.tc.g {
     --cat: oklch(93% 0.012 240);
     --cat-eye: oklch(62% 0.13 232);
-    --cat-rim: oklch(28% 0.05 255 / 0.9);
 }
 
 details.tc .tc-art:has(> .tc-cat) {
@@ -13496,7 +13494,6 @@ details.tc .tc-art:has(> .tc-cat) {
     left: 4.35em;
     width: 1.8em;
     height: 2.6em;
-    filter: drop-shadow(0 0 0.6px var(--cat-rim));
 }
 
 .tc-cat i {
@@ -13597,13 +13594,11 @@ details.tc[open] .tc-ce {
 .tc-cat.n {
     --cat: oklch(15% 0.03 262);
     --cat-eye: oklch(from var(--nanami) 82% 0.08 h);
-    --cat-rim: color-mix(in oklch, oklch(from var(--nanami) 82% 0.08 h) 55%, transparent);
 }
 
 .tc-cat.g {
     --cat: oklch(93% 0.012 240);
     --cat-eye: oklch(62% 0.13 232);
-    --cat-rim: oklch(28% 0.05 255 / 0.9);
 }
 
 .tc-art:has(.tc-cat + .tc-cat) .tc-cat {
