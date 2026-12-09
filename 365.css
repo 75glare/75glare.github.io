@@ -22326,6 +22326,10 @@ details.fs[open] > summary::after {
 }
 
 details.fs[open] > summary {
+    background: rgb(28 52 78);
+}
+
+details.fs.g[open] > summary {
     background: rgb(26 41 64);
 }
 
@@ -22348,7 +22352,7 @@ details.fs[open] > summary {
     min-height: 85px;
     padding: 20px 24px 16px;
     border: 1px solid var(--edge);
-    background: linear-gradient(#132236, #1a2d46);
+    background: rgb(24 46 68);
     box-shadow: 0 20px 44px oklch(0% 0 0 / 0.6);
     text-align: left;
     animation: fs-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -22367,6 +22371,10 @@ details.fs[open] > summary {
     font: 400 0.92em/1.9 var(--klee-font);
     letter-spacing: 0.04em;
     color: color-mix(in oklch, var(--nanami) 58%, white);
+}
+
+.fs.g .fs-sh {
+    background: linear-gradient(#132236, #1a2d46);
 }
 
 .fs.g .fs-sh > p {
