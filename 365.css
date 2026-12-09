@@ -13599,7 +13599,7 @@ details.tc[open] .tc-ct {
 }
 
 details.tc.ln > summary {
-    padding-top: calc(2.6em + 8px);
+    padding-top: calc(2.6em + 30px);
     overflow: visible clip;
     border-top: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
     border-bottom: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
