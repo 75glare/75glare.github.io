@@ -13408,6 +13408,18 @@ details.tc > summary {
     transition: color 0.4s ease;
 }
 
+details.tc > summary {
+    padding-bottom: 1.2em;
+}
+
+details.tc .tc-nt {
+    margin-top: 1.5em;
+}
+
+details.tc .tc-nt::after {
+    margin-top: 0.95em;
+}
+
 details:is(.tc, .ss)[open] .tc-nt::after {
     content: "\E21A";
     color: color-mix(in oklch, var(--gold) 90%, transparent);
