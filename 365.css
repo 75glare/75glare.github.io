@@ -22473,16 +22473,3 @@ details.fs.g[open] > summary {
         scale: 0.98;
     }
 }
-
-/* =======================================
-    Offscreen Posts
-======================================= */
-#postList > .post:not(:has(main.xm)) {
-    padding-bottom: 4px;
-    content-visibility: auto;
-    contain-intrinsic-size: auto 900px;
-}
-
-#postList > .post:not(:has(main.xm)) > .post-actions:last-child {
-    margin-bottom: 0;
-}
