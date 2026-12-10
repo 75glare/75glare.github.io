@@ -3486,13 +3486,19 @@ main.at .int-ti + * {
 }
 
 main.at .int .int-ti {
+    display: flex;
+    align-items: center;
     padding: 0 0 0.2em;
+}
+
+main.at .int > .int-ti:first-child {
+    margin-top: -1.7px;
 }
 
 main.at .int na,
 main.at .int go {
     font-size: 1em !important;
-    padding: 0 0 1.2em 1.55em;
+    padding: 0 0 1.2em;
 }
 
 main.at na + .int-ti {
@@ -3548,26 +3554,103 @@ main.at details[open]:first-of-type summary:not(.cl-sm)::before {
 }
 
 main.at .int na {
-    margin-bottom: 1.2em;
-    font-size: 1.02em !important;
+    margin: 1.3px 0 1.2em;
+    font-size: 1.0756em !important;
     letter-spacing: 0 !important;
     border-bottom: 1px dotted color-mix(in srgb, var(--color) 30%, transparent);
 }
 
 main.at .int go {
-    font-size: 0.96em !important;
+    margin-top: 0.3px;
+    font-size: 1.0126em !important;
 }
 
-main.at .int-ti::before {
+main.at .int-ti::after {
     content: "\E634";
-    font-size: 1.1em;
-    vertical-align: -0.02em;
+    order: 2;
+    flex: none;
+    box-sizing: border-box;
+    width: 2.2em;
+    height: 1.6em;
+    margin-left: auto;
+    font-family: "Phosphor-Light";
+    font-size: 1em;
+    line-height: calc(1.6em - 2px);
+    text-align: center;
     color: var(--c);
+    border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+    border-radius: 2px;
+    -webkit-font-smoothing: antialiased;
 }
 
-main.at .int-ti[data-ch="na"]::before {
+main.at .int-ti[data-ch="na"]::after {
     content: "\E4E6";
-    vertical-align: -0.1em;
+}
+
+main.at .int :is(na, go):is(:has(+ .int-kw), :has(+ .old + .int-kw)),
+main.at .int .old:has(+ .int-kw) {
+    margin-bottom: 0;
+    padding-bottom: 7.5px;
+    border-bottom: 0;
+}
+
+main.at .int go:is(:has(+ .int-kw), :has(+ .old + .int-kw)),
+main.at .int go.old:has(+ .int-kw) {
+    padding-bottom: 6.7px;
+}
+
+.int-nt {
+    margin-left: 0.3em;
+}
+
+.int-kw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding-bottom: 1.2em;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.int-kw > span {
+    margin: 0 !important;
+    padding: 0.38em 0.65em;
+    font-size: 0.9em !important;
+    letter-spacing: 0.06em !important;
+    color: oklch(from var(--sky-text) l c h / 0.95) !important;
+    background: oklch(100% 0 0 / 0.04);
+    border: 1px solid oklch(100% 0 0 / 0.12);
+    border-radius: 2px;
+}
+
+main.at .int .int-kw:has(+ .int-ti) {
+    padding-bottom: 16px;
+    border-bottom: 1px dotted color-mix(in srgb, var(--color) 30%, transparent);
+}
+
+main.at .int .int-kw + .int-ti {
+    margin-top: 13.3px;
+}
+
+@media screen and (min-width: 768px) {
+    main.at .int na {
+        font-size: 1.0622em !important;
+    }
+
+    main.at .int go {
+        font-size: 1.0011em !important;
+    }
+
+    main.at .int :is(na, go):is(:has(+ .int-kw), :has(+ .old + .int-kw)),
+    main.at .int .old:has(+ .int-kw) {
+        padding-bottom: 7.8px;
+    }
+
+    main.at .int go:is(:has(+ .int-kw), :has(+ .old + .int-kw)),
+    main.at .int go.old:has(+ .int-kw) {
+        padding-bottom: 7px;
+    }
 }
 
 main.at .int-ti details {
@@ -3628,6 +3711,14 @@ main.at .int-ti:has(details[open]) + * + .old {
     .at-tg span {
         padding-inline: 0.5em;
         letter-spacing: 0.02em;
+    }
+
+    .int-kw {
+        gap: 5px;
+    }
+
+    .int-kw > span {
+        letter-spacing: 0.02em !important;
     }
 
 }
