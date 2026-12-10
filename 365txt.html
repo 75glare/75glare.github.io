@@ -102,7 +102,8 @@ h1 {
 
 .modes button[aria-pressed="true"],
 .who button[aria-pressed="true"],
-.ck-who button[aria-pressed="true"] {
+.ck-who button[aria-pressed="true"],
+.ip-pk button[aria-pressed="true"] {
     border-color: var(--accent);
     background: color-mix(in oklch, var(--accent) 25%, var(--field));
 }
@@ -1584,6 +1585,76 @@ details.ck-row {
     padding-bottom: 0;
 }
 
+#om-who button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: color-mix(in oklch, var(--accent) 25%, var(--field));
+}
+
+.om-hd {
+    margin: 20px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-weight: 500;
+}
+
+.om-hd.g {
+    color: var(--gjo);
+}
+
+.om-hd.n {
+    color: var(--nanami);
+}
+
+#om-section .row.om-row,
+#om-section .row {
+    flex-direction: row;
+    gap: 8px;
+}
+
+#om-section .row > div + div {
+    margin-top: 0;
+}
+
+#om-section .om-k {
+    flex: 0 0 6.5em;
+}
+
+.ip-pk {
+    flex-wrap: wrap;
+}
+
+.lsc-it .ls-head {
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.row.lsc-tr {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.row.lsc-tr > div + div {
+    margin-top: 0;
+}
+
+.lsc-it .lsc-t,
+#lsc-section .lsc-t {
+    flex: 0 0 5.2em;
+}
+
+#lsc-section .lsc-more {
+    flex: 0 0 9em;
+}
+
+.lsc-act {
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.lsc-act button {
+    color: var(--sub);
+}
+
 details.ck-row[open] {
     padding-bottom: 18px;
 }
@@ -1697,6 +1768,7 @@ details.ck-row > summary span {
             <div class="modes">
                 <button type="button" data-mode="np">プレイヤー</button>
                 <button type="button" data-mode="ck">時計</button>
+                <button type="button" data-mode="lsc">iPhone</button>
                 <button type="button" data-mode="nb">ノート</button>
             </div>
             <p class="mode-gp">ページに足す</p>
@@ -1736,6 +1808,8 @@ details.ck-row > summary span {
         </div>
 
         <div data-for="ck" id="ck-home"></div>
+
+        <div data-for="lsc" id="lsc-home"></div>
 
         <div data-for="nb" id="nb-home"></div>
 
@@ -2186,7 +2260,7 @@ details.ck-row > summary span {
             </div>
             <div class="tool-panel" data-panel="card">
                 <div class="icons-body" id="cards">
-                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button></div>
+                    <div class="tools" id="card-kinds" style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);"><button type="button" data-kind="cv">星座</button><button type="button" data-kind="tc">月</button><button type="button" data-kind="ss">ふたつ星</button><button type="button" data-kind="sc">望遠鏡</button><button type="button" data-kind="ec">日食</button><button type="button" data-kind="fm">フィルム</button><button type="button" data-kind="bo">本</button><button type="button" data-kind="om">おみくじ</button></div>
                 </div>
             </div>
         </div>
@@ -3021,6 +3095,51 @@ details.ck-row > summary span {
     $('bo-l').addEventListener('input', boCheck);
     showSt();
 
+    // おみくじ：細く折った紙を押すと開いて、運勢と 3 行が縦書きで出る。見た目は advent.css にあるので、入れると読み込むタグも付く
+    const OM_EX = {
+        g: { nm: '五条', fu: '大吉', it: [['待ち人', 'すでに隣にいる'], ['恋愛', '迷わず進め'], ['甘味', 'ほどほどに']] },
+        n: { nm: '七海', fu: '吉', it: [['待ち人', '騒がしく来る'], ['恋愛', '手を離すな'], ['仕事', '定時で帰れ']] },
+    };
+    state.omWho = 'both';
+    $('st-section').insertAdjacentHTML('afterend', `
+        <div id="om-section" hidden>
+            <p class="hint">細く折ったおみくじを押すと開いて、運勢と 3 行が縦書きで出るよ。二人分にすると二枚が並ぶ。紙の下の判子は名前の字。空けたところは薄く出ている字のまま入る。一言は 1 行 12 字くらいまで。</p>
+            <div class="tools" id="om-who"><button type="button" data-v="both">二人分</button><button type="button" data-v="g">五条だけ</button><button type="button" data-v="n">七海だけ</button></div>
+            ${['g', 'n'].map((w) => `<div id="om-${w}-f">
+                <p class="om-hd ${w}">${w === 'g' ? '五条' : '七海'}のおみくじ</p>
+                <div class="row"><div><p>判子の名前</p><input id="om-${w}-nm" type="text" autocomplete="off" placeholder="${OM_EX[w].nm}"></div><div><p>運勢</p><input id="om-${w}-fu" type="text" autocomplete="off" placeholder="${OM_EX[w].fu}"></div></div>
+                ${[1, 2, 3].map((k) => `<div class="row"><div class="om-k"><p>項目 ${k}</p><input id="om-${w}-k${k}" type="text" autocomplete="off" placeholder="${OM_EX[w].it[k - 1][0]}"></div><div><p>一言</p><input id="om-${w}-v${k}" type="text" autocomplete="off" placeholder="${OM_EX[w].it[k - 1][1]}"></div></div>`).join('')}
+            </div>`).join('')}
+            <div class="tools"><button type="button" id="om-insert">このおみくじを入れる</button></div>
+        </div>
+    `);
+    function showOm() {
+        document.querySelectorAll('#om-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === state.omWho));
+        $('om-g-f').hidden = state.omWho === 'n';
+        $('om-n-f').hidden = state.omWho === 'g';
+    }
+    $('om-who').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        state.omWho = b.dataset.v;
+        showOm();
+        save();
+    });
+    function omOne(w) {
+        const v = (id, ex) => safe($(`om-${w}-${id}`).value.trim()) || ex;
+        const E = OM_EX[w];
+        const nm = v('nm', E.nm);
+        const its = [1, 2, 3].map((k) => [v('k' + k, E.it[k - 1][0]), v('v' + k, E.it[k - 1][1])]);
+        return `<details class="omk ${w}"><summary><span data-who="${attr(nm)}"></span><small>Tap to unfold</small></summary><div><b>${v('fu', E.fu)}</b>${its.map(([a, b]) => `<p><i>${a}</i>　${b}</p>`).join('')}<small>${nm}</small></div></details>`;
+    }
+    function omHTML() {
+        if (state.omWho === 'both') return `<div class="omk2">${omOne('g')}${omOne('n')}</div>`;
+        return omOne(state.omWho);
+    }
+    $('om-insert').addEventListener('click', () => insertAtCursor(omHTML(), true));
+    fields.push(...['g', 'n'].flatMap((w) => ['nm', 'fu', 'k1', 'v1', 'k2', 'v2', 'k3', 'v3'].map((x) => `om-${w}-${x}`)));
+    showOm();
+
     // 時計：時刻を押すと針がその時刻まで回って、言葉が出る。AUTO のときは針が今の時計のように回り、言葉が 6 秒ずつ順番に出る
     const CK_EX = [["21:00", "宵の明星", "g", "一番星、見つけた。七海の分も願っておいたよ。", "Evening star"], ["00:00", "天頂の銀河", "n", "日付が変わりました。おめでとうございます。", "Zenith of the galaxy"], ["03:00", "流星群の残響", "g", "いま流れたの見た？　寝てる場合じゃないって。", "Echoes of meteors"], ["05:00", "薄明の境界", "n", "夜が明けますね。……もう少しだけ、このままで。", "Edge of dawn"]];
     const ck = { who: CK_EX.map((x) => x[2]) };
@@ -3096,6 +3215,163 @@ details.ck-row > summary span {
     }
     $('ck-home').appendChild($('ck-section'));
     fields.push(...[1, 2, 3, 4].flatMap((k) => ['d', 't', 'j', 'e', 's', 'r'].map((x) => `ck-${x}${k}`)), 'ck-ft');
+
+    // iPhone（ロック画面）：閉じているとロック画面（日付・時刻・通知）、押すとトークが開いて、下まで読むと最後の返事が届く
+    const LSC_EX = {
+        g: {
+            to: '七海', dt: '2026-11-18', tm: '2:30', wp: 'g',
+            nf: [{ k: 'call', h: '', s: '', t: '1:48', m: '' }, { k: 'msg', h: '', s: '毛布、出しておきました。', t: '1:52', m: '3' }, { k: 'rem', h: 'しし座流星群', s: '今夜がピーク', t: '0:00', m: '' }],
+            ch: [{ k: 'cd', w: 'g', t: '', s: '11/17' }, { k: 't', w: 'g', t: '21:02', s: '今日の任務、ちょっと遠い' }, { k: 't', w: 'g', t: '21:03', s: '帰り何時になるかわかんない' }, { k: 't', w: 'n', t: '21:10', s: 'お気をつけて。' }, { k: 't', w: 'n', t: '23:30', s: 'しし座流星群、今夜がピークだそうです。' }, { k: 't', w: 'n', t: '23:31', s: '任務が終わったら、空を見てください。' }, { k: 'cd', w: 'g', t: '', s: '不在着信　1:48' }, { k: 't', w: 'n', t: '1:50', s: 'ベランダにいます。' }, { k: 't', w: 'n', t: '1:52', s: '毛布、出しておきました。' }],
+            rp: '今着いた。まだ流れてる？', rt: '2:30',
+        },
+        n: {
+            to: '五条さん', dt: '2026-11-18', tm: '6:05', wp: 'n',
+            nf: [{ k: 'call', h: '', s: '', t: '3:12', m: '' }, { k: 'pic', h: '', s: '', t: '3:10', m: '6' }, { k: 'rem', h: 'ゴミ出し', s: '燃えるゴミ（8 時まで）', t: '6:00', m: '' }],
+            ch: [{ k: 'cd', w: 'g', t: '', s: '11/18' }, { k: 't', w: 'n', t: '1:50', s: 'ベランダにいます。' }, { k: 't', w: 'g', t: '2:30', s: '今着いた。まだ流れてる？' }, { k: 't', w: 'g', t: '2:41', s: '七海寝てる……' }, { k: 't', w: 'g', t: '2:42', s: '毛布かけといたよ' }, { k: 't', w: 'g', t: '3:02', s: '流れ星見た！' }, { k: 't', w: 'g', t: '3:03', s: '七海の分もお願いしといた' }, { k: 'pic', w: 'g', t: '3:10', s: '' }, { k: 't', w: 'g', t: '3:10', s: '帰りにコンビニ寄った' }, { k: 'cd', w: 'g', t: '', s: '不在着信　3:12' }],
+            rp: '何をお願いしたんですか。', rt: '6:05',
+        },
+    };
+    const lscCopy = (o) => ({ own: o, ...JSON.parse(JSON.stringify(LSC_EX[o])) });
+    state.lsc = lscCopy('g');
+    const LSC_NF = [['call', '電話'], ['msg', 'メッセージ'], ['pic', '写真'], ['rem', 'リマインダー'], ['none', 'なし']];
+    const LSC_CH = [['t', '言葉'], ['pic', '写真'], ['cd', '札']];
+    const lscTo = () => state.lsc.to.trim() || (state.lsc.own === 'g' ? '七海' : '五条さん');
+    const pk = (name, list, cur, extra = '') => `<div class="tools ip-pk" data-p="${name}"${extra}>${list.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === cur}"${v === 'g' || v === 'n' ? ` class="${v}"` : ''}>${l}</button>`).join('')}</div>`;
+    const lscBox = document.createElement('div');
+    lscBox.id = 'lsc-section';
+    $('lsc-home').appendChild(lscBox);
+
+    function lscDraw() {
+        const L = state.lsc;
+        const v = (x) => attr(x || '');
+        lscBox.innerHTML = `
+            <p class="hint">閉じているときはロック画面（日付・時刻・通知）。押すとトークが開いて、下まで読むと持ち主の返事が「入力中…」のあとに届くよ。例の言葉が最初から入っているので、書きかえて使ってね。</p>
+            <details class="ck-row" open><summary><b>ロック画面</b><span id="lsc-sum0"></span></summary>
+            <p>持ち主（ロックを開く人。トークでは右側になる）</p>
+            ${pk('own', [['g', '五条'], ['n', '七海']], L.own)}
+            <p>待ち受け</p>
+            ${pk('wp', [['g', '夜空と月'], ['n', '海と青空']], L.wp)}
+            <div><p>相手の名前（トークのいちばん上と、電話・メッセージの通知に出る）</p><input type="text" autocomplete="off" data-f="to" value="${v(L.to)}" placeholder="${L.own === 'g' ? '七海' : '五条さん'}"></div>
+            <div class="row"><div><p>日付（曜日は自動）</p><input type="date" data-f="dt" value="${v(L.dt)}"></div><div><p>時刻（大きく出る）</p><input type="text" autocomplete="off" inputmode="numeric" data-f="tm" value="${v(L.tm)}" placeholder="2:30"></div></div>
+            </details>
+            ${L.nf.map((n, i) => `<details class="ck-row"${i === 0 ? ' open' : ''}><summary><b>通知 ${i + 1}</b><span id="lsc-sum-n${i}"></span></summary>
+            <p>種類</p>
+            ${pk('nf', LSC_NF, n.k, ` data-i="${i}"`)}
+            <div ${n.k === 'none' ? 'hidden' : ''}>
+            <div class="row"><div><p>${n.k === 'rem' ? '見出し' : '名前（空けると相手の名前）'}</p><input type="text" autocomplete="off" data-n="${i}" data-f="h" value="${v(n.h)}" placeholder="${n.k === 'rem' ? 'しし座流星群' : attr(lscTo())}"></div><div><p>時刻</p><input type="text" autocomplete="off" inputmode="numeric" data-n="${i}" data-f="t" value="${v(n.t)}" placeholder="1:48"></div></div>
+            <div class="row"><div><p>文${n.k === 'call' ? '（空けると「不在着信」）' : n.k === 'pic' ? '（空けると「写真を送信しました」）' : ''}</p><input type="text" autocomplete="off" data-n="${i}" data-f="s" value="${v(n.s)}"></div><div class="lsc-more"><p>ほか○件</p><input type="text" autocomplete="off" inputmode="numeric" data-n="${i}" data-f="m" value="${v(n.m)}" placeholder="3"></div></div>
+            </div>
+            </details>`).join('')}
+            <details class="ck-row" id="lsc-chat"><summary><b>トーク</b><span id="lsc-sum-c"></span></summary>
+            <p class="hint">上から順に並ぶよ。「札」は真ん中に出る小さな文字（日付や「不在着信　1:48」など）。「写真」はプリンの写真になる。持ち主が送った言葉には「既読」が付くよ。</p>
+            ${L.ch.map((r, i) => `<div class="ex-it lsc-it" data-i="${i}">
+                <div class="ls-head">${r.k === 'cd' ? '<span></span>' : pk('w', [['g', '五条'], ['n', '七海']], r.w)}${pk('k', LSC_CH, r.k)}</div>
+                <div class="row lsc-tr">${r.k === 'cd' ? '' : `<div class="lsc-t"><input type="text" autocomplete="off" inputmode="numeric" data-f="t" value="${v(r.t)}" placeholder="時刻"></div>`}${r.k === 'pic' ? '<div></div>' : `<div><input type="text" autocomplete="off" data-f="s" value="${v(r.s)}" placeholder="${r.k === 'cd' ? '例：11/17' : '言葉'}"></div>`}</div>
+                <div class="tools lsc-act"><button type="button" data-a="add">＋ 下に足す</button><button type="button" data-a="del">消す</button></div>
+            </div>`).join('')}
+            <div class="tools"><button type="button" data-a="push">＋ いちばん下に足す</button></div>
+            <p>最後の返事（持ち主が送る。下まで読むと届く。空けると出ない）</p>
+            <div class="row lsc-tr"><div class="lsc-t"><input type="text" autocomplete="off" inputmode="numeric" data-f="rt" value="${v(L.rt)}" placeholder="時刻"></div><div><input type="text" autocomplete="off" data-f="rp" value="${v(L.rp)}" placeholder="言葉"></div></div>
+            </details>
+            <div class="tools"><button type="button" data-a="ex">例の中身に戻す（${L.own === 'g' ? '五条' : '七海'}のスマホ）</button></div>`;
+        if (matchMedia('(min-width: 521px)').matches) lscBox.querySelectorAll('details.ck-row').forEach((d) => { d.open = true; });
+        lscSum();
+    }
+    function lscSum() {
+        const L = state.lsc;
+        const s0 = $('lsc-sum0');
+        if (!s0) return;
+        s0.textContent = `${L.own === 'g' ? '五条' : '七海'}のスマホ　${L.tm.trim() || '2:30'}`;
+        L.nf.forEach((n, i) => { $('lsc-sum-n' + i).textContent = n.k === 'none' ? 'なし' : `${LSC_NF.find((x) => x[0] === n.k)[1]}　${n.s.trim() || n.h.trim()}`; });
+        $('lsc-sum-c').textContent = `${L.ch.length} 件${L.rp.trim() ? '＋返事' : ''}`;
+    }
+    lscBox.addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        const L = state.lsc;
+        const it = b.closest('.lsc-it');
+        const p = b.closest('.ip-pk');
+        const opened = [...lscBox.querySelectorAll('details.ck-row')].map((d) => d.open);
+        if (b.dataset.a === 'ex') {
+            if (!confirm('書いた中身を消して、例の中身に戻す？')) return;
+            state.lsc = lscCopy(L.own);
+        } else if (b.dataset.a === 'push') {
+            const last = L.ch[L.ch.length - 1];
+            L.ch.push({ k: 't', w: last && last.k !== 'cd' ? last.w : (L.own === 'g' ? 'n' : 'g'), t: '', s: '' });
+        } else if (it && b.dataset.a) {
+            const i = Number(it.dataset.i);
+            if (b.dataset.a === 'add') L.ch.splice(i + 1, 0, { k: 't', w: L.ch[i].k === 'cd' ? (L.own === 'g' ? 'n' : 'g') : L.ch[i].w, t: '', s: '' });
+            else L.ch.splice(i, 1);
+        } else if (p) {
+            const val = b.dataset.v;
+            if (p.dataset.p === 'own') {
+                if (val === L.own) return;
+                const old = LSC_EX[L.own];
+                const { own, ...rest } = L;
+                // 例のまま書きかえていなければ、そのまま相手の例に入れかえる
+                if (JSON.stringify(rest) === JSON.stringify(old)) state.lsc = lscCopy(val);
+                else {
+                    L.own = val;
+                    if (L.wp === old.wp) L.wp = val;
+                    if (L.to === old.to) L.to = LSC_EX[val].to;
+                }
+            } else if (p.dataset.p === 'wp') L.wp = val;
+            else if (p.dataset.p === 'nf') L.nf[Number(p.dataset.i)].k = val;
+            else if (it && p.dataset.p === 'w') L.ch[Number(it.dataset.i)].w = val;
+            else if (it && p.dataset.p === 'k') L.ch[Number(it.dataset.i)].k = val;
+        } else return;
+        lscDraw();
+        if (b.dataset.a !== 'ex' && p?.dataset.p !== 'own') lscBox.querySelectorAll('details.ck-row').forEach((d, i) => { if (opened[i] !== undefined) d.open = opened[i]; });
+        if (b.dataset.a === 'add' || b.dataset.a === 'push') {
+            const rows = lscBox.querySelectorAll('.lsc-it');
+            const row = rows[b.dataset.a === 'push' ? rows.length - 1 : Number(it.dataset.i) + 1];
+            if (row) row.querySelector('input[data-f="s"]')?.focus();
+        }
+        render();
+    });
+    lscBox.addEventListener('input', (ev) => {
+        const f = ev.target.dataset.f;
+        if (!f) return;
+        const L = state.lsc;
+        const it = ev.target.closest('.lsc-it');
+        if (it) L.ch[Number(it.dataset.i)][f] = ev.target.value;
+        else if (ev.target.dataset.n !== undefined) L.nf[Number(ev.target.dataset.n)][f] = ev.target.value;
+        else L[f] = ev.target.value;
+        lscSum();
+        renderSoon();
+    });
+
+    function lscHTML() {
+        const L = state.lsc;
+        const o = L.own, p = o === 'g' ? 'n' : 'g';
+        const tag = (w) => (w === 'g' ? 'gs' : 'nk');
+        const to = lscTo();
+        const num = (x) => x.trim().replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[：]/g, ':');
+        const m = (L.dt || today).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+        const date = `${d.getMonth() + 1}月${d.getDate()}日 ${'日月火水木金土'[d.getDay()]}曜日`;
+        const nf = L.nf.filter((n) => n.k !== 'none').map((n) => {
+            const h = safe(n.h.trim()) || (n.k === 'rem' ? '' : safe(to));
+            const s = safe(n.s.trim()) || ({ call: '不在着信', pic: '写真を送信しました' }[n.k] || '');
+            const more = num(n.m);
+            const many = /^\d+$/.test(more) && Number(more) > 0;
+            const cls = ['lsc-nf', n.k === 'call' ? 'call' : '', n.k === 'pic' ? 'pic' : '', many ? 'stk' : '', n.k === 'msg' || n.k === 'pic' ? p : ''].filter((x) => x).join(' ');
+            const t = num(n.t);
+            return `<span class="${cls}"><small>${n.k === 'call' ? '電話' : n.k === 'rem' ? 'リマインダー' : 'メッセージ'}${t ? `<i>${safe(t)}</i>` : ''}</small>${h ? `<b>${h}</b>` : ''}${s}${many ? `<em>ほか ${Number(more)} 件</em>` : ''}${n.k === 'pic' ? '<i class="lsc-th"></i>' : ''}</span>`;
+        }).join('');
+        const dt = (x) => (num(x) ? ` data-t="${attr(num(x))}"` : '');
+        const rows = L.ch.map((r) => {
+            const s = safe(r.s.trim());
+            if (r.k === 'cd') return s ? `<i class="cd">${s}</i>` : '';
+            const rd = r.w === o ? ' data-r="既読"' : '';
+            if (r.k === 'pic') return `<div class="${tag(r.w)} lsc-pic"${rd}${dt(r.t)}>写真</div>`;
+            return s ? `<div class="${tag(r.w)}"${rd}${dt(r.t)}>${s}</div>` : '';
+        }).join('');
+        const rp = safe(L.rp.trim());
+        const reply = rp ? `<span class="lsc-dots">入力中…</span><div class="${tag(o)} lsc-ty"${dt(L.rt)}>${rp}</div>` : '';
+        return `<details class="lsc${L.wp === 'n' ? ' lsc-um' : ''}"><summary data-to="${attr(to)}"><span class="lsc-dt">${date}</span><span class="lsc-tm">${safe(num(L.tm) || '2:30')}</span><span class="lsc-mn"></span>${nf}<span class="lsc-ul">Tap to unlock</span></summary><div class="cw"><div class="ch"></div><div class="cb${o === 'n' ? ' rev' : ''}">${rows}${reply}</div><div class="cf"></div><div class="lsc-ip"><span>メッセージ</span></div></div></details>`;
+    }
+    lscDraw();
     // 区切り線・BGM・表紙・手紙・星・空・本などの入力欄も下書きに残す（iPhone はタブを切り替えると読み込み直すことがある）
     fields.push(...[
         'bgm-song', 'bgm-artist', 'line-free', 'line-color', 'line-count',
@@ -3603,6 +3879,7 @@ details.ck-row > summary span {
         $('ec-box').hidden = cardKind !== 'ec';
         $('fm-box').hidden = cardKind !== 'fm';
         $('bo-box').hidden = cardKind !== 'bo';
+        $('om-section').hidden = cardKind !== 'om';
         $('st-who-row').hidden = cardKind === 'bo';
     }
     $('card-kinds').addEventListener('click', (ev) => {
@@ -5652,6 +5929,8 @@ details.ck-row > summary span {
                 return npHTML();
             case 'ck':
                 return clockHTML();
+            case 'lsc':
+                return lscHTML();
             case 'nb':
                 return nbHTML();
             case 'xm':
@@ -5702,7 +5981,9 @@ details.ck-row > summary span {
         const stale = !!$('date').value && $('date').value !== today;
         $('date').classList.toggle('stale', stale);
         $('date').title = stale ? '今日の日付じゃないよ' : '';
-        const html = build();
+        const html0 = build();
+        // おみくじの見た目は advent.css にあるので、入っていれば読み込むタグを付ける
+        const html = /<details class="omk /.test(html0) && !html0.includes(AD_LINK) ? AD_LINK + html0 : html0;
         const PARTS = ['review', 'tl', 'sw', 'cw'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
         const withLinks = $('links').checked && !isPart && state.mode !== 'xm' && !((state.mode === 'n_box' || state.mode === 'g_box' || state.mode === 'box') && $('fs-src').value.trim()) && !nbOn();
@@ -5909,6 +6190,14 @@ details.ck-row > summary span {
             if (d.who === 'g' || d.who === 'n') state.who = d.who;
             if (d.whoBack === 'g' || d.whoBack === 'n') state.whoBack = d.whoBack;
             if (Array.isArray(d.ckWho) && d.ckWho.length === 4) { ck.who = d.ckWho; state.ckWho = d.ckWho; showCk(); }
+            if (['both', 'g', 'n'].includes(d.omWho)) { state.omWho = d.omWho; showOm(); }
+            if (d.lsc && typeof d.lsc === 'object' && Array.isArray(d.lsc.nf) && Array.isArray(d.lsc.ch)) {
+                const L0 = d.lsc, own = who2(L0.own, 'g');
+                state.lsc = { own, to: str(L0.to), dt: str(L0.dt), tm: str(L0.tm), wp: who2(L0.wp, own), rp: str(L0.rp), rt: str(L0.rt),
+                    nf: [0, 1, 2].map((i) => { const n = rows(L0.nf)[i] || {}; return { k: LSC_NF.some((x) => x[0] === n.k) ? n.k : 'none', h: str(n.h), s: str(n.s), t: str(n.t), m: str(n.m) }; }),
+                    ch: rows(L0.ch).map((r) => ({ k: LSC_CH.some((x) => x[0] === r.k) ? r.k : 't', w: who2(r.w, 'g'), t: str(r.t), s: str(r.s) })) };
+                lscDraw();
+            }
             if (typeof d.box === 'string' && Object.prototype.hasOwnProperty.call(BOX_PARTS, d.box)) state.box = d.box;
             if (typeof d.wrap === 'string') state.wrap = d.wrap;
             if (d.orPos && typeof d.orPos === 'object') state.orPos = d.orPos;
