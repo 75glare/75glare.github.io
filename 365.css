@@ -23206,6 +23206,10 @@ details.fs.g[open] > summary {
     animation: fs-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+:is(.g_box, .n_box):has(> details.fs[open]) > :not(details.fs) {
+    opacity: 0.28;
+}
+
 .fs-sh::before {
     content: "";
     position: absolute;
@@ -23216,7 +23220,7 @@ details.fs.g[open] > summary {
 
 .fs-sh > p {
     margin: 0;
-    font: 400 0.92em/1.9 var(--klee-font);
+    font: 400 0.98em/1.9 var(--klee-font);
     letter-spacing: 0.04em;
     color: color-mix(in oklch, var(--nanami) 58%, white);
 }
@@ -23227,13 +23231,13 @@ details.fs.g[open] > summary {
 
 .fs.g .fs-sh > p {
     font-family: var(--en-font);
-    font-size: 0.85em;
+    font-size: 0.92em;
     letter-spacing: 0.06em;
     color: color-mix(in oklch, var(--gjo) 78%, white);
 }
 
 .fs.g .fs-sh > b {
-    font-size: 0.59em;
+    font-size: 0.7em;
 }
 
 .fs-sh > p::before {
@@ -23253,11 +23257,10 @@ details.fs.g[open] > summary {
     justify-content: flex-end;
     gap: 8px;
     margin-top: 12px;
-    font: 400 0.62em/1 var(--en-font);
+    font: 400 0.7em/1 var(--en-font);
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--ink);
-    opacity: 0.8;
 }
 
 .fs-sh > b::before {
