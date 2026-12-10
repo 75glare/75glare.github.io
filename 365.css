@@ -6851,7 +6851,7 @@ main.lib:has(> .ti-tr.cv) details.mv:where([class*=" ic-"]):not([open]) > summar
     text-shadow: 0 0 8px color-mix(in srgb, oklch(84% 0.07 84) 40%, transparent);
 }
 
-main.lib:has(> .ti-tr.cv) > details.mv:is(.ic-moon, .ic-star, .ic-sparkle, .ic-rain, .ic-snow, .ic-wave, .ic-drop, .ic-flower, .ic-moon-stars, .ic-sun, .ic-notebook, .ic-notepad, .ic-bookmark, .ic-binoculars, .ic-clock, .ic-reel):not([open]) > summary::after {
+main.lib:has(> .ti-tr.cv) > details.mv:is(.ic-moon, .ic-star, .ic-sparkle, .ic-rain, .ic-snow, .ic-wave, .ic-drop, .ic-flower, .ic-moon-stars, .ic-sun, .ic-notebook, .ic-notepad, .ic-bookmark, .ic-binoculars, .ic-clock, .ic-phone, .ic-reel):not([open]) > summary::after {
     display: block !important;
     position: static !important;
     translate: none !important;
@@ -6920,6 +6920,10 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-binoculars:not([open]) > summary::afte
 
 main.lib:has(> .ti-tr.cv) > details.mv.ic-clock:not([open]) > summary::after {
     content: "Clock";
+}
+
+main.lib:has(> .ti-tr.cv) > details.mv.ic-phone:not([open]) > summary::after {
+    content: "Phone";
 }
 
 main.lib:has(> .ti-tr.cv) > details.mv.ic-reel:not([open]) > summary::after {
@@ -18766,6 +18770,7 @@ details.ic-heart { --sm-icon: "\E2A8"; }
 details.ic-letter { --sm-icon: "\E214"; }
 details.ic-music { --sm-icon: "\E340"; }
 details.ic-clock { --sm-icon: "\E19A"; }
+details.ic-phone { --sm-icon: "\E1E0"; }
 details.ic-cake { --sm-icon: "\E780"; }
 details.ic-headphones { --sm-icon: "\E2A6"; }
 details.ic-camera { --sm-icon: "\E10E"; }
@@ -18782,7 +18787,7 @@ details.ic-bread { --sm-icon: "\E81C"; }
 details.ic-cheers { --sm-icon: "\EACA"; }
 details.ic-book { --sm-icon: "\E0E6"; }
 
-main details.mv[class*=" ic-"]:is(.ic-gift, .ic-tree, .ic-bell, .ic-star4, .ic-coffee, .ic-cookie, .ic-fire, .ic-heart, .ic-letter, .ic-music, .ic-clock, .ic-cake, .ic-headphones, .ic-camera, .ic-confetti, .ic-sock, .ic-icecream, .ic-film, .ic-pizza, .ic-shootingstar, .ic-balloon, .ic-forkknife, .ic-wine, .ic-bread, .ic-cheers, .ic-book) summary:not(.cl-sm)::before {
+main details.mv[class*=" ic-"]:is(.ic-gift, .ic-tree, .ic-bell, .ic-star4, .ic-coffee, .ic-cookie, .ic-fire, .ic-heart, .ic-letter, .ic-music, .ic-clock, .ic-cake, .ic-headphones, .ic-camera, .ic-confetti, .ic-sock, .ic-icecream, .ic-film, .ic-pizza, .ic-shootingstar, .ic-balloon, .ic-forkknife, .ic-wine, .ic-bread, .ic-cheers, .ic-book, .ic-phone) summary:not(.cl-sm)::before {
     font-family: "Phosphor-Light";
 }
 
@@ -19705,6 +19710,749 @@ main.lib > details.mv > div > .ck {
     .ck > * {
         max-width: 429px;
     }
+}
+
+/* =======================================
+    Lock Screen (details.lsc)
+======================================= */
+
+details.lsc::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid oklch(90% 0.02 80 / 0.14);
+    border-radius: 32px;
+    pointer-events: none;
+}
+
+details.lsc > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.lsc > summary::before {
+    content: "" !important;
+    position: static !important;
+    display: block !important;
+    width: 84px !important;
+    height: 22px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: 1px solid oklch(85% 0.03 240 / 0.16) !important;
+    border-radius: 999px !important;
+    background: oklch(10% 0.02 255 / 0.92) !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+    rotate: none !important;
+    translate: none !important;
+    animation: none !important;
+    transform: none !important;
+}
+
+.lsc-dt {
+    display: block;
+    margin-top: 22px;
+    font: 400 0.72em/1.4 var(--en-font);
+    letter-spacing: 0.14em;
+    text-align: center;
+    color: color-mix(in srgb, var(--black) 85%, transparent);
+}
+
+.lsc-nf > b {
+    display: block;
+    font-weight: 500;
+    color: oklch(97% 0.01 240);
+}
+
+.lsc-nf.n > b {
+    color: var(--lw);
+}
+
+.lsc-nf.g > b {
+    color: var(--la);
+}
+
+.lsc-ul {
+    display: block;
+    width: fit-content;
+    margin: 18px auto 0;
+    padding: 5px 14px;
+    border: 1px solid oklch(85% 0.03 240 / 0.22);
+    border-radius: 999px;
+    font: 400 0.7em/1.4 var(--en-font);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--black) 85%, transparent);
+}
+
+.lsc-ul::before {
+    content: "\E2FE\2002";
+    font-family: "Phosphor-Light";
+    color: var(--lw);
+}
+
+details.lsc > summary::after {
+    content: "" !important;
+    display: block !important;
+    width: 96px !important;
+    height: 4px !important;
+    margin: 14px auto 0 !important;
+    border-radius: 999px !important;
+    background: oklch(95% 0.01 240 / 0.45) !important;
+    position: static !important;
+}
+
+details.lsc[open] > summary > :is(.lsc-dt,
+.lsc-tm,
+.lsc-mn,
+.lsc-nf,
+.lsc-ul) {
+    display: none;
+}
+
+details.lsc > .cw {
+    margin: 4px 0 0;
+}
+
+details.lsc::details-content {
+    animation: none !important;
+}
+
+@keyframes lsc-in {
+
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+}
+
+details.lsc > summary {
+    all: unset;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    cursor: pointer;
+    box-sizing: border-box;
+    min-height: calc((100cqw + 30px) * 1.97 - 26px);
+    position: relative;
+    z-index: 1;
+}
+
+details.lsc > summary > .lsc-mn {
+    position: absolute;
+    inset: -12px -14px;
+    z-index: -1;
+    border-radius: 37px;
+    overflow: hidden;
+    background: radial-gradient(circle at 33.8% 11.9%, oklch(97% 0.02 240 / 0.35) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 79.6% 8.6%, oklch(97% 0.02 240 / 0.35) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 87.7% 15.7%, oklch(97% 0.02 240 / 0.75) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 30.5% 27.0%, oklch(97% 0.02 240 / 0.75) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 9.4% 36.4%, oklch(97% 0.02 240 / 0.9) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 91.2% 37.0%, oklch(97% 0.02 240 / 0.35) 0 1.0px, transparent 1.6px),
+        radial-gradient(circle at 93.8% 5.7%, oklch(97% 0.02 240 / 0.6) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 42.6% 34.9%, oklch(97% 0.02 240 / 0.6) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 55.5% 43.2%, oklch(97% 0.02 240 / 0.9) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 56.6% 14.1%, oklch(97% 0.02 240 / 0.9) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 74.0% 42.0%, oklch(97% 0.02 240 / 0.5) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 49.7% 34.4%, oklch(97% 0.02 240 / 0.75) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 57.9% 29.7%, oklch(97% 0.02 240 / 0.5) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 77.1% 44.2%, oklch(97% 0.02 240 / 0.35) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 55.5% 40.5%, oklch(97% 0.02 240 / 0.75) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 30.5% 60.8%, oklch(97% 0.02 240 / 0.9) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 42.5% 47.7%, oklch(97% 0.02 240 / 0.75) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 42.8% 59.8%, oklch(97% 0.02 240 / 0.9) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 56.7% 54.7%, oklch(97% 0.02 240 / 0.6) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 88.0% 41.5%, oklch(97% 0.02 240 / 0.75) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 10.3% 8.5%, oklch(97% 0.02 240 / 0.75) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 68.1% 6.8%, oklch(97% 0.02 240 / 0.9) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 95.4% 51.5%, oklch(97% 0.02 240 / 0.75) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 85.6% 23.5%, oklch(97% 0.02 240 / 0.6) 0 1.0px, transparent 1.6px),
+        radial-gradient(circle at 19.5% 9.9%, oklch(97% 0.02 240 / 0.5) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 74.7% 10.6%, oklch(97% 0.02 240 / 0.75) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 40.0% 54.4%, oklch(97% 0.02 240 / 0.5) 0 0.6px, transparent 1.2px),
+        radial-gradient(circle at 24.0% 30.5%, oklch(97% 0.02 240 / 0.75) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 83.5% 19.4%, oklch(97% 0.02 240 / 0.6) 0 1.0px, transparent 1.6px),
+        radial-gradient(circle at 66.8% 25.4%, oklch(97% 0.02 240 / 0.5) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 11.6% 11.9%, oklch(97% 0.02 240 / 0.35) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 33.5% 41.0%, oklch(97% 0.02 240 / 0.6) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 4.4% 27.7%, oklch(97% 0.02 240 / 0.9) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 56.1% 59.2%, oklch(97% 0.02 240 / 0.9) 0 1.2px, transparent 1.8px),
+        radial-gradient(ellipse 140% 45% at 50% 100%, oklch(42% 0.07 245 / 0.55), transparent 70%),
+        linear-gradient(oklch(16% 0.05 262), oklch(24% 0.06 252) 55%, oklch(30% 0.06 245));
+}
+
+details.lsc[open] > summary {
+    min-height: 0;
+}
+
+details.lsc:not([open]) > summary::after {
+    margin-top: 12px !important;
+}
+
+details.lsc[open] > .cw > .cb {
+    flex: 1 1 auto;
+}
+
+.lsc-nf > small > i {
+    font-style: normal;
+    margin-left: auto;
+}
+
+.lsc-nf.call {
+    --li: "\E3C4";
+}
+
+.lsc-nf.call > b {
+    color: oklch(78% 0.12 25);
+}
+
+.lsc-nf.pic {
+    --li: "\E2CA";
+    padding-right: 54px;
+}
+
+.lsc-nf > em {
+    display: block;
+    margin-top: 2px;
+    font: 400 0.82em/1.4 var(--en-font);
+    font-style: normal;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+details.lsc[open] .cw .lsc-ty::after {
+    content: "";
+}
+
+details.lsc:not([open]) .cw .lsc-dots {
+    display: none;
+}
+
+@keyframes lsc-show {
+
+    from {
+        opacity: 0;
+        translate: 0 8px;
+    }
+}
+
+details.lsc > .cw > .cf {
+    display: none;
+}
+
+.lsc-ip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 8px 2px 2px;
+    border-top: 1px solid oklch(85% 0.03 240 / 0.14);
+}
+
+.lsc-ip::before {
+    content: "\E10E";
+    font: 400 1.3em/1 "Phosphor-Light";
+    color: color-mix(in srgb, var(--black) 65%, transparent);
+}
+
+.lsc-ip > span {
+    flex: 1 1 auto;
+    padding: 6px 12px;
+    border: 1px solid oklch(85% 0.03 240 / 0.22);
+    border-radius: 999px;
+    font: 400 0.78em/1.4 var(--en-font);
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--black) 50%, transparent);
+}
+
+.lsc-ip::after {
+    content: "\E326";
+    font: 400 1.25em/1 "Phosphor-Light";
+    color: color-mix(in srgb, var(--black) 65%, transparent);
+}
+
+details.lsc[open]::after {
+    content: "";
+    position: absolute;
+    bottom: 9px;
+    left: 50%;
+    width: 96px;
+    height: 4px;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: oklch(95% 0.01 240 / 0.45);
+}
+
+.lsc-tm {
+    display: block;
+    font: 300 3.4em/1.05 var(--en-font);
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: oklch(97% 0.01 240);
+    text-shadow: 0 0 20px oklch(85% 0.06 240 / 0.3);
+    font-size: 3em;
+}
+
+details.lsc.lsc-um > summary > .lsc-mn {
+    background:
+        radial-gradient(ellipse 75% 55% at 50% 42.5%, transparent 35%, oklch(0% 0 0 / 0.2) 100%),
+        radial-gradient(ellipse 45% 20% at 50% 42.5%, oklch(90% 0.04 230 / 0.1), transparent 70%),
+        radial-gradient(ellipse 13.8% 7.6px at 14% calc(41.0% + 2.7px), oklch(99% 0.005 240 / 0.7), oklch(98% 0.008 240 / 0.28) 45%, transparent 75%),
+        radial-gradient(ellipse 5.6% 8.8px at 17.5% calc(39.8% + 3.1px), oklch(99% 0.005 240 / 0.6), oklch(98% 0.008 240 / 0.24) 45%, transparent 75%),
+        radial-gradient(ellipse 4.5% 7.6px at 21% calc(40.3% + 2.7px), oklch(99% 0.005 240 / 0.55), oklch(98% 0.008 240 / 0.22) 45%, transparent 75%),
+        radial-gradient(ellipse 4.0% 5.9px at 11% calc(40.4% + 2.1px), oklch(99% 0.005 240 / 0.45), oklch(98% 0.008 240 / 0.18) 45%, transparent 75%),
+        radial-gradient(ellipse 4.0% 4.7px at 29% calc(40.8% + 1.6px), oklch(99% 0.005 240 / 0.45), oklch(98% 0.008 240 / 0.18) 45%, transparent 75%),
+        radial-gradient(ellipse 10.6% 5.3px at 58% calc(41.1% + 1.9px), oklch(99% 0.005 240 / 0.6), oklch(98% 0.008 240 / 0.24) 45%, transparent 75%),
+        radial-gradient(ellipse 4.0% 5.6px at 55.5% calc(40.3% + 2.0px), oklch(99% 0.005 240 / 0.5), oklch(98% 0.008 240 / 0.2) 45%, transparent 75%),
+        radial-gradient(ellipse 3.5% 5.9px at 59.5% calc(40.0% + 2.1px), oklch(99% 0.005 240 / 0.48), oklch(98% 0.008 240 / 0.19) 45%, transparent 75%),
+        radial-gradient(ellipse 8.8% 3.2px at 83% calc(38.1% + 1.1px), oklch(99% 0.005 240 / 0.35), oklch(98% 0.008 240 / 0.14) 45%, transparent 75%),
+        radial-gradient(ellipse 4.0% 5.3px at 93% calc(41.1% + 1.9px), oklch(99% 0.005 240 / 0.5), oklch(98% 0.008 240 / 0.2) 45%, transparent 75%),
+        linear-gradient(oklch(47% 0.12 251), oklch(55% 0.11 243) 12%, oklch(65% 0.088 233) 42%);
+}
+
+details.lsc.lsc-um > summary > .lsc-mn::before {
+    content: "";
+    top: 42%;
+    bottom: 11%;
+    left: -50%;
+    width: 200%;
+    height: auto;
+    border-radius: 50% 50% 0 0 / 9px 9px 0 0;
+    clip-path: none;
+    filter: brightness(0.9);
+    background:
+        radial-gradient(ellipse 9px 1px at 38% 22%, oklch(97% 0.03 195 / 0.55), transparent),
+        radial-gradient(ellipse 10px 1.2px at 45% 30%, oklch(97% 0.03 195 / 0.55), transparent),
+        radial-gradient(ellipse 11px 1.3px at 57% 18%, oklch(97% 0.03 195 / 0.55), transparent),
+        radial-gradient(ellipse 8px 1.1px at 63% 34%, oklch(97% 0.03 195 / 0.55), transparent),
+        linear-gradient(oklch(62% 0.07 232 / 0.75), oklch(50% 0.09 240 / 0.3) 7px, transparent 18px),
+        linear-gradient(oklch(43% 0.1 246), oklch(47% 0.1 238) 22%, oklch(57% 0.1 208) 52%, oklch(70% 0.09 191));
+}
+
+details.lsc.lsc-um > summary > .lsc-mn::after {
+    content: "";
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: calc(11% + 9px);
+    rotate: none;
+    border-radius: 0;
+    box-shadow: none;
+    filter: brightness(0.9);
+    background:
+        radial-gradient(ellipse 22px 2.5px at 40% 50%, oklch(97% 0.01 200 / 0.7), transparent 75%) 0 0 / 97px 6px repeat-x,
+        radial-gradient(ellipse 30px 3px at 60% 50%, oklch(97% 0.01 200 / 0.55), transparent 75%) 23px 2px / 151px 6px repeat-x,
+        linear-gradient(oklch(92% 0.02 195 / 0), oklch(95% 0.015 195 / 0.9) 6px, oklch(86% 0.04 120 / 0.7) 9px, oklch(83% 0.045 82) 13px, oklch(75% 0.05 72));
+}
+
+details.lsc > summary > .lsc-mn + .lsc-nf {
+    margin-top: auto;
+}
+
+.lsc-nf.stk {
+    box-shadow: 0 5px 0 -2px oklch(30% 0.04 250 / 0.9), 0 5px 0 -1px oklch(85% 0.03 240 / 0.14), 0 10px 0 -5px oklch(26% 0.04 250 / 0.85), 0 10px 0 -4px oklch(85% 0.03 240 / 0.1);
+    margin-bottom: 8px;
+}
+
+details.lsc > summary > .lsc-ul {
+    margin-top: 12px;
+}
+
+details.lsc {
+    --la: color-mix(in oklch, var(--gjo) 70%, white);
+    --lw: color-mix(in oklch, var(--nanami) 72%, white);
+    position: relative;
+    box-sizing: border-box;
+    width: min(calc(100% - 20px), 250px);
+    margin: 2.85em auto;
+    border: 1px solid oklch(85% 0.03 240 / 0.28);
+    border-radius: 38px;
+    box-shadow: 0 24px 50px oklch(0% 0 0 / 0.5), inset 0 1px 1px oklch(100% 0 0 / 0.12);
+    text-align: left;
+    container-type: inline-size;
+    padding: 12px 14px 12px;
+    background: radial-gradient(circle at 50% 30%, oklch(30% 0.07 250), oklch(18% 0.05 255) 70%);
+    font-size: 10.45px;
+}
+
+.lsc-nf > small::before {
+    content: var(--li, "\E168") "\2002";
+    font: 400 1.2em/1 "Phosphor-Light";
+    color: color-mix(in srgb, var(--black) 75%, transparent);
+    vertical-align: 0;
+    line-height: 1;
+    margin-right: 0.15em;
+}
+
+details.lsc[open] > summary::after {
+    height: auto !important;
+    background: none !important;
+    order: 2;
+    content: "\E138\2002" attr(data-to) !important;
+    width: auto !important;
+    margin: 6px 0 0 4px !important;
+    padding: 4px 6px !important;
+    border: 0 !important;
+    font: 500 0.95em/1.4 "Phosphor-Light", var(--en-font) !important;
+    letter-spacing: 0.06em !important;
+    color: oklch(95% 0.01 240) !important;
+    text-align: left;
+    margin-top: 2px !important;
+}
+
+details.lsc[open] .lsc-ip {
+    padding-top: 6px;
+    padding-bottom: 16px;
+}
+
+details.lsc[open] > .cw {
+    animation: lsc-in 0.5s ease both;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: calc((100cqw + 30px) * 1.97 - 26px - 51px);
+}
+
+details.lsc .cb > .cd ~ .cd {
+    margin-top: 3px !important;
+    margin-bottom: 9px !important;
+}
+
+.lsc-nf {
+    display: block;
+    border: 1px solid oklch(85% 0.03 240 / 0.2);
+    border-radius: 15px;
+    background: oklch(100% 0 0 / 0.06);
+    color: color-mix(in srgb, var(--black) 92%, transparent);
+    position: relative;
+    margin-top: 6px;
+    padding: 7px 11px 8px;
+    font-size: 10px;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+}
+
+.lsc-nf > small {
+    display: flex;
+    margin-bottom: 3px;
+    font: 400 0.78em/1.4 var(--en-font);
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--black) 60%, transparent);
+    justify-content: flex-start;
+    gap: 0;
+    align-items: center;
+    font-size: 7.5px;
+}
+
+.lsc-nf.pic > small {
+    margin-right: -43px;
+}
+
+.lsc-nf.pic > .lsc-th {
+    top: calc(50% + 8px);
+}
+
+.lsc-th::after {
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    box-shadow: -2px 1px 0 0 oklch(92% 0.05 90);
+    content: none;
+}
+
+details.lsc .cw .lsc-pic {
+    padding: 0 !important;
+    font-size: 0 !important;
+    overflow: hidden;
+    width: 88px;
+    height: 66px;
+    background: radial-gradient(ellipse 11.5px 3.5px at 50% 32px, oklch(40% 0.09 50) 92%, transparent 100%),
+        conic-gradient(from 164.5deg at 50% -39.6px, oklch(86% 0.1 85) 0 31deg, transparent 31deg) 50% 32px / 34px 18px no-repeat,
+        radial-gradient(ellipse 27px 5px at 50% 51px, oklch(93% 0.008 90) 93%, transparent 100%),
+        radial-gradient(circle at 78% 22%, oklch(92% 0.05 90) 0 4px, transparent 5px),
+        linear-gradient(oklch(28% 0.05 260), oklch(40% 0.05 250)) !important;
+}
+
+.lsc-th {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    translate: 0 -50%;
+    border-radius: 7px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 6.2px 2px at 50% 12px, oklch(40% 0.09 50) 92%, transparent 100%),
+        conic-gradient(from 164.5deg at 50% -21.6px, oklch(86% 0.1 85) 0 31deg, transparent 31deg) 50% 12px / 18px 10px no-repeat,
+        radial-gradient(ellipse 14px 2.8px at 50% 22.5px, oklch(93% 0.008 90) 93%, transparent 100%),
+        linear-gradient(oklch(28% 0.05 260), oklch(40% 0.05 250));
+}
+
+details.lsc > .cw > .cb::before,
+details.lsc > .cw > .cb::after {
+    content: none;
+}
+
+details.lsc .cb > :is(.nk,
+.gs) {
+    max-width: 82%;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px !important;
+    float: none;
+    flex: 0 0 auto;
+    margin-top: 0 !important;
+}
+
+details.lsc .cb > .gs {
+    max-width: 90%;
+    align-self: flex-end;
+}
+
+details.lsc .cb.rev > .nk {
+    max-width: 90%;
+    align-self: flex-end;
+}
+
+details.lsc .cb.rev > .gs {
+    max-width: 82%;
+    align-self: flex-start;
+}
+
+details.lsc .cb > .cd {
+    margin-top: 2px !important;
+    margin-bottom: 12px !important;
+    align-self: center;
+    flex: 0 0 auto;
+}
+
+details.lsc .cb > .lsc-dots {
+    align-self: flex-end;
+}
+
+details.lsc .cb > :is(.nk,
+.gs)::before {
+    content: none;
+}
+
+details.lsc > .cw > .ch::before {
+    animation: none;
+    clip-path: none;
+    opacity: 0;
+}
+
+details.lsc > .cw > .cb > :first-child {
+    margin-top: auto !important;
+}
+
+details.lsc .cb > .nk:not(:has(+ .nk))::before,
+details.lsc .cb > .gs:not(:has(+ .gs))::before {
+    content: none;
+}
+
+details.lsc .cb > .nk:not(.nk + .nk)::before,
+details.lsc .cb > .gs:not(.gs + .gs)::before {
+    content: "";
+}
+
+details.lsc[open] .cw .lsc-ty {
+    position: relative;
+    animation: lsc-show 0.4s ease 1.6s both, lsc-send linear both;
+    animation-timeline: auto, --cb-scroll;
+}
+
+@keyframes lsc-send {
+
+    0%,
+    92% {
+        opacity: 0;
+        translate: 0 10px;
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes lsc-wait {
+
+    0%,
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+details.lsc[open] .cw .lsc-dots {
+    display: block;
+    width: fit-content;
+    font: 400 0.75em/1.6 var(--en-font);
+    letter-spacing: 0.1em;
+    color: color-mix(in srgb, var(--black) 60%, transparent);
+    position: relative;
+    z-index: 1;
+    margin: 0 4px -21px auto !important;
+    padding: 0 6px;
+    height: 21px;
+    line-height: 21px;
+    animation: lsc-fadeout 0.3s ease 1.5s both, lsc-wait linear both;
+    animation-timeline: auto, --cb-scroll;
+}
+
+@keyframes lsc-fadeout {
+
+    to {
+        opacity: 0;
+    }
+}
+
+details.lsc > .cw > .cb {
+    max-height: none;
+    min-height: 0;
+    margin: 4px 0 0;
+    font-size: 0.92em;
+    padding: 12px 6px 6px;
+    padding-bottom: 0;
+    display: flex;
+    align-items: flex-start;
+    animation: none;
+    flex-direction: column;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-top: 0;
+}
+
+details.lsc .cb > .cd:first-child {
+    margin-bottom: 9px !important;
+    margin-top: 4px !important;
+}
+
+details.lsc:not([open]) {
+    background: linear-gradient(oklch(16% 0.05 262), oklch(11% 0.025 262));
+}
+
+details.lsc > summary > .lsc-mn::after {
+    content: "";
+    position: absolute;
+    top: 25%;
+    left: 64%;
+    width: 46px;
+    height: 46px;
+    rotate: -20deg;
+    border-radius: 50%;
+    box-shadow: -11px 6px 0 0 oklch(92% 0.04 90);
+    filter: drop-shadow(0 0 12px oklch(90% 0.05 90 / 0.45));
+}
+
+details.lsc > summary > .lsc-mn::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 30%;
+    background: radial-gradient(circle at 12% 70%, oklch(85% 0.09 85 / 0.8) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 31% 55%, oklch(85% 0.09 85 / 0.7) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 47% 78%, oklch(85% 0.09 85 / 0.6) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 69% 62%, oklch(85% 0.09 85 / 0.75) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 86% 74%, oklch(85% 0.09 85 / 0.6) 0 1px, transparent 1.5px),
+        linear-gradient(oklch(15% 0.03 262), oklch(11% 0.025 262));
+    clip-path: polygon(0.0% 100.0%, 0.0% 35.2%, 9.2% 35.2%, 9.2% 31.0%, 21.6% 31.0%, 21.6% 36.4%, 31.2% 36.4%, 31.2% 33.0%, 38.5% 33.0%, 38.5% 45.7%, 48.9% 45.7%, 48.9% 23.7%, 55.6% 23.7%, 55.6% 46.4%, 62.2% 46.4%, 62.2% 11.9%, 73.0% 11.9%, 73.0% 53.4%, 85.9% 53.4%, 85.9% 37.7%, 96.5% 37.7%, 96.5% 10.7%, 100.0% 10.7%, 100.0% 100.0%);
+}
+
+details.lsc > summary > .lsc-dt {
+    margin-top: 18px;
+}
+
+details.lsc > summary > .lsc-tm {
+    font-size: 4.4em;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+}
+
+details.lsc:not([open]) .lsc-nf {
+    border-color: oklch(85% 0.03 240 / 0.16);
+    background: oklch(22% 0.04 255 / 0.78);
+}
+
+details.lsc:not([open]) .lsc-ul {
+    background: oklch(18% 0.03 258 / 0.7);
+}
+
+.sw-bt.ph {
+    width: 176px;
+    height: 28px;
+    margin: 0 auto 6px;
+    border: 1px solid oklch(100% 0 0 / 0.14);
+    border-radius: 999px;
+}
+
+.sw-bt.ph::before,
+.sw-bt.ph::after {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    display: grid;
+    place-items: center;
+    width: calc(50% - 3px);
+    translate: none;
+    border-radius: 999px;
+    font: 300 0.62em/1 var(--en-font);
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+    color: color-mix(in srgb, var(--black) 50%, transparent);
+    pointer-events: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sw-bt.ph::before {
+    content: "Gojo";
+    left: 3px;
+}
+
+.sw-bt.ph::after {
+    content: "Nanami";
+    left: auto;
+    right: 3px;
+}
+
+.sw-bt.ph:not(:has(> details[open]))::before,
+.sw-bt.ph:has(> details[open])::after {
+    background: oklch(100% 0 0 / 0.1);
+    color: var(--black);
+}
+
+.sw-bt.ph > details > summary {
+    display: block;
+    top: 0;
+    bottom: 0;
+    width: 50% !important;
+    padding: 0;
+    translate: none;
+}
+
+.sw-bt.ph > details:not([open]) > summary {
+    right: 0;
+    left: auto;
+    padding: 0;
+}
+
+.sw-bt.ph > details[open] > summary {
+    left: 0;
+    right: auto;
+    padding: 0;
+}
+
+.sw-bt.ph > details > summary::before,
+.sw-bt.ph > details > summary::after {
+    content: none !important;
+    display: none !important;
 }
 
 /* =======================================
