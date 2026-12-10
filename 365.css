@@ -6060,8 +6060,10 @@ main.lib details.mv > .gx-sw:has(#gx-au:target) > a[href="#gx-au"] {
     border-color: oklch(82% 0.07 175 / 0.7);
 }
 
-details.mv:has(> .gx-sw):not(:has(:is(#gx-rs, #gx-au):target)) > .gx > .bgm:is(.rs, .au),
-details.mv:has(> .gx-sw):not(:has(:is(#gx-rs, #gx-au):target)) > summary > .tp-tg > bx:is(.rs, .au),
+details.mv:has(> .gx-sw):not(:has(#gx-rs:target)) > .gx > .bgm.rs,
+details.mv:has(> .gx-sw):not(:has(#gx-rs:target)) > summary > .tp-tg > bx.rs,
+details.mv:has(> .gx-sw):not(:has(#gx-au:target)) > .gx > .bgm.au,
+details.mv:has(> .gx-sw):not(:has(#gx-au:target)) > summary > .tp-tg > bx.au,
 details.mv:has(#gx-rs:target):has(> .gx > .bgm.rs) > .gx > .bgm:not(.rs),
 details.mv:has(#gx-rs:target):has(> summary > .tp-tg > bx.rs) > summary > .tp-tg > bx:not(.rs),
 details.mv:has(#gx-au:target):has(> .gx > .bgm.au) > .gx > .bgm:not(.au),
@@ -20757,6 +20759,13 @@ details.mv:not([open]) > :not(summary) *::after {
 
 .rn .bgm-ti {
     font-size: 9.5px;
+}
+
+main.lib .rn .bgm {
+    --ic: clamp(13px, 5.5cqw, 15px);
+    --sp: 14cqw;
+    width: 88%;
+    max-width: 300px;
 }
 
 /* =======================================

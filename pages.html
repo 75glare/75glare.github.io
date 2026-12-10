@@ -643,14 +643,14 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         const sw = [...dnParse(html).content.children].find((e) => e.matches('details.dn-sw'));
         if (!sw) return '';
         const k = Object.keys(DN_SW).find((c) => c && sw.classList.contains(c)) || '';
-        return DN_SW[k][b.parentElement && b.parentElement.matches('details.dn-sw') ? 1 : 0];
+        const n = b.parentElement && b.parentElement.matches('details.dn-sw') ? 1 : 0;
+        return `${DN_SW[k][n]}（${n ? 'ボタンで切り替えた先' : '開いたとき最初に出る'}）`;
     }
     function dnFields(b, i, j, swName) {
         const h = b.querySelector('h2');
         const p = b.querySelector('p');
-        const name = h ? h.dataset.name : '';
-        const who = (swName ? `${swName}（` : '') + (name === 'Nanami Kento' ? '七海の箱' : name === 'Gojo Satoru' ? '五条の箱' : '箱') + (swName ? '）' : '');
         const gx = b.matches('.gx');
+        const who = swName || (gx ? 'Midnight・Rose Nebula・Aurora（色のボタンで切り替え）' : '切り替えなし');
         const f = (k) => `data-dnb="${i}:${j}:${k}"`;
         return `
             <div class="dn-in">
@@ -905,7 +905,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 <label>開いたときに左上に添える英文（空なら種類に合った英文が出るよ）</label><input type="text" data-k="dn.items.${i}.en" value="${attr(it.en || '')}" placeholder="例：The rain kept us company.">
                 <label>開いたときに箱の下に出る説明（なくてもOK）</label><textarea data-k="dn.items.${i}.note">${attr(it.note || '')}</textarea>
                 <label>説明の下の記録の行（1 行に「ラベル · 中身」。なくてもOK）</label><textarea data-k="dn.items.${i}.rows" placeholder="Song · 雨 - ペトロールズ&#10;Made · 2026.03.27 · Gojo">${attr(it.rows || '')}</textarea>
-                <div class="acts">${/class="dn-sw"/.test(it.box) ? '<span class="hint">五条と七海の箱が並んでいるよ（開くと Gojo / Nanami で切り替え）。</span>' : `<button type="button" class="btn small" data-dn-na="${i}">${dnWho(it.box) === 'n' ? '五条' : '七海'}の箱も並べる</button>`}</div>
+                <div class="acts">${/class="dn-sw[ "]/.test(it.box) ? '<span class="hint">切り替えのボタンがある箱だよ。下の欄は、上が開いたとき最初に出る方、下がボタンで切り替えた先。</span>' : `<button type="button" class="btn small" data-dn-na="${i}">${dnWho(it.box) === 'n' ? '五条' : '七海'}の箱も並べる</button>`}</div>
                 ${dnBoxes(it.box).map((b, j) => dnFields(b, i, j, dnSwName(it.box, b))).join('')}
                 <details class="dn-box"><summary>箱の HTML</summary><textarea class="code" data-k="dn.items.${i}.box" data-rerender-blur>${attr(it.box)}</textarea></details>
             </div>`;
