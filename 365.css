@@ -3296,6 +3296,106 @@ na+.int-ti {
     color: var(--color);
 }
 
+main details.ps {
+    display: block;
+    width: auto;
+    margin: 11px 0 0;
+    padding-bottom: 15px;
+}
+
+main details.ps > summary {
+    position: relative;
+    display: flex !important;
+    align-items: flex-end;
+    gap: 0.9em;
+    box-sizing: border-box;
+    width: fit-content !important;
+    height: 30px;
+    margin: 0;
+    padding: 0 44px 5px 0 !important;
+    border: 0 !important;
+    background: linear-gradient(color-mix(in srgb, var(--black) 20%, transparent), color-mix(in srgb, var(--black) 20%, transparent)) left bottom / 100% 1px no-repeat !important;
+    list-style: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+main details.ps > summary::-webkit-details-marker {
+    display: none;
+}
+
+main details.ps > summary > b {
+    font: 300 10px/1 var(--en-font);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+main details.ps > summary > span {
+    font-size: 0.86em;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--black) 80%, transparent);
+}
+
+main details.ps > summary::before,
+main details.ps > summary::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    display: block;
+    box-sizing: border-box;
+    width: 6px !important;
+    min-width: 0 !important;
+    height: 17px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid color-mix(in srgb, var(--bk) 80%, oklch(95% 0.01 240));
+    border-radius: 1.5px;
+    background: color-mix(in srgb, var(--bk) 62%, oklch(90% 0.012 240 / 0.6));
+    font-size: 0 !important;
+    opacity: 0.75;
+    transform: none;
+    mask: none;
+    animation: none;
+    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.3s ease, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main details.ps > summary::before {
+    --bk: var(--gjo);
+    right: 16px;
+    height: 19px;
+}
+
+main details.ps > summary::after {
+    --bk: var(--nanami);
+    right: 2px;
+    height: 18px !important;
+    rotate: -26deg;
+    transform-origin: 0 100%;
+}
+
+main details.ps[open] > summary::before,
+main details.ps[open] > summary::after {
+    translate: 0 -3px;
+    height: 23px;
+    border-color: color-mix(in srgb, var(--bk) 40%, white);
+    background: color-mix(in srgb, var(--bk) 84%, oklch(92% 0.012 240));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--bk) 70%, transparent);
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    main details.ps > summary:hover::before,
+    main details.ps > summary:hover::after {
+        opacity: 0.92;
+    }
+}
+
+main details.ps > p {
+    margin: 1.1em 0 0;
+}
+
 /* =======================================
     Attention Page (main.at)
 ======================================= */
@@ -21900,7 +22000,7 @@ main details.bpk > summary::before {
     left: 0;
     height: 70px;
     border-top: 1px solid var(--fl);
-    background: var(--fb);
+    background: oklch(100% 0 0 / 0.07);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
 }
@@ -21915,8 +22015,8 @@ main details.bpk > summary::before {
     padding: 12px 13px;
     border: 1px solid var(--fl);
     border-radius: 10px;
-    background: linear-gradient(oklch(100% 0 0 / 0.045), oklch(100% 0 0 / 0.045)), oklch(24% 0.045 256);
-    box-shadow: 0 4px 14px oklch(0% 0 0 / 0.3);
+    background: linear-gradient(oklch(100% 0 0 / 0.05), oklch(100% 0 0 / 0.05)), oklch(31% 0.05 250);
+    box-shadow: 0 4px 12px oklch(0% 0 0 / 0.18);
     font-style: normal;
     overflow: hidden;
 }
@@ -21924,13 +22024,13 @@ main details.bpk > summary::before {
 .bpk-pp > i:nth-child(1) {
     translate: -66% 12px;
     rotate: -6deg;
-    filter: brightness(0.85);
+    filter: brightness(0.92);
 }
 
 .bpk-pp > i:nth-child(2) {
     translate: -34% 8px;
     rotate: 5deg;
-    filter: brightness(0.9);
+    filter: brightness(0.96);
 }
 
 .bpk-pp > i:nth-child(3) {
@@ -22020,7 +22120,7 @@ main details.bpk > summary::before {
         position: relative;
         inset: auto;
         display: block;
-        height: 178px;
+        height: 160px;
         margin: 16px -0.2em 0;
         border: 1px solid var(--fl);
         border-radius: 12px;
@@ -22028,13 +22128,20 @@ main details.bpk > summary::before {
         overflow: hidden;
     }
 
+    .bpk-pp::after {
+        height: 63px;
+    }
+
     .bpk-pp > i {
-        top: 26px;
-        height: 126px;
+        top: 23px;
+        width: min(58%, 198px);
+        height: 113px;
+        padding: 11px 12px;
+        font-size: 0.9em;
     }
 
     .bpk-pp > i:nth-child(3) {
-        height: 136px;
+        height: 122px;
     }
 
     .bpk-pp > i span {
