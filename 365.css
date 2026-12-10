@@ -4243,7 +4243,7 @@ main .line.plain:has(> i.cst) {
 .fk :is(.nk, .gs) {
     max-width: 78%;
     padding: 0.5em 1.05em;
-    border-radius: 1.15em;
+    border-radius: 1.2em;
     font-size: 0.95em;
     line-height: 1.75;
     letter-spacing: inherit;
@@ -4279,12 +4279,12 @@ main .line.plain:has(> i.cst) {
 
 .fk.rev .nk,
 .fk:not(.rev) .gs {
-    border-bottom-right-radius: 0.35em;
+    border-top-right-radius: 0.15em;
 }
 
 .fk.rev .gs,
 .fk:not(.rev) .nk {
-    border-bottom-left-radius: 0.35em;
+    border-top-left-radius: 0.15em;
 }
 
 .fk.klee :is(.nk, .gs) {
@@ -20238,7 +20238,7 @@ details.lsc .cb > .gs {
 
 details.lsc .cb > :is(.nk, .gs) {
     padding: 6.5px 10.5px;
-    border-radius: 13.5px;
+    border-radius: 12px;
     font-size: 10px;
     line-height: 15px;
 }
@@ -20330,9 +20330,16 @@ details.lsc .cb > .gs:not(:has(+ .gs))::before {
     content: none;
 }
 
-details.lsc .cb > .nk:not(.nk + .nk)::before,
-details.lsc .cb > .gs:not(.gs + .gs)::before {
-    content: "";
+details.lsc .cb > .nk,
+details.lsc .cb.rev > .gs {
+    border-top-left-radius: 1.5px;
+    border-top-right-radius: 12px;
+}
+
+details.lsc .cb > .gs,
+details.lsc .cb.rev > .nk {
+    border-top-right-radius: 1.5px;
+    border-top-left-radius: 12px;
 }
 
 details.lsc[open] .cw .lsc-ty {
