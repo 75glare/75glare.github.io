@@ -295,7 +295,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             </div>
             <div class="panel">
                 <h2>並んでいるデザインノート</h2>
-                <p class="hint">1 つが 1 つの四角い枠になって、上から書いた順に並ぶよ（スマホは 3 つ、パソコンは 4 つずつ）。押すと箱が開くよ。見出しの横の札には曲名が入る。「七海の箱も並べる」を押すと、同じ箱の七海版（七海の名前と七海のフォント。紫陽花は花びらの代わりに雨）が足されて、開いたときに Gojo / Nanami で切り替えられるよ。七海の箱だけのときは「五条の箱も並べる」になって、五条版（紫陽花は雨の代わりに花びら）が足される。</p>
+                <p class="hint">1 つが 1 つの四角い枠になって、上から書いた順に並ぶよ（スマホは 3 つ、パソコンは 4 つずつ）。押すと箱が開くよ。見出しの横の札には、箱の BGM の曲名が自動で入る（切り替えのある箱は、切り替えると札の曲名も替わる）。「七海の箱も並べる」を押すと、同じ箱の七海版（七海の名前と七海のフォント。紫陽花は花びらの代わりに雨）が足されて、開いたときに Gojo / Nanami で切り替えられるよ。七海の箱だけのときは「五条の箱も並べる」になって、五条版（紫陽花は雨の代わりに花びら）が足される。</p>
                 <div id="dn-items"></div>
             </div>
             <div class="panel">
@@ -413,7 +413,6 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
 
     DEFAULTS.hd = { season: 'xmas', whisper: '151' };
     DEFAULTS.st.else = JSON.parse(JSON.stringify(ST_ELSE_DEF));
-    DEFAULTS.st.baton = { title: 'Baton — for the two of us', sub: '' };
     let state;
     try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { state = null; }
     if (!state || !state.at || !state.st || !state.bs) state = { tab: 'at', ...clone(DEFAULTS) };
@@ -434,7 +433,6 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
     }
     if (!state.hd) state.hd = clone(DEFAULTS.hd);
     if (!state.st.else) state.st.else = clone(DEFAULTS.st.else);
-    if (!state.st.baton) state.st.baton = clone(DEFAULTS.st.baton);
     if (!state.pl) state.pl = clone(DEFAULTS.pl);
     if (state.pl.qEn === undefined && state.pl.title === 'Playlist') state.pl.title = DEFAULTS.pl.title;
     ['qEn', 'qJa', 'qBy'].forEach((k) => { if (state.pl[k] === undefined) state.pl[k] = DEFAULTS.pl[k]; });
@@ -568,8 +566,32 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         return `<details class="plf"><summary data-n="${n} ${n === 1 ? 'song' : 'songs'}">${p.title}${p.sub.trim() ? `<small>${p.sub.trim()}</small>` : ''}<span class="ln"></span></summary>`
             + `<div class="pl">${plSongs(p)}</div>${plQuote(p)}${plSum(p)}</details>`;
     };
-    const dnSong = (s) => (String(s || '').trim() ? `<span class="cn gy tp-tg" style="margin-left:10px"><bx><i class="ph-light ph-music-note"></i>&nbsp;${String(s).trim()}</bx></span>` : '');
-    const buildDn = (d) => `<main class="lib">${d.top}${d.items.map((it) => `<details class="mv ${it.ic}"${String(it.en || '').trim() ? ` data-en="${attr(it.en.trim())}"` : ''}><summary>${it.title}${dnSong(it.song)}</summary>${it.box}${dnNote(it)}</details>${it.after || ''}`).join('')}</main>`;
+    // 見出しの横の札（曲名）は、箱の BGM から作る。切り替えのある箱は、切り替えた先の曲も入れておくと、押したときに札も替わる
+    const dnEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const dnBgm = (b, sel) => {
+        if (!b) return '';
+        const g = [...b.querySelectorAll('.bgm')].find((x) => (sel ? x.matches(sel) : !x.matches('.rs, .au')));
+        const sp = g && g.querySelector('.bgm-ti span');
+        return sp ? sp.textContent.trim() : '';
+    };
+    function dnSong(it) {
+        const kids = [...dnParse(it.box).content.children];
+        const outer = kids.find((e) => e.matches(DN_BOX));
+        const sw = kids.find((e) => e.matches('details.dn-sw'));
+        const inner = sw ? [...sw.children].find((e) => e.matches(DN_BOX)) : null;
+        const def = dnBgm(outer) || dnBgm(inner) || String(it.song || '').trim();
+        if (!def) return '';
+        const bx = (t, c) => `<bx${c ? ` class="${c}"` : ''}><i class="ph-light ph-music-note"></i>&nbsp;${dnEsc(t)}</bx>`;
+        let h = bx(def);
+        const si = dnBgm(inner);
+        if (outer && si && si !== def) h += bx(si, 'sw');
+        const rs = dnBgm(outer, '.rs');
+        const au = dnBgm(outer, '.au');
+        if (rs) h += bx(rs, 'rs');
+        if (au) h += bx(au, 'au');
+        return `<span class="cn gy tp-tg" style="margin-left:10px">${h}</span>`;
+    }
+    const buildDn = (d) => `<main class="lib">${d.top}${d.items.map((it) => `<details class="mv ${it.ic}"${String(it.en || '').trim() ? ` data-en="${attr(it.en.trim())}"` : ''}><summary>${it.title}${dnSong(it)}</summary>${it.box}${dnNote(it)}</details>${it.after || ''}`).join('')}</main>`;
     // 開いたときに箱の下に出る説明と記録の行（どちらも空なら何も出さない）
     function dnNote(it) {
         const note = text(it.note || '');
@@ -615,12 +637,20 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         return [...ch.filter((e) => e.matches(DN_BOX)), ...ch.filter((e) => e.matches('details.dn-sw')).flatMap((e) => [...e.children].filter((x) => x.matches(DN_BOX)))];
     };
     const dnBoxes = (html) => dnList(dnParse(html).content);
-    function dnFields(b, i, j) {
+    // 切り替えの名前（左＝開いたとき最初に出る箱、右＝押して切り替えた先の箱）
+    const DN_SW = { '': ['Gojo', 'Nanami'], 'dn-yo': ['Indigo Night', 'Violet Eve'], 'dn-yk': ['Blue Noon', 'Rose Dusk'], 'dn-mz': ['Deep Blue', 'Indigo Ray'], 'dn-yu': ['Silent Snow', 'Lamplight'] };
+    function dnSwName(html, b) {
+        const sw = [...dnParse(html).content.children].find((e) => e.matches('details.dn-sw'));
+        if (!sw) return '';
+        const k = Object.keys(DN_SW).find((c) => c && sw.classList.contains(c)) || '';
+        return DN_SW[k][b.parentElement && b.parentElement.matches('details.dn-sw') ? 1 : 0];
+    }
+    function dnFields(b, i, j, swName) {
         const h = b.querySelector('h2');
         const p = b.querySelector('p');
-        const sp = b.querySelector('.bgm-ti span');
         const name = h ? h.dataset.name : '';
-        const who = name === 'Nanami Kento' ? '七海の箱' : name === 'Gojo Satoru' ? '五条の箱' : '箱';
+        const who = (swName ? `${swName}（` : '') + (name === 'Nanami Kento' ? '七海の箱' : name === 'Gojo Satoru' ? '五条の箱' : '箱') + (swName ? '）' : '');
+        const gx = b.matches('.gx');
         const f = (k) => `data-dnb="${i}:${j}:${k}"`;
         return `
             <div class="dn-in">
@@ -630,7 +660,9 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                     <div><label>日付</label><input type="text" inputmode="numeric" placeholder="20261118" ${f('date')} value="${attr(h && h.dataset.date ? h.dataset.date : '')}"></div>
                 </div>
                 <label>本文</label><textarea ${f('p')}>${attr(p ? p.innerHTML : '')}</textarea>
-                <label>BGM（曲名 - アーティスト名。空にすると音楽プレイヤーが消えるよ）</label><input type="text" ${f('bgm')} value="${attr(sp ? sp.textContent : '')}">
+                <label>BGM${gx ? '（Midnight）' : ''}（曲名 - アーティスト名。空にすると音楽プレイヤーが消えるよ。見出しの横の札にも同じ曲名が入る）</label><input type="text" ${f('bgm')} value="${attr(dnBgm(b))}">
+                ${gx ? `<label>BGM（Rose Nebula。空なら Midnight と同じ曲）</label><input type="text" ${f('bgm-rs')} value="${attr(dnBgm(b, '.rs'))}">
+                <label>BGM（Aurora。空なら Midnight と同じ曲）</label><input type="text" ${f('bgm-au')} value="${attr(dnBgm(b, '.au'))}">` : ''}
             </div>`;
     }
     function dnEdit(html, j, key, v) {
@@ -656,14 +688,19 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             if (p && v.trim()) p.innerHTML = text(v);
             else if (p) p.remove();
         }
-        if (key === 'bgm') {
-            let g = b.querySelector('.bgm');
+        if (key === 'bgm' || key === 'bgm-rs' || key === 'bgm-au') {
+            const c = key === 'bgm' ? '' : key.slice(4);
+            const all = [...b.querySelectorAll('.bgm')];
+            let g = all.find((x) => (c ? x.classList.contains(c) : !x.matches('.rs, .au')));
             const label = v.trim();
             if (!label) { if (g) g.remove(); }
             else {
                 if (!g) {
-                    inner.insertAdjacentHTML('beforeend', '<div class="bgm"><div class="bgm-ti"><span></span></div><div class="bgm-br"></div><div class="bgm-ct"></div></div>');
-                    g = inner.querySelector(':scope > .bgm');
+                    const html = `<div class="bgm${c ? ` ${c}` : ''}"><div class="bgm-ti"><span></span></div><div class="bgm-br"></div><div class="bgm-ct"></div></div>`;
+                    const last = all.filter((x) => !x.matches('.au') || c === 'au').pop();
+                    if (c && last) last.insertAdjacentHTML('afterend', html);
+                    else inner.insertAdjacentHTML('beforeend', html);
+                    g = [...b.querySelectorAll('.bgm')].find((x) => (c ? x.classList.contains(c) : !x.matches('.rs, .au')));
                 }
                 g.querySelector('.bgm-ti span').textContent = label;
             }
@@ -865,12 +902,11 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                     <div><label>見出し</label><input type="text" data-k="dn.items.${i}.title" value="${attr(it.title)}"></div>
                     <div><label>印</label><select data-k="dn.items.${i}.ic" data-rerender>${DN_ICONS.map(([v, n]) => `<option value="${v}" ${v === it.ic ? 'selected' : ''}>${n}</option>`).join('')}${icon ? '' : `<option value="${attr(it.ic)}" selected>${attr(it.ic)}</option>`}</select></div>
                 </div>
-                <label>見出しの横の札（曲名）</label><input type="text" data-k="dn.items.${i}.song" value="${attr(it.song)}">
                 <label>開いたときに左上に添える英文（空なら種類に合った英文が出るよ）</label><input type="text" data-k="dn.items.${i}.en" value="${attr(it.en || '')}" placeholder="例：The rain kept us company.">
                 <label>開いたときに箱の下に出る説明（なくてもOK）</label><textarea data-k="dn.items.${i}.note">${attr(it.note || '')}</textarea>
                 <label>説明の下の記録の行（1 行に「ラベル · 中身」。なくてもOK）</label><textarea data-k="dn.items.${i}.rows" placeholder="Song · 雨 - ペトロールズ&#10;Made · 2026.03.27 · Gojo">${attr(it.rows || '')}</textarea>
                 <div class="acts">${/class="dn-sw"/.test(it.box) ? '<span class="hint">五条と七海の箱が並んでいるよ（開くと Gojo / Nanami で切り替え）。</span>' : `<button type="button" class="btn small" data-dn-na="${i}">${dnWho(it.box) === 'n' ? '五条' : '七海'}の箱も並べる</button>`}</div>
-                ${dnBoxes(it.box).map((b, j) => dnFields(b, i, j)).join('')}
+                ${dnBoxes(it.box).map((b, j) => dnFields(b, i, j, dnSwName(it.box, b))).join('')}
                 <details class="dn-box"><summary>箱の HTML</summary><textarea class="code" data-k="dn.items.${i}.box" data-rerender-blur>${attr(it.box)}</textarea></details>
             </div>`;
         }).join('');
@@ -1017,10 +1053,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 return { day: it.dataset.day || '', icon: ic ? ic[1].toUpperCase() : 'E6DC', href: a ? a.getAttribute('href') || '' : '', title: inner(a), desc: inner(it.querySelector('.il-ds')) };
             }),
         } : { title: ST_ELSE.title, sub: ST_ELSE.sub, items: [] };
-        const sg = m.querySelector(':scope > dl.il.sg');
-        const bh = sg && sg.previousElementSibling && sg.previousElementSibling.matches('add') ? sg.previousElementSibling : null;
-        const baton = { title: bh ? ownText(bh) : '', sub: bh && bh.querySelector('small') ? bh.querySelector('small').textContent.trim() : '' };
-        return { title: ownText(m.querySelector('.ti-tr')), icons: readIcons(m), baton, items, else: el, date: date ? date.textContent.trim() : '' };
+        return { title: ownText(m.querySelector('.ti-tr')), icons: readIcons(m), items, else: el, date: date ? date.textContent.trim() : '' };
     }
     function readBs(m) {
         if (m.querySelector('.bf-wr')) {
@@ -1280,7 +1313,6 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 if (!state.pl) state.pl = clone(DEFAULTS.pl);
                 if (!state.hd) state.hd = clone(DEFAULTS.hd);
                 if (!state.st.else) state.st.else = clone(DEFAULTS.st.else);
-                if (!state.st.baton) state.st.baton = clone(DEFAULTS.st.baton);
                 if (!state.dn) state.dn = clone(DEFAULTS.dn);
                 if (!state.dnNew) state.dnNew = { kind: 'mz', who: 'g', title: '', date: '', body: '', klee: false, song: '', artist: '' };
                 stItemsAt = JSON.stringify(state.st.items);

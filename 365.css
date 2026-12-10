@@ -6060,6 +6060,17 @@ main.lib details.mv > .gx-sw:has(#gx-au:target) > a[href="#gx-au"] {
     border-color: oklch(82% 0.07 175 / 0.7);
 }
 
+details.mv:has(> .gx-sw):not(:has(:is(#gx-rs, #gx-au):target)) > .gx > .bgm:is(.rs, .au),
+details.mv:has(> .gx-sw):not(:has(:is(#gx-rs, #gx-au):target)) > summary > .tp-tg > bx:is(.rs, .au),
+details.mv:has(#gx-rs:target):has(> .gx > .bgm.rs) > .gx > .bgm:not(.rs),
+details.mv:has(#gx-rs:target):has(> summary > .tp-tg > bx.rs) > summary > .tp-tg > bx:not(.rs),
+details.mv:has(#gx-au:target):has(> .gx > .bgm.au) > .gx > .bgm:not(.au),
+details.mv:has(#gx-au:target):has(> summary > .tp-tg > bx.au) > summary > .tp-tg > bx:not(.au),
+details.mv:not(:has(> details.dn-sw[open])) > summary > .tp-tg > bx.sw,
+details.mv:has(> details.dn-sw[open]):has(> summary > .tp-tg > bx.sw) > summary > .tp-tg > bx:not(.sw) {
+    display: none !important;
+}
+
 main.lib details.mv>:is(.hs, .gx, .rn, .yu, .um, .aj, .mz),
 main.lib details.dn-sw>:is(.hs, .gx, .rn, .yu, .um, .aj, .mz) {
     margin-inline: 0;
