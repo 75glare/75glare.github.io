@@ -23181,49 +23181,6 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
     font-size: 9.5px;
 }
 
-@media (max-width: 767px) {
-    .pp {
-        height: 98px;
-        padding: 18px 16px 0;
-    }
-
-    .pp > .pp-it {
-        grid-template-columns: 52px minmax(0, 1fr) auto;
-        column-gap: 13px;
-    }
-
-    .pp-vn {
-        width: 52px;
-        height: 52px;
-    }
-
-    .pp-vn::before {
-        --s: 1.18;
-    }
-
-    .pp-ti {
-        font-size: 12px;
-    }
-
-    .pp-ti small {
-        font-size: 9px;
-    }
-
-    .pp .np-tm {
-        margin-top: 12px;
-    }
-
-    .pp-ct > a.pp-go {
-        width: 31px;
-        height: 31px;
-        font-size: 11.5px;
-    }
-
-    main .pp-wr > details.plf.pp-ls > summary {
-        top: 23px;
-    }
-}
-
 @media screen and (min-width: 768px) {
     main:has(> .bpk) .pp-wr > details.plf.pp-ls:not([open])::details-content {
         content-visibility: visible;
@@ -23239,6 +23196,390 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
         margin: 0 14px;
         padding: 14px 0 13px;
         border-top: 1px solid oklch(100% 0 0 / 0.08);
+    }
+}
+
+.pp {
+    height: auto;
+    padding: 18px 16px;
+}
+
+.pp > .pp-it {
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    column-gap: 18px;
+    align-items: start;
+    padding-right: 0;
+    counter-reset: tr var(--tr, 1) tt var(--tt, 1);
+}
+
+.pp > .pp-it:nth-of-type(2) { --tr: 2; }
+.pp > .pp-it:nth-of-type(3) { --tr: 3; }
+.pp > .pp-it:nth-of-type(4) { --tr: 4; }
+.pp > .pp-it:nth-of-type(5) { --tr: 5; }
+.pp > .pp-it:nth-of-type(6) { --tr: 6; }
+.pp > .pp-it:nth-of-type(7) { --tr: 7; }
+.pp > .pp-it:nth-of-type(8) { --tr: 8; }
+.pp > .pp-it:nth-of-type(9) { --tr: 9; }
+.pp > .pp-it:nth-of-type(10) { --tr: 10; }
+.pp > .pp-it:nth-of-type(11) { --tr: 11; }
+.pp > .pp-it:nth-of-type(12) { --tr: 12; }
+.pp:has(> .pp-it:nth-of-type(2):last-of-type) { --tt: 2; }
+.pp:has(> .pp-it:nth-of-type(3):last-of-type) { --tt: 3; }
+.pp:has(> .pp-it:nth-of-type(4):last-of-type) { --tt: 4; }
+.pp:has(> .pp-it:nth-of-type(5):last-of-type) { --tt: 5; }
+.pp:has(> .pp-it:nth-of-type(6):last-of-type) { --tt: 6; }
+.pp:has(> .pp-it:nth-of-type(7):last-of-type) { --tt: 7; }
+.pp:has(> .pp-it:nth-of-type(8):last-of-type) { --tt: 8; }
+.pp:has(> .pp-it:nth-of-type(9):last-of-type) { --tt: 9; }
+.pp:has(> .pp-it:nth-of-type(10):last-of-type) { --tt: 10; }
+.pp:has(> .pp-it:nth-of-type(11):last-of-type) { --tt: 11; }
+.pp:has(> .pp-it:nth-of-type(12):last-of-type) { --tt: 12; }
+
+.pp > .pp-it::before {
+    background: radial-gradient(45% 80% at 18% 50%, color-mix(in srgb, var(--c) 10%, transparent), transparent 75%);
+}
+
+.pp > .pp-it::after {
+    content: "\E634";
+    position: absolute;
+    top: 15.75px;
+    left: 16px;
+    font: 12px/1 "Phosphor-Light";
+    color: color-mix(in srgb, var(--c) 80%, white);
+    opacity: 0.8;
+}
+
+.pp > .pp-it[data-ch="na"]::after {
+    content: "\E4E6";
+}
+
+.pp-vn {
+    position: relative;
+    grid-row: 1 / -1;
+    align-self: center;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background:
+        conic-gradient(from 20deg, transparent 0 4%, oklch(100% 0 0 / 0.1) 10%, transparent 18% 50%, oklch(100% 0 0 / 0.07) 58%, transparent 66% 100%),
+        repeating-radial-gradient(circle, oklch(100% 0 0 / 0.045) 0 0.6px, transparent 0.6px 2.2px),
+        radial-gradient(circle, oklch(23% 0.03 258), oklch(17% 0.028 260) 70%, oklch(21% 0.03 258));
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 8px 18px -8px oklch(0% 0 0 / 0.7);
+}
+
+.pp-vn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, oklch(13% 0.022 260) 0 2px, oklch(100% 0 0 / 0.5) 2.5px, transparent 3.2px),
+        radial-gradient(2.6px 0.9px at calc(50% + 13.5px) 50%, oklch(100% 0 0 / 0.75), transparent),
+        radial-gradient(1.6px 0.9px at calc(50% + 13.5px) calc(50% + 3.2px), oklch(100% 0 0 / 0.5), transparent),
+        radial-gradient(circle at calc(50% - 10px) calc(50% + 9.5px), oklch(100% 0 0 / 0.55) 0 0.8px, transparent 1.3px),
+        radial-gradient(circle, transparent 0 17.5px, oklch(0% 0 0 / 0.35) 18px, transparent 19px),
+        radial-gradient(circle, color-mix(in srgb, var(--c) 50%, oklch(48% 0.035 245)) 0 6px, color-mix(in srgb, var(--c) 58%, oklch(30% 0.03 250)) 18px, transparent 18.5px);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    filter: none;
+    translate: none;
+}
+
+.pp-vn::after {
+    content: var(--ic, "#");
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 28px/1 'SiteSymbol';
+    color: transparent;
+    background: linear-gradient(160deg, oklch(97% 0.012 235 / 0.95), oklch(90% 0.03 230 / 0.85));
+    -webkit-background-clip: text;
+    background-clip: text;
+    translate: calc(var(--dx, 0) * 28px) calc(var(--dy, 0) * 28px);
+    transform-origin: calc(50% - var(--dx, 0) * 28px) calc(50% - var(--dy, 0) * 28px);
+}
+
+.pp-ti::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 115px;
+    width: 9px;
+    height: 55px;
+    background:
+        radial-gradient(circle at 50% 4.5px, oklch(70% 0.012 240) 0 2.5px, oklch(52% 0.012 240) 3px, oklch(100% 0 0 / 0.18) 3.5px 4.5px, transparent 5px) top / 9px 9px no-repeat,
+        linear-gradient(oklch(70% 0.014 240), oklch(70% 0.014 240)) center 4px / 1.5px calc(100% - 14px) no-repeat,
+        linear-gradient(oklch(76% 0.014 240), oklch(60% 0.014 240)) center bottom / 6px 11px no-repeat;
+    border-radius: 2px;
+    transform-origin: 50% 4.5px;
+    rotate: 24deg;
+    filter: drop-shadow(0 2px 2px oklch(0% 0 0 / 0.5));
+    pointer-events: none;
+}
+
+.pp-ti {
+    grid-row: 1;
+    grid-column: 2;
+    margin-top: 0;
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+}
+
+.pp-ti::before {
+    content: "Track " counter(tr, decimal-leading-zero) " / " counter(tt, decimal-leading-zero);
+    display: block;
+    margin-bottom: 5.5px;
+    font: 300 7.5px/1 var(--en-font);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 50%, transparent);
+}
+
+.pp-ti small {
+    margin-top: 2px;
+    font-size: 9px;
+}
+
+.pp .np-tm {
+    grid-row: 2;
+    grid-column: 2;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 9.8px;
+    padding-bottom: 9px;
+    font-size: 0.66em;
+    background:
+        radial-gradient(circle, var(--pure-white) 0 2.6px, transparent 3.1px) 0% 100% / 7px 7px no-repeat,
+        linear-gradient(oklch(100% 0 0 / 0.6), oklch(100% 0 0 / 0.6)) 0% calc(100% - 3px) / 0% 1.5px no-repeat,
+        linear-gradient(oklch(100% 0 0 / 0.16), oklch(100% 0 0 / 0.16)) 0% calc(100% - 3px) / 100% 1.5px no-repeat;
+}
+
+.pp-ct {
+    grid-row: 3;
+    grid-column: 2;
+    justify-content: space-between;
+    height: auto;
+    margin-top: 4px;
+    gap: 0;
+}
+
+.pp-ct > a {
+    width: 24px;
+    height: 24px;
+    background: oklch(100% 0 0 / 0.05);
+    font-size: 10px;
+}
+
+.pp-ct > a.pp-rp,
+.pp-ct > a.pp-sh {
+    background: none;
+    font-size: 10.5px;
+    color: color-mix(in srgb, var(--black) 50%, transparent) !important;
+}
+
+.pp-ct > a.pp-rp::before {
+    content: "\E3F6";
+}
+
+.pp-ct > a.pp-sh::before {
+    content: "\E422";
+}
+
+.pp-ct > a.pp-go {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+}
+
+main .pp-wr > details.plf.pp-ls > summary {
+    top: 10.75px;
+    right: 17px;
+    width: 22px;
+    height: 22px;
+    background: oklch(100% 0 0 / 0.05);
+}
+
+main .pp-wr > details.plf.pp-ls > summary::before {
+    font-size: 10px;
+    color: color-mix(in srgb, var(--black) 68%, transparent);
+}
+
+.pp-ti::after {
+    animation: pp-arm 1.6s both;
+}
+
+.pp-vn::before,
+.pp-vn::after {
+    animation: pp-spin 8.6s 1.5s both;
+}
+
+.pp .np-tm {
+    animation: pp-bar 6s steps(6, end) 2.1s both;
+}
+
+.pp .np-tm::before {
+    animation: pp-time 6s steps(6, end) 2.1s both;
+}
+
+.pp-wr .pp > .pp-it > .np-tm,
+.pp-wr .pp > .pp-it > .np-tm::before {
+    animation-play-state: running;
+}
+
+@keyframes pp-arm {
+    0% {
+        rotate: -6deg;
+        filter: drop-shadow(0 2px 2px oklch(0% 0 0 / 0.5));
+        animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+    }
+
+    62% {
+        rotate: 25deg;
+        filter: drop-shadow(1px 5px 3px oklch(0% 0 0 / 0.45));
+        animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+    }
+
+    100% {
+        rotate: 24deg;
+        filter: drop-shadow(0 2px 2px oklch(0% 0 0 / 0.5));
+    }
+}
+
+@keyframes pp-spin {
+    0% {
+        rotate: 0deg;
+        animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333);
+    }
+
+    7% {
+        rotate: 60deg;
+        animation-timing-function: linear;
+    }
+
+    76.7% {
+        rotate: 1260deg;
+        animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1);
+    }
+
+    100% {
+        rotate: 1460deg;
+    }
+}
+
+@keyframes pp-time {
+    from {
+        --np-s: 0;
+    }
+
+    to {
+        --np-s: 6;
+    }
+}
+
+@keyframes pp-bar {
+    from {
+        background-position: 0% 100%, 0% calc(100% - 3px), 0% calc(100% - 3px);
+        background-size: 7px 7px, 0% 1.5px, 100% 1.5px;
+    }
+
+    to {
+        background-position: 2.5% 100%, 0% calc(100% - 3px), 0% calc(100% - 3px);
+        background-size: 7px 7px, 2.5% 1.5px, 100% 1.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-ti::after,
+    .pp-vn::before,
+    .pp-vn::after,
+    .pp .np-tm,
+    .pp .np-tm::before {
+        animation: none;
+    }
+}
+
+.pp-wr {
+    container-type: inline-size;
+}
+
+@container (min-width: 232px) and (max-width: 239.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.7436;
+    }
+}
+
+@container (min-width: 240px) and (max-width: 247.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.7692;
+    }
+}
+
+@container (min-width: 248px) and (max-width: 255.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.7949;
+    }
+}
+
+@container (min-width: 256px) and (max-width: 263.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.8205;
+    }
+}
+
+@container (min-width: 264px) and (max-width: 271.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.8462;
+    }
+}
+
+@container (min-width: 272px) and (max-width: 279.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.8718;
+    }
+}
+
+@container (min-width: 280px) and (max-width: 287.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.8974;
+    }
+}
+
+@container (min-width: 288px) and (max-width: 295.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.9231;
+    }
+}
+
+@container (min-width: 296px) and (max-width: 303.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.9487;
+    }
+}
+
+@container (min-width: 304px) and (max-width: 311.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.9744;
+    }
+}
+
+@container (max-width: 231.98px) {
+    .pp,
+    .pp-wr > details.pp-ls > summary {
+        zoom: 0.74;
     }
 }
 
