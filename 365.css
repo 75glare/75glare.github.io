@@ -24115,6 +24115,10 @@ details.fs.g[open] > summary {
     }
 }
 
+.post:has(> .post-body > :is(.g_box, .n_box) > details.fs[open]) > .post-head {
+    visibility: hidden;
+}
+
 /* =======================================
     Edit Button
 ======================================= */
