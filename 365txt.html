@@ -1782,6 +1782,7 @@ details.ck-row > summary span {
             <p class="mode-gp">季節</p>
             <div class="modes">
                 <button type="button" data-mode="xm">アドベントカレンダー</button>
+                <button type="button" data-mode="ny">初日の出</button>
             </div>
         </div>
     </section>
@@ -1814,6 +1815,13 @@ details.ck-row > summary span {
         <div data-for="nb" id="nb-home"></div>
 
         <div data-for="xm" id="xm-home"></div>
+
+        <div data-for="ny" id="ny-home">
+            <p class="hint">夜の海のカードを押すと、空が明けて日が昇り、下に二人の言葉が出るよ。見た目は advent.css にあるので、読み込むタグも自動で付く。空けたところは薄く出ている字のまま入る。</p>
+            <div class="row"><div><p>年</p><input id="ny-y" type="text" autocomplete="off" inputmode="numeric"></div><div><p>日の出の時刻（右上に出る）</p><input id="ny-sr" type="text" autocomplete="off" inputmode="numeric" placeholder="06:51"></div></div>
+            <div class="row"><div><p>五条の言葉</p><input id="ny-gs" type="text" autocomplete="off" placeholder="あけおめ！今年も七海の隣は僕の席ね。"></div><div><p>時刻</p><input id="ny-gt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:52"></div></div>
+            <div class="row"><div><p>七海の言葉</p><input id="ny-ns" type="text" autocomplete="off" placeholder="明けましておめでとうございます。今年もよろしくお願いします。"></div><div><p>時刻</p><input id="ny-nt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:53"></div></div>
+        </div>
 
         <div data-for="review" id="rv-src-box">
             <p class="tw-step">① 日記の感想のページを貼る<span class="tw-opt">（なくてもOK）</span></p>
@@ -3214,6 +3222,16 @@ details.ck-row > summary span {
         return `<div class="ck" data-ch="na" style="${sty}"><div class="ck-tp"><b><span>07 / 03</span>Chrono Receiver</b><span>Sync //<em>Auto</em>${rows.map((r) => `<em>${r.tm}</em>`).join('')}</span></div><div class="ck-sb"><span>Quartz — <em>Nanami Kento</em></span><span>18:00 Base</span></div><div class="ck-wd"><span class="ck-cn"><span>Tokyo 35.6°N</span><span>60 Step/M</span><span>Overtime, by choice</span><span><em>PM</em>${rows.map((r) => `<em>${r.ap}</em>`).join('')}</span></span><span class="ck-fc"><span class="ck-tk">${'<i></i>'.repeat(15)}</span>${Array.from({ length: 12 }, (_, i) => `<b>${i + 1}</b>`).join('')}<i class="ck-h"></i><i class="ck-m"></i><i class="ck-s"></i></span></div><div class="ck-bt"><span>Auto</span>${rows.map((r) => `<details><summary>${r.tm}</summary></details>`).join('')}</div><div class="ck-tx">${tx}</div><div class="ck-ft">${skyV('ck-ft')}</div></div>`;
     }
     $('ck-home').appendChild($('ck-section'));
+
+    // 初日の出：夜の海のカードを押すと日が昇って、二人の言葉が出る。見た目は advent.css
+    const NY_Y = String(new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0));
+    $('ny-y').placeholder = NY_Y;
+    function nyHTML() {
+        const v = (id) => safe($(id).value.trim()) || $(id).placeholder;
+        const y = v('ny-y').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+        return `<div class="ny"><div class="ny-tp"><b><span>01 / 01</span>First Light</b><span>Sunrise <em>${v('ny-sr')}</em></span></div><div class="ny-sb"><span>Daybreak — <em>Gojo &amp; Nanami</em></span><span>Tokyo 35.6°N</span></div><details class="ny-dt"><summary class="ny-cd"><i class="ny-sk"></i><i class="ny-st"></i><i class="ny-cl"></i><i class="ny-sn"></i><i class="ny-se"></i><span class="ny-ti"><b>${y}</b><small>Happy New Year</small></span><span class="ny-cn"><span>Day 001</span><span>Az 117°</span><span>Horizon</span><span>Open at dawn</span><span>Alt 0.5°</span></span></summary><div class="ny-tx"><div class="ny-hd"><b>First Words</b><span>Kept for <em>365</em> days</span></div><p class="g"><small><b>From Gojo</b><span>${v('ny-gt')}</span></small>${v('ny-gs')}</p><p class="n"><small><b>From Nanami</b><span>${v('ny-nt')}</span></small>${v('ny-ns')}</p></div></details><div class="ny-ft"><span>The first light, shared</span><span>${y} · 01 · 01</span></div></div>`;
+    }
+    fields.push('ny-y', 'ny-sr', 'ny-gs', 'ny-gt', 'ny-ns', 'ny-nt');
     fields.push(...[1, 2, 3, 4].flatMap((k) => ['d', 't', 'j', 'e', 's', 'r'].map((x) => `ck-${x}${k}`)), 'ck-ft');
 
     // iPhone（ロック画面）：閉じているとロック画面（日付・時刻・通知）、押すとトークが開いて、下まで読むと最後の返事が届く
@@ -5935,6 +5953,8 @@ details.ck-row > summary span {
                 return nbHTML();
             case 'xm':
                 return $('xm-src').value.trim();
+            case 'ny':
+                return nyHTML();
             case 'cw':
                 return chatHTML();
             case 'tl': {
@@ -5983,7 +6003,7 @@ details.ck-row > summary span {
         $('date').title = stale ? '今日の日付じゃないよ' : '';
         const html0 = build();
         // おみくじの見た目は advent.css にあるので、入っていれば読み込むタグを付ける
-        const html = /<details class="omk /.test(html0) && !html0.includes(AD_LINK) ? AD_LINK + html0 : html0;
+        const html = (/<details class="omk /.test(html0) || html0.includes('<div class="ny">')) && !html0.includes(AD_LINK) ? AD_LINK + html0 : html0;
         const PARTS = ['review', 'tl', 'sw', 'cw'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
         const withLinks = $('links').checked && !isPart && state.mode !== 'xm' && !((state.mode === 'n_box' || state.mode === 'g_box' || state.mode === 'box') && $('fs-src').value.trim()) && !nbOn();

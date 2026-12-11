@@ -3377,6 +3377,7 @@ main details.ps > summary::after {
 
 main details.ps[open] > summary::before,
 main details.ps[open] > summary::after {
+    animation: none;
     border-color: color-mix(in srgb, var(--bk) 40%, white);
     background: color-mix(in srgb, var(--bk) 84%, oklch(92% 0.012 240));
     box-shadow: 0 0 12px color-mix(in srgb, var(--bk) 70%, transparent);
