@@ -3358,7 +3358,7 @@ main details.ps > summary::after {
     transform: none;
     mask: none;
     animation: none;
-    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.3s ease, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
 main details.ps > summary::before {
@@ -3377,8 +3377,6 @@ main details.ps > summary::after {
 
 main details.ps[open] > summary::before,
 main details.ps[open] > summary::after {
-    translate: 0 -3px;
-    height: 23px;
     border-color: color-mix(in srgb, var(--bk) 40%, white);
     background: color-mix(in srgb, var(--bk) 84%, oklch(92% 0.012 240));
     box-shadow: 0 0 12px color-mix(in srgb, var(--bk) 70%, transparent);
