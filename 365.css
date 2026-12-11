@@ -24114,3 +24114,49 @@ details.fs.g[open] > summary {
         animation-range: entry -24px cover calc(30vh - 24px);
     }
 }
+
+/* =======================================
+    Edit Button
+======================================= */
+
+.post:has(> .post-body > :is(main, .g_box, .n_box, .np, .post-lock, header, .hs, .gx, .rn, .yu, .um, .aj, .mz)) > .post-actions {
+    translate: 0 -17.35px;
+}
+
+.post:has(> .post-body > .n_box) > .post-actions {
+    translate: 0 -19px;
+}
+
+.post:has(> .post-body > .post-lock) > .post-actions {
+    translate: 0 -17px;
+}
+
+.post.post:has(> .post-body > header) > .post-actions {
+    translate: 0 -32px;
+}
+
+.post:has(> .post-body > .ck) > .post-actions {
+    translate: 0 -17.3px;
+}
+
+@media (min-width: 768px) {
+    .post:has(> .post-body > :is(main, .g_box, .np)) > .post-actions {
+        translate: 0 -27.8px;
+    }
+
+    .post:has(> .post-body > .n_box) > .post-actions {
+        translate: 0 -30px;
+    }
+
+    .post:has(> .post-body > .post-lock) > .post-actions {
+        translate: 0 -28px;
+    }
+
+    .post.post:has(> .post-body > header) > .post-actions {
+        translate: 0 -40px;
+    }
+
+    .post:has(> .post-body > .ck) > .post-actions {
+        translate: 0 -20.5px;
+    }
+}
