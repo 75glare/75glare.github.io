@@ -23944,7 +23944,7 @@ details.fs.g[open] > summary {
     font-size: 0 !important;
 }
 
-.post:not(.post:has(> .post-body > :is(main, .g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):not(:has(> .post-body > main > .bpk))) > .post-head {
+.post:not(.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2)) > .post-head {
     display: none;
 }
 
@@ -23983,11 +23983,11 @@ details.fs.g[open] > summary {
     }
 }
 
-.post:has(> .post-body > :is(main, .g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):not(:has(> .post-body > main > .bpk)) {
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) {
     position: relative;
 }
 
-.post:has(> .post-body > :is(main, .g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):not(:has(> .post-body > main > .bpk)) > .post-head {
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
     position: absolute;
     top: 24px;
     left: var(--pn-x);
@@ -23997,7 +23997,7 @@ details.fs.g[open] > summary {
     line-height: 1;
 }
 
-.post:has(> .post-body > :is(main, .g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):not(:has(> .post-body > main > .bpk)) > .post-head > .post-no {
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no {
     display: inline-block;
     margin-left: 0;
     font: 400 8.78px/19.3px var(--en-font);
@@ -24007,16 +24007,12 @@ details.fs.g[open] > summary {
     opacity: 0.6;
 }
 
-.post:has(> .post-body > :is(main, .g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):not(:has(> .post-body > main > .bpk)) > .post-head > .post-no::before {
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no::before {
     content: "N\BA";
 }
 
-:where(.post-body > :is(main, .g_box, .n_box)) {
+:where(.post-body > :is(.g_box, .n_box)) {
     --pn-pt: 3.5em;
-}
-
-:where(.post-body > main) {
-    --pn-d: -7.6px;
 }
 
 :where(.post-body > .g_box) {
@@ -24032,7 +24028,7 @@ details.fs.g[open] > summary {
     --pn-d: 1px;
 }
 
-.post:has(> .post-body > :is(main, .g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):not(:has(> .post-body > main > .bpk)) > .post-body > :is(main, .g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) {
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) {
     padding-top: calc(var(--pn-pt) + var(--pn-d)) !important;
 }
 
@@ -24041,7 +24037,7 @@ details.fs.g[open] > summary {
 }
 
 @supports (animation-timeline: view()) {
-    .post:has(> .post-body > :is(main, .g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):not(:has(> .post-body > main > .bpk)) > .post-head {
+    .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
         animation: box-in linear backwards;
         animation-timeline: view();
         animation-range: entry -24px cover calc(30vh - 24px);
