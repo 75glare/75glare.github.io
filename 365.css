@@ -23181,24 +23181,6 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
     font-size: 9.5px;
 }
 
-@media screen and (min-width: 768px) {
-    main:has(> .bpk) .pp-wr > details.plf.pp-ls:not([open])::details-content {
-        content-visibility: visible;
-        display: block;
-    }
-
-    main:has(> .bpk) .pp-wr > details.plf.pp-ls:not([open]) > :is(.pl, .pg-qt) {
-        display: none;
-    }
-
-    main:has(> .bpk) .pp-wr > details.plf.pp-ls:not([open]) > .pl-sum {
-        display: block;
-        margin: 0 14px;
-        padding: 14px 0 13px;
-        border-top: 1px solid oklch(100% 0 0 / 0.08);
-    }
-}
-
 .pp {
     height: auto;
     padding: 18px 16px;
@@ -23580,6 +23562,25 @@ main .pp-wr > details.plf.pp-ls > summary::before {
     .pp,
     .pp-wr > details.pp-ls > summary {
         zoom: 0.74;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    main:has(> .bpk:not([open])) > .pp-wr .pp {
+        padding-top: 28.05px;
+        padding-bottom: 28.05px;
+    }
+
+    main:has(> .bpk:not([open])) > .pp-wr .pp > .pp-it::after {
+        top: 25.8px;
+    }
+
+    main:has(> .bpk:not([open])) > .pp-wr .pp-ti::after {
+        top: 25.05px;
+    }
+
+    main:has(> .bpk:not([open])) > .pp-wr > details.plf.pp-ls > summary {
+        top: 20.8px;
     }
 }
 
