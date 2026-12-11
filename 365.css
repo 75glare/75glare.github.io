@@ -24106,3 +24106,11 @@ details.fs.g[open] > summary {
         right: 32px;
     }
 }
+
+@supports (animation-timeline: view()) {
+    .post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-head {
+        animation: box-in linear backwards;
+        animation-timeline: view();
+        animation-range: entry -24px cover calc(30vh - 24px);
+    }
+}
