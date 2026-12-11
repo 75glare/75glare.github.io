@@ -544,7 +544,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
     const plSongs = (p) => p.songs.filter((x) => x.title.trim()).map((x) => `<a href="${attr(x.href)}" class="pl-it" data-ch="${x.ch}" data-ic="${attr(x.ic)}"${songLen(x.len) ? ` data-len="${songLen(x.len)}"` : ''}>${x.title.trim()}${x.artist.trim() ? `<small>${x.artist.trim()}</small>` : ''}</a>`).join('');
     const buildPl = (p) => `<main class="pl"><h3${p.sub.trim() ? ` data-sub="${attr(p.sub.trim())}"` : ''}>${p.title}</h3>`
         + plSongs(p) + plQuote(p) + plSum(p) + '</main>';
-    // Storage のバトンの下に入れる、曲を送るプレイヤー（◀◀ ▶▶ で曲が替わり、≡ で一覧が開く）
+    // Storage のバトンの下に入れる、曲を送るプレイヤー（レコードの形。◀◀ ▶▶ で曲が替わり、くり返しは今の曲、シャッフルは曲ごとに決めた別の曲へ。≡ で一覧が開く）
     const plPlayer = (p) => {
         const songs = p.songs.filter((x) => x.title.trim());
         const n = songs.length;
@@ -553,9 +553,10 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             const k = i + 1;
             const pv = k === 1 ? n : k - 1;
             const nx = k === n ? 1 : k + 1;
+            const sh = (k * 3) % n + 1 === k ? k % n + 1 : (k * 3) % n + 1;
             const name = attr(x.title.trim().replace(/<[^>]*>/g, ''));
             return `<span class="pp-tg"><span id="pp${k}"></span></span><div class="pp-it pl-it" data-ch="${x.ch}" data-ic="${attr(x.ic)}"><i class="pp-vn"></i><div class="pp-ti">${x.title.trim()}${x.artist.trim() ? `<small>${x.artist.trim()}</small>` : ''}</div><div class="np-tm" data-len="${songLen(x.len) || ''}"></div>`
-                + `<div class="pp-ct"><a class="pp-pv" href="#pp${pv}" aria-label="前の曲"></a><a class="pp-go" href="${attr(x.href)}" aria-label="${name} を開く"></a><a class="pp-nx" href="#pp${nx}" aria-label="次の曲"></a></div></div>`;
+                + `<div class="pp-ct"><a class="pp-rp" href="#pp${k}" aria-label="くり返し"></a><a class="pp-pv" href="#pp${pv}" aria-label="前の曲"></a><a class="pp-go" href="${attr(x.href)}" aria-label="${name} を開く"></a><a class="pp-nx" href="#pp${nx}" aria-label="次の曲"></a><a class="pp-sh" href="#pp${sh}" aria-label="シャッフル"></a></div></div>`;
         }).join('');
         return `<add class="pp-h">Songs — ${p.title}<span class="pp-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></add><div class="pp-wr"><div class="pp">${items}</div>`
             + `<details class="plf pp-ls"><summary aria-label="曲の一覧"></summary><div class="pl">${plSongs(p)}</div>${plQuote(p)}${plSum(p)}</details></div>`;

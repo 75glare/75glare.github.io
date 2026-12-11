@@ -5290,6 +5290,71 @@ main:has(> .bpk) {
 }
 
 /* =======================================
+    Storage Tabs
+======================================= */
+main:has(> .bpk) > .ti-tr {
+    margin-top: -4.08px;
+    padding-left: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+main:has(> .bpk) > .ti-tr .ic-tr {
+    position: absolute;
+    top: 0;
+    right: 31.35px;
+    z-index: 6;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0;
+}
+
+main:has(> .bpk) > .ti-tr .icon {
+    align-items: flex-end;
+    width: 24px;
+    height: 40px;
+    box-sizing: border-box;
+    padding-bottom: 5px;
+    border: 1px solid oklch(84.5% 0.03 250 / 0.18);
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+    background: oklch(40% 0.075 252 / 0.26);
+    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+main:has(> .bpk) > .ti-tr .icon i {
+    font-size: 12.5px;
+}
+
+@media (hover: hover) {
+    main:has(> .bpk) > .ti-tr .icon:hover {
+        height: 49px;
+        opacity: 1;
+        background: linear-gradient(oklch(33% 0.06 252 / 0.9), oklch(28% 0.055 252 / 0.96));
+        border-color: oklch(93% 0.03 250 / 0.45);
+        box-shadow: 0 6px 14px oklch(12% 0.03 255 / 0.45);
+        transform: none;
+    }
+}
+
+main:has(> .bpk) > .ti-tr .icon:focus-visible {
+    height: 49px;
+    opacity: 1;
+}
+
+@media (max-width: 767px) {
+    main:has(> .bpk) > .ti-tr .ic-tr {
+        right: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main:has(> .bpk) > .ti-tr .icon {
+        transition: none;
+    }
+}
+
+/* =======================================
     Storage Side by Side
 ======================================= */
 @media screen and (min-width: 768px) {
