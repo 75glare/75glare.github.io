@@ -5337,6 +5337,20 @@ main:has(> .bpk) > .ti-tr .icon i {
     }
 }
 
+@media (hover: none) {
+    main:has(> .bpk) > .ti-tr .icon:is(:hover, :active) {
+        height: 49px;
+        background: linear-gradient(oklch(33% 0.06 252 / 0.9), oklch(28% 0.055 252 / 0.96));
+        border-color: oklch(93% 0.03 250 / 0.45);
+        box-shadow: 0 6px 14px oklch(12% 0.03 255 / 0.45);
+        transition-duration: 0.12s;
+    }
+
+    main:has(> .bpk) > .ti-tr .icon:is(:hover, :active) i {
+        color: var(--black);
+    }
+}
+
 main:has(> .bpk) > .ti-tr .icon:focus-visible {
     height: 49px;
     opacity: 1;
