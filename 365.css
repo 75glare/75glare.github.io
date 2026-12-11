@@ -23935,3 +23935,174 @@ details.fs.g[open] > summary {
         scale: 0.98;
     }
 }
+
+/* =======================================
+    Post Number
+======================================= */
+
+.post-head {
+    font-size: 0 !important;
+}
+
+.post-head > .post-no {
+    display: inline-block;
+    font: 400 8.78px/19.3px var(--en-font);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.post-head > .post-no::before {
+    content: "N\BA";
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) {
+    position: relative;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-head {
+    position: absolute;
+    top: 24px;
+    left: 40px;
+    right: 40px;
+    z-index: 5;
+    margin: 0;
+    line-height: 1;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-head > .post-no {
+    margin-left: 0;
+    color: oklch(72% 0.025 240) !important;
+    opacity: 0.6;
+}
+
+.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .aj, .mz)) > .post-head > .post-no {
+    color: oklch(68% 0.03 240) !important;
+}
+
+.post:has(> .post-body > .um) > .post-head > .post-no {
+    color: oklch(90% 0.022 235) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > :is(main:not(:has(> .np)), .g_box, .n_box) {
+    padding-top: calc(3.5em + 13.4px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz):not(#_) {
+    padding-top: calc(3.5em + 12.4px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > .g_box:has(> h2):not(#_) {
+    padding-top: calc(3.5em + 3.4px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > .n_box:has(> h2):not(#_) {
+    padding-top: calc(3.5em + 4.7px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz):has(> h2):not(#_) {
+    padding-top: calc(3.8em + 1px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > main:has(> h2):not(#_) {
+    padding-top: calc(3.5em + -7.6px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > :is(main, .g_box):has(> :is(add, .bf-wr):first-child):not(#_) {
+    padding-top: calc(3.5em + 5.2px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > main:has(> h3:first-child):not(#_) {
+    padding-top: calc(3.5em + 3.4px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > main.at:not(#_) {
+    padding-top: calc(3.5em + 10.9px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > main:has(> :is(.cw:first-child, br:first-child + .cw)):not(#_) {
+    padding-top: calc(3.5em + -19.3px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > .post-lock:not(#_) {
+    padding-top: calc(56px + 26.3px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > .post-lock .post-lock-msg::before {
+    top: calc(24px + 26.3px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > .np:not(#_) {
+    padding-top: calc(2.6em + 21.7px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > main > .np:not(#_) {
+    padding-top: calc(2em + 29.4px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > main:not(:has(> h2)):has(> :is(.tl-sep, .tl, .dlc)):not(#_) {
+    padding-top: calc(3.5em + 1.4px) !important;
+}
+
+.post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz):not(:has(> h2)):has(> :is(.tl-sep, .tl)):not(#_) {
+    padding-top: calc(3.5em + 0.4px) !important;
+}
+
+.post:has(> .post-body > .post-lock):not(#_) > .post-head {
+    left: 44px;
+}
+
+@media (min-width: 768px) {
+    .post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-head {
+        left: 39.35px;
+        right: 39.35px;
+    }
+
+    .post:has(> .post-body > .post-lock):not(#_):not(#_) > .post-head {
+        left: 42.05px;
+    }
+
+    .post:has(> .post-body > .n_box):not(#_) > .post-head {
+        left: 41.05px;
+        right: 41.05px;
+    }
+
+    .post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > main > .np:not(#_) {
+        padding-top: calc(2.8em + 17.5px) !important;
+    }
+
+    .post:has(> .post-body > .np):not(#_) > .post-head {
+        left: 130px;
+        right: 130px;
+    }
+
+    .post:not(:has(> .post-body > :is(header, .ck), > .post-body > main > .bpk)) > .post-body > .np:not(#_) {
+        padding-top: calc(2.8em + 15.8px) !important;
+    }
+
+    .post:has(> .post-body > :is(.um, .yu)):not(#_) > .post-head {
+        left: 37.35px;
+        right: 37.35px;
+    }
+
+    .post:has(> .post-body > .rn):not(#_) > .post-head {
+        left: 35.95px;
+        right: 35.95px;
+    }
+
+    .post:has(> .post-body > .lib.xm):not(#_) > .post-head {
+        left: 42.05px;
+        right: 42.05px;
+    }
+}
+
+@media (max-width: 767px) {
+    .post:has(> .post-body > :is(.rn, .um, .yu)):not(#_) > .post-head {
+        left: 38px;
+        right: 38px;
+    }
+
+    .post:has(> .post-body > .lib.xm):not(#_) > .post-head {
+        left: 32px;
+        right: 32px;
+    }
+}
