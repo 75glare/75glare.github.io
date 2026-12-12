@@ -24066,6 +24066,53 @@ details.fs.g[open] > summary {
     }
 }
 
+.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
+    left: 10px;
+    right: 10px;
+    padding-right: 28px;
+    text-align: right;
+}
+
+.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head::before {
+    content: var(--pn-cap) "\2005\00B7\2005";
+    font: 300 9px/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: var(--cap-color);
+}
+
+.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no {
+    color: var(--cap-color, var(--pn-c)) !important;
+    opacity: 1;
+    translate: none;
+}
+
+.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no::before {
+    content: "N\00B0";
+}
+
+.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no::after {
+    content: none;
+}
+
+:where(.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2[data-name^="Gojo"])) {
+    --pn-cap: "\E58E\2002 Moonlit";
+    --cap-color: color-mix(in srgb, var(--gjo) 55%, transparent);
+}
+
+:where(.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2[data-name^="Nanami"])) {
+    --pn-cap: "\E1C2\2002 Still warm";
+    --cap-color: color-mix(in srgb, var(--nanami) 55%, transparent);
+}
+
+@media (min-width: 768px) {
+    .post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
+        left: 8px;
+        right: 8px;
+        padding-right: 29px;
+    }
+}
+
 .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) {
     position: relative;
 }
@@ -24145,7 +24192,8 @@ details.fs.g[open] > summary {
         timeline-scope: --pn-view, --pn-scroll;
     }
 
-    .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > .ct) > .post-head > .post-no {
+    .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > .ct) > .post-head > .post-no,
+    .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > .ct) > .post-head::before {
         animation: pn-end linear both;
         animation-timeline: --pn-scroll;
     }
@@ -24158,7 +24206,7 @@ details.fs.g[open] > summary {
     }
 
     100% {
-        opacity: 0.55;
+        opacity: 1;
     }
 }
 
