@@ -24017,6 +24017,124 @@ details.fs.g[open] > summary {
     content: none !important;
 }
 
+.post:has(> .post-body > :is(.g_box, .n_box) > h2[data-date]):not(:has(> .post-body > :is(.g_box, .n_box) > .or-bg:not(.ce))) > .post-head {
+    left: 10px;
+    right: 10px;
+    padding-right: 30px;
+    text-align: right;
+}
+
+.post:has(> .post-body > :is(.g_box, .n_box) > h2[data-date]):not(:has(> .post-body > :is(.g_box, .n_box) > .or-bg:not(.ce))) > .post-head::before {
+    content: var(--pn-cap) "\2005\00B7\2005";
+    font: 300 9px/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: var(--cap-color);
+}
+
+.post:has(> .post-body > :is(.g_box, .n_box) > h2[data-date]):not(:has(> .post-body > :is(.g_box, .n_box) > .or-bg:not(.ce))) > .post-head > .post-no {
+    color: var(--cap-color) !important;
+    opacity: 1;
+    translate: none;
+}
+
+.post:has(> .post-body > :is(.g_box, .n_box) > h2[data-date]):not(:has(> .post-body > :is(.g_box, .n_box) > .or-bg:not(.ce))) > .post-head > .post-no::before {
+    content: "N\00B0";
+}
+
+.post:has(> .post-body > :is(.g_box, .n_box) > h2[data-date]):not(:has(> .post-body > :is(.g_box, .n_box) > .or-bg:not(.ce))) > .post-head > .post-no::after {
+    content: none;
+}
+
+:where(.post:has(> .post-body > .g_box)) {
+    --pn-cap: "\E58E\2002 Moonlit";
+    --cap-color: color-mix(in srgb, var(--gjo) 55%, transparent);
+}
+
+:where(.post:has(> .post-body > .n_box)) {
+    --pn-cap: "\E1C2\2002 Still warm";
+    --cap-color: color-mix(in srgb, var(--nanami) 55%, transparent);
+}
+
+@media (min-width: 768px) {
+    .post:has(> .post-body > :is(.g_box, .n_box) > h2[data-date]):not(:has(> .post-body > :is(.g_box, .n_box) > .or-bg:not(.ce))) > .post-head {
+        padding-right: 31.35px;
+    }
+
+    .post:has(> .post-body > .n_box > h2[data-date]):not(:has(> .post-body > .n_box > .or-bg:not(.ce))) > .post-head {
+        padding-right: 33px;
+    }
+}
+
+.post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) {
+    position: relative;
+}
+
+.post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head {
+    display: block;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: calc(var(--pn-b) + 18px);
+    z-index: 5;
+    margin: 0;
+    padding-right: 30px;
+    line-height: 1;
+    text-align: right;
+}
+
+.post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head::before {
+    content: "\E2D2\2002 For two\2005\00B7\2005";
+    font: 300 9px/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--color) 55%, transparent);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head::before {
+        background: linear-gradient(90deg, color-mix(in srgb, var(--gjo) 65%, transparent), color-mix(in srgb, var(--nanami) 55%, transparent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+.post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head > .post-no {
+    display: inline-block;
+    margin-left: 0;
+    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--nanami) 55%, transparent) !important;
+}
+
+.post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head > .post-no::before {
+    content: "N\00B0";
+}
+
+.post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head > .post-no::after {
+    content: none;
+}
+
+.post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-body > main {
+    padding-bottom: calc(6.5em - 9px) !important;
+}
+
+.post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-body > main::after {
+    content: none !important;
+}
+
+@media (min-width: 768px) {
+    :where(.post:has(> .post-body > main)) {
+        --pn-b: 67px;
+    }
+
+    .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head {
+        padding-right: 31.35px;
+    }
+}
+
 @supports (timeline-scope: --a) and (animation-timeline: scroll()) {
     .ct {
         scroll-timeline-name: --box-scroll, --pn-scroll;
@@ -24054,6 +24172,19 @@ details.fs.g[open] > summary {
     }
 
     .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
+        animation: box-in linear backwards;
+        animation-timeline: --pn-view;
+        animation-range: entry 0 cover 30vh;
+    }
+    .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) {
+        timeline-scope: --pn-view;
+    }
+
+    .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-body > main {
+        view-timeline: --pn-view block;
+    }
+
+    .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head {
         animation: box-in linear backwards;
         animation-timeline: --pn-view;
         animation-range: entry 0 cover 30vh;
@@ -24156,6 +24287,36 @@ details.hp::after {
     opacity: 0;
 }
 
+details.hp::before {
+    content: "HOLLOW PURPLE";
+    box-sizing: border-box;
+    padding: 52px 32px 0;
+    font: 400 8px/1 var(--en-font);
+    letter-spacing: 0.45em;
+    color: oklch(76% 0.05 305 / 0.8);
+    transition: color 0.3s ease;
+}
+
+details.hp::after {
+    content: "虚式「茈」";
+    box-sizing: border-box;
+    padding: 30px 32px 0;
+    font: 400 12px/1 var(--klee-font);
+    letter-spacing: 0.3em;
+    color: oklch(90% 0.03 305);
+    transition: color 0.3s ease;
+}
+
+details.hp:not([open])::after {
+    opacity: 1;
+    background: none;
+}
+
+details.hp[open]::before,
+details.hp[open]::after {
+    color: transparent;
+}
+
 details.hp > summary {
     all: unset;
     position: absolute !important;
@@ -24178,7 +24339,7 @@ details.hp > summary > i {
     height: 48px;
     margin: -24px;
     border-radius: 50%;
-    animation: hp-idle 2.6s ease-in-out 0.4s 4 alternate both;
+    animation: hp-idle 2.6s ease-in-out 0.4s 4 alternate both, hp-breath 5.2s ease-in-out 10.8s infinite;
 }
 
 details.hp > summary > .hp-r {
@@ -24253,18 +24414,6 @@ details.hp > .hp-m {
     text-align: center;
 }
 
-details.hp > .hp-m::before {
-    content: "虚式「茈」";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 26px;
-    font: 400 10px/1 var(--klee-font);
-    letter-spacing: 0.4em;
-    text-indent: 0.4em;
-    color: oklch(74% 0.08 305 / 0.85);
-}
-
 details.hp > .hp-m > p {
     margin: 0;
     padding: 0;
@@ -24291,6 +24440,11 @@ details.hp > .hp-m > p + p {
 
 @keyframes hp-idle {
     to { scale: 1.12; }
+}
+
+@keyframes hp-breath {
+    0%, 100% { scale: 1; }
+    50% { scale: 1.06; }
 }
 
 @keyframes hp-in-r {
@@ -24341,7 +24495,7 @@ details.jk {
     overflow: hidden;
     border: 1px solid oklch(78% 0.06 85 / 0.3);
     border-radius: 4px;
-    background: radial-gradient(85% 75% at 50% 50%, oklch(25% 0.03 80), oklch(16% 0.022 250));
+    background: radial-gradient(85% 75% at 50% 50%, oklch(31% 0.055 78), oklch(17% 0.025 255));
     box-shadow: 0 4px 14px oklch(0% 0 0 / 0.18);
 }
 
@@ -24432,6 +24586,11 @@ details.jk > summary > b {
     background: linear-gradient(transparent, var(--jk-g) 30%, var(--jk-g) 70%, transparent);
     opacity: 0;
     pointer-events: none;
+}
+
+details.jk:not([open]) > summary > b {
+    left: calc(66% - 0.5px);
+    animation: jk-glint 6s ease-in-out 1.5s infinite;
 }
 
 details.jk > summary > b::before {
@@ -24531,6 +24690,11 @@ details.jk > .jk-m > p + p {
     15% { opacity: 1; }
     60% { left: calc(66% - 0.5px); }
     100% { left: calc(66% - 0.5px); opacity: 1; }
+}
+
+@keyframes jk-glint {
+    0%, 70%, 100% { opacity: 0; }
+    82% { opacity: 0.5; }
 }
 
 @keyframes jk-fade {
