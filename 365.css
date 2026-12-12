@@ -23949,8 +23949,12 @@ details.fs.g[open] > summary {
 }
 
 :where(.post) {
-    --pn-x: 40px;
+    --pn-b: 57px;
     --pn-c: oklch(72% 0.025 240);
+}
+
+:where(.post:has(> .post-body > .n_box)) {
+    --pn-b: 58px;
 }
 
 :where(.post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .aj, .mz))) {
@@ -23961,25 +23965,13 @@ details.fs.g[open] > summary {
     --pn-c: oklch(90% 0.022 235);
 }
 
-:where(.post:has(> .post-body > :is(.rn, .um, .yu))) {
-    --pn-x: 38px;
-}
-
 @media (min-width: 768px) {
-    :where(.post) {
-        --pn-x: 39.35px;
+    :where(.post:has(> .post-body > .g_box)) {
+        --pn-b: 67px;
     }
 
     :where(.post:has(> .post-body > .n_box)) {
-        --pn-x: 41.05px;
-    }
-
-    :where(.post:has(> .post-body > :is(.um, .yu))) {
-        --pn-x: 37.35px;
-    }
-
-    :where(.post:has(> .post-body > .rn)) {
-        --pn-x: 35.95px;
+        --pn-b: 69px;
     }
 }
 
@@ -23989,66 +23981,47 @@ details.fs.g[open] > summary {
 
 .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
     position: absolute;
-    top: 24px;
-    left: var(--pn-x);
-    right: var(--pn-x);
+    left: 0;
+    right: 0;
+    bottom: calc(var(--pn-b) + 18px);
     z-index: 5;
     margin: 0;
     line-height: 1;
+    text-align: center;
 }
 
 .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no {
     display: inline-block;
     margin-left: 0;
-    font: 400 8.78px/19.3px var(--en-font);
-    letter-spacing: 0.08em;
+    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif;
+    letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--pn-c) !important;
-    opacity: 0.6;
+    opacity: 0.85;
+    translate: 0.92px 0;
 }
 
 .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no::before {
-    content: "N\BA";
+    content: "\2014";
 }
 
-:where(.post-body > :is(.g_box, .n_box)) {
-    --pn-pt: 3.5em;
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no::after {
+    content: " \2014";
 }
 
-:where(.post-body > .g_box) {
-    --pn-d: 3.4px;
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > :is(.g_box, .n_box):has(> h2[data-date]):not(:has(> .or-bg:not(.ce))) {
+    padding-bottom: calc(6.5em - 9px) !important;
 }
 
-:where(.post-body > .n_box) {
-    --pn-d: 4.7px;
-}
-
-:where(.post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz)) {
-    --pn-pt: 3.8em;
-    --pn-d: 1px;
-}
-
-.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) {
-    padding-top: calc(var(--pn-pt) + var(--pn-d)) !important;
-}
-
-.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > :is(.g_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2 {
-    line-height: calc(2.2em - 4px);
-}
-
-.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > .n_box > h2 {
-    line-height: calc(1.94em - 4px);
-}
-
-.post:has(> .post-body > :is(.g_box, .n_box) > details.fs[open]) > .post-head {
-    visibility: hidden;
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > :is(.g_box, .n_box):has(> h2[data-date]):not(:has(> .or-bg:not(.ce)))::after {
+    content: none !important;
 }
 
 @supports (animation-timeline: view()) {
     .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
         animation: box-in linear backwards;
         animation-timeline: view();
-        animation-range: entry -24px cover calc(30vh - 24px);
+        animation-range: entry 0 cover 30vh;
     }
 }
 
