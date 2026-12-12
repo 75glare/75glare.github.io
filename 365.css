@@ -24288,12 +24288,6 @@ details.fs.g[open] > summary {
 /* =======================================
     Hollow Purple
 ======================================= */
-@property --hp-x {
-    syntax: "<length-percentage>";
-    inherits: false;
-    initial-value: -40px;
-}
-
 details.hp {
     position: relative;
     display: block;
@@ -24322,12 +24316,6 @@ details.hp::before {
     background:
         radial-gradient(70% 60% at 50% 50%, oklch(26% 0.04 270 / 0.9), transparent),
         radial-gradient(110% 90% at 50% 50%, oklch(22% 0.035 266), oklch(15% 0.03 262));
-    -webkit-mask:
-        linear-gradient(#000 calc(50% - 58px), transparent calc(50% - 42px), transparent calc(50% + 42px), #000 calc(50% + 58px)),
-        linear-gradient(90deg, transparent calc(var(--hp-x) - 10px), #000 calc(var(--hp-x) + 24px));
-    mask:
-        linear-gradient(#000 calc(50% - 58px), transparent calc(50% - 42px), transparent calc(50% + 42px), #000 calc(50% + 58px)),
-        linear-gradient(90deg, transparent calc(var(--hp-x) - 10px), #000 calc(var(--hp-x) + 24px));
 }
 
 details.hp::after {
@@ -24383,21 +24371,36 @@ details.hp > summary::-webkit-details-marker {
 details.hp > summary > i {
     position: absolute;
     top: 50%;
-    width: 48px;
-    height: 48px;
-    margin: -24px;
+    width: 160px;
+    height: 160px;
+    margin: -80px;
     border-radius: 50%;
+    mix-blend-mode: plus-lighter;
     animation: hp-idle 2.6s ease-in-out 0.4s 4 alternate both, hp-breath 5.2s ease-in-out 10.8s infinite;
+}
+
+details.hp > summary > i::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #fff 0 2.5%, oklch(100% 0 0 / 0.55) 5%, oklch(100% 0 0 / 0.12) 9%, transparent 14%);
+    animation: hp-flick 2.7s ease-in-out infinite;
+}
+
+details.hp > summary > .hp-b::before {
+    animation-duration: 3.3s;
+    animation-delay: -1.2s;
 }
 
 details.hp > summary > .hp-r {
     left: 22%;
-    background: radial-gradient(circle, #fff 0 7%, oklch(78% 0.17 30) 16%, oklch(62% 0.22 25 / 0.7) 30%, oklch(55% 0.2 22 / 0.22) 50%, oklch(55% 0.2 22 / 0.06) 70%, transparent);
+    background: radial-gradient(closest-side, #fff 0 3%, oklch(90% 0.09 45) 4.5%, oklch(74% 0.18 32) 7%, oklch(63% 0.21 26 / 0.62) 11%, oklch(58% 0.2 24 / 0.32) 17%, oklch(55% 0.19 22 / 0.15) 25%, oklch(55% 0.17 22 / 0.065) 37%, oklch(55% 0.15 22 / 0.028) 54%, oklch(55% 0.14 22 / 0.01) 75%, transparent);
 }
 
 details.hp > summary > .hp-b {
     left: 78%;
-    background: radial-gradient(circle, #fff 0 7%, oklch(80% 0.12 235) 16%, oklch(64% 0.16 245 / 0.7) 30%, oklch(55% 0.16 255 / 0.22) 50%, oklch(55% 0.16 255 / 0.06) 70%, transparent);
+    background: radial-gradient(closest-side, #fff 0 3%, oklch(92% 0.06 225) 4.5%, oklch(78% 0.13 235) 7%, oklch(65% 0.16 245 / 0.62) 11%, oklch(58% 0.16 252 / 0.32) 17%, oklch(55% 0.16 255 / 0.15) 25%, oklch(55% 0.14 255 / 0.065) 37%, oklch(55% 0.13 255 / 0.028) 54%, oklch(55% 0.12 255 / 0.01) 75%, transparent);
 }
 
 details.hp:not(#_) > summary::before,
@@ -24420,8 +24423,12 @@ details.hp[open]:not(#_) > summary::after {
     pointer-events: none;
 }
 
-details.hp:not(#_) > summary::before {
-    background: radial-gradient(circle, #fff 0 9%, oklch(85% 0.12 315) 18%, oklch(62% 0.24 305 / 0.8) 32%, oklch(50% 0.22 300 / 0.3) 52%, oklch(45% 0.2 298 / 0.08) 72%, transparent);
+details.hp:not(#_) > summary::before,
+details.hp[open]:not(#_) > summary::before {
+    width: 160px;
+    height: 160px;
+    margin: -80px;
+    background: radial-gradient(closest-side, #fff 0 4.5%, oklch(90% 0.1 318) 8%, oklch(74% 0.2 308) 12%, oklch(62% 0.24 304 / 0.75) 17%, oklch(52% 0.22 300 / 0.36) 26%, oklch(47% 0.2 298 / 0.15) 37%, oklch(45% 0.18 296 / 0.06) 51%, oklch(45% 0.16 295 / 0.022) 70%, transparent);
 }
 
 details.hp:not(#_) > summary::after {
@@ -24441,14 +24448,15 @@ details.hp[open]:not(#_) > summary::before {
 }
 
 details.hp[open]:not(#_) > summary::after {
-    animation: hp-wave 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.85s both;
+    animation: hp-wave 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.85s forwards;
 }
 
 details.hp[open]::before {
-    animation: hp-erase 1.75s linear 1.35s both;
+    animation: hp-fade 0.8s ease 2.05s both;
 }
 
 details.hp[open]::after {
+    z-index: 0;
     animation: hp-veil 0.9s ease 2.2s both;
 }
 
@@ -24517,10 +24525,17 @@ details.hp > .hp-m > p + p {
     100% { opacity: 0; scale: 4; }
 }
 
-@keyframes hp-erase {
-    0% { --hp-x: calc(8% - 20px); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
-    55% { --hp-x: calc(100% + 100px); opacity: 1; animation-timing-function: ease; }
-    100% { --hp-x: calc(100% + 100px); opacity: 0; }
+@keyframes hp-fade {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes hp-flick {
+    0%, 100% { opacity: 0.75; }
+    22% { opacity: 1; }
+    41% { opacity: 0.7; }
+    63% { opacity: 0.95; }
+    81% { opacity: 0.8; }
 }
 
 @keyframes hp-veil {
