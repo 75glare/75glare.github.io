@@ -24017,6 +24017,33 @@ details.fs.g[open] > summary {
     content: none !important;
 }
 
+@supports (timeline-scope: --a) and (animation-timeline: scroll()) {
+    .ct {
+        scroll-timeline-name: --box-scroll, --pn-scroll;
+        scroll-timeline-axis: block, block;
+    }
+
+    .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > .ct) {
+        timeline-scope: --pn-scroll;
+    }
+
+    .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > .ct) > .post-head > .post-no {
+        animation: pn-end linear both;
+        animation-timeline: --pn-scroll;
+    }
+}
+
+@keyframes pn-end {
+    0%,
+    90% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0.55;
+    }
+}
+
 @supports (animation-timeline: view()) {
     .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
         animation: box-in linear backwards;
