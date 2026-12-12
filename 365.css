@@ -24646,7 +24646,6 @@ details.jk > summary > b {
     left: calc(10% - 0.5px);
     width: 1px;
     height: 46px;
-    background: linear-gradient(transparent, var(--jk-g) 30%, var(--jk-g) 70%, transparent);
     opacity: 0;
     pointer-events: none;
 }
@@ -24659,7 +24658,7 @@ details.jk:not([open]) > summary > b {
 details.jk > summary > b::before {
     content: "7 : 3";
     position: absolute;
-    bottom: calc(100% + 4px);
+    bottom: calc(100% - 4px);
     left: 50%;
     translate: -50% 0;
     font: 400 9px/1 var(--en-font);
@@ -24668,6 +24667,21 @@ details.jk > summary > b::before {
     white-space: nowrap;
     color: var(--jk-g);
     opacity: 0;
+}
+
+details.jk > summary > b::after {
+    content: "\E1D6";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font: 400 22px/1 "Phosphor-Light";
+    color: var(--jk-g);
+    text-shadow: 0 0 6px oklch(80% 0.1 85 / 0.6);
+}
+
+details.jk[open] > summary > b::after {
+    animation: jk-lock 1.3s ease both;
 }
 
 details.jk:not(#_) > summary::after,
@@ -24692,7 +24706,7 @@ details.jk[open]:not(#_) > summary::after {
 }
 
 details.jk[open] > summary > b {
-    animation: jk-mark 1.3s ease both, jk-fade 0.4s ease 1.45s forwards;
+    animation: jk-mark 1.3s ease both, jk-fade 0.25s ease 1.3s forwards;
 }
 
 details.jk[open] > summary > b::before {
@@ -24758,6 +24772,12 @@ details.jk > .jk-m > p + p {
 @keyframes jk-glint {
     0%, 70%, 100% { opacity: 0; }
     82% { opacity: 0.5; }
+}
+
+@keyframes jk-lock {
+    0%, 52% { scale: 1.15; }
+    62% { scale: 0.86; }
+    72%, 100% { scale: 1; }
 }
 
 @keyframes jk-fade {
