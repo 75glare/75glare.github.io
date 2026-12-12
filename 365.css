@@ -23719,13 +23719,13 @@ details.fs > summary {
     all: unset;
     position: absolute !important;
     z-index: 20;
-    top: 26px;
+    top: 28px;
     right: 30px;
     display: grid !important;
     place-items: center;
     box-sizing: border-box;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border: 1px solid var(--ring);
     border-radius: 50%;
     background: rgb(24 46 68 / 0.55);
@@ -23759,7 +23759,7 @@ details.fs > summary::before {
     rotate: none !important;
     opacity: 1 !important;
     animation: none !important;
-    font: 400 14px/1 "Phosphor-Light" !important;
+    font: 400 12px/1 "Phosphor-Light" !important;
     color: var(--ink) !important;
 }
 
