@@ -24097,3 +24097,438 @@ details.fs.g[open] > summary {
         translate: 0 -20.5px;
     }
 }
+
+/* =======================================
+    Hollow Purple
+======================================= */
+@property --hp-x {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: -40px;
+}
+
+details.hp {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: min(100%, 520px);
+    height: 230px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid oklch(70% 0.07 300 / 0.32);
+    border-radius: 4px;
+    background: radial-gradient(85% 75% at 50% 50%, oklch(30% 0.075 302), oklch(17% 0.04 272));
+    box-shadow: 0 4px 14px oklch(0% 0 0 / 0.18);
+}
+
+details.hp::before,
+details.hp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+details.hp::before {
+    background:
+        radial-gradient(70% 60% at 50% 50%, oklch(26% 0.04 270 / 0.9), transparent),
+        radial-gradient(110% 90% at 50% 50%, oklch(22% 0.035 266), oklch(15% 0.03 262));
+    -webkit-mask:
+        linear-gradient(#000 calc(50% - 58px), transparent calc(50% - 42px), transparent calc(50% + 42px), #000 calc(50% + 58px)),
+        linear-gradient(90deg, transparent calc(var(--hp-x) - 10px), #000 calc(var(--hp-x) + 24px));
+    mask:
+        linear-gradient(#000 calc(50% - 58px), transparent calc(50% - 42px), transparent calc(50% + 42px), #000 calc(50% + 58px)),
+        linear-gradient(90deg, transparent calc(var(--hp-x) - 10px), #000 calc(var(--hp-x) + 24px));
+}
+
+details.hp::after {
+    background: inherit;
+    opacity: 0;
+}
+
+details.hp > summary {
+    all: unset;
+    position: absolute !important;
+    inset: 7px;
+    z-index: 2;
+    display: block !important;
+    border: 1px solid oklch(1 0 0 / 0.08);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+details.hp > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.hp > summary > i {
+    position: absolute;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin: -24px;
+    border-radius: 50%;
+    animation: hp-idle 2.6s ease-in-out 0.4s 4 alternate both;
+}
+
+details.hp > summary > .hp-r {
+    left: 22%;
+    background: radial-gradient(circle, #fff 0 7%, oklch(78% 0.17 30) 16%, oklch(62% 0.22 25 / 0.7) 30%, oklch(55% 0.2 22 / 0.22) 50%, oklch(55% 0.2 22 / 0.06) 70%, transparent);
+}
+
+details.hp > summary > .hp-b {
+    left: 78%;
+    background: radial-gradient(circle, #fff 0 7%, oklch(80% 0.12 235) 16%, oklch(64% 0.16 245 / 0.7) 30%, oklch(55% 0.16 255 / 0.22) 50%, oklch(55% 0.16 255 / 0.06) 70%, transparent);
+}
+
+details.hp:not(#_) > summary::before,
+details.hp:not(#_) > summary::after,
+details.hp[open]:not(#_) > summary::before,
+details.hp[open]:not(#_) > summary::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    margin: -30px;
+    padding: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    opacity: 0;
+    transform: none;
+    transition: none;
+    pointer-events: none;
+}
+
+details.hp:not(#_) > summary::before {
+    background: radial-gradient(circle, #fff 0 9%, oklch(85% 0.12 315) 18%, oklch(62% 0.24 305 / 0.8) 32%, oklch(50% 0.22 300 / 0.3) 52%, oklch(45% 0.2 298 / 0.08) 72%, transparent);
+}
+
+details.hp:not(#_) > summary::after {
+    background: radial-gradient(circle, oklch(90% 0.08 310 / 0.9), oklch(60% 0.2 300 / 0.6) 45%, oklch(40% 0.15 295 / 0) 70%);
+}
+
+details.hp[open] > summary > .hp-r {
+    animation: hp-in-r 0.9s cubic-bezier(0.55, 0, 0.9, 0.4) both;
+}
+
+details.hp[open] > summary > .hp-b {
+    animation: hp-in-b 0.9s cubic-bezier(0.55, 0, 0.9, 0.4) both;
+}
+
+details.hp[open]:not(#_) > summary::before {
+    animation: hp-core 1.5s linear 0.82s both;
+}
+
+details.hp[open]:not(#_) > summary::after {
+    animation: hp-wave 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.85s both;
+}
+
+details.hp[open]::before {
+    animation: hp-erase 1.75s linear 1.35s both;
+}
+
+details.hp[open]::after {
+    animation: hp-veil 0.9s ease 2.2s both;
+}
+
+details.hp > .hp-m {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    margin: 0;
+    padding: 0 28px;
+    text-align: center;
+}
+
+details.hp > .hp-m::before {
+    content: "虚式「茈」";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 26px;
+    font: 400 10px/1 var(--klee-font);
+    letter-spacing: 0.4em;
+    text-indent: 0.4em;
+    color: oklch(74% 0.08 305 / 0.85);
+}
+
+details.hp > .hp-m > p {
+    margin: 0;
+    padding: 0;
+    font: 400 11.5px/2 var(--klee-font);
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+    text-wrap: balance;
+    color: oklch(93% 0.02 300);
+}
+
+details.hp > .hp-m > p + p {
+    margin-top: 12px;
+    font: 400 8px/1 var(--en-font);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: oklch(76% 0.05 300);
+}
+
+@media (min-width: 768px) {
+    :is(details.hp > .hp-m, details.jk > .jk-m) > p:first-child {
+        font-size: 12px;
+    }
+}
+
+@keyframes hp-idle {
+    to { scale: 1.12; }
+}
+
+@keyframes hp-in-r {
+    0% { left: 22%; scale: 1; }
+    100% { left: 50%; scale: 0.7; opacity: 0; }
+}
+
+@keyframes hp-in-b {
+    0% { left: 78%; scale: 1; }
+    100% { left: 50%; scale: 0.7; opacity: 0; }
+}
+
+@keyframes hp-core {
+    0% { left: 50%; opacity: 0; scale: 0.3; animation-timing-function: ease-out; }
+    15% { left: 50%; opacity: 1; scale: 1.1; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    35% { left: 8%; opacity: 1; scale: 0.8 0.85; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    100% { left: 125%; opacity: 1; scale: 2.9 2.1; }
+}
+
+@keyframes hp-wave {
+    0% { opacity: 0.9; scale: 0.6; }
+    100% { opacity: 0; scale: 4; }
+}
+
+@keyframes hp-erase {
+    0% { --hp-x: calc(8% - 20px); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    55% { --hp-x: calc(125% - 20px); opacity: 1; animation-timing-function: ease; }
+    100% { --hp-x: calc(125% - 20px); opacity: 0; }
+}
+
+@keyframes hp-veil {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* =======================================
+    Ratio
+======================================= */
+details.jk {
+    --jk-g: oklch(80% 0.07 85);
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: min(100%, 520px);
+    height: 230px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid oklch(78% 0.06 85 / 0.3);
+    border-radius: 4px;
+    background: radial-gradient(85% 75% at 50% 50%, oklch(25% 0.03 80), oklch(16% 0.022 250));
+    box-shadow: 0 4px 14px oklch(0% 0 0 / 0.18);
+}
+
+details.jk::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    z-index: 3;
+    border: 1px solid oklch(1 0 0 / 0.08);
+    pointer-events: none;
+}
+
+details.jk > summary {
+    all: unset;
+    position: absolute !important;
+    inset: 0;
+    z-index: 2;
+    display: block !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+details.jk > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.jk:not(#_) > summary::before,
+details.jk[open]:not(#_) > summary::before {
+    content: none;
+    display: none;
+}
+
+details.jk > summary > i {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(90deg, var(--jk-g) 0 1px, transparent 1px calc((100% - 1px) / 10)) 50% 122px / calc(80% + 1px) 10px no-repeat,
+        linear-gradient(var(--jk-g), var(--jk-g)) 50% 131px / calc(80% + 1px) 1px no-repeat,
+        radial-gradient(circle, oklch(82% 0.06 85 / 0.07) 0 1.1px, transparent 1.6px) 0 0 / 14px 14px,
+        radial-gradient(80% 70% at 30% 20%, oklch(30% 0.03 245 / 0.6), transparent),
+        linear-gradient(160deg, oklch(22% 0.03 250), oklch(16% 0.025 252));
+}
+
+details.jk > summary > .jk-a {
+    clip-path: polygon(0 0, calc(66% + 18.4px) 0, calc(66% - 13.6px) 100%, 0 100%);
+}
+
+details.jk > summary > .jk-b {
+    clip-path: polygon(calc(66% + 18.4px) 0, 100% 0, 100% 100%, calc(66% - 13.6px) 100%);
+}
+
+details.jk > summary > .jk-a::before {
+    content: "十劃呪法";
+    position: absolute;
+    top: 30px;
+    left: 32px;
+    font: 400 12px/1 var(--klee-font);
+    letter-spacing: 0.3em;
+    color: oklch(90% 0.03 85);
+}
+
+details.jk > summary > .jk-a::after {
+    content: "RATIO";
+    position: absolute;
+    top: 52px;
+    left: 32px;
+    font: 400 8px/1 var(--en-font);
+    letter-spacing: 0.45em;
+    color: oklch(76% 0.05 85 / 0.8);
+}
+
+details.jk > summary > b {
+    position: absolute;
+    top: 108px;
+    left: calc(10% - 0.5px);
+    width: 1px;
+    height: 46px;
+    background: linear-gradient(transparent, var(--jk-g) 30%, var(--jk-g) 70%, transparent);
+    opacity: 0;
+    pointer-events: none;
+}
+
+details.jk > summary > b::before {
+    content: "7 : 3";
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    translate: -50% 0;
+    font: 400 9px/1 var(--en-font);
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+    white-space: nowrap;
+    color: var(--jk-g);
+    opacity: 0;
+}
+
+details.jk:not(#_) > summary::after,
+details.jk[open]:not(#_) > summary::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: calc(66% - 0.5px);
+    display: block;
+    width: 1px;
+    height: 252px;
+    margin: 0;
+    background: linear-gradient(transparent, #fff 20%, oklch(88% 0.08 85) 80%, transparent);
+    box-shadow: 0 0 6px oklch(90% 0.1 85), 0 0 16px oklch(80% 0.1 85 / 0.6);
+    rotate: 8deg;
+    scale: 1 0;
+    transform: none;
+    transform-origin: 50% 143px;
+    transition: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+details.jk[open] > summary > b {
+    animation: jk-mark 1.3s ease both, jk-fade 0.4s ease 1.45s forwards;
+}
+
+details.jk[open] > summary > b::before {
+    animation: jk-show 0.4s ease 0.75s both;
+}
+
+details.jk[open]:not(#_) > summary::after {
+    animation: jk-cut 0.9s ease-in 1.15s both;
+}
+
+details.jk[open] > summary > .jk-a {
+    animation: jk-split-a 0.9s cubic-bezier(0.3, 0.6, 0.3, 1) 1.45s both;
+}
+
+details.jk[open] > summary > .jk-b {
+    animation: jk-split-b 0.9s cubic-bezier(0.3, 0.6, 0.3, 1) 1.45s both;
+}
+
+details.jk > .jk-m {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    margin: 0;
+    padding: 0 32px;
+    text-align: center;
+}
+
+details.jk > .jk-m > p {
+    margin: 0;
+    padding: 0;
+    font: 400 11.5px/2 var(--klee-font);
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+    text-wrap: balance;
+    color: oklch(94% 0.02 85);
+}
+
+details.jk > .jk-m > p + p {
+    margin-top: 10px;
+    font: 400 8px/1 var(--en-font);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: oklch(78% 0.06 85);
+}
+
+:is(details.hp, details.jk) + :is(details.hp, details.jk) {
+    margin-top: 20px;
+}
+
+@keyframes jk-mark {
+    0% { left: calc(10% - 0.5px); opacity: 0; }
+    15% { opacity: 1; }
+    60% { left: calc(66% - 0.5px); }
+    100% { left: calc(66% - 0.5px); opacity: 1; }
+}
+
+@keyframes jk-fade {
+    to { opacity: 0; }
+}
+
+@keyframes jk-show {
+    from { opacity: 0; translate: -50% 4px; }
+    to { opacity: 1; translate: -50% 0; }
+}
+
+@keyframes jk-cut {
+    0% { opacity: 1; scale: 1 0; }
+    35% { opacity: 1; scale: 1 1; }
+    100% { opacity: 0; scale: 1 1; }
+}
+
+@keyframes jk-split-a {
+    to { translate: -9% 5%; rotate: -2deg; opacity: 0; }
+}
+
+@keyframes jk-split-b {
+    to { translate: 9% -5%; rotate: 2deg; opacity: 0; }
+}
