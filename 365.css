@@ -24032,6 +24032,14 @@ details.fs.g[open] > summary {
     padding-top: calc(var(--pn-pt) + var(--pn-d)) !important;
 }
 
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > :is(.g_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2 {
+    line-height: calc(2.2em - 4px);
+}
+
+.post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > .n_box > h2 {
+    line-height: calc(1.94em - 4px);
+}
+
 .post:has(> .post-body > :is(.g_box, .n_box) > details.fs[open]) > .post-head {
     visibility: hidden;
 }
