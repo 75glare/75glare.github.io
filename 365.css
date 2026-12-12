@@ -24024,7 +24024,7 @@ details.fs.g[open] > summary {
     }
 
     .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > .ct) {
-        timeline-scope: --pn-scroll;
+        timeline-scope: --pn-view, --pn-scroll;
     }
 
     .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2):has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > .ct) > .post-head > .post-no {
@@ -24044,10 +24044,18 @@ details.fs.g[open] > summary {
     }
 }
 
-@supports (animation-timeline: view()) {
+@supports (timeline-scope: --a) and (animation-timeline: view()) {
+    .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) {
+        timeline-scope: --pn-view;
+    }
+
+    .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) {
+        view-timeline: --pn-view block;
+    }
+
     .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head {
         animation: box-in linear backwards;
-        animation-timeline: view();
+        animation-timeline: --pn-view;
         animation-range: entry 0 cover 30vh;
     }
 }
