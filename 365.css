@@ -19705,7 +19705,7 @@ main.lib > details.mv > div > .ck {
 }
 
 .ck-mt ~ .ck-ln:not(.ck-ln ~ .ck-ln) {
-    margin-top: 1.35em;
+    margin-top: 0.9em;
 }
 
 .ck-tx > p {
