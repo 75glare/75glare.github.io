@@ -200,9 +200,17 @@ hr {
     border: none;
 }
 
+body > hr:nth-of-type(-n+3) {
+    margin: 5px 0;
+}
+
+nav[aria-label="breadcrumb"] > .breadcrumb {
+    margin: 0;
+}
+
 @media (max-width: 500px) {
     body > hr:nth-of-type(-n+3) {
-        margin: 3px 0;
+        margin: 4px 0;
     }
 
     .post.first .line-text:has(> header) {
