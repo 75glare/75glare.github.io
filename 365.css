@@ -23418,7 +23418,7 @@ main .pp-wr > details.plf.pp-ls > summary {
 
 main .pp-wr > details.plf.pp-ls > summary::before,
 main .pp-wr > details.plf.pp-ls[open] > summary::before {
-    content: "\E2F0";
+    content: "\E6AA";
     display: block;
     margin: 0;
     font: 11px/1 "Phosphor-Fill";
