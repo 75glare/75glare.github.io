@@ -8542,17 +8542,34 @@ main:has(.tl),
 .rc:has(> .rc-cm) > .rc-hd::before,
 .rc:has(> .rc-cm) > .rc-hd::after {
     position: absolute;
-    top: -22px;
     margin: 0;
 }
 
 .rc:has(> .rc-cm) > .rc-hd::before {
+    top: -24.8px;
     left: 0;
+    font: 10.5px/14px "Phosphor-Light";
 }
 
 .rc:has(> .rc-cm) > .rc-hd::after {
+    top: -24px;
     left: 17px;
+    font-size: 8.4px;
+    line-height: 14px;
     white-space: nowrap;
+}
+
+.rc:has(> .rc-cm) > .rc-cm::before {
+    margin-bottom: 0.9em;
+    padding-left: 17px;
+    font-size: 8.4px;
+    line-height: 14px;
+}
+
+.rc:has(> .rc-cm) > .rc-cm::after {
+    top: var(--lb-top);
+    left: 0;
+    font: 9.5px/14px "Phosphor-Light";
 }
 
 @media (min-width: 768px) {
@@ -8621,13 +8638,17 @@ main:has(.tl),
     }
 
     .rc:has(> .rc-cm) > .rc-cm {
-        --cm-pt: 1.44px;
+        --lb-top: 1.9px;
         grid-area: cm;
         width: calc(26.94em + 4px);
         padding: 2px 0 0 1.5em;
         border-top: 0;
         border-left: 1px solid oklch(100% 0 0 / 0.09);
         letter-spacing: 0.06em;
+    }
+
+    .rc:has(> .rc-cm) > .rc-cm::after {
+        left: 1.65em;
     }
 
     .rc:has(> .rc-cm)::before,
@@ -22234,15 +22255,12 @@ body>span[style*="color"] {
     }
 
     .rc:has(> .rc-cm) > .rc-cm {
-        --cm-pt: 1.4em;
+        --lb-top: 15.9px;
         padding: 16px 0 0;
         font-size: calc((100cqi - 2px) / 24.72);
         letter-spacing: 0.03em;
     }
 
-    .rc:has(> .rc-cm) > .rc-cm::after {
-        left: 0;
-    }
 
     .rc:has(> .rc-cm)::before,
     .rc:has(> .rc-cm)::after {
