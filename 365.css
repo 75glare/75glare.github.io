@@ -8329,6 +8329,7 @@ main:has(.tl),
     font-weight: 400;
     line-height: 1.6;
     letter-spacing: 0.08em;
+    white-space: nowrap;
     color: color-mix(in srgb, var(--black) 60%, transparent);
 }
 
@@ -8445,12 +8446,35 @@ main:has(.tl),
 }
 
 .rc-cm {
+    --cm-pt: 1.5em;
+    position: relative;
     padding: 1.5em;
     background: transparent;
     border-top: 1px solid oklch(100% 0 0 / 0.09);
     font-size: 1em;
     line-height: 2;
     color: var(--black);
+}
+
+.rc-cm::before {
+    content: "Memo";
+    display: block;
+    margin: 0 0 0.9em;
+    padding-left: 1.9em;
+    font: 0.72em/1.4 var(--hd-font);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+.rc-cm::after {
+    content: "\E3AC";
+    position: absolute;
+    top: calc(var(--cm-pt) / 0.72);
+    left: calc(1.5em / 0.72);
+    font: 0.72em/1.4 "Phosphor-Light";
+    scale: -1 1;
+    color: color-mix(in srgb, var(--black) 55%, transparent);
 }
 
 @font-face {
@@ -8460,8 +8484,8 @@ main:has(.tl),
     font-display: block;
 }
 
-.rc-cm::before,
-.rc-cm::after {
+.rc:has(> .rc-cm)::before,
+.rc:has(> .rc-cm)::after {
     content: "";
     position: absolute;
     top: 0;
@@ -8476,14 +8500,14 @@ main:has(.tl),
     white-space: pre;
     rotate: -12deg;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
     -webkit-font-smoothing: antialiased;
     -webkit-mask-image: linear-gradient(150deg, #000 0 50%, rgb(0 0 0 / 0.6) 88%, rgb(0 0 0 / 0.75) 100%);
     mask-image: linear-gradient(150deg, #000 0 50%, rgb(0 0 0 / 0.6) 88%, rgb(0 0 0 / 0.75) 100%);
     opacity: 0.5;
 }
 
-.rc-cm::after {
+.rc:has(> .rc-cm)::after {
     --bar: currentColor;
     content: "Yummy!";
     display: flex;
@@ -8504,7 +8528,7 @@ main:has(.tl),
     transform: none;
 }
 
-.rc-cm::before {
+.rc:has(> .rc-cm)::before {
     content: "\E816\2002Gojo" "\A \A \A \A \A Approved";
     padding: 20.0px 0 0 1.8px;
     font: 400 6.6px/8.7px "Scope One", "GjShadeS", serif;
@@ -22088,13 +22112,17 @@ body>span[style*="color"] {
         font-size: 1.05em;
     }
 
+    .rc {
+        margin-inline: -10px;
+    }
+
     .rc-hd {
-        padding: 14px 14px 11px;
+        padding: 18px 20px 14px;
     }
 
     .rc-bd {
         font-size: 0.9em;
-        padding: calc(0.6em + 4px) 1.5em 0.6em;
+        padding: calc(0.6em + 4px) 20px 0.6em;
     }
 
     .rc-rw {
@@ -22106,8 +22134,14 @@ body>span[style*="color"] {
     }
 
     .rc-cm {
-        font-size: calc((100cqi - 29px) / 25.44);
-        padding: 1.2em 13.5px 1.4em;
+        --cm-pt: 1.4em;
+        padding: 1.4em 20px 1.6em;
+        font-size: calc((100cqi - 42px) / 24.72);
+        letter-spacing: 0.03em;
+    }
+
+    .rc-cm::after {
+        left: 20px;
     }
 
     .rc:has(> .rc-cm) > .rc-hd {
@@ -22116,8 +22150,8 @@ body>span[style*="color"] {
         min-height: 92px;
     }
 
-    .rc-cm::before,
-    .rc-cm::after {
+    .rc:has(> .rc-cm)::before,
+    .rc:has(> .rc-cm)::after {
         top: 2px;
         right: 4px;
         scale: 0.78;
