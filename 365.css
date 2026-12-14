@@ -3083,6 +3083,10 @@ h3.pin ~ em::before {
     color: color-mix(in srgb, var(--color) 80%, transparent);
 }
 
+h3.pin + add:has(+ br + details, + details) {
+    margin-bottom: 6px;
+}
+
 h3.pin ~ details {
     counter-increment: bq;
     border-bottom: 1px solid color-mix(in srgb, var(--black) 10%, transparent);
@@ -3151,6 +3155,44 @@ h3.pin ~ details > :is(go, na) {
 h3.pin ~ textarea + .line {
     margin-top: 40px;
     margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+    h3.pin ~ details > summary {
+        padding-block: 1.1em;
+    }
+
+    h3.pin ~ details > summary > em {
+        display: grid;
+        grid-template-columns: 3.6em 1fr;
+        align-items: baseline;
+    }
+
+    h3.pin ~ details > summary > em::before {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    h3.pin ~ details > summary > em::before {
+        content: counter(bq, decimal-leading-zero);
+        margin-bottom: 0.25em;
+        font: 300 1.3em/1 var(--en-font);
+        letter-spacing: 0.06em;
+        color: color-mix(in srgb, var(--bq-c, var(--gjo)) 75%, transparent);
+    }
+
+    :where(.n_box) h3.pin ~ details {
+        --bq-c: var(--nanami);
+    }
+
+    h3.pin:has(+ add go):not(:has(+ add na)) ~ details {
+        --bq-c: var(--gjo);
+    }
+
+    h3.pin:has(+ add na):not(:has(+ add go)) ~ details {
+        --bq-c: var(--nanami);
+    }
 }
 
 h3.trip::before {
