@@ -22562,13 +22562,6 @@ main:has(> .bpk) > dl.il:not(.sg) {
     padding: 0 0.2em;
 }
 
-@media screen and (min-width: 768px) {
-    main:has(> .bpk) > add:has(+ dl.il:not(.sg)),
-    main:has(> .bpk) > dl.il:not(.sg) {
-        padding-left: 20px;
-    }
-}
-
 main:has(> .bpk) > dl.il:not(.sg) .il-it {
     margin-bottom: 1.3em;
 }
