@@ -22251,7 +22251,11 @@ body>span[style*="color"] {
     }
 
     .rc:has(> .rc-cm) > .rc-bd {
-        padding: 6px 0 8px;
+        padding: 0 0 8px;
+    }
+
+    .rc:has(> .rc-cm) > .rc-bd > .rc-rw:last-of-type {
+        margin-top: 0;
     }
 
     .rc:has(> .rc-cm) > .rc-cm {
