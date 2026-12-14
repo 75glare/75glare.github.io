@@ -3083,6 +3083,76 @@ h3.pin ~ em::before {
     color: color-mix(in srgb, var(--color) 80%, transparent);
 }
 
+h3.pin ~ details {
+    counter-increment: bq;
+    border-bottom: 1px solid color-mix(in srgb, var(--black) 10%, transparent);
+}
+
+h3.pin ~ details[open] {
+    padding-bottom: 1.5em;
+}
+
+h3.pin ~ details:last-of-type {
+    margin-bottom: 2.6em;
+}
+
+h3.pin ~ details + br {
+    display: none;
+}
+
+h3.pin ~ details > summary {
+    position: relative;
+    display: block;
+    width: auto;
+    padding: 1.35em 2em 1.35em 0;
+    list-style: none;
+    cursor: pointer;
+}
+
+h3.pin ~ details > summary::-webkit-details-marker {
+    display: none;
+}
+
+h3.pin ~ details > summary > em::before {
+    content: "Q." counter(bq, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.7em;
+    font: 300 0.78em/1 var(--en-font);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color) 80%, transparent);
+}
+
+h3.pin ~ details > summary:not(.cl-sm, #_)::before {
+    content: "\E136";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: auto;
+    margin: -5.5px 0 0;
+    font: 400 11px/1 "Phosphor-Light";
+    color: color-mix(in srgb, var(--color) 80%, transparent);
+    opacity: 0.8;
+    animation: none;
+    transition: rotate 0.3s ease;
+}
+
+h3.pin ~ details[open] > summary:not(.cl-sm, #_)::before {
+    rotate: 180deg;
+}
+
+h3.pin ~ details > summary:not(.cl-sm, #_)::after {
+    content: none;
+}
+
+h3.pin ~ details > :is(go, na) {
+    display: block;
+}
+
+h3.pin ~ textarea + .line {
+    margin-top: 40px;
+    margin-bottom: 8px;
+}
+
 h3.trip::before {
     content: "\E31A";
     color: var(--black);
