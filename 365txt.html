@@ -584,6 +584,19 @@ iframe {
     border-radius: 10px;
 }
 
+.rc-row {
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+}
+
+.rc-total {
+    grid-template-columns: 1fr auto;
+}
+
+.rc-row select {
+    font: inherit;
+}
+
 .vs-row input,
 .vs-row textarea {
     min-width: 0;
@@ -621,6 +634,19 @@ iframe {
     .vs-row .chat-del {
         grid-column: 2;
         grid-row: 1 / span 4;
+    }
+
+    .vs-row.rc-row {
+        grid-template-columns: 1fr auto auto;
+    }
+
+    .vs-row.rc-total {
+        grid-template-columns: 1fr auto;
+    }
+
+    .rc-row .chat-del {
+        grid-column: 3;
+        grid-row: 1;
     }
 }
 
@@ -1773,8 +1799,9 @@ details.ck-row > summary span {
             </div>
             <p class="mode-gp">ページに足す</p>
             <div class="modes">
-                <button type="button" data-mode="review">感想（Cinema・Game）</button>
-                <button type="button" data-mode="gm">ゲームのページ</button>
+                <button type="button" data-mode="review">映画の感想</button>
+                <button type="button" data-mode="gm">ゲームの感想</button>
+                <button type="button" data-mode="rc">食レポ</button>
                 <button type="button" data-mode="sw">スイーツメニュー</button>
                 <button type="button" data-mode="dt">おでかけ切符</button>
                 <button type="button" data-mode="gf">プレゼント</button>
@@ -1972,6 +1999,23 @@ details.ck-row > summary span {
                 </div>
             </div>
             <p class="hint" id="sw-part-hint">① に貼っていないときは、できた項目を、日記のスイーツメニューに並んでいるメニューとメニューの間の、好きな位置に貼ってね。</p>
+        </div>
+
+        <div data-for="rc">
+            <p class="tw-step">① 日記の食レポのページを貼る<span class="tw-opt">（なくてもOK）</span></p>
+            <textarea id="rc-src" class="short no-grow src-paste" spellcheck="false" placeholder="&lt;main&gt;&lt;h2 …&gt;&lt;div class=&quot;rc&quot; …"></textarea>
+            <p class="hint" id="rc-hint"></p>
+            <p class="tw-step">② 新しい食レポを書く</p>
+            <label for="rc-name">料理名</label>
+            <input id="rc-name" type="text" autocomplete="off">
+            <label for="rc-sub">ひとこと<span class="tw-opt">（なくてもOK。料理名の横に小さく出る）</span></label>
+            <input id="rc-sub" type="text" autocomplete="off" placeholder="～ファンサが足りない～">
+            <label>評価<span class="tw-opt">（星の数。項目が空の行は入らないよ）</span></label>
+            <div id="rc-list"></div>
+            <div class="tools" id="rc-add"><button type="button">＋ 項目を足す</button></div>
+            <div class="vs-row rc-row rc-total"><span>総評</span><select id="rc-total"><option value="5">5</option><option value="4.5">4.5</option><option value="4">4</option><option value="3.5">3.5</option><option value="3">3</option><option value="2.5">2.5</option><option value="2">2</option><option value="1.5">1.5</option><option value="1">1</option></select></div>
+            <label for="rc-cm">感想</label>
+            <textarea id="rc-cm"></textarea>
         </div>
 
         <div data-for="dt">
@@ -2316,7 +2360,7 @@ details.ck-row > summary span {
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
-    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'];
+    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-total', 'rc-cm', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'];
     const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more', 'bt-take'];
     const PER_MODE = ['title', 'date', 'tag', 'body', 'fs-text', 'fs-src', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }], bt: { who: 'g', qs: [{ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] }] } };
@@ -5113,6 +5157,69 @@ details.ck-row > summary span {
         swWrite(k, d);
     });
 
+    // ---- 食レポ：貼ったページの最後の食レポの下に足す。貼らないときは 1 つ分だけ
+    const RC_STARS = ['5', '4.5', '4', '3.5', '3', '2.5', '2', '1.5', '1'];
+    const newRc = () => ({ k: '', r: '5' });
+    state.rcRows = [newRc()];
+    let rcRoot = null;
+    const rcAll = () => (rcRoot ? [...rcRoot.querySelectorAll('div.rc')] : []);
+    function rcLoad() {
+        const src = $('rc-src').value.trim();
+        rcRoot = src ? new DOMParser().parseFromString(`<div id="rc-root">${src}</div>`, 'text/html').getElementById('rc-root') : null;
+        const n = rcAll().length;
+        $('rc-hint').textContent = !src ? '編集画面の本文をまるごと貼ると、いちばん下に新しい食レポを足したページが出てくるよ。貼らないときは食レポ 1 つ分だけ出るから、食レポのページの好きな位置に貼ってね。'
+            : n ? `今ある ${n} つの食レポの下に、新しい食レポを足したページが出てくるよ。`
+            : '食レポ（class="rc"）が見つからなかったよ。編集画面の本文をそのまま全部貼ってね。';
+    }
+    function rcDraw(focusIndex) {
+        $('rc-list').innerHTML = state.rcRows.map((r, i) => `
+            <div class="vs-row rc-row" data-i="${i}">
+                <input type="text" autocomplete="off" data-f="k" placeholder="美味しさ" value="${attr(r.k)}">
+                <select data-f="r">${RC_STARS.map((v) => `<option value="${v}"${v === r.r ? ' selected' : ''}>${v}</option>`).join('')}</select>
+                <button type="button" class="chat-del" aria-label="消す">×</button>
+            </div>`).join('');
+        if (focusIndex != null) $('rc-list').querySelectorAll('.rc-row')[focusIndex].querySelector('input').focus();
+    }
+    function rcItemHTML(id) {
+        const rows = state.rcRows.filter((r) => r.k.trim());
+        const rw = (k, r) => `<div class="rc-rw">${k}<div class="rc-rt" data-r="${r}"></div></div>`;
+        const sub = $('rc-sub').value.trim();
+        const cm = safe($('rc-cm').value.trim());
+        return `<div class="rc"${id ? ` id="${id}"` : ''}><div class="rc-hd"><h3 class="rc-ti">${safe($('rc-name').value.trim()) || '料理名'}</h3>${sub ? `<span class="rc-sub">${safe(sub)}</span>` : ''}</div><div class="rc-bd">${(rows.length ? rows : [{ k: '項目', r: '5' }]).map((r) => rw(safe(r.k.trim()), r.r)).join('')}${rw('総評', $('rc-total').value)}</div>${cm ? `<div class="rc-cm">${cm}</div>` : ''}</div>`;
+    }
+    function rcBuild() {
+        const all = rcAll();
+        if (!all.length) return rcItemHTML('');
+        const nums = [...rcRoot.querySelectorAll('[id^="report-"]')].map((e) => parseInt(e.id.slice(7), 10)).filter((x) => x >= 0);
+        const id = `report-${pad((nums.length ? Math.max(...nums) : all.length) + 1)}`;
+        const copy = rcRoot.cloneNode(true);
+        const last = [...copy.querySelectorAll('div.rc')].pop();
+        last.insertAdjacentHTML('afterend', '\n' + rcItemHTML(id));
+        return copy.innerHTML;
+    }
+    const hasRcMerged = () => state.mode === 'rc' && rcAll().length > 0;
+    $('rc-src').addEventListener('input', () => { rcLoad(); render(); });
+    $('rc-add').addEventListener('click', () => {
+        state.rcRows.push(newRc());
+        rcDraw(state.rcRows.length - 1);
+        render();
+    });
+    $('rc-list').addEventListener('click', (ev) => {
+        const row = ev.target.closest('.rc-row');
+        if (!row || !ev.target.closest('.chat-del')) return;
+        state.rcRows.splice(Number(row.dataset.i), 1);
+        if (!state.rcRows.length) state.rcRows.push(newRc());
+        rcDraw();
+        render();
+    });
+    $('rc-list').addEventListener('input', (ev) => {
+        const row = ev.target.closest('.rc-row');
+        const f = ev.target.dataset.f;
+        if (!row || !f) return;
+        state.rcRows[Number(row.dataset.i)][f] = ev.target.value;
+        renderSoon();
+    });
+
     // ---- おでかけ切符・プレゼント：貼ったページの一覧に足す。貼らないときはページをまるごと出す
     const dotDate = (d) => (d || '').replace(/-/g, '.');
     const newPlace = () => ({ w: 'n', name: '', note: '', done: false, date: today });
@@ -5930,6 +6037,8 @@ details.ck-row > summary span {
                 const merged = swMerged(item);
                 return merged || item;
             }
+            case 'rc':
+                return rcBuild();
             case 'dt': {
                 const filled = state.dtNew.filter((r) => r.name.trim());
                 const rows = filled.length || listOf('dt') ? filled : [{ ...state.dtNew[0], name: '場所' }];
@@ -6003,7 +6112,7 @@ details.ck-row > summary span {
         const html0 = build();
         // おみくじの見た目は advent.css にあるので、入っていれば読み込むタグを付ける
         const html = (/<details class="omk /.test(html0) || html0.includes('<div class="ny">')) && !html0.includes(AD_LINK) ? AD_LINK + html0 : html0;
-        const PARTS = ['review', 'tl', 'sw', 'cw'];
+        const PARTS = ['review', 'tl', 'sw', 'cw', 'rc'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
         const withLinks = $('links').checked && !isPart && state.mode !== 'xm' && !((state.mode === 'n_box' || state.mode === 'g_box' || state.mode === 'box') && $('fs-src').value.trim()) && !nbOn();
         const out = (withLinks ? LINKS : '') + html;
@@ -6024,6 +6133,7 @@ details.ck-row > summary span {
         else if (state.mode === 'tl' && !$('tl-wrap').checked) body = `<main><div class="tl">${html}</div></main>`;
         if (state.mode === 'sw') body = hasSwMerged() ? ([...swRoot.children].every((c) => c.matches('ul.sw')) ? `<main>${html}</main>` : html) : `<main><ul class="sw">${html}</ul></main>`;
         if (state.mode === 'cw') body = `<main>${html}</main>`;
+        if (state.mode === 'rc' && !hasRcMerged()) body = `<main>${body}</main>`;
         if (state.mode === 'gm') body = gmMerged(safe($('title').value.trim()), $('body').value, state.who === 'g' ? 'cl-gjo' : 'cl-nnm', true);
         if (state.mode === 'dt' || state.mode === 'gf') body = hasListMerged(state.mode) && [...roots[state.mode].children].every((c) => c.matches('ul')) ? `<main>${html}</main>` : html;
         clearTimeout(previewTimer);
@@ -6112,7 +6222,7 @@ details.ck-row > summary span {
         });
         const tab = document.querySelector(`#tool-tabs [data-tab="${toolTab}"]`);
         if (tab && tab.hidden) showTool('');
-        $('links').closest('.check').hidden = ['review', 'tl', 'sw', 'cw', 'xm'].includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked);
+        $('links').closest('.check').hidden = ['review', 'tl', 'sw', 'cw', 'xm', 'rc'].includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked);
         $('sw-done-fields').hidden = !$('sw-done').checked;
         document.querySelectorAll('#cw-view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.cwView));
         document.querySelectorAll('#cw-notice-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.nwho === (state.noticeWho || 'n')));
@@ -6256,6 +6366,8 @@ details.ck-row > summary span {
             if (dtNew.length) state.dtNew = dtNew;
             const gfNew = rows(d.gfNew).map((r) => ({ ...newGift(), ...r, w: who2(r.w), name: str(r.name), note: str(r.note), date: str(r.date, today) }));
             if (gfNew.length) state.gfNew = gfNew;
+            const rcRows = rows(d.rcRows).map((r) => ({ k: str(r.k), r: RC_STARS.includes(r.r) ? r.r : '5' }));
+            if (rcRows.length) state.rcRows = rcRows;
             if (d.np && typeof d.np === 'object') {
                 if (d.np.who === 'g' || d.np.who === 'n') state.np.who = d.np.who;
                 if (typeof d.np.ic === 'string') state.np.ic = d.np.ic;
@@ -6549,7 +6661,7 @@ details.ck-row > summary span {
         // 書きかけの描き直しが後から走って、消した内容を戻さないように止める
         clearTimeout(renderTimer);
         remember();
-        ['title', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-note', 'sw-after', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'dl-title', 'dl-code', 'vs-title', 'bgm-song', 'bgm-artist', 'line-free', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'cv-title', 'cv-en', 'cv-text', 'cv-top', 'cv-top2', 'cv-sign', 'cv-date', 'cv-to', 'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'].forEach((f) => { if ($(f)) $(f).value = ''; });
+        ['title', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-note', 'sw-after', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-cm', 'dl-title', 'dl-code', 'vs-title', 'bgm-song', 'bgm-artist', 'line-free', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'cv-title', 'cv-en', 'cv-text', 'cv-top', 'cv-top2', 'cv-sign', 'cv-date', 'cv-to', 'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'].forEach((f) => { if ($(f)) $(f).value = ''; });
         $('fs-wrap').open = false;
         $('fs-src').dispatchEvent(new Event('input'));
         $('bt-take').checked = false;
@@ -6559,6 +6671,8 @@ details.ck-row > summary span {
         $('sw-done').checked = false;
         state.dtNew = [newPlace()];
         state.gfNew = [newGift()];
+        state.rcRows = [newRc()];
+        $('rc-total').value = '5';
         // ツールの中身（トーク履歴・呟き・会話ログ）と、貼ったタイムラインも消す
         state.chat = [{ who: 'g', text: '' }, { who: 'n', text: '' }];
         state.tweets = [newTweet(state.who === 'g' ? 'g' : 'n')];
@@ -6578,6 +6692,8 @@ details.ck-row > summary span {
         listLoad('gf');
         drawNew('dt');
         drawNew('gf');
+        rcLoad();
+        rcDraw();
         // このモードのしまってある下書きも空にする
         delete state.drafts[state.mode];
         drawChat();
@@ -6614,6 +6730,8 @@ details.ck-row > summary span {
     listLoad('gf');
     drawNew('dt');
     drawNew('gf');
+    rcLoad();
+    rcDraw();
     if (!state.tweets.length) state.tweets = [newTweet('n')];
     drawChat();
     drawTweets();
