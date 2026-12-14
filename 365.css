@@ -22564,7 +22564,7 @@ main:has(> .bpk) > dl.il:not(.sg) {
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it {
     margin-bottom: 8px;
-    padding: 11px 36px 11px 48px;
+    padding: 11px 36px 11px 56px;
     border: 1px solid oklch(100% 0 0 / 0.11);
     border-radius: 12px;
     background: oklch(100% 0 0 / 0.03);
@@ -22595,7 +22595,7 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it[data-day]::before {
     margin: 0 0 0.35em;
     font: 300 0.68em/1.4 var(--en-font);
     letter-spacing: 0.22em;
-    color: color-mix(in srgb, var(--sky-text) 60%, transparent);
+    color: color-mix(in srgb, var(--sky-text) 50%, transparent);
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it::after {
@@ -22618,19 +22618,19 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ti::before {
     left: 13px;
     display: grid;
     place-items: center;
-    width: 2.1em;
-    height: 2.1em;
-    margin: -1.05em 0 0;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0;
     border-radius: 50%;
-    background: oklch(100% 0 0 / 0.06);
-    font-size: 1.15em;
+    background: linear-gradient(160deg, oklch(100% 0 0 / 0.1), oklch(100% 0 0 / 0.035));
+    font-size: 14px;
     color: var(--lightblue);
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-lk {
     position: static;
     padding: 0;
-    color: color-mix(in srgb, var(--sky-text) 80%, transparent) !important;
+    color: color-mix(in srgb, var(--sky-text) 92%, transparent) !important;
     border-bottom: 0 !important;
     transform: none !important;
 }
@@ -22646,6 +22646,7 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds {
     margin-top: 0.3em;
     padding-left: 0;
     font-size: 0.85em;
+    color: color-mix(in srgb, var(--sky-text) 58%, transparent);
     text-align: start;
     word-break: auto-phrase;
     text-wrap: balance;
