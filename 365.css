@@ -5398,7 +5398,7 @@ main:has(> .bpk) > .ti-tr .icon:focus-visible {
     }
 
     main:has(> .bpk:not([open])) {
-        grid-template-rows: auto auto auto auto auto auto 1fr auto;
+        grid-template-rows: auto auto auto auto 1fr auto;
     }
 
     main:has(> .bpk:not([open])) > .ti-tr {
@@ -5417,7 +5417,7 @@ main:has(> .bpk) > .ti-tr .icon:focus-visible {
 
     main:has(> .bpk:not([open])) > .pp-wr {
         grid-column: 2;
-        grid-row: 3 / 8;
+        grid-row: 3;
         align-self: start;
     }
 
@@ -5432,16 +5432,13 @@ main:has(> .bpk) > .ti-tr .icon:focus-visible {
         align-self: start;
     }
 
-    main:has(> .bpk:not([open])) > dl.il:not(.sg) ~ add:has(+ dl.il:not(.sg)) {
-        grid-row: 6;
-    }
-
+    main:has(> .bpk:not([open])) > dl.il:not(.sg) ~ add:has(+ dl.il:not(.sg)),
     main:has(> .bpk:not([open])) > dl.il:not(.sg) ~ dl.il:not(.sg) {
-        grid-row: 7;
+        grid-column: 2;
     }
 
     main:has(> .bpk:not([open])) > .pg-now {
-        grid-row: 8;
+        grid-row: 6;
     }
 }
 
