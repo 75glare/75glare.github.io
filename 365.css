@@ -1551,11 +1551,11 @@ header > .hm-sp {
 
 @keyframes hm-lt {
     from {
-        opacity: 0;
+        filter: opacity(0);
     }
 
     to {
-        opacity: 1;
+        filter: opacity(1);
     }
 }
 
