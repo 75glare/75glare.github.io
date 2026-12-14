@@ -8488,8 +8488,8 @@ main:has(.tl),
 .rc:has(> .rc-cm)::after {
     content: "";
     position: absolute;
-    top: 0;
-    right: 12px;
+    right: -6px;
+    bottom: 2px;
     width: 92px;
     height: 92px;
     scale: 0.85;
@@ -8498,7 +8498,7 @@ main:has(.tl),
     text-align: center;
     text-transform: uppercase;
     white-space: pre;
-    rotate: -12deg;
+    rotate: 12deg;
     pointer-events: none;
     z-index: 1;
     -webkit-font-smoothing: antialiased;
@@ -8535,6 +8535,26 @@ main:has(.tl),
     letter-spacing: 0.24em;
 }
 
+.rc:has(> .rc-cm) > .rc-hd {
+    position: static;
+}
+
+.rc:has(> .rc-cm) > .rc-hd::before,
+.rc:has(> .rc-cm) > .rc-hd::after {
+    position: absolute;
+    top: -22px;
+    margin: 0;
+}
+
+.rc:has(> .rc-cm) > .rc-hd::before {
+    left: 0;
+}
+
+.rc:has(> .rc-cm) > .rc-hd::after {
+    left: 17px;
+    white-space: nowrap;
+}
+
 @media (min-width: 768px) {
     .rc-bd {
         display: grid;
@@ -8552,6 +8572,67 @@ main:has(.tl),
 
     .rc-rw:nth-last-of-type(3):nth-of-type(odd) {
         border-bottom: none;
+    }
+
+    .rc:has(> .rc-cm) {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas: "hd cm" "bd cm" ". cm";
+        margin: 14px 0 2em;
+        padding: 1.6em 0 1.2em;
+        overflow: visible;
+        border: 0;
+        border-block: 1px solid oklch(100% 0 0 / 0.11);
+        border-radius: 0;
+        background: none;
+    }
+
+    .rc:has(> .rc-cm) > .rc-hd {
+        grid-area: hd;
+        min-height: 0;
+        padding: 0 1.5em 1em 0;
+        border-bottom: 0;
+    }
+
+    .rc:has(> .rc-cm) > .rc-hd > .rc-sub {
+        flex-basis: 100%;
+        margin-top: 0.35em;
+    }
+
+    .rc:has(> .rc-cm) > .rc-bd {
+        grid-area: bd;
+        display: block;
+        padding: 0.6em 1.5em 0 0;
+    }
+
+    .rc:has(> .rc-cm) > .rc-bd > .rc-rw {
+        padding-block: 4px;
+    }
+
+    .rc:has(> .rc-cm) > .rc-bd > .rc-rw:not(:last-of-type) {
+        border-bottom: 1px dashed var(--ui-border);
+    }
+
+    .rc:has(> .rc-cm) > .rc-bd > .rc-rw:last-of-type {
+        margin-top: 0;
+        padding-top: 8px;
+        border-top: 0;
+    }
+
+    .rc:has(> .rc-cm) > .rc-cm {
+        --cm-pt: 1.44px;
+        grid-area: cm;
+        width: calc(26.94em + 4px);
+        padding: 2px 0 0 1.5em;
+        border-top: 0;
+        border-left: 1px solid oklch(100% 0 0 / 0.09);
+        letter-spacing: 0.06em;
+    }
+
+    .rc:has(> .rc-cm)::before,
+    .rc:has(> .rc-cm)::after {
+        scale: 0.8;
     }
 }
 
@@ -22112,17 +22193,13 @@ body>span[style*="color"] {
         font-size: 1.05em;
     }
 
-    .rc {
-        margin-inline: -10px;
-    }
-
     .rc-hd {
-        padding: 18px 20px 14px;
+        padding: 14px 14px 11px;
     }
 
     .rc-bd {
         font-size: 0.9em;
-        padding: calc(0.6em + 4px) 20px 0.6em;
+        padding: calc(0.6em + 4px) 1.5em 0.6em;
     }
 
     .rc-rw {
@@ -22131,30 +22208,46 @@ body>span[style*="color"] {
 
     .rc:has(> .rc-cm) {
         container-type: inline-size;
-    }
-
-    .rc-cm {
-        --cm-pt: 1.4em;
-        padding: 1.4em 20px 1.6em;
-        font-size: calc((100cqi - 42px) / 24.72);
-        letter-spacing: 0.03em;
-    }
-
-    .rc-cm::after {
-        left: 20px;
+        margin-top: 15px;
+        margin-inline: 0;
+        padding: 16px 0;
+        overflow: visible;
+        border: 0;
+        border-block: 1px solid oklch(100% 0 0 / 0.11);
+        border-radius: 0;
+        background: none;
     }
 
     .rc:has(> .rc-cm) > .rc-hd {
-        box-sizing: border-box;
-        padding-right: 96px;
-        min-height: 92px;
+        align-content: start;
+        min-height: 0;
+        padding: 0 0 14px;
+        border-bottom: 1px solid oklch(100% 0 0 / 0.09);
+    }
+
+    .rc:has(> .rc-cm) > .rc-hd > .rc-sub {
+        flex-basis: 100%;
+    }
+
+    .rc:has(> .rc-cm) > .rc-bd {
+        padding: 6px 0 8px;
+    }
+
+    .rc:has(> .rc-cm) > .rc-cm {
+        --cm-pt: 1.4em;
+        padding: 16px 0 0;
+        font-size: calc((100cqi - 2px) / 24.72);
+        letter-spacing: 0.03em;
+    }
+
+    .rc:has(> .rc-cm) > .rc-cm::after {
+        left: 0;
     }
 
     .rc:has(> .rc-cm)::before,
     .rc:has(> .rc-cm)::after {
-        top: 2px;
-        right: 4px;
-        scale: 0.78;
+        right: -8px;
+        scale: 0.72;
     }
 
     .icon {
