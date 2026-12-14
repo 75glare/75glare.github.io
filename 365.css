@@ -22651,6 +22651,10 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds {
     text-wrap: balance;
 }
 
+main:has(> .bpk) > dl.il:not(.sg) .il-ds > span {
+    display: inline-block;
+}
+
 @media (hover: hover) {
     main:has(> .bpk) > dl.il:not(.sg) .il-it:hover {
         background: oklch(100% 0 0 / 0.06);
@@ -23531,20 +23535,6 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
     background: radial-gradient(45% 80% at 18% 50%, color-mix(in srgb, var(--c) 10%, transparent), transparent 75%);
 }
 
-.pp > .pp-it::after {
-    content: "\E634";
-    position: absolute;
-    top: 15.75px;
-    left: 16px;
-    font: 12px/1 "Phosphor-Light";
-    color: color-mix(in srgb, var(--c) 80%, white);
-    opacity: 0.8;
-}
-
-.pp > .pp-it[data-ch="na"]::after {
-    content: "\E4E6";
-}
-
 .pp-vn {
     position: relative;
     grid-row: 1 / -1;
@@ -23877,10 +23867,6 @@ main .pp-wr > details.plf.pp-ls > summary::before {
     main:has(> .bpk:not([open])) > .pp-wr .pp {
         padding-top: 28.05px;
         padding-bottom: 28.05px;
-    }
-
-    main:has(> .bpk:not([open])) > .pp-wr .pp > .pp-it::after {
-        top: 25.8px;
     }
 
     main:has(> .bpk:not([open])) > .pp-wr .pp-ti::after {
