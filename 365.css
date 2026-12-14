@@ -22646,6 +22646,9 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds {
     margin-top: 0.3em;
     padding-left: 0;
     font-size: 0.85em;
+    text-align: start;
+    word-break: auto-phrase;
+    text-wrap: balance;
 }
 
 @media (hover: hover) {
