@@ -3195,6 +3195,61 @@ h3.pin ~ textarea + .line {
     }
 }
 
+h3.pin:has(+ add go):has(+ add na)::after {
+    justify-self: center;
+    width: fit-content;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gjo) 90%, transparent) 55%, color-mix(in srgb, var(--nanami) 90%, transparent) 61%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+h3.pin:has(+ add go):has(+ add na) small::before {
+    --mc: #fff;
+}
+
+h3.pin:has(+ add go):has(+ add na) small::after {
+    content: "";
+    position: absolute;
+    top: calc(2px + 0.36em - 5.5px);
+    right: 0;
+    width: 91px;
+    height: 11px;
+    font-size: 1.6129em;
+    background:
+        linear-gradient(#fff, #fff) 0 0 / 11px 11px no-repeat,
+        radial-gradient(circle 5.5px at 2.9px 5.5px, #fff 96%, transparent) 16px 0 / 11px 11px no-repeat,
+        radial-gradient(circle 5.5px at 0.9px 5.5px, #fff 96%, transparent) 32px 0 / 11px 11px no-repeat,
+        linear-gradient(90deg, #fff 50%, transparent 50%) 48px 0 / 11px 11px no-repeat,
+        radial-gradient(2.75px 5.5px at 100% 50%, transparent 92%, #fff) 64px 0 / 5.5px 11px no-repeat,
+        linear-gradient(180deg, var(--gjo), var(--nanami));
+    mix-blend-mode: multiply;
+    -webkit-mask:
+        radial-gradient(circle closest-side, #000 92%, transparent) 0px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 16px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 32px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 48px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 64px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
+    mask:
+        radial-gradient(circle closest-side, #000 92%, transparent) 0px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 16px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 32px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 48px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 64px 0 / 11px 11px no-repeat,
+        radial-gradient(circle closest-side, #000 92%, transparent) 80px 0 / 11px 11px no-repeat;
+}
+
+@media (max-width: 767px) {
+    h3.pin:has(+ add go):has(+ add na) ~ details > summary > em::before {
+        width: fit-content;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--gjo) 75%, transparent) 55%, color-mix(in srgb, var(--nanami) 75%, transparent) 61%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
 h3.trip::before {
     content: "\E31A";
     color: var(--black);
