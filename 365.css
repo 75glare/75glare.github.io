@@ -8345,8 +8345,21 @@ main:has(.tl),
     border-bottom: 1px dashed var(--ui-border);
 }
 
-.rc-rw:last-of-type {
+.rc-rw:nth-last-of-type(2) {
     border-bottom: none;
+}
+
+.rc-rw:last-of-type {
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid oklch(100% 0 0 / 0.09);
+    border-bottom: none;
+    color: var(--pure-white);
+    letter-spacing: 0.12em;
+}
+
+.rc-rw:last-of-type .rc-rt {
+    font-size: 1.15em;
 }
 
 .rc-rt {
@@ -8506,6 +8519,14 @@ main:has(.tl),
     }
 
     .rc-rw:nth-last-child(2):nth-child(odd) {
+        border-bottom: none;
+    }
+
+    .rc-rw:last-of-type {
+        grid-column: 1 / -1;
+    }
+
+    .rc-rw:nth-last-of-type(3):nth-of-type(odd) {
         border-bottom: none;
     }
 }
