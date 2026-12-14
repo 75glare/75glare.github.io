@@ -22559,45 +22559,103 @@ main details.bpk > summary::before {
 
 main:has(> .bpk) > dl.il:not(.sg) {
     margin: var(--sg-in) 0 0;
-    padding: 0 0.2em;
+    padding: 0;
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it {
-    margin-bottom: 1.3em;
+    margin-bottom: 8px;
+    padding: 11px 36px 11px 48px;
+    border: 1px solid oklch(100% 0 0 / 0.11);
+    border-radius: 12px;
+    background: oklch(100% 0 0 / 0.03);
+    transition: background-color 0.3s ease;
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
     margin-bottom: 0;
 }
 
+@media screen and (min-width: 768px) {
+    main:has(> .bpk):not(:has(> dl.il:not(.sg) > .il-it + .il-it)) > dl.il.il:not(.sg) {
+        display: flex;
+        align-self: stretch;
+    }
+
+    main:has(> .bpk):not(:has(> dl.il:not(.sg) > .il-it + .il-it)) > dl.il:not(.sg) > .il-it {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
 main:has(> .bpk) > dl.il:not(.sg) .il-it[data-day]::before {
     content: attr(data-day);
     display: block;
-    margin: 0 0 0.45em calc(2.45em + 2px);
+    margin: 0 0 0.35em;
     font: 300 0.68em/1.4 var(--en-font);
     letter-spacing: 0.22em;
-    color: color-mix(in srgb, var(--sky-text) 50%, transparent);
+    color: color-mix(in srgb, var(--sky-text) 60%, transparent);
+}
+
+main:has(> .bpk) > dl.il:not(.sg) .il-it::after {
+    content: "\E13A";
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    margin-top: -0.5em;
+    font: 400 1em/1 "Phosphor-Light";
+    color: color-mix(in srgb, var(--sky-text) 55%, transparent);
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ti {
-    gap: 0.5em;
     font-size: 0.9em;
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ti::before {
-    font-size: 1.25em;
-    color: color-mix(in srgb, var(--lightblue) 75%, transparent);
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    display: grid;
+    place-items: center;
+    width: 2.1em;
+    height: 2.1em;
+    margin: -1.05em 0 0;
+    border-radius: 50%;
+    background: oklch(100% 0 0 / 0.06);
+    font-size: 1.15em;
+    color: var(--lightblue);
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-lk {
-    padding: 0 0.6em 2px 0.5em;
+    position: static;
+    padding: 0;
     color: color-mix(in srgb, var(--sky-text) 80%, transparent) !important;
-    border-bottom-color: color-mix(in srgb, var(--sky-text) 18%, transparent) !important;
+    border-bottom: 0 !important;
+    transform: none !important;
+}
+
+main:has(> .bpk) > dl.il:not(.sg) .il-lk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ds {
-    margin-top: 0.55em;
+    margin-top: 0.3em;
+    padding-left: 0;
     font-size: 0.85em;
+}
+
+@media (hover: hover) {
+    main:has(> .bpk) > dl.il:not(.sg) .il-it:hover {
+        background: oklch(100% 0 0 / 0.06);
+    }
+
+    main:has(> .bpk) > dl.il:not(.sg) .il-lk:hover {
+        opacity: 1 !important;
+    }
 }
 
 /* =======================================
