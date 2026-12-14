@@ -5569,7 +5569,7 @@ details.ck-row > summary span {
         save();
     });
 
-    // バトン（見出しのラベル・質問と答え・お持ち帰りの欄）。日記では質問の上に Q.01 が自動で付く
+    // バトン（見出しのラベル・質問と答え・お持ち帰りの欄）。質問ごとに折りたたみ。日記では質問の上に Q.01 が自動で付く
     const btNewQ = () => ({ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] });
     function drawBt(focus) {
         document.querySelectorAll('#bt-who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === state.bt.who));
@@ -5602,19 +5602,18 @@ details.ck-row > summary span {
         const klee = state.mode === 'n_box' ? ' klee' : '';
         const add = { g: '<add><go>Gojo Satoru</go></add>', n: '<add><na>Nanami Kento</na></add>', both: '<add><go>Gojo</go> &amp; <na>Nanami</na></add>' }[state.bt.who];
         const lines = [`<div class="bt"><h3 class="pin${klee}"${no}>${title}<small>${en}</small></h3>${add}`];
-        qs.forEach((q, i) => {
-            if (i) lines.push('');
-            lines.push(`<em>${safe(q.q.trim())}</em>`);
-            q.a.filter((c) => c.text.trim()).forEach((c) => {
+        qs.forEach((q) => {
+            const ans = q.a.filter((c) => c.text.trim()).map((c) => {
                 const tag = c.who === 'g' ? 'go' : 'na';
-                lines.push(`<${tag}>${safe(c.text.trim())}</${tag}>`);
-            });
+                return `<${tag}>${safe(c.text.trim())}</${tag}>`;
+            }).join('');
+            lines.push(`<details><summary><em>${safe(q.q.trim())}</em></summary>${ans}</details>`);
         });
         if ($('bt-take').checked) {
-            lines.push('', '<mark>お持ち帰りはこちら</mark>');
+            lines.push('<mark>お持ち帰りはこちら</mark>');
             const note = safe($('bt-note').value.trim());
             if (note) lines.push(note);
-            lines.push(`<textarea cols="50" rows="3" readonly="readonly">【${title}】${qs.map((q) => `Q．${safe(q.q.trim())}`).join('／')}</textarea>`);
+            lines.push(`<textarea cols="50" rows="3" readonly="readonly">【${title}】${qs.map((q) => `Q．${safe(q.q.trim())}`).join('／')}</textarea><div class="line"></div>`);
         }
         lines[lines.length - 1] += '</div>';
         return lines.join('\n');
