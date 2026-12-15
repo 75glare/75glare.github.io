@@ -208,6 +208,160 @@ nav[aria-label="breadcrumb"] > .breadcrumb {
     margin: 0;
 }
 
+nav[aria-label="breadcrumb"] .breadcrumb-item:first-child > a {
+    font-size: 0;
+}
+
+nav[aria-label="breadcrumb"] .breadcrumb-item:first-child > a::before {
+    content: "INDEX";
+    font-size: 11px;
+    letter-spacing: 0.05em;
+}
+
+nav[aria-label="breadcrumb"] .breadcrumb-item + .breadcrumb-item::before {
+    content: "/";
+}
+
+.btn-spacing {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0;
+    letter-spacing: 0;
+}
+
+.btn-spacing > a:not(:first-child),
+.btn-spacing::before,
+.btn-spacing::after {
+    margin-left: 14px;
+}
+
+.btn-spacing > a::before {
+    display: block;
+    font: 14px/1 "Phosphor-Light";
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn-spacing > a:is(#top, #btm) {
+    order: -1;
+}
+
+.btn-spacing > a#top::before {
+    content: "\E136";
+}
+
+.btn-spacing > a#btm::before {
+    content: "\E13C";
+}
+
+.btn-spacing:not(:has(> :is(#top, #btm))) > a:first-child::before {
+    content: "\E08A";
+}
+
+.btn-spacing > a[href$="/write"] {
+    order: 5;
+}
+
+.btn-spacing > a[href$="/write"]::before {
+    content: "\E3B2";
+}
+
+.btn-spacing > a[href$="/search"] {
+    order: 6;
+}
+
+.btn-spacing > a[href$="/search"]::before {
+    content: "\E30C";
+}
+
+.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(2) {
+    order: 1;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(2)::before,
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))) > a:nth-of-type(2)::before {
+    content: "\E138";
+}
+
+.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(3) {
+    order: 2;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(3)::before,
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])) > a:nth-of-type(2)::before {
+    content: "\E13A";
+}
+
+.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(4) {
+    order: 3;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(4)::before,
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))) > a:nth-of-type(3)::before {
+    content: "\E128";
+}
+
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))) > a:nth-of-type(3) {
+    order: 3;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(5) {
+    order: 4;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(5)::before,
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])) > a:nth-of-type(3)::before {
+    content: "\E12A";
+}
+
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])) > a:nth-of-type(3) {
+    order: 4;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))) > a:nth-of-type(2) {
+    order: 1;
+}
+
+.btn-spacing:has(> :is(#top, #btm))::before,
+.btn-spacing:has(> :is(#top, #btm))::after {
+    font: 14px/1 "Phosphor-Light";
+    opacity: 0.35;
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])))::before {
+    content: "\E13A";
+    order: 2;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])))::after {
+    content: "\E12A";
+    order: 4;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))::before {
+    content: "\E128";
+    order: 3;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))::after {
+    content: "\E138";
+    order: 1;
+}
+
+.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])) > a:nth-of-type(2) {
+    order: 2;
+}
+
+.btn-spacing > a {
+    position: relative;
+}
+
+.btn-spacing > a::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+}
+
 @media (max-width: 500px) {
     body > hr:nth-of-type(-n+3) {
         margin: 4px 0;
