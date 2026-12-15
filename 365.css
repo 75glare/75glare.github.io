@@ -1048,7 +1048,7 @@ header {
     justify-items: center;
     width: min(380px, 92vw);
     height: auto;
-    margin: 57px auto 80px;
+    margin: clamp(57px, 11vh, 110px) auto 80px;
 }
 
 .hm-sp {
