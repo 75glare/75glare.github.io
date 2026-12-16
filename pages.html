@@ -93,6 +93,12 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .item-head .name { flex: 1; min-width: 8em; font-weight: 500; }
 .ic-prev { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 6px; font-size: 18px; color: var(--c, var(--accent)); }
 .ic-prev i { font-style: normal; }
+.ic-picks { margin: 6px 0 2px; }
+.ic-picks summary { cursor: pointer; font-size: 12px; opacity: .8; }
+.ic-picks > div { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.ic-picks button { min-width: 34px; font-size: 16px; }
+.ic-picks button i { font-style: normal; }
+.ic-picks button[aria-pressed="true"] { outline: 2px solid var(--accent); }
 .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; border: 1px solid var(--line); }
 .out { width: 100%; min-height: 150px; font: 12px/1.6 ui-monospace, monospace; }
 .count { margin: 6px 0 0; color: var(--sub); font-size: 0.85em; }
@@ -224,8 +230,18 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 <div class="acts"><button type="button" class="btn small" data-goto="pl">Playlist で曲を書き換える</button></div>
             </div>
             <div class="panel">
+                <h2>Readings（診断・読み物へのリンク）</h2>
+                <p class="hint">プレイリストの下に、本の形で並ぶリンク。アイコンは本の表紙に入るよ。下の候補を押すか、「E8F2」のような番号や「book-open」のような名前を入れてね（名前は phosphoricons.com で探せる）。リンク先を空にすると、右下が「Coming soon」の見本のカードになる。パソコンでは 1 枚目だけが出て、2 枚目からは「More readings」で開く。</p>
+                <div class="row" style="grid-template-columns: 1fr 1fr">
+                    <div><label for="st-read-title">見出し</label><input type="text" id="st-read-title" data-k="st.read.title"></div>
+                    <div><label for="st-read-sub">その下の小さな文</label><input type="text" id="st-read-sub" data-k="st.read.sub"></div>
+                </div>
+                <div id="st-read"></div>
+                <div class="acts"><button type="button" class="btn small" data-add="st.read.items">リンクを足す</button></div>
+            </div>
+            <div class="panel">
                 <h2>Elsewhere（ほかのページへのリンク）</h2>
-                <p class="hint">プレイリストの下に、見出しと一緒に並ぶリンク。1 つも無いときは、見出しごと出ないよ。アイコンは「E6DC」のような番号でも、「tree-evergreen」のような名前でも入れられる。</p>
+                <p class="hint">いちばん下に、チケットの形で並ぶリンク。1 つも無いときは、見出しごと出ないよ。アイコンはチケットの表に入る。候補を押すか、「E6DC」のような番号や「tree-evergreen」のような名前を入れてね。リンク先を空にすると「Coming soon」の見本のカードになる。パソコンでは 1 枚目だけが出て、2 枚目からは「More nights」で開く。</p>
                 <div class="row" style="grid-template-columns: 1fr 1fr">
                     <div><label for="st-else-title">見出し</label><input type="text" id="st-else-title" data-k="st.else.title"></div>
                     <div><label for="st-else-sub">その下の小さな文</label><input type="text" id="st-else-sub" data-k="st.else.sub"></div>
@@ -405,6 +421,8 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
     ];
     const HD_TOP = "<header><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hm-sp\"></i><i class=\"hv hv-top\"><s></s><b></b><i></i><i></i><b></b><em></em><b></b></i><i class=\"hm-mn\"><i></i><i></i></i><i class=\"hm-ln hv hv-mid\"><b></b><s></s><b></b></i><h1><b><span>the sky is yours,</span><span>the hours are mine —</span></b></h1><p class=\"hm-sc\">tonight, both are ours.</p><i class=\"hm-st\"></i><p class=\"hm-nm\">365 <span>×</span> N DAYS</p><p class=\"hm-ft\"><b></b><i></i><i></i><u></u><i></i><i></i><b></b></p>";
     const ST_ELSE_DEF = { title: 'Elsewhere — for the two of us', sub: '', items: [{ day: '2026.12.01', icon: 'E6DC', href: 'https://black.colorless.fyi/57/153', title: 'Advent — for the two of us', desc: '十二月の夜に、ひとつずつ開けていく窓。' }] };
+    const ST_READ_DEF = { title: 'Readings — about the two of us', sub: '', items: [{ day: '2026.10.18', icon: 'E8F2', href: 'https://black.colorless.fyi/57/119', title: 'ふたりの余韻', desc: 'ネットで拾ったカップルモチーフ診断！' }] };
+    const ICON_PICKS = ['book-open', 'book-bookmark', 'books', 'notebook', 'heart', 'hearts', 'sparkle', 'star', 'shooting-star', 'moon-stars', 'sun', 'planet', 'flower-lotus', 'flower-tulip', 'tree-evergreen', 'gift', 'cake', 'coffee', 'music-notes', 'camera', 'film-strip', 'ticket', 'map-pin', 'airplane-tilt', 'envelope-simple', 'puzzle-piece', 'magic-wand', 'cards', 'crown-simple', 'cat'];
     const KEY = 'pages-gen-v1';
     const $ = (id) => document.getElementById(id);
     const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -413,6 +431,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
 
     DEFAULTS.hd = { season: 'xmas', whisper: '151' };
     DEFAULTS.st.else = JSON.parse(JSON.stringify(ST_ELSE_DEF));
+    DEFAULTS.st.read = JSON.parse(JSON.stringify(ST_READ_DEF));
     let state;
     try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { state = null; }
     if (!state || !state.at || !state.st || !state.bs) state = { tab: 'at', ...clone(DEFAULTS) };
@@ -433,6 +452,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
     }
     if (!state.hd) state.hd = clone(DEFAULTS.hd);
     if (!state.st.else) state.st.else = clone(DEFAULTS.st.else);
+    if (!state.st.read) state.st.read = clone(DEFAULTS.st.read);
     if (!state.pl) state.pl = clone(DEFAULTS.pl);
     if (state.pl.qEn === undefined && state.pl.title === 'Playlist') state.pl.title = DEFAULTS.pl.title;
     ['qEn', 'qJa', 'qBy'].forEach((k) => { if (state.pl[k] === undefined) state.pl[k] = DEFAULTS.pl[k]; });
@@ -485,16 +505,19 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             + `<div class="lg-sq">Who is</div>\n<div class="int">${people}</div></main>`;
     }
     const ST_ELSE = ST_ELSE_DEF;
-    function stElse(e) {
+    const splitTitle = (s) => (/<|\s—\s/.test(s) && !/</.test(s) ? s.replace(/^(.*?)\s(—\s.*)$/, '<span>$1</span> <span>$2</span>') : s);
+    function stList(e, defIcon) {
         const list = ((e && e.items) || []).filter((it) => String(it.title || '').trim());
         if (!list.length) return '';
         const sub = String(e.sub || '').trim();
         const items = list.map((it) => {
             const day = String(it.day || '').trim();
-            const code = iconCode(it.icon, 'Light') || 'E6DC';
-            return `<div class="il-it"${day ? ` data-day="${attr(day)}"` : ''} style="--icon: '\\${code}';--font: 'Phosphor-Light';"><dt class="il-ti"><a href="${attr(it.href)}" class="il-lk">${it.title}</a></dt><dd class="il-ds">${it.desc}</dd></div>`;
-        }).join('');
-        return `<add>${e.title}${sub ? `<small>${sub}</small>` : ''}</add><dl class="il">${items}</dl>`;
+            const href = String(it.href || '').trim();
+            const code = iconCode(it.icon, 'Light') || defIcon;
+            return `<div class="il-it"${day ? ` data-day="${attr(day)}"` : ''} style="--icon: '\\${code}';--font: 'Phosphor-Light';"><dt class="il-ti"><a${href ? ` href="${attr(href)}"` : ''} class="il-lk">${splitTitle(it.title)}</a></dt><dd class="il-ds">${it.desc}</dd></div>`;
+        });
+        const more = items.length > 1 ? `<details class="il-mr"><summary></summary>${items.slice(1).join('')}</details>` : '';
+        return `<add>${e.title}${sub ? `<small>${sub}</small>` : ''}</add><dl class="il">${items[0]}${more}</dl>`;
     }
     function buildSt(s) {
         const items = s.items.map((it) => `<div class="il-it" data-ch="${it.ch}" style="--icon: '\\E58E';--font: 'Phosphor-Light';"><dt class="il-ti"><a href="${attr(it.href)}" class="il-lk">${it.title}</a></dt><dd class="il-ds">${it.desc}</dd></div>`).join('');
@@ -503,7 +526,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         const front = last ? `<i data-no="${String(s.items.length).padStart(2, '0')}"><b>${last.title}</b>${String(last.desc || '').trim() ? `<span>${last.desc}</span>` : ''}</i>` : '';
         const pocket = `<details class="bpk"><summary><b>Baton</b><span class="bpk-no"></span><span class="bpk-pp"><i></i><i></i>${front}</span></summary><dl class="il sg">${items}</dl></details>`;
         return `<main><div class="ti-tr">${s.title}<div class="ic-tr">${iconLinks(s.icons)}</div></div>${pocket}`
-            + plPlayer(state.pl) + stElse(s.else) + `<p class="pg-now up">Last Updated ―<b>${s.date}</b></p></main>`;
+            + plPlayer(state.pl) + stList(s.read, 'E8F2') + stList(s.else, 'E6DC') + `<p class="pg-now up">Last Updated ―<b>${s.date}</b></p></main>`;
     }
     // 愛読書：背表紙（#bf1 などのリンク）を押すと、その本だけが開く。光っている背表紙を押すと表紙（#bf0）に戻る
     const bookHref = (h) => String(h || '').trim().replace(/^https?:\/\/1colorless\.nieru\.net\//, 'https://white.colorless.fyi/');
@@ -845,25 +868,31 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 <label>リンク先</label><input type="text" data-k="st.items.${i}.href" value="${attr(it.href)}">
             </div>`).join('');
     }
-    function renderStElse() {
-        if (!state.st.else) state.st.else = clone(ST_ELSE);
-        const list = state.st.else.items;
-        $('st-else').innerHTML = list.map((it, i) => `
+    function renderStList(key, box, defIcon, ph) {
+        if (!state.st[key]) state.st[key] = clone(key === 'read' ? ST_READ_DEF : ST_ELSE);
+        const list = state.st[key].items;
+        const P = `st.${key}.items`;
+        $(box).innerHTML = list.map((it, i) => `
             <div class="item">
                 <div class="item-head">
-                    <span class="ic-prev">${glyph(iconCode(it.icon, 'Light'), 'Light')}</span>
-                    <b style="flex:1;min-width:8em;font-weight:500">${i + 1}. ${attr(it.title) || '（題名なし）'}</b>
-                    ${moveBtns('st.else.items', i, list.length)}
-                    <button type="button" class="btn small warn" data-del="st.else.items:${i}">消す</button>
+                    <span class="ic-prev">${glyph(iconCode(it.icon, 'Light') || defIcon, 'Light')}</span>
+                    <b style="flex:1;min-width:8em;font-weight:500">${i + 1}. ${attr(it.title) || '（題名なし）'}${String(it.href || '').trim() ? '' : '　<small style="opacity:.7">見本（Coming soon）</small>'}</b>
+                    ${moveBtns(P, i, list.length)}
+                    <button type="button" class="btn small warn" data-del="${P}:${i}">消す</button>
                 </div>
                 <div class="row" style="grid-template-columns: 1fr 9em 10em">
-                    <div><label>題名</label><input type="text" data-k="st.else.items.${i}.title" value="${attr(it.title)}" data-rerender-blur></div>
-                    <div><label>日付</label><input type="text" data-k="st.else.items.${i}.day" value="${attr(it.day)}" placeholder="2026.12.01"></div>
-                    <div><label>アイコン</label><input type="text" data-k="st.else.items.${i}.icon" value="${attr(it.icon)}" data-rerender-blur></div>
+                    <div><label>題名</label><input type="text" data-k="${P}.${i}.title" value="${attr(it.title)}" data-rerender-blur></div>
+                    <div><label>日付</label><input type="text" data-k="${P}.${i}.day" value="${attr(it.day)}" placeholder="${ph}"></div>
+                    <div><label>アイコン</label><input type="text" data-k="${P}.${i}.icon" value="${attr(it.icon)}" data-rerender-blur></div>
                 </div>
-                <label>説明</label><input type="text" data-k="st.else.items.${i}.desc" value="${attr(it.desc)}">
-                <label>リンク先</label><input type="text" data-k="st.else.items.${i}.href" value="${attr(it.href)}">
+                <details class="ic-picks"><summary>アイコンの候補から選ぶ</summary><div>${ICON_PICKS.map((n) => { const c = iconCode(n, 'Light'); return c ? `<button type="button" class="btn small" title="${n}" data-pick="${P}.${i}.icon|${c}" aria-pressed="${String(iconCode(it.icon, 'Light')) === c}">${glyph(c, 'Light')}</button>` : ''; }).join('')}</div></details>
+                <label>説明</label><input type="text" data-k="${P}.${i}.desc" value="${attr(it.desc)}">
+                <label>リンク先（空にすると見本のカード）</label><input type="text" data-k="${P}.${i}.href" value="${attr(it.href)}">
             </div>`).join('');
+    }
+    function renderStElse() {
+        renderStList('read', 'st-read', 'E8F2', '2026.10.18');
+        renderStList('else', 'st-else', 'E6DC', '2026.12.01');
     }
     function renderPl() {
         const list = state.pl.songs;
@@ -1047,18 +1076,26 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             return { ch: it.dataset.ch || 'gjo', href: a ? a.getAttribute('href') || '' : '', title: inner(a), desc: inner(it.querySelector('.il-ds')) };
         });
         const date = m.querySelector('.pg-now.up b');
-        const edl = m.querySelector(':scope > dl.il:not(.sg)');
-        const eh = edl && edl.previousElementSibling && edl.previousElementSibling.matches('add') ? edl.previousElementSibling : null;
-        const el = edl ? {
-            title: eh ? ownText(eh) : ST_ELSE.title,
-            sub: eh && eh.querySelector('small') ? eh.querySelector('small').textContent.trim() : '',
-            items: [...edl.querySelectorAll('.il-it')].map((it) => {
-                const a = it.querySelector('.il-lk');
-                const ic = (it.getAttribute('style') || '').match(/--icon:\s*'\\([0-9a-fA-F]{4})'/);
-                return { day: it.dataset.day || '', icon: ic ? ic[1].toUpperCase() : 'E6DC', href: a ? a.getAttribute('href') || '' : '', title: inner(a), desc: inner(it.querySelector('.il-ds')) };
-            }),
-        } : { title: ST_ELSE.title, sub: ST_ELSE.sub, items: [] };
-        return { title: ownText(m.querySelector('.ti-tr')), icons: readIcons(m), items, else: el, date: date ? date.textContent.trim() : '' };
+        const readList = (dl, def, defIcon) => {
+            const h = dl && dl.previousElementSibling && dl.previousElementSibling.matches('add') ? dl.previousElementSibling : null;
+            return dl ? {
+                title: h ? ownText(h) : def.title,
+                sub: h && h.querySelector('small') ? h.querySelector('small').textContent.trim() : '',
+                items: [...dl.querySelectorAll('.il-it')].map((it) => {
+                    const a = it.querySelector('.il-lk');
+                    const ic = (it.getAttribute('style') || '').match(/--icon:\s*'\\([0-9a-fA-F]{4})'/);
+                    const ti = inner(a).replace(/^<span>(.*?)<\/span> <span>(—.*?)<\/span>$/, '$1 $2');
+                    return { day: it.dataset.day || '', icon: ic ? ic[1].toUpperCase() : defIcon, href: a ? a.getAttribute('href') || '' : '', title: ti, desc: inner(it.querySelector('.il-ds')) };
+                }),
+            } : { title: def.title, sub: def.sub, items: [] };
+        };
+        const dls = [...m.querySelectorAll(':scope > dl.il:not(.sg)')];
+        const isRead = (dl) => /^\s*Readings/i.test(dl.previousElementSibling ? dl.previousElementSibling.textContent : '');
+        const rdl = dls.find(isRead) || null;
+        const edl = dls.find((d) => !isRead(d)) || null;
+        const rd = readList(rdl, ST_READ_DEF, 'E8F2');
+        const el = readList(edl, ST_ELSE, 'E6DC');
+        return { title: ownText(m.querySelector('.ti-tr')), icons: readIcons(m), items, read: rd, else: el, date: date ? date.textContent.trim() : '' };
     }
     function readBs(m) {
         if (m.querySelector('.bf-wr')) {
@@ -1240,6 +1277,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
         if (b.dataset.add) {
             const list = get(b.dataset.add);
             if (b.dataset.add.endsWith('icons')) list.push({ cls: 'ph-fill ph-star', href: 'https://black.colorless.fyi/57' });
+            if (b.dataset.add === 'st.read.items') list.push({ day: today(), icon: 'E8F2', href: '', title: 'Untitled', desc: '' });
             if (b.dataset.add === 'st.else.items') list.push({ day: today(), icon: 'E6DC', href: 'https://black.colorless.fyi/57/', title: '', desc: '' });
             if (b.dataset.add === 'st.items') list.push({ ch: 'gjo', href: 'https://black.colorless.fyi/57/', title: '', desc: '' });
             if (b.dataset.add === 'bs.books') {
@@ -1276,6 +1314,9 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
             it.box = dnWho(it.box) === 'n'
                 ? `<details class="dn-sw"><summary></summary>${it.box}</details>${dnGojo(it.box)}`
                 : `<details class="dn-sw"><summary></summary>${dnNanami(it.box)}</details>${it.box}`;
+        } else if (b.dataset.pick) {
+            const [path, v] = b.dataset.pick.split('|');
+            set(path, v);
         } else if (b.dataset.plic !== undefined) {
             state.pl.songs[Number(b.dataset.plic)].ic = b.dataset.v;
         } else if (b.id === 'st-today' || b.id === 'st-nudge-yes') {
@@ -1318,6 +1359,7 @@ textarea.code { min-height: 90px; font: 12px/1.6 ui-monospace, monospace; }
                 if (!state.pl) state.pl = clone(DEFAULTS.pl);
                 if (!state.hd) state.hd = clone(DEFAULTS.hd);
                 if (!state.st.else) state.st.else = clone(DEFAULTS.st.else);
+                if (!state.st.read) state.st.read = clone(DEFAULTS.st.read);
                 if (!state.dn) state.dn = clone(DEFAULTS.dn);
                 if (!state.dnNew) state.dnNew = { kind: 'mz', who: 'g', title: '', date: '', body: '', klee: false, song: '', artist: '' };
                 stItemsAt = JSON.stringify(state.st.items);
