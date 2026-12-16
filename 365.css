@@ -2918,12 +2918,18 @@ h3.pin::before {
     grid-column: 1 / -1;
     align-self: stretch;
     margin-bottom: 1.5em;
-    padding: 2px 0 0.85em;
+    padding: 2px 0 0.85em 18px;
     border-bottom: 1px solid var(--bl);
     font: 400 0.72em/1 var(--en-font);
     letter-spacing: 0.42em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--black) 85%, transparent);
+    --st: color-mix(in srgb, var(--ac) 90%, transparent);
+    background:
+        radial-gradient(circle at 0 0, transparent 4.5px, var(--st) 4.6px) 0 calc(2px + 0.5em - 4.5px) / 4.5px 4.5px no-repeat,
+        radial-gradient(circle at 100% 0, transparent 4.5px, var(--st) 4.6px) 4.5px calc(2px + 0.5em - 4.5px) / 4.5px 4.5px no-repeat,
+        radial-gradient(circle at 0 100%, transparent 4.5px, var(--st) 4.6px) 0 calc(2px + 0.5em) / 4.5px 4.5px no-repeat,
+        radial-gradient(circle at 100% 100%, transparent 4.5px, var(--st) 4.6px) 4.5px calc(2px + 0.5em) / 4.5px 4.5px no-repeat;
 }
 
 h3.pin::after {
@@ -22721,14 +22727,27 @@ main details.bpk > summary::before {
 main:has(> .bpk) > dl.il:not(.sg) {
     margin: var(--sg-in) 0 0;
     padding: 0;
+    counter-reset: nc;
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it {
+    --ow: 76px;
+    --oh: 104px;
+    --ox: 18px;
+    --oy: 18px;
+    counter-increment: nc;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    min-height: 140px;
     margin-bottom: 8px;
-    padding: 11px 36px 11px 56px;
-    border: 1px solid oklch(100% 0 0 / 0.11);
+    padding: 46px 18px 30px calc(var(--ox) + var(--ow) + 20px);
+    border: 0;
     border-radius: 12px;
     background: oklch(100% 0 0 / 0.03);
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.11);
+    text-align: start;
     transition: background-color 0.3s ease;
 }
 
@@ -22743,49 +22762,101 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
     }
 
     main:has(> .bpk):not(:has(> dl.il:not(.sg) > .il-it + .il-it)) > dl.il:not(.sg) > .il-it {
-        display: flex;
         flex: 1;
-        flex-direction: column;
         justify-content: center;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    main:has(> .bpk) > add:has(+ dl.il:not(.sg) > .il-it + .il-it) {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1em;
+    }
+
+    main:has(> .bpk) > add:has(+ dl.il:not(.sg) > .il-it + .il-it)::after {
+        content: "Swipe\2002\E12A";
+        flex: none;
+        font: 400 1em/1 var(--en-font), "Phosphor-Light";
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+
+    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + .il-it) {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        margin-right: -30px;
+        padding-right: 30px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + .il-it)::-webkit-scrollbar {
+        display: none;
+    }
+
+    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + .il-it) > .il-it {
+        flex: 0 0 84%;
+        margin-bottom: 0;
+        scroll-snap-align: start;
+    }
+
+    main:has(> .bpk) > dl.il:not(.sg) .il-it {
+        --ow: 64px;
+        --oh: 88px;
+        --ox: 16px;
+        --oy: calc(50% - var(--oh) / 2);
+        min-height: 156px;
+        padding-top: 62px;
+        padding-right: 16px;
+        padding-bottom: 14px;
     }
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it[data-day]::before {
     content: attr(data-day);
-    display: block;
-    margin: 0 0 0.35em;
-    font: 300 0.68em/1.4 var(--en-font);
-    letter-spacing: 0.22em;
-    color: color-mix(in srgb, var(--sky-text) 50%, transparent);
+    position: absolute;
+    top: calc(var(--oy) + 12px);
+    left: calc(var(--ox) + var(--ow) + 20px);
+    font: 400 0.6em/1 var(--en-font);
+    letter-spacing: 0.24em;
+    color: color-mix(in srgb, var(--sky-text) 52%, transparent);
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it::after {
-    content: "\E13A";
+    content: "N\BA\2002" counter(nc, decimal-leading-zero);
     position: absolute;
-    top: 50%;
-    right: 13px;
-    margin-top: -0.5em;
-    font: 400 1em/1 "Phosphor-Light";
-    color: color-mix(in srgb, var(--sky-text) 55%, transparent);
+    top: calc(var(--oy) + 12px);
+    left: calc(var(--ox) + 7px);
+    width: calc(var(--ow) - 7px);
+    font: 300 0.62em/1 var(--en-font);
+    letter-spacing: 0.16em;
+    text-align: center;
+    color: color-mix(in srgb, var(--sky-text) 72%, transparent);
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ti {
-    font-size: 0.9em;
+    font: 400 1.06em/1.45 "Shippori Mincho", serif;
+    letter-spacing: 0.06em;
+    text-wrap: balance;
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ti::before {
     position: absolute;
-    top: 50%;
-    left: 13px;
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    margin: -15px 0 0;
-    border-radius: 50%;
-    background: linear-gradient(160deg, oklch(100% 0 0 / 0.1), oklch(100% 0 0 / 0.035));
-    font-size: 14px;
-    color: var(--lightblue);
+    top: calc(var(--oy) + var(--oh) * 0.36);
+    left: calc(var(--ox) + 7px);
+    width: calc(var(--ow) - 7px);
+    margin: 0;
+    font-size: 18px;
+    line-height: 1;
+    text-align: center;
+    color: color-mix(in srgb, var(--sky-text) 58%, transparent);
+    text-shadow: 0 1px 0 oklch(100% 0 0 / 0.08), 0 -1px 0 oklch(0% 0 0 / 0.3);
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-lk {
@@ -22804,17 +22875,111 @@ main:has(> .bpk) > dl.il:not(.sg) .il-lk::after {
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ds {
-    margin-top: 0.3em;
+    margin-top: 0.5em;
     padding-left: 0;
-    font-size: 0.85em;
-    color: color-mix(in srgb, var(--sky-text) 58%, transparent);
+    font-size: 0.74em;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--sky-text) 60%, transparent);
     text-align: start;
     word-break: auto-phrase;
     text-wrap: balance;
 }
 
+main:has(> .bpk) > dl.il:not(.sg) .il-ds::before {
+    content: "";
+    position: absolute;
+    top: var(--oy);
+    left: var(--ox);
+    width: var(--ow);
+    height: var(--oh);
+    border-radius: 2px 6px 6px 2px;
+    background:
+        linear-gradient(90deg, oklch(0% 0 0 / 0.38), oklch(100% 0 0 / 0.1) 3px, oklch(0% 0 0 / 0.12) 6px, oklch(0% 0 0 / 0.32) 8px, oklch(100% 0 0 / 0.1) 8px 9px, transparent 9px),
+        linear-gradient(160deg, oklch(42% 0.07 252), oklch(27% 0.065 260));
+    box-shadow:
+        inset 0 0 0 1px oklch(100% 0 0 / 0.08),
+        inset 0 1px 0 oklch(100% 0 0 / 0.14),
+        2px 2px 0 -1px oklch(92% 0.01 240 / 0.55),
+        4px 3px 0 -2px oklch(86% 0.01 240 / 0.42),
+        6px 4px 0 -3px oklch(80% 0.01 240 / 0.3),
+        0 14px 22px -6px oklch(0% 0 0 / 0.5);
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main:has(> .bpk) > dl.il:not(.sg) .il-ds::after {
+    content: "Open\2002\2192";
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    font: 400 calc(0.6em / 0.74)/1 var(--en-font);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--sky-text) 62%, transparent);
+}
+
+@media screen and (max-width: 767px) {
+    main:has(> .bpk) > dl.il:not(.sg) .il-ds::after {
+        position: static;
+        display: block;
+        margin-top: 12px;
+        text-align: end;
+    }
+}
+
 main:has(> .bpk) > dl.il:not(.sg) .il-ds > span {
     display: inline-block;
+}
+
+main:has(> .bpk) > dl.il:not(.sg):not(:has(~ dl.il)) .il-ds::before {
+    --nc: oklch(100% 0 0 / 0.4);
+    content: "Admit two";
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: calc(var(--oh) * 0.15 - 0.5em);
+    border-radius: 5px;
+    background:
+        radial-gradient(circle at 0 70%, transparent 6px, var(--nc) 6px 7px, transparent 7px),
+        radial-gradient(circle at 100% 70%, transparent 6px, var(--nc) 6px 7px, transparent 7px),
+        linear-gradient(transparent 70%, oklch(0% 0 0 / 0.1) 70%),
+        linear-gradient(165deg, oklch(94% 0.015 230 / 0.4), oklch(86% 0.02 235 / 0.24));
+    box-shadow: inset 0 0 0 1px var(--nc);
+    font: 400 calc(0.6em / 0.74)/1 var(--en-font);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--sky-text) 82%, transparent);
+    -webkit-mask: radial-gradient(circle 6px at 0 70%, #0000 95%, #000), radial-gradient(circle 6px at 100% 70%, #0000 95%, #000);
+    -webkit-mask-composite: source-in;
+    mask: radial-gradient(circle 6px at 0 70%, #0000 95%, #000), radial-gradient(circle 6px at 100% 70%, #0000 95%, #000);
+    mask-composite: intersect;
+}
+
+main:has(> .bpk) > dl.il:not(.sg):not(:has(~ dl.il)) .il-ti::before {
+    top: calc(var(--oy) + var(--oh) * 0.3);
+    left: var(--ox);
+    width: var(--ow);
+    color: color-mix(in srgb, var(--sky-text) 92%, transparent);
+    text-shadow: none;
+}
+
+main:has(> .bpk) > dl.il:not(.sg):not(:has(~ dl.il)) .il-it::after {
+    left: var(--ox);
+    width: var(--ow);
+    color: color-mix(in srgb, var(--sky-text) 82%, transparent);
+}
+
+main:has(> .bpk) > dl.il:not(.sg):not(:has(~ dl.il)) .il-ti::after {
+    content: "";
+    position: absolute;
+    top: var(--oy);
+    left: var(--ox);
+    width: var(--ow);
+    height: var(--oh);
+    border-radius: 5px;
+    box-shadow: 0 14px 22px -6px oklch(0% 0 0 / 0.45);
+    pointer-events: none;
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
@@ -22824,6 +22989,12 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds > span {
 
     main:has(> .bpk) > dl.il:not(.sg) .il-lk:hover {
         opacity: 1 !important;
+    }
+
+    main:has(> .bpk) > dl.il:not(.sg) .il-it:hover::after,
+    main:has(> .bpk) > dl.il:not(.sg) .il-it:hover :is(.il-ds, .il-ti)::before,
+    main:has(> .bpk) > dl.il:not(.sg) .il-it:hover .il-ti::after {
+        translate: 0 -4px;
     }
 }
 
