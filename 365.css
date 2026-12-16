@@ -208,6 +208,15 @@ nav[aria-label="breadcrumb"] > .breadcrumb {
     margin: 0;
 }
 
+body.page-pick:has(.post ~ .post) .breadcrumb-current {
+    display: inline-block;
+    max-width: 7.5em;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+
 @media (max-width: 500px) {
     body > hr:nth-of-type(-n+3) {
         margin: 4px 0;
@@ -1453,6 +1462,10 @@ header > .hm-dk > a.on + a::before {
 header > .hm-dk > a > i {
     font-size: 17px;
     line-height: 1;
+}
+
+header > .hm-dk > a > i.ph-coffee {
+    translate: 0 -1.25px;
 }
 
 header > .hm-dk > a.on {
