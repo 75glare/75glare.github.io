@@ -22994,7 +22994,7 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds::before {
     border-radius: 2px 6px 6px 2px;
     background:
         linear-gradient(90deg, oklch(0% 0 0 / 0.14) 0 8px, oklch(100% 0 0 / 0.28) 8px 9px, transparent 9px),
-        linear-gradient(transparent 70%, oklch(100% 0 0 / 0.1) 70%),
+        linear-gradient(transparent calc(70% - 0.5px), oklch(100% 0 0 / 0.3) calc(70% - 0.5px) calc(70% + 0.5px), oklch(100% 0 0 / 0.1) calc(70% + 0.5px)),
         linear-gradient(165deg, oklch(62% 0.09 256 / 0.42), oklch(50% 0.09 260 / 0.3));
     box-shadow:
         inset 0 0 0 1px oklch(100% 0 0 / 0.3),
@@ -23042,13 +23042,14 @@ main:has(> .bpk) > dl.il:not(.sg):not(:has(~ dl.il)) .il-ds::before {
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding-bottom: calc(var(--oh) * 0.15 - 0.5em);
+    padding: 0 0 calc(var(--oh) * 0.15 - 0.5em);
     border-radius: 5px;
     background:
         radial-gradient(circle at 0 70%, transparent 6px, var(--nc) 6px 7px, transparent 7px),
         radial-gradient(circle at 100% 70%, transparent 6px, var(--nc) 6px 7px, transparent 7px),
-        linear-gradient(transparent 70%, oklch(0% 0 0 / 0.1) 70%),
-        linear-gradient(165deg, oklch(94% 0.015 230 / 0.4), oklch(86% 0.02 235 / 0.24));
+        linear-gradient(transparent calc(70% - 0.5px), var(--nc) calc(70% - 0.5px) calc(70% + 0.5px), oklch(100% 0 0 / 0.08) calc(70% + 0.5px)),
+        radial-gradient(120% 80% at 15% 0%, oklch(97% 0.03 225 / 0.28), transparent 70%),
+        linear-gradient(165deg, oklch(96% 0.03 222 / 0.5), oklch(88% 0.035 228 / 0.34));
     box-shadow: inset 0 0 0 1px var(--nc);
     font: 400 calc(0.6em / 0.74)/1 var(--en-font);
     letter-spacing: 0.22em;
