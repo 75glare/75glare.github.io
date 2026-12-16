@@ -4459,17 +4459,25 @@ details.ck-row > summary span {
         }));
     }
     // 貼ったタイムラインの一番上（最初の .tl の頭）に、新しい呟きを入れたものを返す。貼っていなければ空
-    function mergedTimeline(items, newPin) {
+    // 固定した呟きはいちばん上。ほかの新しい呟きは固定のすぐ下に入れる。
+    // そこが見出しなら、その見出しの下に入れる（新しい見出しを書いたときだけ、見出しの上に入る）
+    function tlInsert(tl, pinHTML, restHTML) {
+        if (pinHTML) tl.insertAdjacentHTML('afterbegin', pinHTML);
+        if (!restHTML) return;
+        const pins = tl.querySelectorAll(':scope > .tl-it.pin');
+        let after = pins.length ? pins[pins.length - 1] : null;
+        const next = after ? after.nextElementSibling : tl.firstElementChild;
+        if (!restHTML.startsWith('<div class="tl-hd"') && next && next.matches('.tl-hd')) after = next;
+        if (after) after.insertAdjacentHTML('afterend', restHTML);
+        else tl.insertAdjacentHTML('afterbegin', restHTML);
+    }
+    function mergedTimeline(pinHTML, restHTML) {
         if (!exRoot || !exRoot.querySelector('.tl')) return '';
         const copy = exRoot.cloneNode(true);
         const tl = copy.querySelector('.tl');
         // 固定は 1 つだけ。新しい呟きを固定したら、前の固定は外す
-        if (newPin) tl.querySelectorAll(':scope > .tl-it.pin').forEach((e) => { e.classList.remove('pin'); tlPlace(tl, e); });
-        const top = tl.querySelector(':scope > .tl-it.pin');
-        if (items) {
-            if (top) top.insertAdjacentHTML('afterend', items);
-            else tl.insertAdjacentHTML('afterbegin', items);
-        }
+        if (pinHTML) tl.querySelectorAll(':scope > .tl-it.pin').forEach((e) => { e.classList.remove('pin'); tlPlace(tl, e); });
+        tlInsert(tl, pinHTML, restHTML);
         return copy.innerHTML;
     }
     const hasMerged = () => state.mode === 'tl' && !!(exRoot && exRoot.querySelector('.tl'));
@@ -5617,7 +5625,14 @@ details.ck-row > summary span {
         const m = lines[idx] && lines[idx].trim().match(TL_LINE);
         if (!m) return false;
         remember();
-        lines[idx] = `<div class="tl-sep"></div><div class="tl">${items}${m[1]}</div>`;
+        let inner = `${items}${m[1]}`;
+        if (m[1].includes('class="tl-hd"')) {
+            const tl = document.createElement('div');
+            tl.innerHTML = m[1];
+            tlInsert(tl, '', items);
+            inner = tl.innerHTML;
+        }
+        lines[idx] = `<div class="tl-sep"></div><div class="tl">${inner}</div>`;
         t.value = lines.join('\n');
         const cursor = lines.slice(0, idx + 1).join('\n').length;
         t.focus();
@@ -6105,8 +6120,10 @@ details.ck-row > summary span {
             case 'tl': {
                 const list = state.tweets.filter((t) => t.text.trim()).reverse();
                 const pinned = list.filter((t) => t.pin);
-                const items = pinned.map(tweetItem).join('') + tlHead() + list.filter((t) => !t.pin).map(tweetItem).join('');
-                const merged = mergedTimeline(items, pinned.length > 0);
+                const pinHTML = pinned.map(tweetItem).join('');
+                const restHTML = tlHead() + list.filter((t) => !t.pin).map(tweetItem).join('');
+                const items = pinHTML + restHTML;
+                const merged = mergedTimeline(pinHTML, restHTML);
                 if (merged) return merged;
                 if (!$('tl-wrap').checked) return items;
                 // デザインノートの箱を枠にするときは、箱の部品のあとにタイムラインを入れる（印は付けない）
