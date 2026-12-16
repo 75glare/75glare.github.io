@@ -8249,8 +8249,8 @@ main:has(> .tl) {
 
 .tl-hd > span {
     position: relative;
-    margin: calc(var(--d) / 2 - 18.5px) 0 0 4px;
-    padding: 0 18px 5px 12px;
+    margin: calc(var(--d) / 2 - 16px) 0 0 4px;
+    padding: 0 18px 2.5px 12px;
     border-bottom: 1px solid var(--ln);
     font: 400 10px/13px "Shippori Mincho", serif;
     letter-spacing: 0.12em;
