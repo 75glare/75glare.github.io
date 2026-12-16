@@ -5667,6 +5667,37 @@ main:has(> .bpk) > .ti-tr .icon:focus-visible {
     main:has(> .bpk:not([open])) > .pg-now {
         grid-row: 6;
     }
+
+    main:has(> .bpk[open]) {
+        grid-template-rows: auto auto auto auto auto 1fr auto;
+    }
+
+    main:has(> .bpk[open]) > add.pp-h,
+    main:has(> .bpk[open]) > add:has(+ dl.il:not(.sg):has(~ dl.il)) {
+        grid-row: 3;
+    }
+
+    main:has(> .bpk[open]) > .pp-wr {
+        grid-row: 4 / 7;
+        align-self: start;
+    }
+
+    main:has(> .bpk[open]) > dl.il:not(.sg):has(~ dl.il) {
+        grid-row: 4;
+    }
+
+    main:has(> .bpk[open]) > add:has(+ dl.il:not(.sg):not(:has(~ dl.il))) {
+        grid-row: 5;
+    }
+
+    main:has(> .bpk[open]) > dl.il:not(.sg):not(:has(~ dl.il)) {
+        grid-row: 6;
+        align-self: start;
+    }
+
+    main:has(> .bpk[open]) > .pg-now {
+        grid-row: 7;
+    }
 }
 
 /* =======================================
@@ -22756,26 +22787,17 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
 }
 
 @media screen and (min-width: 768px) {
-    main:has(> .bpk):not(:has(> dl.il:not(.sg) > .il-it + .il-it)) > dl.il.il:not(.sg) {
-        display: flex;
-        align-self: stretch;
-    }
-
-    main:has(> .bpk):not(:has(> dl.il:not(.sg) > .il-it + .il-it)) > dl.il:not(.sg) > .il-it {
-        flex: 1;
-        justify-content: center;
-    }
 }
 
 @media screen and (max-width: 767px) {
-    main:has(> .bpk) > add:has(+ dl.il:not(.sg) > .il-it + .il-it) {
+    main:has(> .bpk) > add:has(+ dl.il:not(.sg) > .il-it + :is(.il-it, .il-mr)) {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 1em;
     }
 
-    main:has(> .bpk) > add:has(+ dl.il:not(.sg) > .il-it + .il-it)::after {
+    main:has(> .bpk) > add:has(+ dl.il:not(.sg) > .il-it + :is(.il-it, .il-mr))::after {
         content: "Swipe\2002\E12A";
         flex: none;
         font: 400 1em/1 var(--en-font), "Phosphor-Light";
@@ -22784,7 +22806,7 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
         opacity: 0.8;
     }
 
-    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + .il-it) {
+    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + :is(.il-it, .il-mr)) {
         display: flex;
         gap: 8px;
         overflow-x: auto;
@@ -22794,11 +22816,11 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
         scrollbar-width: none;
     }
 
-    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + .il-it)::-webkit-scrollbar {
+    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + :is(.il-it, .il-mr))::-webkit-scrollbar {
         display: none;
     }
 
-    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + .il-it) > .il-it {
+    main:has(> .bpk) > dl.il:not(.sg):has(> .il-it + :is(.il-it, .il-mr)) .il-it {
         flex: 0 0 84%;
         margin-bottom: 0;
         scroll-snap-align: start;
@@ -22809,11 +22831,82 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
         --oh: 88px;
         --ox: 16px;
         --oy: calc(50% - var(--oh) / 2);
-        min-height: 156px;
-        padding-top: 62px;
+        justify-content: center;
+        min-height: 140px;
+        padding-top: 20px;
         padding-right: 16px;
-        padding-bottom: 14px;
+        padding-bottom: 20px;
     }
+
+    main:has(> .bpk) > dl.il.il:not(.sg) .il-it[data-day]::before {
+        position: static;
+        margin-bottom: 10px;
+    }
+}
+
+main:has(> .bpk) > dl.il:not(.sg) > .il-mr {
+    margin: 0;
+}
+
+main:has(> .bpk) > dl.il:not(.sg) > .il-mr > summary {
+    display: block;
+    margin: 0;
+    padding: 6px 4px 2px;
+    width: fit-content;
+    line-height: 1;
+    margin-left: auto !important;
+    list-style: none;
+    text-align: end;
+    cursor: pointer;
+}
+
+main:has(> .bpk) > dl.il:not(.sg) > .il-mr > summary::-webkit-details-marker {
+    display: none;
+}
+
+main:has(> .bpk) > dl.il:not(.sg) > .il-mr > summary::before {
+    display: none;
+}
+
+main:has(> .bpk) > dl.il:not(.sg) > .il-mr > summary::after {
+    content: "More readings\2002\E136";
+    font: 400 0.6em/1 var(--en-font), "Phosphor-Light";
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--sky-text) 62%, transparent);
+}
+
+main:has(> .bpk) > dl.il:not(.sg):not(:has(~ dl.il)) > .il-mr:not([open]) > summary::after {
+    content: "More nights\2002\E136";
+}
+
+main:has(> .bpk) > dl.il:not(.sg) > .il-mr[open] > summary::after {
+    content: "Close\2002\E13C";
+}
+
+main:has(> .bpk) > dl.il:not(.sg) > .il-mr[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+main:has(> .bpk) > dl.il:not(.sg) > .il-mr[open] > summary {
+    order: 1;
+}
+
+@media screen and (max-width: 767px) {
+    main:has(> .bpk) > dl.il:not(.sg) > .il-mr {
+        display: contents;
+    }
+
+    main:has(> .bpk) > dl.il:not(.sg) > .il-mr::details-content {
+        display: contents;
+        content-visibility: visible;
+    }
+
+    main:has(> .bpk) > dl.il:not(.sg) > .il-mr > summary {
+        display: none;
+    }
+
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it[data-day]::before {
@@ -22892,17 +22985,25 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds::before {
     left: var(--ox);
     width: var(--ow);
     height: var(--oh);
+    content: "For two";
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 0 calc(var(--oh) * 0.15 - 0.5em) 9px;
     border-radius: 2px 6px 6px 2px;
     background:
-        linear-gradient(90deg, oklch(0% 0 0 / 0.38), oklch(100% 0 0 / 0.1) 3px, oklch(0% 0 0 / 0.12) 6px, oklch(0% 0 0 / 0.32) 8px, oklch(100% 0 0 / 0.1) 8px 9px, transparent 9px),
-        linear-gradient(160deg, oklch(42% 0.07 252), oklch(27% 0.065 260));
+        linear-gradient(90deg, oklch(0% 0 0 / 0.14) 0 8px, oklch(100% 0 0 / 0.28) 8px 9px, transparent 9px),
+        linear-gradient(transparent 70%, oklch(100% 0 0 / 0.1) 70%),
+        linear-gradient(165deg, oklch(62% 0.09 256 / 0.42), oklch(50% 0.09 260 / 0.3));
     box-shadow:
-        inset 0 0 0 1px oklch(100% 0 0 / 0.08),
-        inset 0 1px 0 oklch(100% 0 0 / 0.14),
-        2px 2px 0 -1px oklch(92% 0.01 240 / 0.55),
-        4px 3px 0 -2px oklch(86% 0.01 240 / 0.42),
-        6px 4px 0 -3px oklch(80% 0.01 240 / 0.3),
-        0 14px 22px -6px oklch(0% 0 0 / 0.5);
+        inset 0 0 0 1px oklch(100% 0 0 / 0.3),
+        4px 3px 0 0 oklch(55% 0.07 256 / 0.55),
+        0 14px 22px -6px oklch(0% 0 0 / 0.45);
+    font: 400 calc(0.6em / 0.74)/1 var(--en-font);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--sky-text) 82%, transparent);
     transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -22926,7 +23027,11 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds::after {
     }
 }
 
-main:has(> .bpk) > dl.il:not(.sg) .il-ds > span {
+main:has(> .bpk) > dl.il:not(.sg) .il-it:has(.il-lk:not([href])) .il-ds::after {
+    content: "Coming soon";
+}
+
+main:has(> .bpk) > dl.il:not(.sg) :is(.il-lk, .il-ds) > span {
     display: inline-block;
 }
 
