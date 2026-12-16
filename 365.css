@@ -208,160 +208,6 @@ nav[aria-label="breadcrumb"] > .breadcrumb {
     margin: 0;
 }
 
-nav[aria-label="breadcrumb"] .breadcrumb-item:first-child > a {
-    font-size: 0;
-}
-
-nav[aria-label="breadcrumb"] .breadcrumb-item:first-child > a::before {
-    content: "INDEX";
-    font-size: 11px;
-    letter-spacing: 0.05em;
-}
-
-nav[aria-label="breadcrumb"] .breadcrumb-item + .breadcrumb-item::before {
-    content: "/";
-}
-
-.btn-spacing {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0;
-    letter-spacing: 0;
-}
-
-.btn-spacing > a:not(:first-child),
-.btn-spacing::before,
-.btn-spacing::after {
-    margin-left: 14px;
-}
-
-.btn-spacing > a::before {
-    display: block;
-    font: 14px/1 "Phosphor-Light";
-    -webkit-font-smoothing: antialiased;
-}
-
-.btn-spacing > a:is(#top, #btm) {
-    order: -1;
-}
-
-.btn-spacing > a#top::before {
-    content: "\E136";
-}
-
-.btn-spacing > a#btm::before {
-    content: "\E13C";
-}
-
-.btn-spacing:not(:has(> :is(#top, #btm))) > a:first-child::before {
-    content: "\E08A";
-}
-
-.btn-spacing > a[href$="/write"] {
-    order: 5;
-}
-
-.btn-spacing > a[href$="/write"]::before {
-    content: "\E3B2";
-}
-
-.btn-spacing > a[href$="/search"] {
-    order: 6;
-}
-
-.btn-spacing > a[href$="/search"]::before {
-    content: "\E30C";
-}
-
-.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(2) {
-    order: 1;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(2)::before,
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))) > a:nth-of-type(2)::before {
-    content: "\E138";
-}
-
-.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(3) {
-    order: 2;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(3)::before,
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])) > a:nth-of-type(2)::before {
-    content: "\E13A";
-}
-
-.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(4) {
-    order: 3;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(4)::before,
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))) > a:nth-of-type(3)::before {
-    content: "\E128";
-}
-
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))) > a:nth-of-type(3) {
-    order: 3;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(5) {
-    order: 4;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):has(> a:nth-of-type(7)) > a:nth-of-type(5)::before,
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])) > a:nth-of-type(3)::before {
-    content: "\E12A";
-}
-
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])) > a:nth-of-type(3) {
-    order: 4;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))) > a:nth-of-type(2) {
-    order: 1;
-}
-
-.btn-spacing:has(> :is(#top, #btm))::before,
-.btn-spacing:has(> :is(#top, #btm))::after {
-    font: 14px/1 "Phosphor-Light";
-    opacity: 0.35;
-    -webkit-font-smoothing: antialiased;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])))::before {
-    content: "\E13A";
-    order: 2;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7), > a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])))::after {
-    content: "\E12A";
-    order: 4;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))::before {
-    content: "\E128";
-    order: 3;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"]))::after {
-    content: "\E138";
-    order: 1;
-}
-
-.btn-spacing:has(> :is(#top, #btm)):not(:has(> a:nth-of-type(7))):has(> a:not([href*="?"], [href^="#"], [href$="/write"], [href$="/search"])) > a:nth-of-type(2) {
-    order: 2;
-}
-
-.btn-spacing > a {
-    position: relative;
-}
-
-.btn-spacing > a::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-}
-
 @media (max-width: 500px) {
     body > hr:nth-of-type(-n+3) {
         margin: 4px 0;
@@ -2005,7 +1851,7 @@ main,
     right: 0;
     bottom: 18px;
     padding-right: inherit;
-    font: 300 9px/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--cap-color);
@@ -3305,9 +3151,65 @@ h3.pin ~ details > :is(go, na) {
     display: block;
 }
 
-h3.pin ~ textarea + .line {
+:is(h3.pin ~ textarea, .bt-to) + .line {
     margin-top: 40px;
     margin-bottom: 8px;
+}
+
+.bt-to {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 1em;
+    margin: 24px 0 0;
+}
+
+.bt-to::before {
+    content: "\E1CC\200ATake one home";
+    order: 1;
+    font: 400 0.78em/1 var(--en-font), "Phosphor-Light";
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color) 52%, transparent);
+}
+
+.bt-to.own::after {
+    content: "\2014\2002Made by 365\D7n";
+    order: 2;
+    font: 300 0.78em/1 var(--en-font);
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color) 52%, transparent);
+}
+
+.bt-to > textarea {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    width: 100%;
+    height: calc(4 * 2em + 40px);
+    margin: 0;
+    padding: 0 20px;
+    border: 20px solid transparent;
+    border-inline-width: 0;
+    border-radius: 2px;
+    outline: 1px solid oklch(100% 0 0 / 0.11);
+    outline-offset: -1px;
+    background: oklch(100% 0 0 / 0.03) border-box;
+    font: 400 0.88em/2 "Shippori Mincho", serif;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--color) 88%, transparent);
+    resize: none;
+    scrollbar-width: none;
+    transition: background-color 0.3s ease, outline-color 0.3s ease;
+}
+
+.bt-to > textarea::-webkit-scrollbar {
+    display: none;
+}
+
+.bt-to > textarea:focus {
+    outline-color: oklch(100% 0 0 / 0.22);
+    background-color: oklch(100% 0 0 / 0.05);
 }
 
 @media (min-width: 768px) {
@@ -3328,11 +3230,11 @@ h3.pin ~ textarea + .line {
 
 @media (max-width: 767px) {
     h3.pin ~ details > summary > em::before {
-        content: counter(bq, decimal-leading-zero);
-        margin-bottom: 0.25em;
-        font: 300 1.3em/1 var(--en-font);
-        letter-spacing: 0.06em;
-        color: color-mix(in srgb, var(--bq-c, var(--gjo)) 75%, transparent);
+        content: "Q." counter(bq, decimal-leading-zero);
+        margin-bottom: 0.85em;
+        font: 300 0.74em/1 var(--en-font);
+        letter-spacing: 0.16em;
+        color: color-mix(in srgb, var(--bq-c, var(--gjo)) 80%, transparent);
     }
 
     :where(.n_box) h3.pin ~ details {
@@ -5433,7 +5335,7 @@ main:has(> .bpk) {
     position: absolute;
     right: 1.2em;
     bottom: 1.3em;
-    font: 300 0.75em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    font: 300 0.75em/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.1em;
     color: var(--c);
 }
@@ -12514,7 +12416,7 @@ main:has(> .np:only-child) {
     display: block;
     margin-top: 2.2em;
     text-align: right;
-    font: 300 0.92em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    font: 300 0.92em/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.12em;
     color: var(--c);
 }
@@ -12856,7 +12758,7 @@ details.plf > .pg-qt {
         border-radius: 0;
         background: none;
         box-shadow: none;
-        font: 300 0.76em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+        font: 300 0.76em/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
         letter-spacing: 0.28em;
         text-transform: uppercase;
         color: color-mix(in srgb, var(--color) 80%, transparent);
@@ -12895,7 +12797,7 @@ details.plf > .pg-qt {
         padding: 0.45em 0.9em 0.45em 1em;
         border: 1px solid var(--ui-border);
         border-radius: 999px;
-        font: 1em/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+        font: 1em/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
         letter-spacing: 0.12em;
         text-transform: none;
         color: color-mix(in srgb, var(--black) 80%, transparent);
@@ -20804,7 +20706,7 @@ details.lsc[open] > summary::after {
     margin: 6px 0 0 4px !important;
     padding: 4px 6px !important;
     border: 0 !important;
-    font: 500 0.95em/1.4 "Phosphor-Light", var(--en-font) !important;
+    font: 500 0.95em/1.4 var(--en-font), "Phosphor-Light" !important;
     letter-spacing: 0.06em !important;
     color: oklch(95% 0.01 240) !important;
     text-align: left;
@@ -24457,7 +24359,7 @@ details.fs.g[open] > summary {
 
 .post:has(> .post-body > :is(.g_box, .n_box) > h2[data-date]):not(:has(> .post-body > :is(.g_box, .n_box) > .or-bg:not(.ce))) > .post-head::before {
     content: var(--pn-cap) "\2005\00B7\2005";
-    font: 300 9px/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--cap-color);
@@ -24506,7 +24408,7 @@ details.fs.g[open] > summary {
 
 .post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head::before {
     content: var(--pn-cap) "\2005\00B7\2005";
-    font: 300 9px/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--cap-color);
@@ -24563,7 +24465,7 @@ details.fs.g[open] > summary {
 
 .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head::before {
     content: "\E2D2\2002 For two\2005\00B7\2005";
-    font: 300 9px/1 'EllipsisFix', "Open Sans", "Phosphor-Light", sans-serif;
+    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: color-mix(in srgb, var(--color) 55%, transparent);

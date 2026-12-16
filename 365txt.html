@@ -2260,6 +2260,7 @@ details.ck-row > summary span {
                     <div class="tools" id="bt-addq"><button type="button">＋ 質問を足す</button></div>
                     <label class="check"><input id="bt-take" type="checkbox">お持ち帰りの欄をつける（質問だけを並べた、コピー用の欄）</label>
                     <div id="bt-take-box" hidden>
+                        <label class="check"><input id="bt-own" type="checkbox">自分たちで作ったバトン（欄の下に「— Made by 365×n」が出る）</label>
                         <p>お持ち帰りの欄の上の一言（なくてもOK）</p>
                         <input id="bt-note" type="text" autocomplete="off" placeholder="例：答えたくない質問は消してくれて構わないよ。">
                     </div>
@@ -2361,7 +2362,7 @@ details.ck-row > summary span {
 
     const $ = (id) => document.getElementById(id);
     const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-total', 'rc-cm', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'];
-    const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more', 'bt-take'];
+    const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more', 'bt-take', 'bt-own'];
     const PER_MODE = ['title', 'date', 'tag', 'body', 'fs-text', 'fs-src', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }], bt: { who: 'g', qs: [{ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] }] } };
 
@@ -5720,7 +5721,8 @@ details.ck-row > summary span {
             lines.push('<mark>お持ち帰りはこちら</mark>');
             const note = safe($('bt-note').value.trim());
             if (note) lines.push(note);
-            lines.push(`<textarea cols="50" rows="3" readonly="readonly">【${title}】${qs.map((q) => `Q．${safe(q.q.trim())}`).join('／')}</textarea><div class="line"></div>`);
+            const own = $('bt-own').checked ? ' own' : '';
+            lines.push(`<div class="bt-to${own}"><textarea cols="50" rows="3" readonly="readonly">【${title}】${qs.map((q) => `Q．${safe(q.q.trim())}`).join('／')}</textarea></div><div class="line"></div>`);
         }
         lines[lines.length - 1] += '</div>';
         return lines.join('\n');
@@ -5734,6 +5736,7 @@ details.ck-row > summary span {
         save();
     });
     $('bt-take').addEventListener('change', () => { drawBt(); save(); });
+    $('bt-own').addEventListener('change', () => { drawBt(); save(); });
     $('bt-addq').addEventListener('click', () => {
         state.bt.qs.push(btNewQ());
         drawBt({ q: state.bt.qs.length - 1 });
@@ -5796,6 +5799,7 @@ details.ck-row > summary span {
         state.bt.qs = [btNewQ()];
         ['bt-title', 'bt-en', 'bt-no', 'bt-note'].forEach((id) => { $(id).value = ''; });
         $('bt-take').checked = false;
+        $('bt-own').checked = false;
         drawBt();
         save();
     });
@@ -6665,6 +6669,7 @@ details.ck-row > summary span {
         $('fs-wrap').open = false;
         $('fs-src').dispatchEvent(new Event('input'));
         $('bt-take').checked = false;
+        $('bt-own').checked = false;
         $('date').value = today;
         $('sw-date').value = today;
         $('time').value = stamp();
