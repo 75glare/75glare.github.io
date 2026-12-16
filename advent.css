@@ -25,7 +25,6 @@ main.lib.xm > details.mv.xm-lk > summary::after {
 
 .xm-tx.n > p {
     font-family: "Klee One", serif;
-    font-feature-settings: normal;
 }
 
 main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary,
@@ -55,7 +54,6 @@ main.lib.xm > .ti-tr.cv span {
 
 main.lib.xm > .ti-tr.cv small {
     margin-top: 0.25em;
-    font-weight: 400;
 }
 
 .xm-tx > p,
@@ -86,7 +84,6 @@ main.lib.xm > .ti-tr.cv small {
 
 .xm-tx.n .xm-om {
     font-family: "Klee One", serif;
-    font-feature-settings: normal;
 }
 
 .xm-om::before {
@@ -145,12 +142,10 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]):has(> .xm-tx.n) > summary:
 }
 
 @media screen and (min-width: 768px) {
-    
     main.lib.xm > .ti-tr.cv span {
         font-size: 4.2em;
     }
-
-    }
+}
 
 main.lib.xm {
     --ag: oklch(76% 0.08 82 / 0.75);
@@ -392,9 +387,7 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.xm-lk > summary {
     main.lib.xm {
         padding: 42px 22px 34px !important;
     }
-
-    
-    }
+}
 
 main.lib.xm:has(> details.mv[open]) {
     padding: 36px 30px 40px !important;
@@ -436,10 +429,6 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary,
 main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary:hover {
     gap: 0;
     padding: 0;
-}
-
-main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary::before {
-    line-height: 1;
 }
 
 main.lib.xm:has(> .ti-tr.cv) > details.mv[open] > summary {
@@ -774,10 +763,6 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary:hover {
     overflow: visible;
 }
 
-main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary::after {
-    display: none !important;
-}
-
 main.lib.xm > .ti-tr.cv::after {
     content: none !important;
 }
@@ -794,8 +779,6 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary::after {
 }
 
 main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary > span {
-    font-variant-numeric: lining-nums;
-    font-feature-settings: "lnum" 1;
     letter-spacing: -0.01em;
 }
 
@@ -864,15 +847,6 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary::before {
 main.lib.xm > details.mv:not([open]) {
     flex-basis: calc((100% - 64px) / 5) !important;
 }
-
-@media (max-width: 767px) {
-    
-    main.lib.xm > details.mv:not([open]) {
-        flex-basis: calc((100% - 44px) / 5) !important;
-    }
-
-    
-    }
 
 main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]):has(> .xm-tx) > summary,
 main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]):has(> .xm-tx) > summary:hover {
@@ -1230,7 +1204,6 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary > span {
 }
 
 @media (max-width: 767px) {
-    
     main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary > span {
         font-size: 1.4em !important;
     }
@@ -1332,13 +1305,7 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary > span::after {
     main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary > span > small {
         display: none !important;
     }
-
-    main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary::before {
-        margin-top: 0 !important;
-    }
-
-    
-    }
+}
 
 main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(n):not([open]) > summary,
 main.lib.xm:has(> .ti-tr.cv) > details.mv:nth-of-type(n):not([open]) > summary:hover {
@@ -1376,7 +1343,6 @@ main.lib.xm > details.mv:not([open]):has(> .xm-tx) {
         margin-bottom: 2px !important;
     }
 
-    
     main.lib.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary > span::after {
         width: 10px !important;
         margin-top: 3px !important;
@@ -1653,7 +1619,6 @@ main.lib.xm > add:not(:first-child):last-child {
     flex: 0 0 100%;
     margin: 30px 0 0 !important;
     padding: 26px 0 0 !important;
-    font-size: 1.25em !important;
 }
 
 main.lib.xm > add:not(:first-child):last-child::after {
@@ -2058,10 +2023,7 @@ main.lib.xm details.mv[open] .xm-cv[open] > summary::after {
     .xm-cd:has(.xm-cv[open]) {
         width: min(100%, 520px);
     }
-
-    
-    
-    }
+}
 
 main.lib.xm details.mv[open] > .xm-cd {
     width: min(100%, 280px) !important;
@@ -2380,12 +2342,6 @@ main.lib.xm:has(> details.mv:nth-of-type(24) > .xm-tx.n) .xm-cv {
     100% { transform: none; opacity: 1; }
 }
 
-@keyframes xm-cd-pg2 {
-    0% { transform: rotateY(-88deg); opacity: 0; }
-    25% { opacity: 1; }
-    100% { transform: none; opacity: 1; }
-}
-
 main.lib.xm details.mv[open] .xm-cv > summary > span::before {
     content: "";
     position: absolute;
@@ -2580,11 +2536,6 @@ main.lib.xm details.mv[open] .xm-cv > summary > span::before {
         max-width: none;
         margin: 1.4em auto 0 !important;
         translate: none;
-    }
-
-    .xm-cv[open] .xm-pg.n {
-        transform-origin: 50% 0;
-        animation-name: xm-cd-pg;
     }
 }
 
@@ -3129,11 +3080,13 @@ main.lib.xm.xm {
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv:not([open]) {
     --fl: var(--tg2);
 }
+
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv:not([open]) > summary {
     --tg2: transparent !important;
     --sp2: transparent !important;
     position: relative;
 }
+
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv:not([open]) > summary > span::before {
     content: "";
     position: absolute;
@@ -3146,6 +3099,7 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not(:has(> .xm-tx)):not(:last
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not(:has(> .xm-tx)):not(:last-of-type):not([open]) > summary:hover {
     background: linear-gradient(165deg, oklch(30% 0.055 246), oklch(26% 0.052 250)) !important;
 }
+
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary,
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary:hover {
     background: linear-gradient(165deg, oklch(25% 0.05 250), oklch(21.5% 0.048 254)) !important;    box-shadow:
@@ -3158,6 +3112,7 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary,
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary:hover {
     border-radius: 6px !important;
 }
+
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary > span::before {
     border-radius: 3px;
 }
@@ -3167,6 +3122,7 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary > span:
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary:hover {
         border-radius: 4px !important;
     }
+
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv:not([open]) > summary > span::before {
         border-radius: 2px;
     }
@@ -3393,7 +3349,6 @@ details.omk > div > small {
 
 .ny {
     --ln: oklch(100% 0 0 / 0.09);
-    --sun: oklch(92% 0.1 80);
     box-sizing: border-box;
     margin: 2.85em 10px;
     padding: 1.9em 2.1em 2.2em;
@@ -4044,12 +3999,13 @@ details.omk > div > small {
     from { translate: -50% 12%; scale: 1 0.84; }
     to { translate: -50% -84%; scale: 1 0.95; }
 }
+
 @keyframes ny-glint {
     0% { opacity: 0; }
     60% { opacity: 1; }
     80% { opacity: 0.75; }
     100% { opacity: 0.9; }
 }
+
 @keyframes ny-ink { to { color: oklch(98% 0.025 80); text-shadow: 0 0 18px oklch(85% 0.1 60 / 0.35); } }
 @keyframes ny-line { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
-
