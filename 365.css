@@ -2917,7 +2917,7 @@ h3.pin::before {
     content: "Baton";
     grid-column: 1 / -1;
     align-self: stretch;
-    margin-bottom: 0.95em;
+    margin-bottom: 1.5em;
     padding: 2px 0 0.85em;
     border-bottom: 1px solid var(--bl);
     font: 400 0.72em/1 var(--en-font);
@@ -2953,7 +2953,7 @@ h3.pin small {
     align-self: start;
     display: flex;
     align-items: center;
-    padding-top: 0.55em;
+    padding-top: 0.8em;
     font: 400 0.62em/1.4 var(--en-font);
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -3010,7 +3010,7 @@ h3.pin + add {
     align-items: center;
     gap: 0.9em;
     margin: 0 0 2.6em;
-    padding: 1.15em 0 1.05em;
+    padding: 1.55em 0 1.4em;
     font: 400 0.82em/1.4 var(--en-font);
     letter-spacing: 0.08em;
     border-bottom: 1px solid var(--bl);
