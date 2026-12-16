@@ -22786,9 +22786,6 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
     margin-bottom: 0;
 }
 
-@media screen and (min-width: 768px) {
-}
-
 @media screen and (max-width: 767px) {
     main:has(> .bpk) > add:has(+ dl.il:not(.sg) > .il-it + :is(.il-it, .il-mr)) {
         display: flex;
@@ -22832,7 +22829,6 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
         --ox: 16px;
         --oy: calc(50% - var(--oh) / 2);
         justify-content: center;
-        min-height: 140px;
         padding-top: 20px;
         padding-right: 16px;
         padding-bottom: 20px;
@@ -22846,6 +22842,7 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it:last-child {
 
 main:has(> .bpk) > dl.il:not(.sg) > .il-mr {
     margin: 0;
+    word-break: normal;
 }
 
 main:has(> .bpk) > dl.il:not(.sg) > .il-mr > summary {
@@ -22906,7 +22903,6 @@ main:has(> .bpk) > dl.il:not(.sg) > .il-mr[open] > summary {
     main:has(> .bpk) > dl.il:not(.sg) > .il-mr > summary {
         display: none;
     }
-
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-it[data-day]::before {
@@ -22979,13 +22975,12 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds {
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ds::before {
-    content: "";
+    content: "For two";
     position: absolute;
     top: var(--oy);
     left: var(--ox);
     width: var(--ow);
     height: var(--oh);
-    content: "For two";
     box-sizing: border-box;
     display: flex;
     align-items: flex-end;
@@ -23038,23 +23033,15 @@ main:has(> .bpk) > dl.il:not(.sg) :is(.il-lk, .il-ds) > span {
 main:has(> .bpk) > dl.il:not(.sg):not(:has(~ dl.il)) .il-ds::before {
     --nc: oklch(100% 0 0 / 0.4);
     content: "Admit two";
-    box-sizing: border-box;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
     padding: 0 0 calc(var(--oh) * 0.15 - 0.5em);
     border-radius: 5px;
     background:
         radial-gradient(circle at 0 70%, transparent 6px, var(--nc) 6px 7px, transparent 7px),
         radial-gradient(circle at 100% 70%, transparent 6px, var(--nc) 6px 7px, transparent 7px),
         linear-gradient(transparent calc(70% - 0.5px), var(--nc) calc(70% - 0.5px) calc(70% + 0.5px), oklch(100% 0 0 / 0.08) calc(70% + 0.5px)),
-        radial-gradient(120% 80% at 15% 0%, oklch(97% 0.03 225 / 0.28), transparent 70%),
-        linear-gradient(165deg, oklch(96% 0.03 222 / 0.5), oklch(88% 0.035 228 / 0.34));
+        radial-gradient(120% 80% at 15% 0%, oklch(97% 0.03 225 / 0.2), transparent 70%),
+        linear-gradient(165deg, oklch(90% 0.035 224 / 0.4), oklch(80% 0.04 230 / 0.26));
     box-shadow: inset 0 0 0 1px var(--nc);
-    font: 400 calc(0.6em / 0.74)/1 var(--en-font);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--sky-text) 82%, transparent);
     -webkit-mask: radial-gradient(circle 6px at 0 70%, #0000 95%, #000), radial-gradient(circle 6px at 100% 70%, #0000 95%, #000);
     -webkit-mask-composite: source-in;
     mask: radial-gradient(circle 6px at 0 70%, #0000 95%, #000), radial-gradient(circle 6px at 100% 70%, #0000 95%, #000);
