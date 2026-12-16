@@ -8149,6 +8149,131 @@ main:has(.tl),
 }
 
 /* =======================================
+    Timeline Heading
+======================================= */
+main:has(> .tl) {
+    padding-bottom: 2.7em !important;
+    outline: 1px solid oklch(100% 0 0 / 0.09);
+    outline-offset: -8px;
+    background-image:
+        radial-gradient(80% 65% at 90% 0%, oklch(74% 0.07 232 / 0.2), transparent 70%),
+        radial-gradient(70% 60% at 5% 100%, oklch(58% 0.09 275 / 0.15), transparent 70%),
+        linear-gradient(170deg, oklch(40% 0.075 252 / 0.26), oklch(33% 0.072 254 / 0.22) 55%, oklch(30% 0.068 256 / 0.24));
+}
+
+.tl-hd {
+    --ln: color-mix(in srgb, var(--color) 42%, transparent);
+    --tk: color-mix(in srgb, var(--color) 30%, transparent);
+    --d: 36px;
+    --pt: 10px;
+    --cy: calc(var(--pt) + var(--d) / 2);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    padding: var(--pt) 0 26px 14px;
+}
+
+.tl-hd:first-child {
+    --pt: 0px;
+}
+
+.tl-hd::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(var(--tk) 0 calc(var(--cy) - 5px), transparent calc(var(--cy) - 5px) calc(var(--cy) + 5px), var(--tk) calc(var(--cy) + 5px));
+}
+
+.tl-hd:first-child::after {
+    top: calc(var(--cy) + 5px);
+    background: var(--tk);
+}
+
+.tl-hd::before {
+    content: "";
+    position: absolute;
+    left: -4.5px;
+    top: calc(var(--cy) - 5px);
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border: 1px solid color-mix(in srgb, var(--color) 62%, transparent);
+    border-radius: 50%;
+}
+
+.tl-hd > small {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 2px;
+    box-sizing: border-box;
+    width: var(--d);
+    height: var(--d);
+    margin-left: 22px;
+    padding: 0 5px;
+    border: 1px solid var(--ln);
+    border-radius: 50%;
+    outline: 1px solid color-mix(in srgb, var(--color) 40%, transparent);
+    outline-offset: 3px;
+    box-shadow: 0 0 16px -2px oklch(85% 0.04 240 / 0.3);
+    font: 400 14px/1 "Shippori Mincho", serif;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: color-mix(in srgb, var(--color) 92%, transparent);
+}
+
+.tl-hd > small::before {
+    content: "";
+    position: absolute;
+    right: calc(100% + 5px);
+    top: calc(50% - 0.5px);
+    width: calc(22px + 14px - 5.5px - 4px);
+    height: 1px;
+    background: var(--ln);
+}
+
+.tl-hd > small > i {
+    font: 400 6.5px/1 var(--en-font);
+    font-style: normal;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color) 66%, transparent);
+}
+
+.tl-hd > span {
+    position: relative;
+    margin: calc(var(--d) / 2 - 18.5px) 0 0 4px;
+    padding: 0 28px 5px 12px;
+    border-bottom: 1px solid var(--ln);
+    font: 400 10px/13px "Shippori Mincho", serif;
+    letter-spacing: 0.12em;
+    color: var(--color);
+}
+
+.tl-hd > span > em {
+    position: absolute;
+    left: 12px;
+    top: calc(100% + 6px);
+    font: 400 7.4px/1 var(--en-font);
+    font-style: normal;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--color) 58%, transparent);
+}
+
+.tl-hd > span > em.ja {
+    font-size: 8.4px;
+    letter-spacing: 0.1em;
+}
+
+/* =======================================
     Timeline：いいねと返信
 ======================================= */
 .tl .tl-ac {
