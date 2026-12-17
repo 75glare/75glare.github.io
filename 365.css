@@ -22133,6 +22133,14 @@ body>span[style*="color"] {
 /* =======================================
     Anniversary
 ======================================= */
+@font-face {
+    font-family: "AnNum";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/jost@5.3.1/latin-200-normal.woff2") format("woff2");
+    font-weight: 200;
+    unicode-range: U+0030-0039;
+    font-display: block;
+}
+
 :is(.anniv, .on-this-day) {
     --ink: oklch(72% 0.025 240);
     --hi: oklch(94% 0.005 240);
@@ -22155,8 +22163,7 @@ body>span[style*="color"] {
     color: var(--ink);
 }
 
-.anniv::before,
-.on-this-day-ago::before {
+.anniv::before {
     font: 300 9px/1 "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.42em;
     translate: -0.9em 0;
@@ -22165,8 +22172,7 @@ body>span[style*="color"] {
     color: color-mix(in srgb, var(--ink) 88%, transparent);
 }
 
-.anniv::after,
-.on-this-day::after {
+.anniv::after {
     position: absolute;
     right: 16px;
     bottom: 15px;
@@ -22179,6 +22185,7 @@ body>span[style*="color"] {
 .anniv {
     display: flex;
     flex-wrap: wrap;
+    padding-bottom: 44px;
     perspective: 700px;
 }
 
@@ -22206,9 +22213,9 @@ body>span[style*="color"] {
 }
 
 .anniv-item::before {
-    order: -2;
+    order: 3;
     translate: -0.82em 0;
-    margin-bottom: 12px;
+    margin-top: 10px;
     font: 300 8px/1 "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.26em;
     text-transform: uppercase;
@@ -22216,17 +22223,16 @@ body>span[style*="color"] {
 }
 
 .anniv-since::before {
-    content: "\E2A8\2002 Together";
+    content: "\E2A8\2002 Days together";
 }
 
 .anniv-item:not(.anniv-since, .anniv-today)::before {
-    content: "\E2B8\2002 Coming up";
+    content: "\E2B8\2002 Days to go";
 }
 
 .anniv-days {
     order: -1;
     display: block;
-    overflow: hidden;
     font-size: 0;
 }
 
@@ -22234,7 +22240,7 @@ body>span[style*="color"] {
 .anniv-since .anniv-days b {
     display: block;
     margin: 0;
-    font: 200 40px/1 "Open Sans", sans-serif;
+    font: 200 40px/1 "AnNum", "Open Sans", sans-serif;
     letter-spacing: 0.02em;
     color: var(--hi);
     text-shadow: 0 0 14px oklch(85% 0.04 240 / 0.3);
@@ -22245,20 +22251,9 @@ body>span[style*="color"] {
     animation-delay: 0.55s;
 }
 
-.anniv-days::after {
-    content: "Days";
-    display: block;
-    margin-top: 9px;
-    font: 300 7.5px/1 "Open Sans", sans-serif;
-    letter-spacing: 0.3em;
-    text-indent: 0.3em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--ink) 80%, transparent);
-}
-
 .anniv-label {
-    order: 2;
-    margin-top: 9px;
+    order: -3;
+    margin: 0 0 12px;
     font-size: 10px;
     line-height: 1.4;
     letter-spacing: 0.14em;
@@ -22273,34 +22268,72 @@ body>span[style*="color"] {
     margin-top: 12px;
 }
 
+.on-this-day {
+    padding: 15px 20px 25px;
+}
+
 .on-this-day-item {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    column-gap: 14px;
+    align-items: center;
     margin: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow: visible;
+    white-space: normal;
+    text-align: left;
 }
 
 .on-this-day-ago {
-    display: block;
-    margin: 0 0 14px;
+    margin: 0;
+    padding-right: 14px;
+    border-right: 1px solid oklch(100% 0 0 / 0.12);
+    text-align: center;
     font-size: 0;
 }
 
 .on-this-day-ago::before {
-    content: "\E1A0\2002 One Year Ago Today";
+    content: "1";
+    display: block;
+    font: 200 24px/1 "AnNum", "Open Sans", sans-serif;
+    color: var(--hi);
+    text-shadow: 0 0 14px oklch(90% 0.03 230 / 0.35);
 }
 
-.on-this-day .anchor {
-    margin-right: 8px;
-    color: var(--hi) !important;
+.on-this-day-ago::after {
+    content: "Year ago";
+    display: block;
+    margin-top: 5px;
+    font: 300 7px/1 "Open Sans", sans-serif;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--cap);
 }
 
 .on-this-day-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 9.5px;
+    line-height: 1.75;
     color: oklch(88% 0.018 235);
 }
 
-.on-this-day::after {
-    content: "\E0E6\2002 A page from last year";
+.on-this-day .anchor {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    font-size: 0 !important;
+    text-shadow: none !important;
+}
+
+.on-this-day .anchor::after {
+    content: "Read the page\2002\E092";
+    font: 300 7.5px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .anniv:has(.anniv-today) {
@@ -22399,7 +22432,7 @@ body>span[style*="color"] {
     animation-delay: 2.55s;
 }
 
-@keyframes an-roll { from { transform: translateY(100%); opacity: 0; } 60% { opacity: 1; } }
+@keyframes an-roll { from { transform: translateY(0.45em); opacity: 0; } }
 @keyframes an-flip { from { transform: rotateX(-100deg); opacity: 0; } }
 @keyframes an-in { from { opacity: 0; letter-spacing: 0.9em; } }
 @keyframes an-fade { from { opacity: 0; transform: translateY(4px); } }
