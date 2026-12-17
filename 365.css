@@ -22502,8 +22502,10 @@ header > .an-bt {
     &[open] > summary::after {
         content: "";
         position: fixed;
-        inset: 0;
+        inset: -60px 0 auto;
         z-index: 900;
+        height: calc(100vh + 120px);
+        height: calc(100lvh + 120px);
         background: oklch(13% 0.035 252 / 0.48);
         cursor: default;
         visibility: visible;
@@ -22515,6 +22517,10 @@ header > .an-bt {
     header > .an-bt > summary:hover {
         color: oklch(97% 0.02 85);
     }
+}
+
+html:has(.an-bt[open]) {
+    background-color: color-mix(in oklch, var(--sky-edge), oklch(13% 0.035 252) 48%);
 }
 
 /* --j 記念日の下端の位置、--ch そこから CLOSE までの距離 */
