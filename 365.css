@@ -22140,7 +22140,7 @@ body>span[style*="color"] {
     position: relative;
     box-sizing: border-box;
     width: min(100%, 340px);
-    margin: 32px auto 0;
+    margin: 32px auto 56px;
     padding: 22px 16px 36px;
     border-radius: 4px;
     background: var(--glass-bg);
@@ -22159,6 +22159,7 @@ body>span[style*="color"] {
 .on-this-day-ago::before {
     font: 300 9px/1 "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.42em;
+    translate: -0.9em 0;
     text-transform: uppercase;
     white-space: nowrap;
     color: color-mix(in srgb, var(--ink) 88%, transparent);
@@ -22206,6 +22207,7 @@ body>span[style*="color"] {
 
 .anniv-item::before {
     order: -2;
+    translate: -0.82em 0;
     margin-bottom: 12px;
     font: 300 8px/1 "Open Sans", sans-serif, "Phosphor-Light";
     letter-spacing: 0.26em;
@@ -22261,6 +22263,10 @@ body>span[style*="color"] {
     line-height: 1.4;
     letter-spacing: 0.14em;
     color: oklch(86% 0.02 238);
+}
+
+.anniv:has(+ .on-this-day) {
+    margin-bottom: 0;
 }
 
 .anniv + .on-this-day {
