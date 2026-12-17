@@ -22561,6 +22561,14 @@ body:has(.an-bt[open]) > :not(.anniv, .on-this-day) {
     transition: visibility 0s 0.5s;
 }
 
+body:has(.an-bt[open]) {
+    color: transparent;
+
+    > :is(.anniv, .on-this-day) {
+        color: oklch(42.5% 0.045 249);
+    }
+}
+
 body:has(.an-bt[open]) > .anniv {
     display: flex;
 }
