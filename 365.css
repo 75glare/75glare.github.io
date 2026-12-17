@@ -22485,7 +22485,7 @@ header > .an-bt {
         content: "\E4F6\2002 close";
         visibility: visible;
         position: fixed;
-        inset: auto 0 max(14px, env(safe-area-inset-bottom));
+        inset: min(50% + var(--j) + var(--ch), 100% - 44px - max(14px, env(safe-area-inset-bottom))) 0 auto;
         z-index: 902;
         display: block;
         width: 120px;
@@ -22517,12 +22517,21 @@ header > .an-bt {
     }
 }
 
+/* --j 記念日の下端の位置、--ch そこから CLOSE までの距離 */
+body:has(.an-bt) {
+    --j: 124px;
+    --ch: 64px;
+
+    &:has(> .on-this-day) {
+        --ch: 111px;
+    }
+}
+
 body:has(.an-bt) > :is(.anniv, .on-this-day) {
     --cm: oklch(88% 0.03 80);
     --cd: oklch(86% 0.03 80 / 0.62);
     --cn: oklch(96% 0.02 85);
     --cl: oklch(90% 0.025 85 / 0.3);
-    --j: 124px;
     display: none;
     position: fixed;
     inset: calc(50% - 30px) 0 auto;
@@ -22537,7 +22546,7 @@ body:has(.an-bt) > :is(.anniv, .on-this-day) {
     backdrop-filter: none;
     font-feature-settings: normal;
     pointer-events: none;
-    animation: an-dim 0.8s ease-out 0.7s both;
+    animation: an-dim 0.8s ease-out 0.7s backwards;
 }
 
 /* 開いている間は表紙を消して、夜空だけ残す */
@@ -22665,7 +22674,10 @@ body:has(.an-bt) > .anniv {
             linear-gradient(100deg, transparent 38%, oklch(94% 0.03 85 / 0.16) 50%, transparent 62%) 170% 0 / 300% 100% no-repeat,
             radial-gradient(circle at 38% 34%, oklch(92% 0.04 85 / 0.13), oklch(92% 0.04 85 / 0.03) 62%, transparent);
         box-shadow: inset 0 0 0 0.5px oklch(90% 0.03 85 / 0.28), 0 0 34px -6px oklch(90% 0.04 85 / 0.25);
-        animation: an-sheen 5s ease-in-out 0.8s both;
+        /* 月の後ろの星をにじませる */
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+        animation: an-sheen 5s ease-in-out 0.8s both, an-mist 1.2s ease-out 1.5s backwards;
     }
 
     &:not(:has(.anniv-today)) > .anniv-item:first-child {
@@ -22764,18 +22776,15 @@ body:has(.an-bt) > .anniv {
     }
 }
 
-body:has(.an-bt) > .anniv:has(> :nth-child(3)),
-body:has(.an-bt) > .anniv:has(> :nth-child(3)) + .on-this-day {
+body:has(.an-bt):has(> .anniv > :nth-child(3)) {
     --j: 112px;
 }
 
-body:has(.an-bt) > .anniv:has(> :nth-child(4)),
-body:has(.an-bt) > .anniv:has(> :nth-child(4)) + .on-this-day {
+body:has(.an-bt):has(> .anniv > :nth-child(4)) {
     --j: 148px;
 }
 
-body:has(.an-bt) > .anniv:not(:has(> :nth-child(2))),
-body:has(.an-bt) > .anniv:not(:has(> :nth-child(2))) + .on-this-day {
+body:has(.an-bt):not(:has(> .anniv > :nth-child(2))) {
     --j: 86px;
 }
 
@@ -22849,22 +22858,24 @@ body:has(.an-bt) > .on-this-day {
         padding: 17px 16px 32px;
     }
 
-    body:has(.an-bt) > :is(.anniv, .on-this-day) {
+    body:has(.an-bt) {
         --j: 107px;
+        --ch: 58px;
+
+        &:has(> .on-this-day) {
+            --ch: 98px;
+        }
     }
 
-    body:has(.an-bt) > .anniv:has(> :nth-child(3)),
-    body:has(.an-bt) > .anniv:has(> :nth-child(3)) + .on-this-day {
+    body:has(.an-bt):has(> .anniv > :nth-child(3)) {
         --j: 97px;
     }
 
-    body:has(.an-bt) > .anniv:has(> :nth-child(4)),
-    body:has(.an-bt) > .anniv:has(> :nth-child(4)) + .on-this-day {
+    body:has(.an-bt):has(> .anniv > :nth-child(4)) {
         --j: 130px;
     }
 
-    body:has(.an-bt) > .anniv:not(:has(> :nth-child(2))),
-    body:has(.an-bt) > .anniv:not(:has(> :nth-child(2))) + .on-this-day {
+    body:has(.an-bt):not(:has(> .anniv > :nth-child(2))) {
         --j: 70px;
     }
 }
@@ -22879,6 +22890,7 @@ body:has(.an-bt) > .on-this-day {
 @keyframes an-sky { from { background-color: oklch(13% 0.035 252 / 0); } 30%, 40% { background-color: oklch(13% 0.035 252); } }
 @keyframes an-dim { from { opacity: 0; } }
 @keyframes an-orbit { from { rotate: -250deg; opacity: 0; } 25% { opacity: 1; } to { rotate: 0deg; opacity: 1; } }
+@keyframes an-mist { from { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 @keyframes an-sheen { from { background-position: 170% 0, 0 0; } to { background-position: -70% 0, 0 0; } }
 
 @media (prefers-reduced-motion: reduce) {
