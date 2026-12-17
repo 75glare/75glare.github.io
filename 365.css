@@ -22440,6 +22440,455 @@ body>span[style*="color"] {
 @keyframes an-tw { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 @keyframes an-tw2 { 0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
 
+/* --- Cover Button & Popup (.an-bt) --- */
+header > .an-bt {
+    margin-top: 12px;
+    animation: hm-in 1s ease-out 2.7s backwards;
+
+    body:not(:has(> :is(.anniv, .on-this-day))) & {
+        display: none;
+    }
+
+    > summary {
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font: 400 9px/1 var(--hd-font);
+        letter-spacing: 0.28em;
+        text-indent: 0.28em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: oklch(86% 0.03 80 / 0.6);
+    }
+
+    > summary > i {
+        margin-right: 6px;
+        translate: 0 -1px;
+        display: block;
+        height: 13px;
+        font-size: 13px;
+        line-height: 13px;
+        text-indent: 0;
+        letter-spacing: 0;
+    }
+
+    > summary:focus-visible {
+        box-shadow: 0 0 0 1px oklch(86% 0.03 80 / 0.4);
+    }
+
+    > summary:not(.cl-sm)::before {
+        content: none;
+    }
+
+    &[open] > summary:not(.cl-sm)::before {
+        content: "\E4F6\2002 close";
+        visibility: visible;
+        position: fixed;
+        inset: auto 0 max(14px, env(safe-area-inset-bottom));
+        z-index: 902;
+        display: block;
+        width: 120px;
+        height: 44px;
+        margin: 0 auto;
+        font: 400 10px/44px var(--hd-font), "Phosphor-Light";
+        letter-spacing: 0.24em;
+        text-indent: 0;
+        text-align: center;
+        color: oklch(88% 0.03 80 / 0.8);
+        animation: an-dim 0.6s ease-out 0.3s both;
+    }
+
+    &[open] > summary::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        background: oklch(13% 0.035 252 / 0.48);
+        cursor: default;
+        visibility: visible;
+        animation: an-sky 1.8s ease-in-out both;
+    }
+}
+
+@media (hover: hover) {
+    header > .an-bt > summary:hover {
+        color: oklch(97% 0.02 85);
+    }
+}
+
+body:has(.an-bt) > :is(.anniv, .on-this-day) {
+    --cm: oklch(88% 0.03 80);
+    --cd: oklch(86% 0.03 80 / 0.62);
+    --cn: oklch(96% 0.02 85);
+    --cl: oklch(90% 0.025 85 / 0.3);
+    --j: 124px;
+    display: none;
+    position: fixed;
+    inset: calc(50% - 30px) 0 auto;
+    z-index: 901;
+    width: min(100% - 32px, 340px);
+    margin: 0 auto;
+    translate: 0 -50%;
+    background: none;
+    box-shadow: none;
+    outline: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    font-feature-settings: normal;
+    pointer-events: none;
+    animation: an-dim 0.8s ease-out 0.7s both;
+}
+
+/* 開いている間は表紙を消して、夜空だけ残す */
+body:has(.an-bt[open]) > :not(.anniv, .on-this-day) {
+    visibility: hidden;
+    transition: visibility 0s 0.5s;
+}
+
+body:has(.an-bt[open]) > .anniv {
+    display: flex;
+}
+
+body:has(.an-bt[open]) > .on-this-day {
+    display: block;
+}
+
+body:has(.an-bt) > .anniv {
+    --ms: 200px;
+    --mn: 60px;
+    flex-flow: row wrap;
+    justify-content: center;
+    padding: 0 0 26px;
+
+    &:has(+ .on-this-day) {
+        inset: auto 0 calc(50% - var(--j));
+        translate: none;
+    }
+
+    &::before {
+        content: "the days are ours.";
+        flex: 0 0 100%;
+        order: -2;
+        translate: none;
+        margin: 0 0 20px;
+        font: 400 37px/1.2 "Mr De Haviland", cursive;
+        letter-spacing: 0.01em;
+        word-spacing: 0.16em;
+        text-transform: none;
+        color: var(--cm);
+        animation: none;
+    }
+
+    &::after {
+        content: "and all the ones to come";
+        position: static;
+        flex: 0 0 100%;
+        order: 2;
+        margin-top: 22px;
+        font: 400 8px/1 var(--hd-font);
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+        text-transform: uppercase;
+        color: var(--cd);
+        animation: none;
+    }
+
+    &:has(.anniv-today)::before {
+        content: "happy anniversary.";
+    }
+
+    &:has(.anniv-today)::after {
+        content: "here's to us, and many more years";
+    }
+
+    &:has(> :nth-child(3)):not(:has(.anniv-today))::after,
+    &:has(> :nth-child(4))::after {
+        content: none;
+    }
+
+    /* 2つ目以降（2列） */
+    > .anniv-item {
+        position: relative;
+        flex: 0 0 42%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 18px 0 0;
+        border: 0;
+    }
+
+    > .anniv-item .anniv-label {
+        order: 0;
+        margin: 0 0 6px;
+        padding: 0;
+        text-align: center;
+        color: oklch(88% 0.025 82 / 0.85);
+    }
+
+    > .anniv-item .anniv-days {
+        order: 0;
+    }
+
+    > .anniv-item .anniv-days b {
+        font-size: 26px;
+        color: var(--cn);
+        text-shadow: 0 0 16px oklch(92% 0.04 85 / 0.35);
+    }
+
+    > .anniv-item::before {
+        content: "days to go";
+        order: 3;
+        translate: none;
+        margin: 6px 0 0;
+        font: 400 7.5px/1 var(--hd-font);
+        letter-spacing: 0.2em;
+        text-indent: 0.2em;
+        color: var(--cd);
+    }
+
+    > .anniv-since::before {
+        content: "days with you";
+    }
+
+    /* 月（当日のもの、なければ1つ目） */
+    &:not(:has(.anniv-today)) > .anniv-item:first-child,
+    > .anniv-today:not(.anniv-today ~ *) {
+        flex: none;
+        order: -1;
+        justify-content: center;
+        width: var(--ms);
+        height: var(--ms);
+        margin: 0 calc(50% - var(--ms) / 2) 8px;
+        border-radius: 50%;
+        background:
+            linear-gradient(100deg, transparent 38%, oklch(94% 0.03 85 / 0.16) 50%, transparent 62%) 170% 0 / 300% 100% no-repeat,
+            radial-gradient(circle at 38% 34%, oklch(92% 0.04 85 / 0.13), oklch(92% 0.04 85 / 0.03) 62%, transparent);
+        box-shadow: inset 0 0 0 0.5px oklch(90% 0.03 85 / 0.28), 0 0 34px -6px oklch(90% 0.04 85 / 0.25);
+        animation: an-sheen 5s ease-in-out 0.8s both;
+    }
+
+    &:not(:has(.anniv-today)) > .anniv-item:first-child {
+        .anniv-label {
+            margin-bottom: 13px;
+            letter-spacing: 0.1em;
+            text-align: center;
+        }
+
+        .anniv-days b {
+            font-size: var(--mn);
+        }
+
+        &::before {
+            margin-top: 10px;
+            font-size: 8px;
+        }
+    }
+
+    &:not(:has(.anniv-today)) > .anniv-item:first-child::after,
+    > .anniv-today:not(.anniv-today ~ *)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        border-radius: 50%;
+        box-shadow: inset 10px 0 16px -9px oklch(94% 0.03 85 / 0.8), -6px 0 22px -8px oklch(92% 0.04 85 / 0.4);
+        text-shadow: none;
+        animation: an-orbit 6s cubic-bezier(0.35, 0, 0.2, 1) 0.2s both;
+    }
+
+    /* 当日 */
+    > .anniv-today:not(.anniv-today ~ *) {
+        box-shadow: inset 0 0 0 0.5px oklch(92% 0.03 85 / 0.45), inset 0 0 30px oklch(92% 0.04 85 / 0.14), 0 0 52px -4px oklch(90% 0.05 85 / 0.42);
+    }
+
+    > .anniv-today .anniv-label {
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        font-size: calc(var(--ms) * 0.079);
+        font-weight: 400;
+        line-height: 1.6;
+        letter-spacing: 0.1em;
+        text-indent: 0.1em;
+        text-wrap: balance;
+        word-break: auto-phrase;
+        text-align: center;
+        color: var(--cn);
+        animation: an-dim 1.4s ease-out 0.6s both;
+    }
+
+    > .anniv-today:not(.anniv-today ~ *) .anniv-label {
+        max-width: 84%;
+        margin-top: calc(var(--ms) * 0.1);
+    }
+
+    > .anniv-today .anniv-label::before {
+        left: 0;
+        right: 0;
+        top: calc(var(--ms) * -0.135);
+        font-size: calc(var(--ms) * 0.07);
+        text-align: center;
+        color: var(--cn);
+        animation: an-tw2 1.6s ease-in-out 1.5s 5;
+    }
+
+    > .anniv-today .anniv-label::after {
+        content: none;
+    }
+
+    > .anniv-today::after {
+        content: "thank you\A for every day";
+        margin-top: calc(var(--ms) * 0.04);
+        font: 400 calc(var(--ms) * 0.1)/1.1 "Mr De Haviland", cursive;
+        white-space: pre;
+        text-align: center;
+        letter-spacing: 0.01em;
+        word-spacing: 0.14em;
+        color: var(--cm);
+    }
+
+    > .anniv-today ~ .anniv-today {
+        display: block;
+
+        &::before,
+        &::after,
+        .anniv-label::before,
+        .anniv-label::after {
+            content: none;
+        }
+
+        .anniv-label {
+            font-size: 11px;
+        }
+    }
+}
+
+body:has(.an-bt) > .anniv:has(> :nth-child(3)),
+body:has(.an-bt) > .anniv:has(> :nth-child(3)) + .on-this-day {
+    --j: 112px;
+}
+
+body:has(.an-bt) > .anniv:has(> :nth-child(4)),
+body:has(.an-bt) > .anniv:has(> :nth-child(4)) + .on-this-day {
+    --j: 148px;
+}
+
+body:has(.an-bt) > .anniv:not(:has(> :nth-child(2))),
+body:has(.an-bt) > .anniv:not(:has(> :nth-child(2))) + .on-this-day {
+    --j: 86px;
+}
+
+body:has(.an-bt) > .on-this-day {
+    padding: 24px 16px 36px;
+    border-top: 1px solid;
+    border-image: linear-gradient(90deg, transparent, var(--cl), transparent) 1;
+
+    .anniv + & {
+        inset: calc(50% + var(--j)) 0 auto;
+        translate: none;
+    }
+
+    .on-this-day-ago::before {
+        color: var(--cn);
+    }
+
+    .on-this-day-ago::after {
+        content: "year ago";
+        font: 400 7px/1 var(--hd-font);
+        letter-spacing: 0.18em;
+        color: var(--cd);
+    }
+
+    .on-this-day-text {
+        color: oklch(90% 0.02 82 / 0.88);
+    }
+
+    .anchor {
+        bottom: 4px;
+        padding: 6px 0;
+        pointer-events: auto;
+    }
+
+    .anchor::after {
+        content: "turn back to that night";
+        font: 400 17px/1 "Mr De Haviland", cursive;
+        letter-spacing: 0.02em;
+        word-spacing: 0.14em;
+        color: var(--cm);
+    }
+}
+
+/* 縦の短い画面：月は大きいまま、題と行間を詰める */
+@media (max-height: 620px) {
+    body:has(.an-bt) > .anniv {
+        --ms: 184px;
+        --mn: 56px;
+        padding-bottom: 18px;
+
+        &::before {
+            margin-bottom: 12px;
+            font-size: 32px;
+        }
+
+        &::after {
+            margin-top: 16px;
+        }
+
+        &:has(> :nth-child(4)) {
+            --ms: 172px;
+            --mn: 52px;
+        }
+
+        > .anniv-item {
+            margin-top: 13px;
+        }
+    }
+
+    body:has(.an-bt) > .anniv + .on-this-day {
+        padding: 17px 16px 32px;
+    }
+
+    body:has(.an-bt) > :is(.anniv, .on-this-day) {
+        --j: 107px;
+    }
+
+    body:has(.an-bt) > .anniv:has(> :nth-child(3)),
+    body:has(.an-bt) > .anniv:has(> :nth-child(3)) + .on-this-day {
+        --j: 97px;
+    }
+
+    body:has(.an-bt) > .anniv:has(> :nth-child(4)),
+    body:has(.an-bt) > .anniv:has(> :nth-child(4)) + .on-this-day {
+        --j: 130px;
+    }
+
+    body:has(.an-bt) > .anniv:not(:has(> :nth-child(2))),
+    body:has(.an-bt) > .anniv:not(:has(> :nth-child(2))) + .on-this-day {
+        --j: 70px;
+    }
+}
+
+@media (max-height: 535px) {
+    body:has(.an-bt) > .anniv:has(> :nth-child(2)) {
+        --ms: 144px;
+        --mn: 44px;
+    }
+}
+
+@keyframes an-sky { from { background-color: oklch(13% 0.035 252 / 0); } 30%, 40% { background-color: oklch(13% 0.035 252); } }
+@keyframes an-dim { from { opacity: 0; } }
+@keyframes an-orbit { from { rotate: -250deg; opacity: 0; } 25% { opacity: 1; } to { rotate: 0deg; opacity: 1; } }
+@keyframes an-sheen { from { background-position: 170% 0, 0 0; } to { background-position: -70% 0, 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(.an-bt) > .anniv > .anniv-item,
+    body:has(.an-bt) > .anniv > .anniv-item::before,
+    body:has(.an-bt) > .anniv > .anniv-item::after {
+        animation: none !important;
+    }
+}
+
 /* =======================================
     Details Open/Close Animation
 ======================================= */
