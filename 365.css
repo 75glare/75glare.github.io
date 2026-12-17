@@ -21663,7 +21663,7 @@ a[href*="thread-setting"]::before {
 }
 
 a.clap::before {
-    content: "\E2A8";
+    content: "\E48E";
 }
 
 a.privacy-toggle,
