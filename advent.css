@@ -471,9 +471,9 @@ main.lib.xm {
 }
 
 main.lib.xm::before {
-    content: "";
+    content: "\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A\9\9\9\9\9\E5AA\A\9\9\9\9\9\9\9\9\9\9\9\9\9\E5AA\A";
     position: absolute;
-    top: -420px;
+    top: -1260px;
     right: 0;
     bottom: 0;
     left: 0;
@@ -506,8 +506,14 @@ main.lib.xm::before {
         radial-gradient(circle 1.8px at 88.8% 87.4%, oklch(97% 0.015 240 / 0.8) 0 0.6px, oklch(92% 0.03 240 / 0.24) 1.1px, transparent),
         radial-gradient(circle 3.0px at 77.4% 68.8%, oklch(97% 0.015 240 / 0.65) 0 1.0px, oklch(92% 0.03 240 / 0.20) 1.8px, transparent);
     background-size: 100% 420px;
+    font: 12px/210px "Phosphor-Light";
+    white-space: pre;
+    tab-size: calc(min(100vw - 70px, 560px) / 20);
+    -moz-tab-size: calc(min(100vw - 70px, 560px) / 20);
+    color: oklch(97% 0.015 240 / 0.55);
+    text-shadow: 0 0 2px oklch(92% 0.03 240 / 0.4);
     pointer-events: none;
-    animation: ad-snow2 60s linear infinite;
+    animation: ad-snow2 180s linear infinite;
 }
 
 @keyframes ad-snow2 {
@@ -516,7 +522,7 @@ main.lib.xm::before {
     }
 
     to {
-        transform: translateY(420px);
+        transform: translateY(1260px);
     }
 }
 
@@ -4009,3 +4015,630 @@ details.omk > div > small {
 
 @keyframes ny-ink { to { color: oklch(98% 0.025 80); text-shadow: 0 0 18px oklch(85% 0.1 60 / 0.35); } }
 @keyframes ny-line { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+
+/* =======================================
+    Two Years, Twenty-four Stars
+======================================= */
+
+.vg {
+    --vg-ln: oklch(96% 0.02 230 / 0.26);
+    --vg-cap: color-mix(in srgb, var(--black) 58%, transparent);
+    position: relative;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.6em 0 3em;
+    background:
+        radial-gradient(closest-side, oklch(86% 0.03 240 / 0.07), transparent) 12% 12% / 46% 34% no-repeat,
+        radial-gradient(closest-side, oklch(86% 0.03 240 / 0.07), transparent) 38% 38% / 50% 36% no-repeat,
+        radial-gradient(closest-side, oklch(86% 0.03 240 / 0.07), transparent) 62% 62% / 50% 36% no-repeat,
+        radial-gradient(closest-side, oklch(86% 0.03 240 / 0.07), transparent) 88% 88% / 46% 34% no-repeat;
+    text-align: center;
+}
+
+.vg::before {
+    content: "\E58E\2002 Two Years, Twenty-four Stars";
+    display: block;
+    translate: -0.9em 0;
+    font: 300 9px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--black) 88%, transparent);
+}
+
+.vg::after {
+    content: "\E6A2\2002 Twenty-four months of us";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font: 300 7.5px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: var(--vg-cap);
+}
+
+.vg > small {
+    display: block;
+    margin-top: 10px;
+    font: 300 7.5px/1 "Open Sans", sans-serif;
+    letter-spacing: 0.16em;
+    color: var(--vg-cap);
+}
+
+.vg-sk {
+    position: relative;
+    width: 300px;
+    max-width: 100%;
+    margin: 12px auto 0;
+    padding-top: 350px;
+}
+
+.vg-sk::before,
+.vg-sk::after {
+    position: absolute;
+    font: 400 13px/1 "Mr De Haviland", cursive;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: oklch(88% 0.02 240 / 0.4);
+}
+
+.vg-sk::before {
+    content: "Vega";
+    left: 174px;
+    top: 22px;
+}
+
+.vg-sk::after {
+    content: "Altair";
+    left: 104px;
+    top: 234px;
+}
+
+.vg-s > summary {
+    position: absolute;
+    left: calc(var(--x) - 11px);
+    top: calc(var(--y) - 11px);
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    list-style: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.vg-s > summary::-webkit-details-marker {
+    display: none;
+}
+
+.vg-s > summary::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: oklch(97% 0.01 230 / 0.92);
+    box-shadow: 0 0 3px oklch(95% 0.03 230 / 0.7), 0 0 8px oklch(90% 0.05 230 / 0.35);
+}
+
+.vg-s:nth-child(1) > summary::before,
+.vg-s:nth-child(24) > summary::before {
+    inset: 8px;
+}
+
+.vg-s[open] > summary::before {
+    box-shadow: 0 0 0 3px oklch(100% 0 0 / 0.1), 0 0 3px oklch(95% 0.03 230 / 0.8), 0 0 10px oklch(90% 0.05 230 / 0.45);
+}
+
+.vg-s > summary > i {
+    position: absolute;
+    top: 19px;
+    left: 0;
+    width: 22px;
+    text-align: center;
+    font: 300 5px/1 "Open Sans", sans-serif;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    color: oklch(92% 0.01 240 / 0.45);
+}
+
+span.vg-s {
+    position: absolute;
+    left: calc(var(--x) - 1px);
+    top: calc(var(--y) - 1px);
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: oklch(85% 0.02 240 / 0.22);
+}
+
+details.vg-s.vg-nw > summary::before {
+    animation: vg-tw 1.6s ease-in-out 1.2s 5;
+}
+
+details.vg-s > summary::after,
+details.vg-s > summary > i::before,
+details.vg-s::before,
+details.vg-s::after {
+    position: absolute;
+    z-index: 1;
+    width: var(--l);
+    height: 1px;
+    transform-origin: 0 50%;
+    rotate: var(--a);
+    background: linear-gradient(var(--vg-ln), var(--vg-ln)) 100% 0 / 100% 100% no-repeat;
+    pointer-events: none;
+    animation: vg-grow 1.2s ease-out both;
+}
+
+details.vg-s > summary::after {
+    left: 11px;
+    top: 11px;
+}
+
+details.vg-s > summary > i::before {
+    left: 11px;
+    top: -8px;
+}
+
+details.vg-s::before,
+details.vg-s::after {
+    left: var(--x);
+    top: var(--y);
+}
+
+.vg-c {
+    margin-top: 14px;
+    padding: 14px 16px 12px;
+    border-radius: 3px;
+    background: oklch(24% 0.045 250 / 0.92);
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.1);
+    text-align: left;
+    animation: vg-in 0.7s ease-out both;
+}
+
+.vg-s[open]:has(~ .vg-s[open]:not(.vg-nw)) > .vg-c,
+.vg:has(.vg-s[open]:not(.vg-nw)) .vg-nw > .vg-c {
+    display: none;
+}
+
+.vg-c > small {
+    display: block;
+    font: 300 7.5px/1 "Open Sans", sans-serif;
+    letter-spacing: 0.24em;
+    color: var(--vg-cap);
+}
+
+.vg-c > p {
+    margin: 9px 0 4px;
+    font: 400 0.92em/2 var(--en-font);
+    font-feature-settings: "palt";
+    letter-spacing: 0.08em;
+    color: oklch(92% 0.012 235);
+}
+
+.vg-c.n > p {
+    font-family: "Klee One", serif;
+}
+
+.vg-c > span {
+    display: block;
+    text-align: right;
+    font: 400 15px/1.2 "Mr De Haviland", cursive;
+    letter-spacing: 0.02em;
+    color: oklch(88% 0.03 85 / 0.8);
+}
+
+.vg-c.n > span {
+    color: oklch(86% 0.03 240 / 0.8);
+}
+
+.vg-l {
+    margin-top: 14px;
+}
+
+.vg-l > summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 16px 10px 14px;
+    border-radius: 2px;
+    background: oklch(93% 0.02 80);
+    outline: 1px solid oklch(60% 0.03 70 / 0.35);
+    outline-offset: -5px;
+    list-style: none;
+    color: oklch(35% 0.03 60);
+    cursor: pointer;
+}
+
+.vg-l > summary::before {
+    content: none;
+}
+
+.vg-l > summary::-webkit-details-marker {
+    display: none;
+}
+
+.vg-l > summary > b {
+    font: 400 7px/1 "Open Sans", sans-serif;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    text-transform: uppercase;
+}
+
+.vg-l > summary > span {
+    font: 200 20px/1 "AnNum", "Open Sans", sans-serif;
+    letter-spacing: 0.06em;
+}
+
+.vg-l > summary > em {
+    font: 400 15px/1 "Mr De Haviland", cursive;
+    letter-spacing: 0.02em;
+    color: oklch(45% 0.04 60);
+}
+
+.vg-l[open] > summary {
+    display: none;
+}
+
+.vg-lt {
+    padding: 18px 18px 14px;
+    border-radius: 2px;
+    background: oklch(95% 0.015 80);
+    color: oklch(32% 0.03 60);
+    animation: vg-in 0.9s ease-out both;
+}
+
+.vg-lt > p {
+    margin: 0 0 0.6em;
+    font: 400 0.92em/2.1 var(--en-font);
+    font-feature-settings: "palt";
+    letter-spacing: 0.08em;
+}
+
+.vg-lt.n > p {
+    font-family: "Klee One", serif;
+}
+
+.vg-lt > span {
+    display: block;
+    text-align: right;
+    font: 400 16px/1.2 "Mr De Haviland", cursive;
+}
+
+.vg:not(:has(span.vg-s))::before {
+    content: "\E81A\2002 Happy 2nd Anniversary";
+    color: oklch(94% 0.005 240);
+}
+
+.vg:not(:has(span.vg-s)) {
+    --vg-ln: oklch(97% 0.02 230 / 0.4);
+}
+
+.vg:not(:has(span.vg-s)) .vg-s > summary::before {
+    animation: vg-tw 1.6s ease-in-out calc(var(--d, 0) * 1s) 6;
+}
+
+.vg:not(:has(span.vg-s)) .vg-s:nth-child(3n) > summary {
+    --d: 0.4;
+}
+
+.vg:not(:has(span.vg-s)) .vg-s:nth-child(3n + 1) > summary {
+    --d: 0.8;
+}
+
+.vg:not(:has(span.vg-s)) details.vg-s:nth-child(24) > summary > i::before {
+    border-color: oklch(92% 0.06 85 / 0.55);
+    animation-duration: 2.6s;
+    animation-delay: 0.6s;
+}
+
+@keyframes vg-grow { from { background-size: 0 100%; } }
+@keyframes vg-arc { from { clip-path: inset(0 100% 50% 0); } }
+@keyframes vg-in { from { opacity: 0; translate: 0 6px; } }
+@keyframes vg-tw { 50% { box-shadow: 0 0 4px oklch(98% 0.02 230 / 0.9), 0 0 14px oklch(92% 0.05 230 / 0.6); } }
+
+.vg-s:nth-child(1) {
+    --x: 218px;
+    --y: 26px;
+}
+
+.vg-s:nth-child(2) {
+    --x: 82px;
+    --y: 252px;
+}
+
+.vg-s:nth-child(3) {
+    --x: 211px;
+    --y: 51px;
+}
+
+details.vg-s:nth-child(3) > summary::after {
+    content: "";
+    --l: 26.0px;
+    --a: -74.4deg;
+}
+
+.vg-s:nth-child(4) {
+    --x: 57px;
+    --y: 242px;
+}
+
+details.vg-s:nth-child(4) > summary::after {
+    content: "";
+    --l: 26.9px;
+    --a: 21.8deg;
+}
+
+.vg-s:nth-child(5) {
+    --x: 229px;
+    --y: 48px;
+}
+
+details.vg-s:nth-child(5) > summary::after {
+    content: "";
+    --l: 18.2px;
+    --a: 170.5deg;
+}
+
+.vg-s:nth-child(6) {
+    --x: 103px;
+    --y: 270px;
+}
+
+details.vg-s:nth-child(6) > summary::after {
+    content: "";
+    --l: 27.7px;
+    --a: -139.4deg;
+}
+
+.vg-s:nth-child(7) {
+    --x: 247px;
+    --y: 46px;
+}
+
+details.vg-s:nth-child(7) > summary::after {
+    content: "";
+    --l: 18.1px;
+    --a: 173.7deg;
+}
+
+.vg-s:nth-child(8) {
+    --x: 28px;
+    --y: 216px;
+}
+
+details.vg-s:nth-child(8) > summary::after {
+    content: "";
+    --l: 38.9px;
+    --a: 41.9deg;
+}
+
+.vg-s:nth-child(9) {
+    --x: 265px;
+    --y: 48px;
+}
+
+details.vg-s:nth-child(9) > summary::after {
+    content: "";
+    --l: 18.1px;
+    --a: -173.7deg;
+}
+
+.vg-s:nth-child(10) {
+    --x: 140px;
+    --y: 283px;
+}
+
+details.vg-s:nth-child(10) > summary::after {
+    content: "";
+    --l: 39.2px;
+    --a: -160.6deg;
+}
+
+.vg-s:nth-child(11) {
+    --x: 284px;
+    --y: 51px;
+}
+
+details.vg-s:nth-child(11) > summary::after {
+    content: "";
+    --l: 19.2px;
+    --a: -171.0deg;
+}
+
+.vg-s:nth-child(12) {
+    --x: 66px;
+    --y: 279px;
+}
+
+details.vg-s:nth-child(12) > summary::after {
+    content: "";
+    --l: 31.4px;
+    --a: -59.3deg;
+}
+
+.vg-s:nth-child(13) {
+    --x: 276px;
+    --y: 26px;
+}
+
+details.vg-s:nth-child(13) > summary::after {
+    content: "";
+    --l: 26.2px;
+    --a: 72.3deg;
+}
+
+.vg-s:nth-child(14) {
+    --x: 36px;
+    --y: 257px;
+}
+
+details.vg-s:nth-child(14) > summary::after {
+    content: "";
+    --l: 41.8px;
+    --a: -101.0deg;
+}
+
+details.vg-s:nth-child(14)::after {
+    content: "";
+    --l: 37.2px;
+    --a: 36.3deg;
+}
+
+.vg-s:nth-child(15) {
+    --x: 217px;
+    --y: 82px;
+}
+
+details.vg-s:nth-child(15) > summary::after {
+    content: "";
+    --l: 31.6px;
+    --a: -101.0deg;
+}
+
+.vg-s:nth-child(16) {
+    --x: 100px;
+    --y: 295px;
+}
+
+details.vg-s:nth-child(16) > summary::after {
+    content: "";
+    --l: 41.8px;
+    --a: -16.7deg;
+}
+
+details.vg-s:nth-child(16)::after {
+    content: "";
+    --l: 37.6px;
+    --a: -154.8deg;
+}
+
+.vg-s:nth-child(17) {
+    --x: 278px;
+    --y: 82px;
+}
+
+details.vg-s:nth-child(17) > summary::after {
+    content: "";
+    --l: 31.6px;
+    --a: -79.0deg;
+}
+
+.vg-s:nth-child(18) {
+    --x: 55px;
+    --y: 297px;
+}
+
+details.vg-s:nth-child(18) > summary::after {
+    content: "";
+    --l: 21.1px;
+    --a: -58.6deg;
+}
+
+.vg-s:nth-child(19) {
+    --x: 233px;
+    --y: 110px;
+}
+
+details.vg-s:nth-child(19) > summary::after {
+    content: "";
+    --l: 32.2px;
+    --a: -119.7deg;
+}
+
+.vg-s:nth-child(20) {
+    --x: 32px;
+    --y: 311px;
+}
+
+details.vg-s:nth-child(20) > summary::after {
+    content: "";
+    --l: 26.9px;
+    --a: -31.3deg;
+}
+
+.vg-s:nth-child(21) {
+    --x: 262px;
+    --y: 110px;
+}
+
+details.vg-s:nth-child(21) > summary::after {
+    content: "";
+    --l: 32.2px;
+    --a: -60.3deg;
+}
+
+.vg-s:nth-child(22) {
+    --x: 54px;
+    --y: 324px;
+}
+
+details.vg-s:nth-child(22) > summary::after {
+    content: "";
+    --l: 27.0px;
+    --a: -87.9deg;
+}
+
+details.vg-s:nth-child(22)::after {
+    content: "";
+    --l: 25.6px;
+    --a: -149.4deg;
+}
+
+.vg-s:nth-child(23) {
+    --x: 247px;
+    --y: 118px;
+}
+
+details.vg-s:nth-child(23) > summary::after {
+    content: "";
+    --l: 16.1px;
+    --a: -150.3deg;
+}
+
+details.vg-s:nth-child(23)::after {
+    content: "";
+    --l: 17.0px;
+    --a: -28.1deg;
+}
+
+details.vg-s:nth-child(23)::before {
+    content: "";
+    --l: 72.0px;
+    --a: -90.0deg;
+}
+
+.vg-s:nth-child(24) {
+    --x: 92px;
+    --y: 236px;
+}
+
+details.vg-s:nth-child(24) > summary::after {
+    content: "";
+    --l: 18.9px;
+    --a: 122.0deg;
+}
+
+details.vg-s:nth-child(24) > summary > i::before {
+    content: "";
+    --l: 244.9px;
+    --a: -59.0deg;
+}
+
+details.vg-s:nth-child(24) > summary > i::before {
+    left: -48.4px;
+    top: -137.0px;
+    width: 244.9px;
+    height: 48px;
+    box-sizing: border-box;
+    border: 1px solid var(--vg-ln);
+    border-radius: 50%;
+    background: none;
+    clip-path: inset(0 0 50% 0);
+    transform-origin: 50% 50%;
+    rotate: -59.0deg;
+    animation: vg-arc 1.6s ease-out both;
+}
