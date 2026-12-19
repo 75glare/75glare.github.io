@@ -738,7 +738,7 @@ body::before {
         67vw calc(75 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
         67vw calc(75 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
         67vw calc(75 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent);
-    animation: starBreath1 6.3s ease-in-out 3 both, starRise 19s ease-out both;
+    animation: starBreath1 6.3s ease-in-out 3 both, starRise 22s ease-out both;
 }
 
 body::after {
@@ -817,7 +817,7 @@ body::after {
         42vw calc(15 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(29.8% * var(--lift)), transparent),
         42vw calc(15 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(16.3% * var(--lift)), transparent),
         42vw calc(15 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(8.9% * var(--lift)), transparent);
-    animation: starBreath2 4.7s ease-in-out -2s 4 both, starRise 19s ease-out both;
+    animation: starBreath2 4.7s ease-in-out -2s 4 both, starRise 22s ease-out both;
 }
 
 @keyframes starBreath1 {
@@ -837,28 +837,336 @@ body::after {
 
 @keyframes starRise {
     to {
-        transform: translateY(calc(-1.6 * var(--svu))) translateX(0.2vw);
+        transform: translateY(calc(-5.5 * var(--svu))) translateX(0.3vw);
     }
 }
 
 @media (hover: hover) and (pointer: fine) {
     body::before {
-        animation: starBreath1 6.3s ease-in-out 3 both, starDrift 90s ease-in-out -45s infinite alternate;
-    }
-
-    body::after {
-        animation: starBreath2 4.7s ease-in-out -2s 4 both, starDrift 70s ease-in-out -35s infinite alternate;
+        text-shadow:
+            8vw calc(8 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(76.5% * var(--lift)), transparent),
+            8vw calc(8 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(76.5% * var(--lift)), transparent),
+            8vw calc(8 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(42.1% * var(--lift)), transparent),
+            8vw calc(8 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(22.9% * var(--lift)), transparent),
+            88vw calc(10 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(72.2% * var(--lift)), transparent),
+            88vw calc(10 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(72.2% * var(--lift)), transparent),
+            88vw calc(10 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(39.8% * var(--lift)), transparent),
+            88vw calc(10 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(21.7% * var(--lift)), transparent),
+            15vw calc(32 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(68.0% * var(--lift)), transparent),
+            15vw calc(32 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(68.0% * var(--lift)), transparent),
+            15vw calc(32 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(37.4% * var(--lift)), transparent),
+            15vw calc(32 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(20.4% * var(--lift)), transparent),
+            5vw calc(52 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            5vw calc(52 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            5vw calc(52 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            5vw calc(52 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            48vw calc(72 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            48vw calc(72 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            48vw calc(72 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            48vw calc(72 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            80vw calc(83 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            80vw calc(83 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            80vw calc(83 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            80vw calc(83 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            62vw calc(28 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            62vw calc(28 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            62vw calc(28 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(35.0% * var(--lift)), transparent),
+            62vw calc(28 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(19.1% * var(--lift)), transparent),
+            30vw calc(60 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            30vw calc(60 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            30vw calc(60 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(30.4% * var(--lift)), transparent),
+            30vw calc(60 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(16.6% * var(--lift)), transparent),
+            72vw calc(50 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            72vw calc(50 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            72vw calc(50 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            72vw calc(50 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            35vw calc(12 * var(--svu)) 0.5px color-mix(in srgb, var(--gjo) calc(59.5% * var(--lift)), transparent),
+            35vw calc(12 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            35vw calc(12 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            35vw calc(12 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            25vw calc(48 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(63.8% * var(--lift)), transparent),
+            25vw calc(48 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            25vw calc(48 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(35.0% * var(--lift)), transparent),
+            25vw calc(48 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(19.1% * var(--lift)), transparent),
+            90vw calc(68 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(51.0% * var(--lift)), transparent),
+            90vw calc(68 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            90vw calc(68 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            90vw calc(68 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            52vw calc(38 * var(--svu)) 0 color-mix(in srgb, var(--nanami) calc(46.8% * var(--lift)), transparent),
+            52vw calc(38 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            52vw calc(38 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            52vw calc(38 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            78vw calc(15 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            78vw calc(15 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            78vw calc(15 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            78vw calc(15 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            42vw calc(85 * var(--svu)) 0.5px color-mix(in srgb, var(--gjo) calc(38.2% * var(--lift)), transparent),
+            42vw calc(85 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(38.2% * var(--lift)), transparent),
+            42vw calc(85 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(21.1% * var(--lift)), transparent),
+            42vw calc(85 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(11.5% * var(--lift)), transparent),
+            96vw calc(42 * var(--svu)) 0 color-mix(in srgb, var(--sky-moon) calc(42.5% * var(--lift)), transparent),
+            96vw calc(42 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(42.5% * var(--lift)), transparent),
+            96vw calc(42 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(23.4% * var(--lift)), transparent),
+            96vw calc(42 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(12.8% * var(--lift)), transparent),
+            55vw calc(5 * var(--svu)) 0 color-mix(in srgb, var(--sky-moon) calc(55.2% * var(--lift)), transparent),
+            55vw calc(5 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            55vw calc(5 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(30.4% * var(--lift)), transparent),
+            55vw calc(5 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(16.6% * var(--lift)), transparent),
+            44vw calc(40 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(46.8% * var(--lift)), transparent),
+            44vw calc(40 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            44vw calc(40 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            44vw calc(40 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            67vw calc(75 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            67vw calc(75 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            67vw calc(75 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            67vw calc(75 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            8vw calc(108 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(76.5% * var(--lift)), transparent),
+            8vw calc(108 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(76.5% * var(--lift)), transparent),
+            8vw calc(108 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(42.1% * var(--lift)), transparent),
+            8vw calc(108 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(22.9% * var(--lift)), transparent),
+            88vw calc(110 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(72.2% * var(--lift)), transparent),
+            88vw calc(110 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(72.2% * var(--lift)), transparent),
+            88vw calc(110 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(39.8% * var(--lift)), transparent),
+            88vw calc(110 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(21.7% * var(--lift)), transparent),
+            15vw calc(132 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(68.0% * var(--lift)), transparent),
+            15vw calc(132 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(68.0% * var(--lift)), transparent),
+            15vw calc(132 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(37.4% * var(--lift)), transparent),
+            15vw calc(132 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(20.4% * var(--lift)), transparent),
+            5vw calc(152 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            5vw calc(152 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            5vw calc(152 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            5vw calc(152 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            48vw calc(172 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            48vw calc(172 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            48vw calc(172 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            48vw calc(172 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            80vw calc(183 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            80vw calc(183 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            80vw calc(183 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            80vw calc(183 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            62vw calc(128 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            62vw calc(128 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            62vw calc(128 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(35.0% * var(--lift)), transparent),
+            62vw calc(128 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(19.1% * var(--lift)), transparent),
+            30vw calc(160 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            30vw calc(160 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            30vw calc(160 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(30.4% * var(--lift)), transparent),
+            30vw calc(160 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(16.6% * var(--lift)), transparent),
+            72vw calc(150 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            72vw calc(150 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            72vw calc(150 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            72vw calc(150 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            35vw calc(112 * var(--svu)) 0.5px color-mix(in srgb, var(--gjo) calc(59.5% * var(--lift)), transparent),
+            35vw calc(112 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            35vw calc(112 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            35vw calc(112 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            25vw calc(148 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(63.8% * var(--lift)), transparent),
+            25vw calc(148 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            25vw calc(148 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(35.0% * var(--lift)), transparent),
+            25vw calc(148 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(19.1% * var(--lift)), transparent),
+            90vw calc(168 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(51.0% * var(--lift)), transparent),
+            90vw calc(168 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            90vw calc(168 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            90vw calc(168 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            52vw calc(138 * var(--svu)) 0 color-mix(in srgb, var(--nanami) calc(46.8% * var(--lift)), transparent),
+            52vw calc(138 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            52vw calc(138 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            52vw calc(138 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            78vw calc(115 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            78vw calc(115 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            78vw calc(115 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            78vw calc(115 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            42vw calc(185 * var(--svu)) 0.5px color-mix(in srgb, var(--gjo) calc(38.2% * var(--lift)), transparent),
+            42vw calc(185 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(38.2% * var(--lift)), transparent),
+            42vw calc(185 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(21.1% * var(--lift)), transparent),
+            42vw calc(185 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(11.5% * var(--lift)), transparent),
+            96vw calc(142 * var(--svu)) 0 color-mix(in srgb, var(--sky-moon) calc(42.5% * var(--lift)), transparent),
+            96vw calc(142 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(42.5% * var(--lift)), transparent),
+            96vw calc(142 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(23.4% * var(--lift)), transparent),
+            96vw calc(142 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(12.8% * var(--lift)), transparent),
+            55vw calc(105 * var(--svu)) 0 color-mix(in srgb, var(--sky-moon) calc(55.2% * var(--lift)), transparent),
+            55vw calc(105 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            55vw calc(105 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(30.4% * var(--lift)), transparent),
+            55vw calc(105 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(16.6% * var(--lift)), transparent),
+            44vw calc(140 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(46.8% * var(--lift)), transparent),
+            44vw calc(140 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            44vw calc(140 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            44vw calc(140 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            67vw calc(175 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            67vw calc(175 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            67vw calc(175 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            67vw calc(175 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent);
+        animation: starBreath1 6.3s ease-in-out 3 both, starUp1 260s linear -90s infinite;
     }
 }
 
-@keyframes starDrift {
-    from {
-        transform: translateY(calc(6 * var(--svu)));
-    }
+@keyframes starUp1 {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100 * var(--svu))) translateX(1.2vw); }
+}
 
-    to {
-        transform: translateY(calc(-6 * var(--svu))) translateX(0.8vw);
+@media (hover: hover) and (pointer: fine) {
+    body::after {
+        text-shadow:
+            8vw calc(8 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(76.5% * var(--lift)), transparent),
+            8vw calc(8 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(76.5% * var(--lift)), transparent),
+            8vw calc(8 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(42.1% * var(--lift)), transparent),
+            8vw calc(8 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(22.9% * var(--lift)), transparent),
+            88vw calc(10 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(72.2% * var(--lift)), transparent),
+            88vw calc(10 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(72.2% * var(--lift)), transparent),
+            88vw calc(10 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(39.8% * var(--lift)), transparent),
+            88vw calc(10 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(21.7% * var(--lift)), transparent),
+            15vw calc(32 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(68.0% * var(--lift)), transparent),
+            15vw calc(32 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(68.0% * var(--lift)), transparent),
+            15vw calc(32 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(37.4% * var(--lift)), transparent),
+            15vw calc(32 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(20.4% * var(--lift)), transparent),
+            5vw calc(52 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            5vw calc(52 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            5vw calc(52 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            5vw calc(52 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            48vw calc(72 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            48vw calc(72 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            48vw calc(72 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            48vw calc(72 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            80vw calc(83 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            80vw calc(83 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            80vw calc(83 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            80vw calc(83 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            62vw calc(28 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            62vw calc(28 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            62vw calc(28 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(35.0% * var(--lift)), transparent),
+            62vw calc(28 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(19.1% * var(--lift)), transparent),
+            30vw calc(60 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            30vw calc(60 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            30vw calc(60 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(30.4% * var(--lift)), transparent),
+            30vw calc(60 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(16.6% * var(--lift)), transparent),
+            72vw calc(50 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            72vw calc(50 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            72vw calc(50 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            72vw calc(50 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            35vw calc(12 * var(--svu)) 0.5px color-mix(in srgb, var(--gjo) calc(59.5% * var(--lift)), transparent),
+            35vw calc(12 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            35vw calc(12 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            35vw calc(12 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            25vw calc(48 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(63.8% * var(--lift)), transparent),
+            25vw calc(48 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            25vw calc(48 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(35.0% * var(--lift)), transparent),
+            25vw calc(48 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(19.1% * var(--lift)), transparent),
+            90vw calc(68 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(51.0% * var(--lift)), transparent),
+            90vw calc(68 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            90vw calc(68 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            90vw calc(68 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            52vw calc(38 * var(--svu)) 0 color-mix(in srgb, var(--nanami) calc(46.8% * var(--lift)), transparent),
+            52vw calc(38 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            52vw calc(38 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            52vw calc(38 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            78vw calc(15 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            78vw calc(15 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            78vw calc(15 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            78vw calc(15 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            42vw calc(85 * var(--svu)) 0.5px color-mix(in srgb, var(--gjo) calc(38.2% * var(--lift)), transparent),
+            42vw calc(85 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(38.2% * var(--lift)), transparent),
+            42vw calc(85 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(21.1% * var(--lift)), transparent),
+            42vw calc(85 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(11.5% * var(--lift)), transparent),
+            96vw calc(42 * var(--svu)) 0 color-mix(in srgb, var(--sky-moon) calc(42.5% * var(--lift)), transparent),
+            96vw calc(42 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(42.5% * var(--lift)), transparent),
+            96vw calc(42 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(23.4% * var(--lift)), transparent),
+            96vw calc(42 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(12.8% * var(--lift)), transparent),
+            55vw calc(5 * var(--svu)) 0 color-mix(in srgb, var(--sky-moon) calc(55.2% * var(--lift)), transparent),
+            55vw calc(5 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            55vw calc(5 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(30.4% * var(--lift)), transparent),
+            55vw calc(5 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(16.6% * var(--lift)), transparent),
+            44vw calc(40 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(46.8% * var(--lift)), transparent),
+            44vw calc(40 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            44vw calc(40 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            44vw calc(40 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            67vw calc(75 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            67vw calc(75 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            67vw calc(75 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            67vw calc(75 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            8vw calc(108 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(76.5% * var(--lift)), transparent),
+            8vw calc(108 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(76.5% * var(--lift)), transparent),
+            8vw calc(108 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(42.1% * var(--lift)), transparent),
+            8vw calc(108 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(22.9% * var(--lift)), transparent),
+            88vw calc(110 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(72.2% * var(--lift)), transparent),
+            88vw calc(110 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(72.2% * var(--lift)), transparent),
+            88vw calc(110 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(39.8% * var(--lift)), transparent),
+            88vw calc(110 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(21.7% * var(--lift)), transparent),
+            15vw calc(132 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(68.0% * var(--lift)), transparent),
+            15vw calc(132 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(68.0% * var(--lift)), transparent),
+            15vw calc(132 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(37.4% * var(--lift)), transparent),
+            15vw calc(132 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(20.4% * var(--lift)), transparent),
+            5vw calc(152 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            5vw calc(152 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            5vw calc(152 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            5vw calc(152 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            48vw calc(172 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            48vw calc(172 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            48vw calc(172 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            48vw calc(172 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            80vw calc(183 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            80vw calc(183 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            80vw calc(183 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            80vw calc(183 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            62vw calc(128 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            62vw calc(128 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            62vw calc(128 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(35.0% * var(--lift)), transparent),
+            62vw calc(128 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(19.1% * var(--lift)), transparent),
+            30vw calc(160 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            30vw calc(160 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            30vw calc(160 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(30.4% * var(--lift)), transparent),
+            30vw calc(160 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(16.6% * var(--lift)), transparent),
+            72vw calc(150 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            72vw calc(150 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            72vw calc(150 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            72vw calc(150 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            35vw calc(112 * var(--svu)) 0.5px color-mix(in srgb, var(--gjo) calc(59.5% * var(--lift)), transparent),
+            35vw calc(112 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(59.5% * var(--lift)), transparent),
+            35vw calc(112 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(32.7% * var(--lift)), transparent),
+            35vw calc(112 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(17.8% * var(--lift)), transparent),
+            25vw calc(148 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(63.8% * var(--lift)), transparent),
+            25vw calc(148 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(63.8% * var(--lift)), transparent),
+            25vw calc(148 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(35.0% * var(--lift)), transparent),
+            25vw calc(148 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(19.1% * var(--lift)), transparent),
+            90vw calc(168 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(51.0% * var(--lift)), transparent),
+            90vw calc(168 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            90vw calc(168 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            90vw calc(168 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent),
+            52vw calc(138 * var(--svu)) 0 color-mix(in srgb, var(--nanami) calc(46.8% * var(--lift)), transparent),
+            52vw calc(138 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            52vw calc(138 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            52vw calc(138 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            78vw calc(115 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            78vw calc(115 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            78vw calc(115 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            78vw calc(115 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            42vw calc(185 * var(--svu)) 0.5px color-mix(in srgb, var(--gjo) calc(38.2% * var(--lift)), transparent),
+            42vw calc(185 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(38.2% * var(--lift)), transparent),
+            42vw calc(185 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(21.1% * var(--lift)), transparent),
+            42vw calc(185 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(11.5% * var(--lift)), transparent),
+            96vw calc(142 * var(--svu)) 0 color-mix(in srgb, var(--sky-moon) calc(42.5% * var(--lift)), transparent),
+            96vw calc(142 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(42.5% * var(--lift)), transparent),
+            96vw calc(142 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(23.4% * var(--lift)), transparent),
+            96vw calc(142 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(12.8% * var(--lift)), transparent),
+            55vw calc(105 * var(--svu)) 0 color-mix(in srgb, var(--sky-moon) calc(55.2% * var(--lift)), transparent),
+            55vw calc(105 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(55.2% * var(--lift)), transparent),
+            55vw calc(105 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(30.4% * var(--lift)), transparent),
+            55vw calc(105 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(16.6% * var(--lift)), transparent),
+            44vw calc(140 * var(--svu)) 0.5px color-mix(in srgb, var(--sky-moon) calc(46.8% * var(--lift)), transparent),
+            44vw calc(140 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(46.8% * var(--lift)), transparent),
+            44vw calc(140 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(25.8% * var(--lift)), transparent),
+            44vw calc(140 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(14.0% * var(--lift)), transparent),
+            67vw calc(175 * var(--svu)) 0 color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            67vw calc(175 * var(--svu)) 0.5px color-mix(in srgb, var(--pure-white) calc(51.0% * var(--lift)), transparent),
+            67vw calc(175 * var(--svu)) 2.5px color-mix(in srgb, var(--sky-moon) calc(28.1% * var(--lift)), transparent),
+            67vw calc(175 * var(--svu)) 6px color-mix(in srgb, var(--pure-white) calc(15.3% * var(--lift)), transparent);
+        animation: starBreath2 4.7s ease-in-out -2s 4 both, starUp2 200s linear -40s infinite;
     }
+}
+
+@keyframes starUp2 {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100 * var(--svu))) translateX(1.2vw); }
 }
 
 @property --sky-glow {
@@ -1026,7 +1334,7 @@ header {
 }
 
 .hv-top {
-    margin-bottom: 10px;
+    margin-bottom: 7px;
 }
 
 .hv-top > s {
@@ -1284,7 +1592,7 @@ header {
 
 .hm-ln {
     width: 1px;
-    margin: 24px 0 16px;
+    margin: 17px 0 11px;
 }
 
 .hv-mid > s {
@@ -1335,7 +1643,7 @@ header h1 :is(a, b) span {
 }
 
 .hm-sc {
-    margin: 11px 0 0;
+    margin: 8px 0 0;
     font: 400 27px/1.2 "Mr De Haviland", cursive;
     letter-spacing: 0.01em;
     word-spacing: 0.16em;
@@ -1346,7 +1654,7 @@ header h1 :is(a, b) span {
     position: relative;
     width: 15px;
     height: 15px;
-    margin: 16px 0 0;
+    margin: 13px 0 0;
     background:
         radial-gradient(circle, var(--cr) 0 1.3px, transparent 2px),
         linear-gradient(90deg, transparent, var(--cr) 45% 55%, transparent) center / 100% 1px no-repeat,
@@ -1364,7 +1672,7 @@ header h1 :is(a, b) span {
 }
 
 .hm-nm {
-    margin: 20px 0 0;
+    margin: 16px 0 0;
     font: 400 11px/1 var(--hd-font);
     letter-spacing: 0.26em;
     text-indent: 0.26em;
@@ -1382,7 +1690,7 @@ header h1 :is(a, b) span {
     display: flex;
     align-items: center;
     gap: 7px;
-    margin: 20px 0 0;
+    margin: 16px 0 0;
 }
 
 .hm-ft > b {
@@ -1426,7 +1734,7 @@ header > .hm-dk {
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    margin: 26px 0 0;
+    margin: 21px 0 0;
 }
 
 header > .hm-dk > a {
@@ -10072,101 +10380,89 @@ details.gm .cl-li::before {
 .gx::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
+    inset: 0;
+    border-radius: inherit;
     pointer-events: none;
     z-index: 0;
 }
 
 .gx::before {
-    width: 1.5px;
-    height: 1.5px;
-    box-shadow:
-        12px 24px 0 oklch(96% 0.01 240 / 0.74),
-        38px 71px 0 oklch(88% 0.06 300 / 0.68),
-        85px 138px 0 oklch(95% 0.03 45 / 0.68),
-        163px 82px 0 oklch(97% 0.02 215 / 0.90),
-        198px 27px 0 oklch(96% 0.01 240 / 0.74),
-        231px 159px 0 oklch(88% 0.06 300 / 0.81),
-        287px 238px 0 oklch(95% 0.03 45 / 0.88),
-        319px 16px 0 oklch(96% 0.01 240 / 0.74),
-        352px 171px 0 oklch(97% 0.02 215 / 0.68),
-        408px 38px 0 oklch(96% 0.01 240 / 0.88),
-        463px 127px 0 oklch(88% 0.06 300 / 0.81),
-        531px 61px 0 oklch(96% 0.01 240 / 0.90),
-        564px 182px 0 oklch(97% 0.02 215 / 0.74),
-        18px 249px 0 oklch(96% 0.01 240 / 0.81),
-        51px 305px 0 oklch(88% 0.06 300 / 0.68),
-        108px 293px 0 oklch(95% 0.03 45 / 0.74),
-        141px 38px 0 oklch(96% 0.01 240 / 0.81),
-        209px 349px 0 oklch(97% 0.02 215 / 0.90),
-        276px 271px 0 oklch(88% 0.06 300 / 0.81),
-        331px 316px 0 oklch(95% 0.03 45 / 0.88),
-        364px 82px 0 oklch(96% 0.01 240 / 0.74),
-        420px 160px 0 oklch(88% 0.06 300 / 0.81),
-        487px 38px 0 oklch(96% 0.01 240 / 0.74),
-        542px 282px 0 oklch(95% 0.03 45 / 0.61),
-        575px 149px 0 oklch(96% 0.01 240 / 0.90),
-        11px 316px 0 oklch(97% 0.02 215 / 0.74),
-        86px 282px 0 oklch(88% 0.06 300 / 0.68),
-        153px 327px 0 oklch(95% 0.03 45 / 0.74),
-        263px 38px 0 oklch(97% 0.02 215 / 0.90),
-        341px 149px 0 oklch(88% 0.06 300 / 0.81),
-        430px 93px 0 oklch(95% 0.03 45 / 0.88),
-        519px 171px 0 oklch(97% 0.02 215 / 0.68),
-        588px 82px 0 oklch(96% 0.01 240 / 0.88),
-        27px 360px 0 oklch(96% 0.01 240 / 0.61),
-        115px 360px 0 oklch(95% 0.03 45 / 0.68),
-        205px 360px 0 oklch(97% 0.02 215 / 0.61),
-        295px 360px 0 oklch(88% 0.06 300 / 0.68),
-        385px 360px 0 oklch(95% 0.03 45 / 0.61),
-        475px 360px 0 oklch(88% 0.06 300 / 0.74),
-        565px 360px 0 oklch(96% 0.01 240 / 0.88),
-        492px 305px 0 oklch(97% 0.02 215 / 0.68),
-        558px 338px 0 oklch(95% 0.03 45 / 0.61),
-        436px 372px 0 oklch(96% 0.01 240 / 0.68);
+    background:
+        radial-gradient(circle at 85.9% 71px, oklch(96% 0.01 240 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 24.7% 354px, oklch(88% 0.06 300 / 0.45) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 95.7% 54px, oklch(97% 0.02 215 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 10.4% 393px, oklch(88% 0.06 300 / 0.62) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 71.8% 157px, oklch(96% 0.01 240 / 0.62) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 66.0% 45px, oklch(95% 0.03 45 / 0.45) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 54.5% 319px, oklch(88% 0.06 300 / 0.45) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 74.2% 261px, oklch(96% 0.01 240 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 9.8% 362px, oklch(95% 0.03 45 / 0.55) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 85.2% 109px, oklch(97% 0.02 215 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 14.8% 261px, oklch(95% 0.03 45 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 61.8% 247px, oklch(96% 0.01 240 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 41.2% 326px, oklch(95% 0.03 45 / 0.55) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 14.5% 486px, oklch(95% 0.03 45 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 64.7% 202px, oklch(96% 0.01 240 / 0.45) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 51.8% 207px, oklch(96% 0.01 240 / 0.7) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 24.5% 321px, oklch(97% 0.02 215 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 58.6% 182px, oklch(96% 0.01 240 / 0.8) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 2.2% 460px, oklch(97% 0.02 215 / 0.55) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 3.1% 494px, oklch(97% 0.02 215 / 0.8) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 75.1% 117px, oklch(97% 0.02 215 / 0.45) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 52.9% 293px, oklch(96% 0.01 240 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 14.5% 431px, oklch(88% 0.06 300 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 38.4% 226px, oklch(88% 0.06 300 / 0.62) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 99.6% 22px, oklch(95% 0.03 45 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 9.2% 428px, oklch(95% 0.03 45 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 52.2% 345px, oklch(96% 0.01 240 / 0.7) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 17.5% 219px, oklch(96% 0.01 240 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 53.1% 398px, oklch(96% 0.01 240 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 93.3% 344px, oklch(95% 0.03 45 / 0.8) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 46.1% 471px, oklch(95% 0.03 45 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 3.9% 12px, oklch(95% 0.03 45 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 97.8% 231px, oklch(97% 0.02 215 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 3.3% 264px, oklch(97% 0.02 215 / 0.62) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 54.8% 479px, oklch(96% 0.01 240 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 45.8% 148px, oklch(97% 0.02 215 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 32.4% 235px, oklch(96% 0.01 240 / 0.62) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 89.6% 177px, oklch(96% 0.01 240 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 11.8% 59px, oklch(96% 0.01 240 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 83.2% 274px, oklch(88% 0.06 300 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 45.6% 356px, oklch(88% 0.06 300 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 89.1% 208px, oklch(88% 0.06 300 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 5.8% 188px, oklch(96% 0.01 240 / 0.45) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 78.2% 516px, oklch(96% 0.01 240 / 0.55) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 68.3% 416px, oklch(96% 0.01 240 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 75.9% 32px, oklch(95% 0.03 45 / 0.7) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 68.2% 356px, oklch(96% 0.01 240 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 48.9% 317px, oklch(97% 0.02 215 / 0.62) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 78.9% 422px, oklch(88% 0.06 300 / 0.55) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 36.4% 12px, oklch(95% 0.03 45 / 0.62) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 18.9% 521px, oklch(96% 0.01 240 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 81.0% 178px, oklch(95% 0.03 45 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 64.3% 15px, oklch(97% 0.02 215 / 0.62) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 51.5% 150px, oklch(95% 0.03 45 / 0.62) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y;
     animation: gx-twinkle 5s ease-in-out infinite;
 }
 
 .gx::after {
-    width: 2px;
-    height: 2px;
-    box-shadow:
-        48px 93px 0.5px oklch(98% 0.02 300 / 0.92),
-        48px 93px 5px 0.5px oklch(98% 0.02 300 / 0.3),
-        127px 205px 0.5px oklch(98% 0.01 220 / 0.87),
-        238px 60px 0.5px oklch(98% 0.03 45 / 0.97),
-        316px 171px 0.5px oklch(98% 0.02 300 / 0.92),
-        316px 171px 5px 0.5px oklch(98% 0.02 300 / 0.3),
-        427px 238px 0.5px oklch(98% 0.01 220 / 0.87),
-        505px 82px 0.5px oklch(98% 0.03 45 / 0.97),
-        93px 316px 0.5px oklch(98% 0.02 300 / 0.92),
-        93px 316px 5px 0.5px oklch(98% 0.02 300 / 0.3),
-        205px 149px 0.5px oklch(98% 0.01 220 / 0.87),
-        349px 293px 0.5px oklch(98% 0.02 300 / 0.97),
-        471px 38px 0.5px oklch(98% 0.03 45 / 0.92),
-        471px 38px 5px 0.5px oklch(98% 0.03 45 / 0.3),
-        549px 205px 0.5px oklch(98% 0.01 220 / 0.87),
-        38px 182px 0.5px oklch(98% 0.02 300 / 0.97),
-        160px 271px 0.5px oklch(98% 0.01 220 / 0.92),
-        160px 271px 5px 0.5px oklch(98% 0.01 220 / 0.3),
-        293px 127px 0.5px oklch(98% 0.03 45 / 0.87),
-        416px 171px 0.5px oklch(98% 0.02 300 / 0.97),
-        538px 293px 0.5px oklch(98% 0.01 220 / 0.92),
-        538px 293px 5px 0.5px oklch(98% 0.01 220 / 0.3),
-        182px 349px 0.5px oklch(98% 0.02 300 / 0.87),
-        394px 127px 0.5px oklch(98% 0.03 45 / 0.97),
-        71px 249px 0.5px oklch(98% 0.01 220 / 0.92),
-        71px 249px 5px 0.5px oklch(98% 0.01 220 / 0.3),
-        248px 360px 0.5px oklch(98% 0.02 300 / 0.87),
-        460px 149px 0.5px oklch(98% 0.03 45 / 0.97),
-        127px 38px 0.5px oklch(98% 0.01 220 / 0.92),
-        127px 38px 5px 0.5px oklch(98% 0.01 220 / 0.3),
-        316px 360px 0.5px oklch(98% 0.02 300 / 0.87),
-        82px 360px 0.5px oklch(98% 0.01 220 / 0.97),
-        505px 271px 0.5px oklch(98% 0.03 45 / 0.92),
-        505px 271px 5px 0.5px oklch(98% 0.03 45 / 0.3);
+    background:
+        radial-gradient(circle at 80.4% 333px, oklch(98% 0.01 220 / 0.85) 0 1.0px, oklch(98% 0.01 220 / 0.27) 1.7px, oklch(98% 0.01 220 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 8.1% 627px, oklch(98% 0.01 220 / 0.92) 0 1.15px, oklch(98% 0.01 220 / 0.29) 1.8px, oklch(98% 0.01 220 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 79.8% 115px, oklch(98% 0.01 220 / 0.92) 0 1.15px, oklch(98% 0.01 220 / 0.29) 1.8px, oklch(98% 0.01 220 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 41.3% 457px, oklch(98% 0.01 220 / 0.85) 0 0.9px, oklch(98% 0.01 220 / 0.27) 1.6px, oklch(98% 0.01 220 / 0.07) 2.8px, transparent 4.3px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 55.6% 161px, oklch(98% 0.02 300 / 0.85) 0 1.15px, oklch(98% 0.02 300 / 0.27) 1.8px, oklch(98% 0.02 300 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 70.2% 206px, oklch(98% 0.02 300 / 0.97) 0 0.9px, oklch(98% 0.02 300 / 0.31) 1.6px, oklch(98% 0.02 300 / 0.08) 2.8px, transparent 4.3px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 25.3% 450px, oklch(98% 0.01 220 / 0.85) 0 1.15px, oklch(98% 0.01 220 / 0.27) 1.8px, oklch(98% 0.01 220 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 64.2% 557px, oklch(98% 0.02 300 / 0.85) 0 1.0px, oklch(98% 0.02 300 / 0.27) 1.7px, oklch(98% 0.02 300 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 86.7% 248px, oklch(98% 0.01 220 / 0.97) 0 1.15px, oklch(98% 0.01 220 / 0.31) 1.8px, oklch(98% 0.01 220 / 0.08) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 40.5% 664px, oklch(98% 0.02 300 / 0.92) 0 1.0px, oklch(98% 0.02 300 / 0.29) 1.7px, oklch(98% 0.02 300 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 33.3% 362px, oklch(98% 0.03 45 / 0.85) 0 1.15px, oklch(98% 0.03 45 / 0.27) 1.8px, oklch(98% 0.03 45 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 9.8% 332px, oklch(98% 0.02 300 / 0.97) 0 0.9px, oklch(98% 0.02 300 / 0.31) 1.6px, oklch(98% 0.02 300 / 0.08) 2.8px, transparent 4.3px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 83.7% 543px, oklch(98% 0.02 300 / 0.97) 0 0.8px, oklch(98% 0.02 300 / 0.31) 1.5px, oklch(98% 0.02 300 / 0.08) 2.7px, transparent 4.2px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 17.3% 543px, oklch(98% 0.02 300 / 0.85) 0 0.9px, oklch(98% 0.02 300 / 0.27) 1.6px, oklch(98% 0.02 300 / 0.07) 2.8px, transparent 4.3px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 58.5% 67px, oklch(98% 0.02 300 / 0.85) 0 1.0px, oklch(98% 0.02 300 / 0.27) 1.7px, oklch(98% 0.02 300 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 94.5% 681px, oklch(98% 0.03 45 / 0.92) 0 1.0px, oklch(98% 0.03 45 / 0.29) 1.7px, oklch(98% 0.03 45 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y;
     animation: gx-twinkle 7s ease-in-out infinite 2.5s;
 }
 
@@ -22442,7 +22738,7 @@ body>span[style*="color"] {
 
 /* --- Cover Button & Popup (.an-bt) --- */
 header > .an-bt {
-    margin-top: 12px;
+    margin-top: 10px;
     animation: hm-in 1s ease-out 2.7s backwards;
 
     body:not(:has(> :is(.anniv, .on-this-day))) & {
