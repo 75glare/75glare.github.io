@@ -23415,8 +23415,6 @@ body:has(.an-bt) > .anniv:has(.anniv-today) + .on-this-day {
 
 @media (max-height: 700px) {
     body:has(.an-bt) > .anniv {
-        --ms: 120px;
-        --mn: 38px;
         padding-bottom: 18px;
 
         &::before {
@@ -23429,13 +23427,44 @@ body:has(.an-bt) > .anniv:has(.anniv-today) + .on-this-day {
             margin-top: 14px;
         }
 
+        > .anniv-item {
+            margin-top: 10px;
+        }
+    }
+
+    body:has(.an-bt) {
+        --sx: 71px;
+
+        &:has(> .anniv > :nth-child(2)) {
+            --sx: 106px;
+        }
+
+        &:has(> .anniv > :nth-child(3)) {
+            --sx: 93px;
+        }
+
+        &:has(> .anniv > :nth-child(4)) {
+            --sx: 128px;
+        }
+
+        &:has(> .anniv > .anniv-today):has(> .anniv > :nth-child(3)):not(:has(> .anniv > :nth-child(4))) {
+            --sx: 108px;
+        }
+    }
+
+    body:has(.an-bt) > .anniv + .on-this-day {
+        padding: 17px 16px 70px;
+    }
+}
+
+@media (max-height: 599px) {
+    body:has(.an-bt) > .anniv {
+        --ms: 120px;
+        --mn: 38px;
+
         &:has(> :nth-child(4)) {
             --ms: 112px;
             --mn: 36px;
-        }
-
-        > .anniv-item {
-            margin-top: 10px;
         }
     }
 
@@ -23457,10 +23486,6 @@ body:has(.an-bt) > .anniv:has(.anniv-today) + .on-this-day {
         &:has(> .anniv > .anniv-today):has(> .anniv > :nth-child(3)):not(:has(> .anniv > :nth-child(4))) {
             --sx: 91px;
         }
-    }
-
-    body:has(.an-bt) > .anniv + .on-this-day {
-        padding: 17px 16px 70px;
     }
 }
 
