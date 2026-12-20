@@ -1785,7 +1785,8 @@ header h1 :is(a, b) span {
 
 .hm-sc {
     margin: 8px 0 0;
-    font: 400 27px/1.2 "Mr De Haviland", cursive;
+    translate: 0 0.14em;
+    font: 400 22px/32.4px "Corinthia", cursive;
     letter-spacing: 0.01em;
     word-spacing: 0.16em;
     color: oklch(84% 0.03 80 / 0.8);
@@ -2047,7 +2048,8 @@ header > .hm-sp {
     }
 
     .hm-sc {
-        font-size: 26px;
+        font-size: 21.2px;
+        line-height: 31.2px;
     }
 
     .hm-nm {
