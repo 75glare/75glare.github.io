@@ -23169,7 +23169,9 @@ body:has(.an-bt) > .anniv {
 
     &:not(:has(.anniv-today)) > .anniv-item:first-child {
         .anniv-label {
-            margin-bottom: 13px;
+            margin-bottom: calc(var(--ms) * 13 / 150);
+            font-size: calc(var(--ms) / 15);
+            line-height: 1.4;
             letter-spacing: 0.1em;
             text-align: center;
         }
@@ -23179,7 +23181,7 @@ body:has(.an-bt) > .anniv {
         }
 
         &::before {
-            margin-top: 10px;
+            margin-top: calc(var(--ms) / 15);
             font-size: 8px;
         }
     }
