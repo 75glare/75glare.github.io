@@ -71,6 +71,14 @@
     size-adjust: 108%;
 }
 
+@font-face {
+    font-family: "Corinthia";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/corinthia@latest/latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     color-scheme: dark;
 
@@ -23049,12 +23057,12 @@ body:has(.an-bt) > .anniv {
     }
 
     &::before {
-        content: "each and every day, ours.";
+        content: "Each and every day, ours.";
         flex: 0 0 100%;
         order: -2;
         translate: none;
         margin: 0 0 12px;
-        font: 400 30px/1.2 "Mr De Haviland", cursive;
+        font: 400 24.4px/36px "Corinthia", cursive;
         letter-spacing: 0.01em;
         word-spacing: 0.16em;
         text-transform: none;
@@ -23078,7 +23086,7 @@ body:has(.an-bt) > .anniv {
     }
 
     &:has(.anniv-today)::before {
-        content: "another year, still ours.";
+        content: "Another year, still ours.";
     }
 
     &:has(.anniv-today)::after {
@@ -23314,7 +23322,7 @@ body:has(.an-bt) > .on-this-day {
 
     .anchor::after {
         content: "back to that night";
-        font: 400 17px/1 "Mr De Haviland", cursive;
+        font: 400 13.8px/17px "Corinthia", cursive;
         letter-spacing: 0.02em;
         word-spacing: 0.14em;
         color: var(--cm);
@@ -23398,7 +23406,8 @@ body:has(.an-bt) > .anniv:has(.anniv-today) + .on-this-day {
 
         &::before {
             margin-bottom: 8px;
-            font-size: 26px;
+            font-size: 21.1px;
+            line-height: 31.2px;
         }
 
         &::after {
