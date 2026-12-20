@@ -72,8 +72,17 @@
 }
 
 @font-face {
-    font-family: "Corinthia";
-    src: url("https://cdn.jsdelivr.net/fontsource/fonts/corinthia@5.3.1/latin-400-normal.woff2") format("woff2");
+    font-family: "JostL";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/jost:vf@5.3.1/latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 98%;
+}
+
+@font-face {
+    font-family: "Ms Madi";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/ms-madi@5.3.1/latin-400-normal.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -1785,11 +1794,14 @@ header h1 :is(a, b) span {
 
 .hm-sc {
     margin: 8px 0 0;
-    translate: 0 0.14em;
-    font: 400 22px/32.4px "Corinthia", cursive;
-    letter-spacing: 0.01em;
-    word-spacing: 0.16em;
+    font: 400 18.8px/32.4px "Ms Madi", cursive;
+    letter-spacing: 0.02em;
+    word-spacing: 0.2em;
     color: oklch(84% 0.03 80 / 0.8);
+}
+
+.hm-sc::first-letter {
+    text-transform: uppercase;
 }
 
 .hm-st {
@@ -2048,7 +2060,7 @@ header > .hm-sp {
     }
 
     .hm-sc {
-        font-size: 21.2px;
+        font-size: 18px;
         line-height: 31.2px;
     }
 
@@ -22903,7 +22915,7 @@ header > .an-bt {
         height: 220px;
         padding: 58px 4px 0;
         writing-mode: vertical-rl;
-        font: 400 9px/1 var(--hd-font);
+        font: 340 8px/1 "JostL", sans-serif;
         letter-spacing: 0.34em;
         text-transform: uppercase;
         white-space: nowrap;
@@ -22935,7 +22947,7 @@ header > .an-bt {
         bottom: calc(100% + 14px);
         left: calc(50% - 0.25px);
         width: 0.5px;
-        height: 44px;
+        height: 38px;
         background: oklch(90% 0.03 80 / 0.34);
         box-shadow: 0 0 3px oklch(92% 0.04 85 / 0.25);
         transition: background-color 0.4s;
@@ -22984,6 +22996,7 @@ header > .an-bt {
 }
 
 body:has(.an-bt) > :is(.anniv, .on-this-day) {
+    --hd-font: "JostL", sans-serif;
     --cm: oklch(88% 0.03 80);
     --cd: oklch(86% 0.03 80 / 0.62);
     --cn: oklch(96% 0.02 85);
@@ -23059,14 +23072,14 @@ body:has(.an-bt) > .anniv {
     }
 
     &::before {
-        content: "Each and every day, ours.";
+        content: "Ours, one day at a time.";
         flex: 0 0 100%;
         order: -2;
         translate: none;
         margin: 0 0 12px;
-        font: 400 24.4px/36px "Corinthia", cursive;
-        letter-spacing: 0.01em;
-        word-spacing: 0.16em;
+        font: 400 22.7px/36px "Ms Madi", cursive;
+        letter-spacing: 0;
+        word-spacing: 0.1em;
         text-transform: none;
         color: var(--cm);
         animation: none;
@@ -23324,10 +23337,10 @@ body:has(.an-bt) > .on-this-day {
 
     .anchor::after {
         content: "back to that night";
-        font: 400 13.8px/17px "Corinthia", cursive;
-        letter-spacing: 0.02em;
-        word-spacing: 0.14em;
-        color: var(--cm);
+        font: 400 8px/17px var(--hd-font);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--cd);
     }
 }
 
@@ -23408,7 +23421,7 @@ body:has(.an-bt) > .anniv:has(.anniv-today) + .on-this-day {
 
         &::before {
             margin-bottom: 8px;
-            font-size: 21.1px;
+            font-size: 19.7px;
             line-height: 31.2px;
         }
 
