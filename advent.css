@@ -4039,7 +4039,7 @@ details.omk > div > small {
     content: "\E58E\2002 Two Years, Twenty-four Stars";
     display: block;
     translate: -0.9em 0;
-    font: 300 9px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 9px/1 "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.38em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -4051,7 +4051,7 @@ details.omk > div > small {
     position: absolute;
     right: 0;
     bottom: 0;
-    font: 300 7.5px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 7.5px/1 "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--vg-cap);
@@ -4060,7 +4060,7 @@ details.omk > div > small {
 .vg > small {
     display: block;
     margin-top: 10px;
-    font: 300 7.5px/1 "Open Sans", sans-serif;
+    font: 300 7.5px/1 "JostA", sans-serif;
     letter-spacing: 0.16em;
     color: var(--vg-cap);
 }
@@ -4137,7 +4137,7 @@ details.omk > div > small {
     left: 0;
     width: 22px;
     text-align: center;
-    font: 300 5px/1 "Open Sans", sans-serif;
+    font: 300 5px/1 "JostA", sans-serif;
     font-style: normal;
     letter-spacing: 0.1em;
     color: oklch(92% 0.01 240 / 0.45);
@@ -4205,7 +4205,7 @@ details.vg-s::after {
 
 .vg-c > small {
     display: block;
-    font: 300 7.5px/1 "Open Sans", sans-serif;
+    font: 300 7.5px/1 "JostA", sans-serif;
     letter-spacing: 0.24em;
     color: var(--vg-cap);
 }
@@ -4262,14 +4262,14 @@ details.vg-s::after {
 }
 
 .vg-l > summary > b {
-    font: 400 7px/1 "Open Sans", sans-serif;
+    font: 400 7px/1 "JostA", sans-serif;
     letter-spacing: 0.34em;
     text-indent: 0.34em;
     text-transform: uppercase;
 }
 
 .vg-l > summary > span {
-    font: 200 20px/1 "AnNum", "Open Sans", sans-serif;
+    font: 200 20px/1 "AnNum", "JostA", sans-serif;
     letter-spacing: 0.06em;
 }
 

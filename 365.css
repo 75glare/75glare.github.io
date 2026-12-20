@@ -62,6 +62,15 @@
     font-style: normal;
 }
 
+@font-face {
+    font-family: "JostA";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/jost:vf@latest/latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 108%;
+}
+
 :root {
     color-scheme: dark;
 
@@ -95,7 +104,7 @@
 
     /* --- Fonts --- */
     --hd-font: "Scope One", sans-serif;
-    --en-font: 'EllipsisFix', "Open Sans", "Zen Kaku Gothic Antique", sans-serif;
+    --en-font: 'EllipsisFix', "JostA", "Zen Kaku Gothic Antique", sans-serif;
     --klee-font: "Klee One", serif;
 
     /* --- Base Typography --- */
@@ -2296,7 +2305,7 @@ main,
     right: 0;
     bottom: 18px;
     padding-right: inherit;
-    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 9px/1 'EllipsisFix', "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--cap-color);
@@ -5786,7 +5795,7 @@ main:has(> .bpk) {
     position: absolute;
     right: 1.2em;
     bottom: 1.3em;
-    font: 300 0.75em/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 0.75em/1 'EllipsisFix', "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.1em;
     color: var(--c);
 }
@@ -13022,7 +13031,7 @@ main:has(> .np:only-child) {
     display: block;
     margin-top: 2.2em;
     text-align: right;
-    font: 300 0.92em/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 0.92em/1 'EllipsisFix', "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.12em;
     color: var(--c);
 }
@@ -13364,7 +13373,7 @@ details.plf > .pg-qt {
         border-radius: 0;
         background: none;
         box-shadow: none;
-        font: 300 0.76em/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
+        font: 300 0.76em/1 'EllipsisFix', "JostA", sans-serif, "Phosphor-Light";
         letter-spacing: 0.28em;
         text-transform: uppercase;
         color: color-mix(in srgb, var(--color) 80%, transparent);
@@ -13403,7 +13412,7 @@ details.plf > .pg-qt {
         padding: 0.45em 0.9em 0.45em 1em;
         border: 1px solid var(--ui-border);
         border-radius: 999px;
-        font: 1em/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
+        font: 1em/1 'EllipsisFix', "JostA", sans-serif, "Phosphor-Light";
         letter-spacing: 0.12em;
         text-transform: none;
         color: color-mix(in srgb, var(--black) 80%, transparent);
@@ -15858,9 +15867,10 @@ details.tc .tc-sub {
 }
 
 .nb-bt > details > summary {
-    padding: 0 7px 0 6px;
+    padding: 0 6.375px 0 5.375px;
     font-size: 0.86em;
-    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
     color: color-mix(in srgb, var(--black) 55%, transparent);
     background: var(--tb);
     border-color: color-mix(in srgb, var(--black) 10%, transparent);
@@ -16114,7 +16124,7 @@ details.tc .tc-sub {
     }
 
     .nb-bt > details > summary {
-        padding: 0 4px;
+        padding: 0 3.375px;
     }
 
     .nb:not(.tt) {
@@ -22584,7 +22594,7 @@ body>span[style*="color"] {
 }
 
 .anniv::before {
-    font: 300 9px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 9px/1 "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.42em;
     translate: -0.9em 0;
     text-transform: uppercase;
@@ -22596,7 +22606,7 @@ body>span[style*="color"] {
     position: absolute;
     right: 16px;
     bottom: 15px;
-    font: 300 7.5px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 7.5px/1 "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--cap);
@@ -22636,7 +22646,7 @@ body>span[style*="color"] {
     order: 3;
     translate: -0.82em 0;
     margin-top: 10px;
-    font: 300 8px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 8px/1 "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.26em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--ink) 80%, transparent);
@@ -22660,7 +22670,7 @@ body>span[style*="color"] {
 .anniv-since .anniv-days b {
     display: block;
     margin: 0;
-    font: 200 40px/1 "AnNum", "Open Sans", sans-serif;
+    font: 200 40px/1 "AnNum", "JostA", sans-serif;
     letter-spacing: 0.02em;
     color: var(--hi);
     text-shadow: 0 0 14px oklch(85% 0.04 240 / 0.3);
@@ -22714,7 +22724,7 @@ body>span[style*="color"] {
 .on-this-day-ago::before {
     content: "1";
     display: block;
-    font: 200 24px/1 "AnNum", "Open Sans", sans-serif;
+    font: 200 24px/1 "AnNum", "JostA", sans-serif;
     color: var(--hi);
     text-shadow: 0 0 14px oklch(90% 0.03 230 / 0.35);
 }
@@ -22723,7 +22733,7 @@ body>span[style*="color"] {
     content: "Year ago";
     display: block;
     margin-top: 5px;
-    font: 300 7px/1 "Open Sans", sans-serif;
+    font: 300 7px/1 "JostA", sans-serif;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -22750,7 +22760,7 @@ body>span[style*="color"] {
 
 .on-this-day .anchor::after {
     content: "Read the page\2002\E092";
-    font: 300 7.5px/1 "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 7.5px/1 "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: color-mix(in srgb, var(--ink) 72%, transparent);
@@ -22862,94 +22872,104 @@ body>span[style*="color"] {
 
 /* --- Cover Button & Popup (.an-bt) --- */
 header > .an-bt {
-    margin-top: 10px;
-    animation: hm-in 1s ease-out 2.7s backwards;
+    position: static;
+    height: 0;
+    margin: 0;
+    animation: none;
 
     body:not(:has(> :is(.anniv, .on-this-day))) & {
         display: none;
     }
 
     > summary {
+        position: absolute;
+        top: 18px;
+        right: 16px;
+        z-index: 899;
         display: flex;
         align-items: center;
-        padding: 8px 12px;
-        border-radius: 20px;
+        justify-content: center;
+        gap: 12px;
+        height: 220px;
+        padding: 58px 4px 0;
+        writing-mode: vertical-rl;
         font: 400 9px/1 var(--hd-font);
-        letter-spacing: 0.28em;
-        text-indent: 0.28em;
+        letter-spacing: 0.34em;
         text-transform: uppercase;
         white-space: nowrap;
-        color: oklch(86% 0.03 80 / 0.6);
-    }
-
-    > summary > i {
-        margin-right: 6px;
-        translate: 0 -1px;
-        display: block;
-        height: 13px;
-        font-size: 13px;
-        line-height: 13px;
-        text-indent: 0;
-        letter-spacing: 0;
-    }
-
-    > summary:focus-visible {
-        box-shadow: 0 0 0 1px oklch(86% 0.03 80 / 0.4);
+        color: oklch(90% 0.03 80 / 0.8);
+        transition: color 0.4s;
+        animation: an-dim 1.2s ease-out 2.7s backwards;
     }
 
     > summary:not(.cl-sm)::before {
         content: none;
     }
 
-    &[open] > summary:not(.cl-sm)::before {
-        content: "\E4F6\2002 close";
-        visibility: visible;
-        position: fixed;
-        inset: min(50% + var(--j) + var(--ch), 100% - 44px - max(14px, env(safe-area-inset-bottom))) 0 auto;
-        z-index: 902;
+    > summary > i {
+        position: relative;
         display: block;
-        width: 120px;
+        margin: 0;
+        writing-mode: horizontal-tb;
+        font-size: 13px;
+        line-height: 13px;
+        letter-spacing: 0;
+        color: oklch(88% 0.05 84 / 0.6);
+        text-shadow: 0 0 5px oklch(90% 0.05 85 / 0.35);
+        transition: color 0.4s;
+    }
+
+    > summary > i::after {
+        content: "";
+        position: absolute;
+        bottom: calc(100% + 14px);
+        left: calc(50% - 0.25px);
+        width: 0.5px;
         height: 44px;
-        margin: 0 auto;
-        font: 400 10px/44px var(--hd-font), "Phosphor-Light";
-        letter-spacing: 0.24em;
-        text-indent: 0;
-        text-align: center;
-        color: oklch(88% 0.03 80 / 0.8);
-        animation: an-dim 0.6s ease-out 0.3s both;
+        background: oklch(90% 0.03 80 / 0.34);
+        box-shadow: 0 0 3px oklch(92% 0.04 85 / 0.25);
+        transition: background-color 0.4s;
+    }
+
+    &[open] > summary {
+        color: oklch(96% 0.02 85);
+    }
+
+    &[open] > summary > i {
+        color: oklch(92% 0.05 85 / 0.9);
+    }
+
+    &[open] > summary > i::after {
+        background: oklch(92% 0.03 85 / 0.5);
+    }
+
+    > summary::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        visibility: visible;
+        background: oklch(13% 0.035 252 / 0);
+        pointer-events: none;
+        transition: background-color 0.45s ease;
     }
 
     &[open] > summary::after {
-        content: "";
-        position: fixed;
-        inset: -60px 0 auto;
-        z-index: 900;
-        height: calc(100vh + 120px);
-        height: calc(100lvh + 120px);
-        background: oklch(13% 0.035 252 / 0.48);
+        background: oklch(13% 0.035 252 / 0.42);
+        pointer-events: auto;
         cursor: default;
-        visibility: visible;
-        animation: an-sky 1.8s ease-in-out both;
+    }
+}
+
+@media (min-width: 701px) {
+    header > .an-bt > summary {
+        right: -96px;
     }
 }
 
 @media (hover: hover) {
     header > .an-bt > summary:hover {
         color: oklch(97% 0.02 85);
-    }
-}
-
-html:has(.an-bt[open]) {
-    background-color: color-mix(in oklch, var(--sky-edge), oklch(13% 0.035 252) 48%);
-}
-
-/* --j 記念日の下端の位置、--ch そこから CLOSE までの距離 */
-body:has(.an-bt) {
-    --j: 124px;
-    --ch: 64px;
-
-    &:has(> .on-this-day) {
-        --ch: 111px;
     }
 }
 
@@ -22960,33 +22980,53 @@ body:has(.an-bt) > :is(.anniv, .on-this-day) {
     --cl: oklch(90% 0.025 85 / 0.3);
     display: none;
     position: fixed;
-    inset: calc(50% - 30px) 0 auto;
+    inset: 50% 0 auto;
     z-index: 901;
-    width: min(100% - 32px, 340px);
+    width: min(100vw - 88px, 284px);
     margin: 0 auto;
+    padding: 24px 16px 26px;
     translate: 0 -50%;
-    background: none;
-    box-shadow: none;
-    outline: 0;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    border: 1px solid oklch(90% 0.025 85 / 0.22);
+    border-radius: 0;
+    outline: 1px solid oklch(90% 0.025 85 / 0.1);
+    outline-offset: -6px;
+    background: linear-gradient(170deg, oklch(24% 0.055 252), oklch(20% 0.05 254) 55%, oklch(18% 0.046 256));
+    box-shadow: var(--glass-top), 0 14px 44px -12px oklch(8% 0.03 252 / 0.6);
     font-feature-settings: normal;
     pointer-events: none;
-    animation: an-dim 0.8s ease-out 0.7s backwards;
-}
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition: opacity 0.45s ease, transform 0.45s ease, display 0.45s allow-discrete;
 
-/* 開いている間は表紙を消して、夜空だけ残す */
-body:has(.an-bt[open]) > :not(.anniv, .on-this-day) {
-    visibility: hidden;
-    transition: visibility 0s 0.5s;
-}
-
-body:has(.an-bt[open]) {
-    color: transparent;
-
-    > :is(.anniv, .on-this-day) {
-        color: oklch(42.5% 0.045 249);
+    @media (min-width: 701px) {
+        width: 320px;
     }
+}
+
+body:has(.an-bt) {
+    --sx: 78px;
+
+    &:has(> .anniv > :nth-child(2)) {
+        --sx: 117px;
+    }
+
+    &:has(> .anniv > :nth-child(3)) {
+        --sx: 100px;
+    }
+
+    &:has(> .anniv > :nth-child(4)) {
+        --sx: 139px;
+    }
+
+    &:has(> .anniv > .anniv-today):has(> .anniv > :nth-child(3)):not(:has(> .anniv > :nth-child(4))) {
+        --sx: 117px;
+    }
+}
+
+body:has(.an-bt[open]) > :is(.anniv, .on-this-day) {
+    opacity: 1;
+    transform: none;
+    animation: an-pop 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
 }
 
 body:has(.an-bt[open]) > .anniv {
@@ -22998,24 +23038,23 @@ body:has(.an-bt[open]) > .on-this-day {
 }
 
 body:has(.an-bt) > .anniv {
-    --ms: 200px;
-    --mn: 60px;
+    --ms: 150px;
+    --mn: 46px;
     flex-flow: row wrap;
     justify-content: center;
-    padding: 0 0 26px;
 
     &:has(+ .on-this-day) {
-        inset: auto 0 calc(50% - var(--j));
+        inset: auto 0 calc(50% - var(--sx));
         translate: none;
     }
 
     &::before {
-        content: "the days are ours.";
+        content: "each and every day, ours.";
         flex: 0 0 100%;
         order: -2;
         translate: none;
-        margin: 0 0 20px;
-        font: 400 37px/1.2 "Mr De Haviland", cursive;
+        margin: 0 0 12px;
+        font: 400 30px/1.2 "Mr De Haviland", cursive;
         letter-spacing: 0.01em;
         word-spacing: 0.16em;
         text-transform: none;
@@ -23024,29 +23063,43 @@ body:has(.an-bt) > .anniv {
     }
 
     &::after {
-        content: "and all the ones to come";
+        content: "and all the ones to come\A\A\A\E4F6\2002 close";
         position: static;
         flex: 0 0 100%;
         order: 2;
         margin-top: 22px;
-        font: 400 8px/1 var(--hd-font);
+        font: 400 8px/1.4 var(--hd-font), "Phosphor-Light";
         letter-spacing: 0.24em;
         text-indent: 0.24em;
         text-transform: uppercase;
+        white-space: pre-line;
         color: var(--cd);
         animation: none;
     }
 
     &:has(.anniv-today)::before {
-        content: "happy anniversary.";
+        content: "another year, still ours.";
     }
 
     &:has(.anniv-today)::after {
-        content: "here's to us, and many more years";
+        content: "to us, always.\A\A\A\E4F6\2002 close";
     }
 
     &:has(> :nth-child(3)):not(:has(.anniv-today))::after,
     &:has(> :nth-child(4))::after {
+        content: "\E4F6\2002 close";
+    }
+
+    &:has(+ .on-this-day)::after {
+        content: "and all the ones to come";
+    }
+
+    &:has(+ .on-this-day):has(.anniv-today)::after {
+        content: "to us, always.";
+    }
+
+    &:has(+ .on-this-day):has(> :nth-child(3)):not(:has(.anniv-today))::after,
+    &:has(+ .on-this-day):has(> :nth-child(4))::after {
         content: none;
     }
 
@@ -23080,18 +23133,18 @@ body:has(.an-bt) > .anniv {
     }
 
     > .anniv-item::before {
-        content: "days to go";
+        content: "days away";
         order: 3;
         translate: none;
         margin: 6px 0 0;
-        font: 400 7.5px/1 var(--hd-font);
+        font: 400 8px/1 var(--hd-font);
         letter-spacing: 0.2em;
         text-indent: 0.2em;
         color: var(--cd);
     }
 
     > .anniv-since::before {
-        content: "days with you";
+        content: "days of us";
     }
 
     /* 月（当日のもの、なければ1つ目） */
@@ -23185,13 +23238,14 @@ body:has(.an-bt) > .anniv {
 
     > .anniv-today::after {
         content: "thank you\A for every day";
-        margin-top: calc(var(--ms) * 0.04);
-        font: 400 calc(var(--ms) * 0.1)/1.1 "Mr De Haviland", cursive;
+        margin-top: calc(var(--ms) * 0.08);
+        font: 400 8px/2 var(--hd-font);
         white-space: pre;
         text-align: center;
-        letter-spacing: 0.01em;
-        word-spacing: 0.14em;
-        color: var(--cm);
+        text-transform: uppercase;
+        letter-spacing: 0.26em;
+        text-indent: 0.26em;
+        color: oklch(85% 0.085 82 / 0.85);
     }
 
     > .anniv-today ~ .anniv-today {
@@ -23210,35 +23264,38 @@ body:has(.an-bt) > .anniv {
     }
 }
 
-body:has(.an-bt):has(> .anniv > :nth-child(3)) {
-    --j: 112px;
-}
-
-body:has(.an-bt):has(> .anniv > :nth-child(4)) {
-    --j: 148px;
-}
-
-body:has(.an-bt):not(:has(> .anniv > :nth-child(2))) {
-    --j: 86px;
-}
-
 body:has(.an-bt) > .on-this-day {
-    padding: 24px 16px 36px;
-    border-top: 1px solid;
-    border-image: linear-gradient(90deg, transparent, var(--cl), transparent) 1;
+    padding: 24px 16px 74px;
+
+    &::after {
+        content: "\E4F6\2002 close";
+        position: absolute;
+        inset: auto 0 16px;
+        font: 400 8px/1 var(--hd-font), "Phosphor-Light";
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+        text-align: center;
+        text-transform: uppercase;
+        color: var(--cd);
+    }
 
     .anniv + & {
-        inset: calc(50% + var(--j)) 0 auto;
+        inset: calc(50% + var(--sx)) 0 auto;
         translate: none;
+        border-top: 0;
     }
 
     .on-this-day-ago::before {
         color: var(--cn);
     }
 
+    .on-this-day-item {
+        grid-template-columns: 74px 1fr;
+    }
+
     .on-this-day-ago::after {
-        content: "year ago";
-        font: 400 7px/1 var(--hd-font);
+        content: "orbit ago";
+        font: 400 8px/1 var(--hd-font);
         letter-spacing: 0.18em;
         color: var(--cd);
     }
@@ -23248,13 +23305,13 @@ body:has(.an-bt) > .on-this-day {
     }
 
     .anchor {
-        bottom: 4px;
+        bottom: 42px;
         padding: 6px 0;
         pointer-events: auto;
     }
 
     .anchor::after {
-        content: "turn back to that night";
+        content: "back to that night";
         font: 400 17px/1 "Mr De Haviland", cursive;
         letter-spacing: 0.02em;
         word-spacing: 0.14em;
@@ -23262,75 +23319,151 @@ body:has(.an-bt) > .on-this-day {
     }
 }
 
-/* 縦の短い画面：月は大きいまま、題と行間を詰める */
-@media (max-height: 620px) {
+body:has(.an-bt) > .anniv:has(.anniv-today) {
+    --gd: oklch(85% 0.085 82);
+    border-color: oklch(85% 0.085 82 / 0.5);
+    outline-color: oklch(85% 0.085 82 / 0.24);
+    background:
+        radial-gradient(ellipse 80% 46% at 50% 36%, oklch(58% 0.08 78 / 0.2), transparent 70%),
+        linear-gradient(170deg, oklch(24% 0.055 252), oklch(20% 0.05 254) 55%, oklch(18% 0.046 256));
+    box-shadow: var(--glass-top), 0 0 46px -10px oklch(85% 0.09 82 / 0.4), 0 14px 44px -12px oklch(8% 0.03 252 / 0.6);
+
+    &::before {
+        margin-block: -6px 6px;
+        padding-block: 6px;
+        background: linear-gradient(100deg, var(--gd) 40%, oklch(99% 0.02 90) 50%, var(--gd) 60%) 100% 0 / 300% 100% no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: an-gleam 2.6s ease-in-out 0.9s 3 backwards;
+    }
+
+    &::after {
+        color: oklch(85% 0.085 82 / 0.8);
+    }
+
+    > .anniv-today:not(.anniv-today ~ *) {
+        box-shadow: inset 0 0 0 0.5px oklch(88% 0.08 84 / 0.6), inset 0 0 30px oklch(88% 0.08 84 / 0.16), 0 0 60px -4px oklch(85% 0.09 82 / 0.5);
+
+        .anniv-label::before {
+            color: var(--gd);
+        }
+
+        .anniv-days::before,
+        .anniv-days::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 2px;
+            margin: -1px;
+            border-radius: 50%;
+            animation: an-glint 1.8s ease-in-out 1.2s 8 backwards;
+        }
+
+        .anniv-days::before {
+            box-shadow:
+                -98px -46px 0 0 var(--gd), -112px 8px 0 -0.5px oklch(97% 0.02 90), -94px 58px 0 0 var(--gd),
+                98px -40px 0 -0.5px oklch(97% 0.02 90), 114px 14px 0 0 var(--gd), 90px 62px 0 0 oklch(97% 0.02 90),
+                -62px -82px 0 -0.5px var(--gd), 66px -84px 0 0 var(--gd);
+        }
+
+        .anniv-days::after {
+            box-shadow:
+                -108px -20px 0 -0.5px oklch(97% 0.02 90), -84px 32px 0 0 var(--gd), -110px 40px 0 -0.5px var(--gd),
+                106px -16px 0 0 oklch(97% 0.02 90), 86px 36px 0 -0.5px var(--gd), 112px 46px 0 -0.5px var(--gd),
+                -84px -70px 0 0 oklch(97% 0.02 90), 84px -66px 0 -0.5px oklch(97% 0.02 90);
+            animation-delay: 2.1s;
+        }
+    }
+}
+
+body:has(.an-bt) > .anniv:has(.anniv-today) + .on-this-day {
+    border-color: oklch(85% 0.085 82 / 0.5);
+    outline-color: oklch(85% 0.085 82 / 0.24);
+    box-shadow: var(--glass-top), 0 0 46px -10px oklch(85% 0.09 82 / 0.4), 0 14px 44px -12px oklch(8% 0.03 252 / 0.6);
+}
+
+@keyframes an-gleam { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes an-glint { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (max-height: 700px) {
     body:has(.an-bt) > .anniv {
-        --ms: 184px;
-        --mn: 56px;
+        --ms: 120px;
+        --mn: 38px;
         padding-bottom: 18px;
 
         &::before {
-            margin-bottom: 12px;
-            font-size: 32px;
+            margin-bottom: 8px;
+            font-size: 26px;
         }
 
         &::after {
-            margin-top: 16px;
+            margin-top: 14px;
         }
 
         &:has(> :nth-child(4)) {
-            --ms: 172px;
-            --mn: 52px;
+            --ms: 112px;
+            --mn: 36px;
         }
 
         > .anniv-item {
-            margin-top: 13px;
+            margin-top: 10px;
+        }
+    }
+
+    body:has(.an-bt) {
+        --sx: 56px;
+
+        &:has(> .anniv > :nth-child(2)) {
+            --sx: 91px;
+        }
+
+        &:has(> .anniv > :nth-child(3)) {
+            --sx: 78px;
+        }
+
+        &:has(> .anniv > :nth-child(4)) {
+            --sx: 109px;
+        }
+
+        &:has(> .anniv > .anniv-today):has(> .anniv > :nth-child(3)):not(:has(> .anniv > :nth-child(4))) {
+            --sx: 91px;
         }
     }
 
     body:has(.an-bt) > .anniv + .on-this-day {
-        padding: 17px 16px 32px;
-    }
-
-    body:has(.an-bt) {
-        --j: 107px;
-        --ch: 58px;
-
-        &:has(> .on-this-day) {
-            --ch: 98px;
-        }
-    }
-
-    body:has(.an-bt):has(> .anniv > :nth-child(3)) {
-        --j: 97px;
-    }
-
-    body:has(.an-bt):has(> .anniv > :nth-child(4)) {
-        --j: 130px;
-    }
-
-    body:has(.an-bt):not(:has(> .anniv > :nth-child(2))) {
-        --j: 70px;
+        padding: 17px 16px 70px;
     }
 }
 
 @media (max-height: 535px) {
     body:has(.an-bt) > .anniv:has(> :nth-child(2)) {
-        --ms: 144px;
-        --mn: 44px;
+        --ms: 104px;
+        --mn: 32px;
     }
 }
 
-@keyframes an-sky { from { background-color: oklch(13% 0.035 252 / 0); } 30%, 40% { background-color: oklch(13% 0.035 252); } }
+@keyframes an-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @keyframes an-dim { from { opacity: 0; } }
 @keyframes an-orbit { from { rotate: -250deg; opacity: 0; } 25% { opacity: 1; } to { rotate: 0deg; opacity: 1; } }
 @keyframes an-mist { from { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 @keyframes an-sheen { from { background-position: 170% 0, 0 0; } to { background-position: -70% 0, 0 0; } }
 
+@media (min-width: 701px) and (min-height: 600px) {
+    body:has(.an-bt) > :is(.anniv, .on-this-day) {
+        zoom: 1.2;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     body:has(.an-bt) > .anniv > .anniv-item,
     body:has(.an-bt) > .anniv > .anniv-item::before,
-    body:has(.an-bt) > .anniv > .anniv-item::after {
+    body:has(.an-bt) > .anniv > .anniv-item::after,
+    body:has(.an-bt) > .anniv::before,
+    body:has(.an-bt) > .anniv .anniv-days::before,
+    body:has(.an-bt) > .anniv .anniv-days::after {
         animation: none !important;
     }
 }
@@ -25951,7 +26084,7 @@ details.fs.g[open] > summary {
 .post:has(> .post-body > :is(.g_box, .n_box, .hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head > .post-no {
     display: inline-block;
     margin-left: 0;
-    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif;
+    font: 300 9px/1 'EllipsisFix', "JostA", sans-serif;
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--pn-c) !important;
@@ -25984,7 +26117,7 @@ details.fs.g[open] > summary {
 
 .post:has(> .post-body > :is(.g_box, .n_box) > h2[data-date]):not(:has(> .post-body > :is(.g_box, .n_box) > .or-bg:not(.ce))) > .post-head::before {
     content: var(--pn-cap) "\2005\00B7\2005";
-    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 9px/1 'EllipsisFix', "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--cap-color);
@@ -26033,7 +26166,7 @@ details.fs.g[open] > summary {
 
 .post:has(> .post-body > :is(.hs, .gx, .rn, .yu, .um, .aj, .mz) > h2) > .post-head::before {
     content: var(--pn-cap) "\2005\00B7\2005";
-    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 9px/1 'EllipsisFix', "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: var(--cap-color);
@@ -26090,7 +26223,7 @@ details.fs.g[open] > summary {
 
 .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head::before {
     content: "\E2D2\2002 For two\2005\00B7\2005";
-    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif, "Phosphor-Light";
+    font: 300 9px/1 'EllipsisFix', "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: color-mix(in srgb, var(--color) 55%, transparent);
@@ -26108,7 +26241,7 @@ details.fs.g[open] > summary {
 .post:has(> .post-body > main > h2[data-date]):not(:has(> .post-body > main > .or-bg:not(.ce))) > .post-head > .post-no {
     display: inline-block;
     margin-left: 0;
-    font: 300 9px/1 'EllipsisFix', "Open Sans", sans-serif;
+    font: 300 9px/1 'EllipsisFix', "JostA", sans-serif;
     letter-spacing: 0.14em;
     white-space: nowrap;
     color: color-mix(in srgb, var(--nanami) 55%, transparent) !important;
