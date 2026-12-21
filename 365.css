@@ -15231,8 +15231,8 @@ details.tc .tc-sub {
     inset: 0;
     border-radius: 50%;
     background:
-        linear-gradient(color-mix(in srgb, var(--black) 22%, transparent), color-mix(in srgb, var(--black) 22%, transparent)) center / 1px 100% no-repeat,
-        linear-gradient(color-mix(in srgb, var(--black) 22%, transparent), color-mix(in srgb, var(--black) 22%, transparent)) center / 100% 1px no-repeat;
+        linear-gradient(transparent 6%, color-mix(in srgb, var(--black) 22%, transparent) 6% 43%, transparent 43% 57%, color-mix(in srgb, var(--black) 22%, transparent) 57% 94%, transparent 94%) center / 1px 100% no-repeat,
+        linear-gradient(90deg, transparent 6%, color-mix(in srgb, var(--black) 22%, transparent) 6% 43%, transparent 43% 57%, color-mix(in srgb, var(--black) 22%, transparent) 57% 94%, transparent 94%) center / 100% 1px no-repeat;
     box-shadow: inset 0 0 34px oklch(0% 0 0 / 0.75);
     opacity: 0.9;
     pointer-events: none;
@@ -19433,7 +19433,7 @@ main.lib > details.mv > div > .ck {
     margin-left: -1.3cqw;
     background: linear-gradient(to top, oklch(72% 0.012 255), oklch(98% 0.004 250));
     clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
-    rotate: 305deg;
+    rotate: 180.5deg;
     animation: ck-hr 43200s steps(720) infinite;
 }
 
@@ -19443,7 +19443,7 @@ main.lib > details.mv > div > .ck {
     margin-left: -1cqw;
     background: linear-gradient(to top, color-mix(in oklch, var(--gjo) 80%, black), var(--cg));
     clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
-    rotate: 60deg;
+    rotate: 6deg;
     animation: ck-mn 3600s steps(3600) infinite;
 }
 
@@ -19696,21 +19696,21 @@ main.lib > details.mv > div > .ck {
 
 @keyframes ck-hr {
     from {
-        rotate: 305deg;
+        rotate: 180.5deg;
     }
 
     to {
-        rotate: 665deg;
+        rotate: 540.5deg;
     }
 }
 
 @keyframes ck-mn {
     from {
-        rotate: 60deg;
+        rotate: 6deg;
     }
 
     to {
-        rotate: 420deg;
+        rotate: 366deg;
     }
 }
 

@@ -3175,7 +3175,7 @@ details.ck-row > summary span {
     });
 
     function clockHTML() {
-        let ph = 305, pm = 60;
+        let ph = 180.5, pm = 6;
         const mod = (a) => ((a % 360) + 360) % 360;
         const rows = [1, 2, 3, 4].map((k) => {
             const raw = $('ck-t' + k).value.trim().replace(/[：]/g, ':').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
