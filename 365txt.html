@@ -3218,13 +3218,13 @@ details.ck-row > summary span {
     // iPhone（ロック画面）：閉じているとロック画面（日付・時刻・通知）、押すとトークが開いて、下まで読むと最後の返事が届く
     const LSC_EX = {
         g: {
-            to: '七海', dt: '2026-11-18', tm: '2:30', wp: 'g',
+            to: '七海', dt: '2026-11-18', tm: '2:30', wp: 'g', we: 'mn', tp: '12', bt: '23',
             nf: [{ k: 'call', h: '', s: '', t: '1:48', m: '' }, { k: 'msg', h: '', s: '毛布、出しておきました。', t: '1:52', m: '3' }, { k: 'rem', h: 'しし座流星群', s: '今夜がピーク', t: '0:00', m: '' }],
             ch: [{ k: 'cd', w: 'g', t: '', s: '11/17' }, { k: 't', w: 'g', t: '21:02', s: '今日の任務、ちょっと遠い' }, { k: 't', w: 'g', t: '21:03', s: '帰り何時になるかわかんない' }, { k: 't', w: 'n', t: '21:10', s: 'お気をつけて。' }, { k: 't', w: 'n', t: '23:30', s: 'しし座流星群、今夜がピークだそうです。' }, { k: 't', w: 'n', t: '23:31', s: '任務が終わったら、空を見てください。' }, { k: 'cd', w: 'g', t: '', s: '不在着信　1:48' }, { k: 't', w: 'n', t: '1:50', s: 'ベランダにいます。' }, { k: 't', w: 'n', t: '1:52', s: '毛布、出しておきました。' }],
             rp: '今着いた。まだ流れてる？', rt: '2:30',
         },
         n: {
-            to: '五条さん', dt: '2026-11-18', tm: '6:05', wp: 'n',
+            to: '五条さん', dt: '2026-11-18', tm: '6:05', wp: 'n', we: 'sn', tp: '14', bt: '88',
             nf: [{ k: 'call', h: '', s: '', t: '3:12', m: '' }, { k: 'pic', h: '', s: '', t: '3:10', m: '6' }, { k: 'rem', h: 'ゴミ出し', s: '燃えるゴミ（8 時まで）', t: '6:00', m: '' }],
             ch: [{ k: 'cd', w: 'g', t: '', s: '11/18' }, { k: 't', w: 'n', t: '1:50', s: 'ベランダにいます。' }, { k: 't', w: 'g', t: '2:30', s: '今着いた。まだ流れてる？' }, { k: 't', w: 'g', t: '2:41', s: '七海寝てる……' }, { k: 't', w: 'g', t: '2:42', s: '毛布かけといたよ' }, { k: 't', w: 'g', t: '3:02', s: '流れ星見た！' }, { k: 't', w: 'g', t: '3:03', s: '七海の分もお願いしといた' }, { k: 'pic', w: 'g', t: '3:10', s: '' }, { k: 't', w: 'g', t: '3:10', s: '帰りにコンビニ寄った' }, { k: 'cd', w: 'g', t: '', s: '不在着信　3:12' }],
             rp: '何をお願いしたんですか。', rt: '6:05',
@@ -3252,6 +3252,9 @@ details.ck-row > summary span {
             ${pk('wp', [['g', '夜空と月'], ['n', '海と青空']], L.wp)}
             <div><p>相手の名前（トークのいちばん上と、電話・メッセージの通知に出る）</p><input type="text" autocomplete="off" data-f="to" value="${v(L.to)}" placeholder="${L.own === 'g' ? '七海' : '五条さん'}"></div>
             <div class="row"><div><p>日付（曜日は自動）</p><input type="date" data-f="dt" value="${v(L.dt)}"></div><div><p>時刻（大きく出る）</p><input type="text" autocomplete="off" inputmode="numeric" data-f="tm" value="${v(L.tm)}" placeholder="2:30"></div></div>
+            <p>天気（日付の横に小さく出る）</p>
+            ${pk('we', [['mn', '夜'], ['sn', '晴れ'], ['cl', 'くもり'], ['', 'なし']], L.we)}
+            <div class="row"><div><p>気温（°は自動）</p><input type="text" autocomplete="off" inputmode="numeric" data-f="tp" value="${v(L.tp)}" placeholder="12"></div><div><p>電池の残り（%）</p><input type="text" autocomplete="off" inputmode="numeric" data-f="bt" value="${v(L.bt)}" placeholder="80"></div></div>
             </details>
             ${L.nf.map((n, i) => `<details class="ck-row"${i === 0 ? ' open' : ''}><summary><b>通知 ${i + 1}</b><span id="lsc-sum-n${i}"></span></summary>
             <p>種類</p>
@@ -3313,8 +3316,10 @@ details.ck-row > summary span {
                     L.own = val;
                     if (L.wp === old.wp) L.wp = val;
                     if (L.to === old.to) L.to = LSC_EX[val].to;
+                    ['we', 'tp', 'bt'].forEach((f) => { if (L[f] === old[f]) L[f] = LSC_EX[val][f]; });
                 }
             } else if (p.dataset.p === 'wp') L.wp = val;
+            else if (p.dataset.p === 'we') L.we = val;
             else if (p.dataset.p === 'nf') L.nf[Number(p.dataset.i)].k = val;
             else if (it && p.dataset.p === 'w') L.ch[Number(it.dataset.i)].w = val;
             else if (it && p.dataset.p === 'k') L.ch[Number(it.dataset.i)].k = val;
@@ -3354,7 +3359,7 @@ details.ck-row > summary span {
             const s = safe(n.s.trim()) || ({ call: '不在着信', pic: '写真を送信しました' }[n.k] || '');
             const more = num(n.m);
             const many = /^\d+$/.test(more) && Number(more) > 0;
-            const cls = ['lsc-nf', n.k === 'call' ? 'call' : '', n.k === 'pic' ? 'pic' : '', many ? 'stk' : '', n.k === 'msg' || n.k === 'pic' ? p : ''].filter((x) => x).join(' ');
+            const cls = ['lsc-nf', n.k === 'call' ? 'call' : '', n.k === 'pic' ? 'pic' : '', n.k === 'rem' ? 'rem' : '', many ? 'stk' : '', n.k === 'msg' || n.k === 'pic' ? p : ''].filter((x) => x).join(' ');
             const t = num(n.t);
             return `<span class="${cls}"><small>${n.k === 'call' ? '電話' : n.k === 'rem' ? 'リマインダー' : 'メッセージ'}${t ? `<i>${safe(t)}</i>` : ''}</small>${h ? `<b>${h}</b>` : ''}${s}${many ? `<em>ほか ${Number(more)} 件</em>` : ''}${n.k === 'pic' ? '<i class="lsc-th"></i>' : ''}</span>`;
         }).join('');
@@ -3367,8 +3372,13 @@ details.ck-row > summary span {
             return s ? `<div class="${tag(r.w)}"${rd}${dt(r.t)}>${s}</div>` : '';
         }).join('');
         const rp = safe(L.rp.trim());
+        const bv = parseInt(num(L.bt || ''), 10);
+        const bt = Number.isNaN(bv) ? 80 : Math.max(0, Math.min(100, bv));
+        const tp = safe(num(L.tp || ''));
+        const we = L.we ? `<span class="w" data-i="${L.we}">${tp ? `${tp}°` : ''}</span>` : '';
+        const sb = `<span class="lsc-sb"><span>Jujutsu</span><span class="sb-r"><span class="sb-sg"></span><span class="sb-wf"></span><span class="sb-bt" style="--bt:${bt}%"></span></span></span>`;
         const reply = rp ? `<span class="lsc-dots">入力中…</span><div class="${tag(o)} lsc-ty"${dt(L.rt)}>${rp}</div>` : '';
-        return `<details class="lsc${L.wp === 'n' ? ' lsc-um' : ''}"><summary data-to="${attr(to)}"><span class="lsc-dt">${date}</span><span class="lsc-tm">${safe(num(L.tm) || '2:30')}</span><span class="lsc-mn"></span>${nf}<span class="lsc-ul">Tap to unlock</span></summary><div class="cw"><div class="ch"></div><div class="cb${o === 'n' ? ' rev' : ''}">${rows}${reply}</div><div class="cf"></div><div class="lsc-ip"><span>メッセージ</span></div></div></details>`;
+        return `<details class="lsc${L.wp === 'n' ? ' lsc-um' : ''}"><summary data-to="${attr(to)}">${sb}<span class="lsc-dt">${date}${we}</span><span class="lsc-tm">${safe(num(L.tm) || '2:30')}</span><span class="lsc-mn"></span>${nf}<span class="lsc-ul">Tap to unlock</span></summary><div class="cw"><div class="ch" data-a="${attr([...to][0] || '')}"></div><div class="cb${o === 'n' ? ' rev' : ''}">${rows}${reply}</div><div class="cf"></div><div class="lsc-ip"><span>メッセージ</span></div></div></details>`;
     }
     lscDraw();
     // 区切り線・BGM・表紙・手紙・星・空・本などの入力欄も下書きに残す（iPhone はタブを切り替えると読み込み直すことがある）
@@ -6286,6 +6296,7 @@ details.ck-row > summary span {
             if (d.lsc && typeof d.lsc === 'object' && Array.isArray(d.lsc.nf) && Array.isArray(d.lsc.ch)) {
                 const L0 = d.lsc, own = who2(L0.own, 'g');
                 state.lsc = { own, to: str(L0.to), dt: str(L0.dt), tm: str(L0.tm), wp: who2(L0.wp, own), rp: str(L0.rp), rt: str(L0.rt),
+                    we: ['mn', 'sn', 'cl', ''].includes(L0.we) ? L0.we : LSC_EX[own].we, tp: L0.tp === undefined ? LSC_EX[own].tp : str(L0.tp), bt: L0.bt === undefined ? LSC_EX[own].bt : str(L0.bt),
                     nf: [0, 1, 2].map((i) => { const n = rows(L0.nf)[i] || {}; return { k: LSC_NF.some((x) => x[0] === n.k) ? n.k : 'none', h: str(n.h), s: str(n.s), t: str(n.t), m: str(n.m) }; }),
                     ch: rows(L0.ch).map((r) => ({ k: LSC_CH.some((x) => x[0] === r.k) ? r.k : 't', w: who2(r.w, 'g'), t: str(r.t), s: str(r.s) })) };
                 lscDraw();
