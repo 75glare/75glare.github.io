@@ -2254,10 +2254,97 @@ header > .hm-sp {
         radial-gradient(circle at 187px 349px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
         linear-gradient(to bottom, oklch(7% 0.021 253 / 0.35), oklch(7% 0.021 253 / 0.22) 20%, oklch(7% 0.021 253 / 0.1) 40%, oklch(7% 0.021 253 / 0.03) 58%, transparent 72%),
         radial-gradient(ellipse 80% 80% at 0% 0%, oklch(6.2% 0.015 268 / 0.8), oklch(6.2% 0.015 268 / 0.5) 28%, oklch(6.2% 0.015 268 / 0.22) 52%, oklch(6.2% 0.015 268 / 0.06) 72%, transparent 88%),
-        radial-gradient(ellipse 120% 60% at 50% 105%, oklch(41.2% 0.089 225 / 0.52), oklch(41.2% 0.089 225 / 0.34) 28%, oklch(41.2% 0.089 225 / 0.14) 52%, oklch(41.2% 0.089 225 / 0.04) 70%, transparent 85%),
-        radial-gradient(ellipse 80% 45% at 90% 100%, oklch(37.7% 0.077 225 / 0.32), oklch(37.7% 0.077 225 / 0.18) 35%, oklch(37.7% 0.077 225 / 0.05) 62%, transparent 85%),
+        radial-gradient(ellipse 120% 60% at 50% 105%, oklch(41.2% 0.085 238 / 0.52), oklch(41.2% 0.085 238 / 0.34) 28%, oklch(41.2% 0.085 238 / 0.14) 52%, oklch(41.2% 0.085 238 / 0.04) 70%, transparent 85%),
+        radial-gradient(ellipse 80% 45% at 90% 100%, oklch(37.7% 0.075 240 / 0.32), oklch(37.7% 0.075 240 / 0.18) 35%, oklch(37.7% 0.075 240 / 0.05) 62%, transparent 85%),
         radial-gradient(ellipse 70% 70% at 100% 5%, oklch(8.8% 0.03 250 / 0.75), oklch(8.8% 0.03 250 / 0.48) 28%, oklch(8.8% 0.03 250 / 0.2) 52%, oklch(8.8% 0.03 250 / 0.05) 72%, transparent 88%),
         oklch(21.9% 0.051 248);
+}
+
+.hs:has(> .oc)::before {
+    box-shadow:
+        8px 18px 0 oklch(96% 0.01 240 / 0.61),
+        56px 12px 0 oklch(96% 0.01 240 / 0.66),
+        112px 45px 0 oklch(96% 0.01 240 / 0.61),
+        167px 78px 0 oklch(96% 0.01 240 / 0.72),
+        234px 156px 0 oklch(96% 0.01 240 / 0.61),
+        289px 234px 0 oklch(96% 0.01 240 / 0.66),
+        356px 167px 0 oklch(96% 0.01 240 / 0.61),
+        412px 34px 0 oklch(96% 0.01 240 / 0.66),
+        467px 123px 0 oklch(96% 0.01 240 / 0.61),
+        534px 56px 0 oklch(96% 0.01 240 / 0.72),
+        23px 245px 0 oklch(96% 0.01 240 / 0.61),
+        78px 156px 0 oklch(96% 0.01 240 / 0.66),
+        145px 34px 0 oklch(96% 0.01 240 / 0.61),
+        212px 345px 0 oklch(96% 0.01 240 / 0.72),
+        278px 267px 0 oklch(96% 0.01 240 / 0.61),
+        334px 312px 0 oklch(96% 0.01 240 / 0.66),
+        401px 234px 0 oklch(96% 0.01 240 / 0.61),
+        456px 289px 0 oklch(96% 0.01 240 / 0.66),
+        512px 212px 0 oklch(96% 0.01 240 / 0.61),
+        578px 145px 0 oklch(96% 0.01 240 / 0.72),
+        16px 312px 0 oklch(96% 0.01 240 / 0.56),
+        89px 278px 0 oklch(96% 0.01 240 / 0.50),
+        156px 323px 0 oklch(96% 0.01 240 / 0.56),
+        223px 278px 0 oklch(96% 0.01 240 / 0.44),
+        301px 201px 0 oklch(96% 0.01 240 / 0.56),
+        367px 78px 0 oklch(96% 0.01 240 / 0.56),
+        434px 89px 0 oklch(96% 0.01 240 / 0.66),
+        490px 34px 0 oklch(96% 0.01 240 / 0.56),
+        558px 289px 0 oklch(96% 0.01 240 / 0.50),
+        145px 189px 0 oklch(96% 0.01 240 / 0.44),
+        267px 89px 0 oklch(96% 0.01 240 / 0.50),
+        389px 267px 0 oklch(96% 0.01 240 / 0.50),
+        501px 245px 0 oklch(96% 0.01 240 / 0.44),
+        56px 301px 0 oklch(96% 0.01 240 / 0.50),
+        178px 212px 0 oklch(96% 0.01 240 / 0.44),
+        312px 189px 0 oklch(96% 0.01 240 / 0.50),
+        423px 156px 0 oklch(96% 0.01 240 / 0.50),
+        545px 278px 0 oklch(96% 0.01 240 / 0.44),
+        201px 23px 0 oklch(96% 0.01 240 / 0.56),
+        592px 78px 0 oklch(96% 0.01 240 / 0.66),
+        478px 312px 0 oklch(96% 0.01 240 / 0.56),
+        553px 345px 0 oklch(96% 0.01 240 / 0.50),
+        430px 356px 0 oklch(96% 0.01 240 / 0.44);
+}
+
+.hs:has(> .oc)::after {
+    box-shadow:
+        45px 89px 0.5px oklch(98% 0.01 220 / 0.92),
+        45px 89px 5px 0.5px oklch(98% 0.01 220 / 0.3),
+        123px 201px 0.5px oklch(98% 0.01 220 / 0.87),
+        234px 56px 0.5px oklch(98% 0.01 220 / 0.97),
+        312px 167px 0.5px oklch(98% 0.01 220 / 0.92),
+        312px 167px 5px 0.5px oklch(98% 0.01 220 / 0.3),
+        423px 234px 0.5px oklch(98% 0.01 220 / 0.87),
+        501px 78px 0.5px oklch(98% 0.01 220 / 0.97),
+        89px 312px 0.5px oklch(98% 0.01 220 / 0.92),
+        89px 312px 5px 0.5px oklch(98% 0.01 220 / 0.3),
+        201px 145px 0.5px oklch(98% 0.01 220 / 0.87),
+        345px 289px 0.5px oklch(98% 0.01 220 / 0.97),
+        467px 34px 0.5px oklch(98% 0.01 220 / 0.92),
+        467px 34px 5px 0.5px oklch(98% 0.01 220 / 0.3),
+        545px 201px 0.5px oklch(98% 0.01 220 / 0.87),
+        34px 178px 0.5px oklch(98% 0.01 220 / 0.97),
+        156px 267px 0.5px oklch(98% 0.01 220 / 0.92),
+        156px 267px 5px 0.5px oklch(98% 0.01 220 / 0.3),
+        289px 123px 0.5px oklch(98% 0.01 220 / 0.87),
+        412px 167px 0.5px oklch(98% 0.01 220 / 0.97),
+        534px 289px 0.5px oklch(98% 0.01 220 / 0.92),
+        534px 289px 5px 0.5px oklch(98% 0.01 220 / 0.3),
+        178px 345px 0.5px oklch(98% 0.01 220 / 0.87),
+        390px 123px 0.5px oklch(98% 0.01 220 / 0.97),
+        64px 128px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
+        64px 128px 6px 0.5px oklch(84% 0.1 80 / 0.35),
+        252px 214px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
+        252px 214px 6px 0.5px oklch(84% 0.1 80 / 0.35),
+        118px 356px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
+        118px 356px 6px 0.5px oklch(84% 0.1 80 / 0.35),
+        330px 58px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
+        330px 58px 6px 0.5px oklch(84% 0.1 80 / 0.35),
+        470px 250px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
+        470px 250px 6px 0.5px oklch(84% 0.1 80 / 0.35),
+        196px 96px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
+        196px 96px 6px 0.5px oklch(84% 0.1 80 / 0.35);
 }
 
 .hs > .oc:last-child {
@@ -7884,11 +7971,11 @@ main.lib:has(> .ti-tr.cv) > details.mv:is(.ic-moon, .ic-star, .ic-sparkle, .ic-r
     display: block !important;
     position: static !important;
     translate: none !important;
-    margin-top: 6px;
-    font: 300 0.6em/1 var(--en-font);
-    letter-spacing: 0.26em;
-    text-indent: 0.26em;
-    color: color-mix(in srgb, var(--black) 60%, transparent);
+    margin-top: 7px;
+    font: 400 0.66em/1 var(--en-font);
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+    color: color-mix(in srgb, var(--black) 78%, transparent);
 }
 
 main.lib:has(> .ti-tr.cv) > details.mv.ic-moon:not([open]) > summary::after {
@@ -7961,6 +8048,10 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-reel:not([open]) > summary::after {
 
 main.lib:has(> .ti-tr.cv) > add ~ add ~ add ~ details.mv.ic-star:not([open]) > summary::after {
     content: "Caph";
+}
+
+main.lib:has(> .ti-tr.cv.at) > details.mv.ic-sparkle:not([open]) > summary::after {
+    content: "Technique";
 }
 
 main.lib details.cv-lt.po > summary.ti-tr.cv::before {
@@ -8081,11 +8172,11 @@ main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:not([open]) > summary:
     display: block !important;
     position: static !important;
     translate: none !important;
-    margin-top: 6px;
-    font: 300 0.6em/1 var(--en-font);
-    letter-spacing: 0.26em;
-    text-indent: 0.26em;
-    color: color-mix(in srgb, var(--black) 60%, transparent);
+    margin-top: 7px;
+    font: 400 0.66em/1 var(--en-font);
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+    color: color-mix(in srgb, var(--black) 78%, transparent);
 }
 
 main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:is(add ~ add ~ add ~ details):not(add ~ add ~ add ~ add ~ details) {
@@ -10322,7 +10413,7 @@ details.gm .cl-li::before {
         radial-gradient(circle at 278px 307px, oklch(96% 0.01 240 / 0.6) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
         radial-gradient(circle at 31px 331px, oklch(96% 0.01 240 / 0.45) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
         radial-gradient(circle at 187px 349px, oklch(96% 0.01 240 / 0.5) 0.7px, transparent 1.3px) 0 0 / 300px 370px,
-        linear-gradient(0deg, oklch(50% 0.07 224), oklch(40% 0.068 234) 35%, oklch(29% 0.05 246) 70%, oklch(19.5% 0.034 258));
+        linear-gradient(0deg, oklch(48% 0.07 234), oklch(39% 0.066 240) 35%, oklch(29% 0.05 246) 70%, oklch(19.5% 0.034 258));
 }
 
 .hs::before,
@@ -10337,52 +10428,52 @@ details.gm .cl-li::before {
 }
 
 .hs::before {
-    width: 1.5px;
-    height: 1.5px;
+    width: 2px;
+    height: 2px;
     box-shadow:
-        8px 18px 0 oklch(96% 0.01 240 / 0.74),
-        56px 12px 0 oklch(96% 0.01 240 / 0.81),
-        112px 45px 0 oklch(96% 0.01 240 / 0.74),
-        167px 78px 0 oklch(96% 0.01 240 / 0.88),
-        234px 156px 0 oklch(96% 0.01 240 / 0.74),
-        289px 234px 0 oklch(96% 0.01 240 / 0.81),
-        356px 167px 0 oklch(96% 0.01 240 / 0.74),
-        412px 34px 0 oklch(96% 0.01 240 / 0.81),
-        467px 123px 0 oklch(96% 0.01 240 / 0.74),
-        534px 56px 0 oklch(96% 0.01 240 / 0.88),
-        23px 245px 0 oklch(96% 0.01 240 / 0.74),
-        78px 156px 0 oklch(96% 0.01 240 / 0.81),
-        145px 34px 0 oklch(96% 0.01 240 / 0.74),
-        212px 345px 0 oklch(96% 0.01 240 / 0.88),
-        278px 267px 0 oklch(96% 0.01 240 / 0.74),
-        334px 312px 0 oklch(96% 0.01 240 / 0.81),
-        401px 234px 0 oklch(96% 0.01 240 / 0.74),
-        456px 289px 0 oklch(96% 0.01 240 / 0.81),
-        512px 212px 0 oklch(96% 0.01 240 / 0.74),
-        578px 145px 0 oklch(96% 0.01 240 / 0.88),
-        16px 312px 0 oklch(96% 0.01 240 / 0.68),
-        89px 278px 0 oklch(96% 0.01 240 / 0.61),
-        156px 323px 0 oklch(96% 0.01 240 / 0.68),
-        223px 278px 0 oklch(96% 0.01 240 / 0.54),
-        301px 201px 0 oklch(96% 0.01 240 / 0.68),
-        367px 78px 0 oklch(96% 0.01 240 / 0.68),
-        434px 89px 0 oklch(96% 0.01 240 / 0.81),
-        490px 34px 0 oklch(96% 0.01 240 / 0.68),
-        558px 289px 0 oklch(96% 0.01 240 / 0.61),
-        145px 189px 0 oklch(96% 0.01 240 / 0.54),
-        267px 89px 0 oklch(96% 0.01 240 / 0.61),
-        389px 267px 0 oklch(96% 0.01 240 / 0.61),
-        501px 245px 0 oklch(96% 0.01 240 / 0.54),
-        56px 301px 0 oklch(96% 0.01 240 / 0.61),
-        178px 212px 0 oklch(96% 0.01 240 / 0.54),
-        312px 189px 0 oklch(96% 0.01 240 / 0.61),
-        423px 156px 0 oklch(96% 0.01 240 / 0.61),
-        545px 278px 0 oklch(96% 0.01 240 / 0.54),
-        201px 23px 0 oklch(96% 0.01 240 / 0.68),
-        592px 78px 0 oklch(96% 0.01 240 / 0.81),
-        478px 312px 0 oklch(96% 0.01 240 / 0.68),
-        553px 345px 0 oklch(96% 0.01 240 / 0.61),
-        430px 356px 0 oklch(96% 0.01 240 / 0.54);
+        8px 18px 0 oklch(96% 0.01 240 / 0.61),
+        56px 12px 0 oklch(96% 0.01 240 / 0.66),
+        112px 45px 0 oklch(96% 0.01 240 / 0.61),
+        167px 78px 0 oklch(96% 0.01 240 / 0.72),
+        234px 156px 0 oklch(96% 0.01 240 / 0.61),
+        289px 234px 0 oklch(96% 0.01 240 / 0.66),
+        356px 167px 0 oklch(96% 0.01 240 / 0.61),
+        412px 34px 0 oklch(96% 0.01 240 / 0.66),
+        467px 123px 0 oklch(96% 0.01 240 / 0.61),
+        534px 56px 0 oklch(96% 0.01 240 / 0.72),
+        23px 245px 0 oklch(96% 0.01 240 / 0.61),
+        78px 156px 0 oklch(96% 0.01 240 / 0.66),
+        145px 34px 0 oklch(96% 0.01 240 / 0.61),
+        212px 345px 0 oklch(96% 0.01 240 / 0.72),
+        278px 267px 0 oklch(96% 0.01 240 / 0.61),
+        334px 312px 0 oklch(96% 0.01 240 / 0.66),
+        401px 234px 0 oklch(96% 0.01 240 / 0.61),
+        456px 289px 0 oklch(96% 0.01 240 / 0.66),
+        512px 212px 0 oklch(96% 0.01 240 / 0.61),
+        578px 145px 0 oklch(96% 0.01 240 / 0.72),
+        16px 312px 0 oklch(96% 0.01 240 / 0.56),
+        89px 278px 0 oklch(96% 0.01 240 / 0.50),
+        156px 323px 0 oklch(96% 0.01 240 / 0.56),
+        223px 278px 0 oklch(96% 0.01 240 / 0.44),
+        301px 201px 0 oklch(96% 0.01 240 / 0.56),
+        367px 78px 0 oklch(96% 0.01 240 / 0.56),
+        434px 89px 0 oklch(96% 0.01 240 / 0.66),
+        490px 34px 0 oklch(96% 0.01 240 / 0.56),
+        558px 289px 0 oklch(96% 0.01 240 / 0.50),
+        145px 189px 0 oklch(96% 0.01 240 / 0.44),
+        267px 89px 0 oklch(96% 0.01 240 / 0.50),
+        389px 267px 0 oklch(96% 0.01 240 / 0.50),
+        501px 245px 0 oklch(96% 0.01 240 / 0.44),
+        56px 301px 0 oklch(96% 0.01 240 / 0.50),
+        178px 212px 0 oklch(96% 0.01 240 / 0.44),
+        312px 189px 0 oklch(96% 0.01 240 / 0.50),
+        423px 156px 0 oklch(96% 0.01 240 / 0.50),
+        545px 278px 0 oklch(96% 0.01 240 / 0.44),
+        201px 23px 0 oklch(96% 0.01 240 / 0.56),
+        592px 78px 0 oklch(96% 0.01 240 / 0.66),
+        478px 312px 0 oklch(96% 0.01 240 / 0.56),
+        553px 345px 0 oklch(96% 0.01 240 / 0.50),
+        430px 356px 0 oklch(96% 0.01 240 / 0.44);
     animation: hs-twinkle 5s ease-in-out infinite;
 }
 
@@ -10544,80 +10635,86 @@ details.gm .cl-li::before {
 .gx::before {
     background:
         radial-gradient(circle at 85.9% 71px, oklch(96% 0.01 240 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 24.7% 354px, oklch(88% 0.06 300 / 0.45) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 24.7% 366px, oklch(88% 0.06 300 / 0.45) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 95.7% 54px, oklch(97% 0.02 215 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 10.4% 393px, oklch(88% 0.06 300 / 0.62) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 71.8% 157px, oklch(96% 0.01 240 / 0.62) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 66.0% 45px, oklch(95% 0.03 45 / 0.45) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 54.5% 319px, oklch(88% 0.06 300 / 0.45) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 74.2% 261px, oklch(96% 0.01 240 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 9.8% 362px, oklch(95% 0.03 45 / 0.55) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 85.2% 109px, oklch(97% 0.02 215 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 14.8% 261px, oklch(95% 0.03 45 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 61.8% 247px, oklch(96% 0.01 240 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 41.2% 326px, oklch(95% 0.03 45 / 0.55) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 10.4% 381px, oklch(88% 0.06 300 / 0.62) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 71.8% 165px, oklch(96% 0.01 240 / 0.62) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 66.0% 53px, oklch(95% 0.03 45 / 0.45) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 55.1% 319px, oklch(88% 0.06 300 / 0.45) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 75.4% 261px, oklch(96% 0.01 240 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 9.8% 350px, oklch(95% 0.03 45 / 0.55) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 86.4% 109px, oklch(97% 0.02 215 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 14.2% 261px, oklch(95% 0.03 45 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 65.8% 251px, oklch(96% 0.01 240 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 41.2% 310px, oklch(95% 0.03 45 / 0.55) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 14.5% 486px, oklch(95% 0.03 45 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 64.7% 202px, oklch(96% 0.01 240 / 0.45) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 51.8% 207px, oklch(96% 0.01 240 / 0.7) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 24.5% 321px, oklch(97% 0.02 215 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 58.6% 182px, oklch(96% 0.01 240 / 0.8) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 64.7% 198px, oklch(96% 0.01 240 / 0.45) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 51.8% 199px, oklch(96% 0.01 240 / 0.7) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 24.5% 329px, oklch(97% 0.02 215 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 60.4% 166px, oklch(96% 0.01 240 / 0.8) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 2.2% 460px, oklch(97% 0.02 215 / 0.55) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 3.1% 494px, oklch(97% 0.02 215 / 0.8) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 75.1% 117px, oklch(97% 0.02 215 / 0.45) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 52.9% 293px, oklch(96% 0.01 240 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 74.5% 133px, oklch(97% 0.02 215 / 0.45) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 53.5% 301px, oklch(96% 0.01 240 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 14.5% 431px, oklch(88% 0.06 300 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 38.4% 226px, oklch(88% 0.06 300 / 0.62) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 99.6% 22px, oklch(95% 0.03 45 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 9.2% 428px, oklch(95% 0.03 45 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 52.2% 345px, oklch(96% 0.01 240 / 0.7) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 17.5% 219px, oklch(96% 0.01 240 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 53.1% 398px, oklch(96% 0.01 240 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 93.3% 344px, oklch(95% 0.03 45 / 0.8) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 46.1% 471px, oklch(95% 0.03 45 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 97.8% 10px, oklch(95% 0.03 45 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 8.6% 428px, oklch(95% 0.03 45 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 52.2% 337px, oklch(96% 0.01 240 / 0.7) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 15.1% 211px, oklch(96% 0.01 240 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 49.1% 410px, oklch(96% 0.01 240 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 93.3% 348px, oklch(95% 0.03 45 / 0.8) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 46.1% 475px, oklch(95% 0.03 45 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 3.9% 12px, oklch(95% 0.03 45 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 97.8% 231px, oklch(97% 0.02 215 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 3.3% 264px, oklch(97% 0.02 215 / 0.62) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 3.3% 260px, oklch(97% 0.02 215 / 0.62) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 54.8% 479px, oklch(96% 0.01 240 / 0.8) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 45.8% 148px, oklch(97% 0.02 215 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 32.4% 235px, oklch(96% 0.01 240 / 0.62) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 89.6% 177px, oklch(96% 0.01 240 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 11.8% 59px, oklch(96% 0.01 240 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 12.4% 59px, oklch(96% 0.01 240 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 83.2% 274px, oklch(88% 0.06 300 / 0.8) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 45.6% 356px, oklch(88% 0.06 300 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 46.2% 356px, oklch(88% 0.06 300 / 0.8) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 89.1% 208px, oklch(88% 0.06 300 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 5.8% 188px, oklch(96% 0.01 240 / 0.45) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 78.2% 516px, oklch(96% 0.01 240 / 0.55) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 68.3% 416px, oklch(96% 0.01 240 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 6.4% 184px, oklch(96% 0.01 240 / 0.45) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 78.2% 520px, oklch(96% 0.01 240 / 0.55) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 68.3% 396px, oklch(96% 0.01 240 / 0.45) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 75.9% 32px, oklch(95% 0.03 45 / 0.7) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 68.2% 356px, oklch(96% 0.01 240 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 48.9% 317px, oklch(97% 0.02 215 / 0.62) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 78.9% 422px, oklch(88% 0.06 300 / 0.55) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 36.4% 12px, oklch(95% 0.03 45 / 0.62) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 68.2% 360px, oklch(96% 0.01 240 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 49.5% 313px, oklch(97% 0.02 215 / 0.62) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 80.1% 422px, oklch(88% 0.06 300 / 0.55) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 37.6% 12px, oklch(95% 0.03 45 / 0.62) 0 0.45px, transparent 1.00px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 18.9% 521px, oklch(96% 0.01 240 / 0.7) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 81.0% 178px, oklch(95% 0.03 45 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
-        radial-gradient(circle at 64.3% 15px, oklch(97% 0.02 215 / 0.62) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 83.4% 178px, oklch(95% 0.03 45 / 0.55) 0 0.55px, transparent 1.10px) 0 0 / 100% 540px repeat-y,
+        radial-gradient(circle at 67.3% 27px, oklch(97% 0.02 215 / 0.62) 0 0.65px, transparent 1.20px) 0 0 / 100% 540px repeat-y,
         radial-gradient(circle at 51.5% 150px, oklch(95% 0.03 45 / 0.62) 0 0.75px, transparent 1.30px) 0 0 / 100% 540px repeat-y;
     animation: gx-twinkle 5s ease-in-out infinite;
 }
 
 .gx::after {
     background:
-        radial-gradient(circle at 80.4% 333px, oklch(98% 0.01 220 / 0.85) 0 1.0px, oklch(98% 0.01 220 / 0.27) 1.7px, oklch(98% 0.01 220 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 8.1% 627px, oklch(98% 0.01 220 / 0.92) 0 1.15px, oklch(98% 0.01 220 / 0.29) 1.8px, oklch(98% 0.01 220 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 79.8% 115px, oklch(98% 0.01 220 / 0.92) 0 1.15px, oklch(98% 0.01 220 / 0.29) 1.8px, oklch(98% 0.01 220 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 41.3% 457px, oklch(98% 0.01 220 / 0.85) 0 0.9px, oklch(98% 0.01 220 / 0.27) 1.6px, oklch(98% 0.01 220 / 0.07) 2.8px, transparent 4.3px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 55.6% 161px, oklch(98% 0.02 300 / 0.85) 0 1.15px, oklch(98% 0.02 300 / 0.27) 1.8px, oklch(98% 0.02 300 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 70.2% 206px, oklch(98% 0.02 300 / 0.97) 0 0.9px, oklch(98% 0.02 300 / 0.31) 1.6px, oklch(98% 0.02 300 / 0.08) 2.8px, transparent 4.3px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 25.3% 450px, oklch(98% 0.01 220 / 0.85) 0 1.15px, oklch(98% 0.01 220 / 0.27) 1.8px, oklch(98% 0.01 220 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 64.2% 557px, oklch(98% 0.02 300 / 0.85) 0 1.0px, oklch(98% 0.02 300 / 0.27) 1.7px, oklch(98% 0.02 300 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 86.7% 248px, oklch(98% 0.01 220 / 0.97) 0 1.15px, oklch(98% 0.01 220 / 0.31) 1.8px, oklch(98% 0.01 220 / 0.08) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 40.5% 664px, oklch(98% 0.02 300 / 0.92) 0 1.0px, oklch(98% 0.02 300 / 0.29) 1.7px, oklch(98% 0.02 300 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 33.3% 362px, oklch(98% 0.03 45 / 0.85) 0 1.15px, oklch(98% 0.03 45 / 0.27) 1.8px, oklch(98% 0.03 45 / 0.07) 3.0px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 9.8% 332px, oklch(98% 0.02 300 / 0.97) 0 0.9px, oklch(98% 0.02 300 / 0.31) 1.6px, oklch(98% 0.02 300 / 0.08) 2.8px, transparent 4.3px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 83.7% 543px, oklch(98% 0.02 300 / 0.97) 0 0.8px, oklch(98% 0.02 300 / 0.31) 1.5px, oklch(98% 0.02 300 / 0.08) 2.7px, transparent 4.2px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 17.3% 543px, oklch(98% 0.02 300 / 0.85) 0 0.9px, oklch(98% 0.02 300 / 0.27) 1.6px, oklch(98% 0.02 300 / 0.07) 2.8px, transparent 4.3px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 58.5% 67px, oklch(98% 0.02 300 / 0.85) 0 1.0px, oklch(98% 0.02 300 / 0.27) 1.7px, oklch(98% 0.02 300 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 94.5% 681px, oklch(98% 0.03 45 / 0.92) 0 1.0px, oklch(98% 0.03 45 / 0.29) 1.7px, oklch(98% 0.03 45 / 0.07) 2.9px, transparent 4.4px) 0 0 / 100% 760px repeat-y;
+        radial-gradient(ellipse 9px 0.6px at 8.1% 627px, oklch(95% 0.045 238 / 0.55), oklch(95% 0.045 238 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 0.6px 9px at 8.1% 627px, oklch(95% 0.045 238 / 0.55), oklch(95% 0.045 238 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 9px 0.6px at 78.0% 106px, oklch(98% 0.012 225 / 0.55), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 0.6px 9px at 78.0% 106px, oklch(98% 0.012 225 / 0.55), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 9px 0.6px at 21.0% 268px, oklch(93% 0.065 80 / 0.55), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 0.6px 9px at 21.0% 268px, oklch(93% 0.065 80 / 0.55), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 79.2% 333px, oklch(98% 0.012 225 / 0.9) 0 1.05px, oklch(98% 0.012 225 / 0.28) 1.75px, oklch(98% 0.012 225 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 8.1% 627px, oklch(95% 0.045 238 / 1) 0 1.5px, oklch(95% 0.045 238 / 0.34) 2.3px, oklch(95% 0.045 238 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 78.0% 106px, oklch(98% 0.012 225 / 1) 0 1.5px, oklch(98% 0.012 225 / 0.34) 2.3px, oklch(98% 0.012 225 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 42.5% 445px, oklch(94% 0.045 300 / 0.75) 0 0.75px, oklch(94% 0.045 300 / 0.22) 1.35px, oklch(94% 0.045 300 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 55.6% 161px, oklch(94% 0.045 300 / 0.9) 0 1.05px, oklch(94% 0.045 300 / 0.28) 1.75px, oklch(94% 0.045 300 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 70.2% 206px, oklch(98% 0.012 225 / 0.75) 0 0.75px, oklch(98% 0.012 225 / 0.22) 1.35px, oklch(98% 0.012 225 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 22.9% 450px, oklch(93% 0.065 80 / 0.9) 0 1.05px, oklch(93% 0.065 80 / 0.28) 1.75px, oklch(93% 0.065 80 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 58.7% 565px, oklch(95% 0.045 238 / 0.75) 0 0.75px, oklch(95% 0.045 238 / 0.22) 1.35px, oklch(95% 0.045 238 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 21.0% 268px, oklch(93% 0.065 80 / 1) 0 1.5px, oklch(93% 0.065 80 / 0.34) 2.3px, oklch(93% 0.065 80 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 40.5% 664px, oklch(94% 0.045 300 / 0.9) 0 1.05px, oklch(94% 0.045 300 / 0.28) 1.75px, oklch(94% 0.045 300 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 33.3% 362px, oklch(93% 0.065 80 / 0.75) 0 0.75px, oklch(93% 0.065 80 / 0.22) 1.35px, oklch(93% 0.065 80 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 16.3% 332px, oklch(95% 0.045 238 / 0.9) 0 1.05px, oklch(95% 0.045 238 / 0.28) 1.75px, oklch(95% 0.045 238 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 83.7% 543px, oklch(98% 0.012 225 / 0.75) 0 0.75px, oklch(98% 0.012 225 / 0.22) 1.35px, oklch(98% 0.012 225 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 13.3% 547px, oklch(98% 0.012 225 / 0.9) 0 1.05px, oklch(98% 0.012 225 / 0.28) 1.75px, oklch(98% 0.012 225 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 58.5% 67px, oklch(95% 0.045 238 / 0.75) 0 0.75px, oklch(95% 0.045 238 / 0.22) 1.35px, oklch(95% 0.045 238 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 89.0% 693px, oklch(93% 0.065 80 / 0.9) 0 1.05px, oklch(93% 0.065 80 / 0.28) 1.75px, oklch(93% 0.065 80 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y;
     animation: gx-twinkle 7s ease-in-out infinite 2.5s;
 }
 
