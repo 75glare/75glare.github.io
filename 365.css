@@ -1474,6 +1474,7 @@ header {
     font: 400 32px/1 'SiteSymbol';
     color: oklch(94% 0.025 85 / 0.9);
     translate: 0 1.7px;
+    scale: 0.7;
 }
 
 @media (max-resolution: 1.99dppx) {
@@ -2333,18 +2334,18 @@ header > .hm-sp {
         534px 289px 5px 0.5px oklch(98% 0.01 220 / 0.3),
         178px 345px 0.5px oklch(98% 0.01 220 / 0.87),
         390px 123px 0.5px oklch(98% 0.01 220 / 0.97),
-        64px 128px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
-        64px 128px 6px 0.5px oklch(84% 0.1 80 / 0.35),
-        252px 214px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
-        252px 214px 6px 0.5px oklch(84% 0.1 80 / 0.35),
-        118px 356px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
-        118px 356px 6px 0.5px oklch(84% 0.1 80 / 0.35),
-        330px 58px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
-        330px 58px 6px 0.5px oklch(84% 0.1 80 / 0.35),
-        470px 250px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
-        470px 250px 6px 0.5px oklch(84% 0.1 80 / 0.35),
-        196px 96px 0.5px 0.3px oklch(90% 0.085 84 / 0.95),
-        196px 96px 6px 0.5px oklch(84% 0.1 80 / 0.35);
+        64px 128px 0.5px oklch(92% 0.06 84 / 0.75),
+        64px 128px 4px 0.5px oklch(86% 0.07 80 / 0.16),
+        252px 214px 0.5px oklch(92% 0.06 84 / 0.75),
+        252px 214px 4px 0.5px oklch(86% 0.07 80 / 0.16),
+        118px 356px 0.5px oklch(92% 0.06 84 / 0.75),
+        118px 356px 4px 0.5px oklch(86% 0.07 80 / 0.16),
+        330px 58px 0.5px oklch(92% 0.06 84 / 0.75),
+        330px 58px 4px 0.5px oklch(86% 0.07 80 / 0.16),
+        470px 250px 0.5px oklch(92% 0.06 84 / 0.75),
+        470px 250px 4px 0.5px oklch(86% 0.07 80 / 0.16),
+        196px 96px 0.5px oklch(92% 0.06 84 / 0.75),
+        196px 96px 4px 0.5px oklch(86% 0.07 80 / 0.16);
 }
 
 .hs > .oc:last-child {
@@ -5239,11 +5240,13 @@ main .line.plain:has(> i.cst) {
 }
 
 .fk .gs {
-    box-shadow: inset 0 0 0 1px oklch(76% 0.07 240 / 0.55);
+    background: oklch(70% 0.07 240 / 0.2);
+    box-shadow: inset 0 0 0 1px oklch(80% 0.06 240 / 0.28);
 }
 
 .fk .nk {
-    box-shadow: inset 0 0 0 1px oklch(80% 0.08 88 / 0.55);
+    background: oklch(78% 0.08 88 / 0.17);
+    box-shadow: inset 0 0 0 1px oklch(84% 0.07 88 / 0.28);
 }
 
 .fk :is(.nk, .gs):first-child {
@@ -5262,12 +5265,12 @@ main .line.plain:has(> i.cst) {
 
 .fk.rev .nk,
 .fk:not(.rev) .gs {
-    border-top-right-radius: 0.15em;
+    border-bottom-right-radius: 0.15em;
 }
 
 .fk.rev .gs,
 .fk:not(.rev) .nk {
-    border-top-left-radius: 0.15em;
+    border-bottom-left-radius: 0.15em;
 }
 
 .fk.klee :is(.nk, .gs) {
@@ -8167,24 +8170,23 @@ main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:is(add ~ add ~ add ~ d
     Dialogue Log (.dl)
 ======================================= */
 .dl {
-    margin: 1.2em 0;
+    margin: 1.8em 0 1.6em;
     --dl-icon: "\E7F6";
     --dl-font: "Phosphor-Fill";
-    padding: 1.45em 1.2em 1.15em;
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--ui-border) 15%, transparent);
+    padding: 0.2em 0;
 }
 
 .dl-tt {
-    display: inline-block;
-    margin-bottom: 0.8em;
-    padding: 0.12em 0.7em 0.12em 0.55em;
-    border: 1px solid color-mix(in srgb, var(--color) 45%, transparent);
-    line-height: 1.5;
-    font-size: 1em;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6em;
+    row-gap: 0.1em;
+    margin: 0 0 0.4em;
+    line-height: 1.35;
+    font-size: 0.88em;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--color);
+    letter-spacing: 0.12em;
+    color: var(--black);
 }
 
 .n_box .dl-tt {
@@ -8193,15 +8195,31 @@ main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:is(add ~ add ~ add ~ d
 
 .dl-tt::before {
     content: var(--dl-icon);
-    display: inline-block;
-    vertical-align: bottom;
-    position: relative;
-    top: 0.08em;
-    margin-right: 0.4em;
+    grid-row: 1 / 3;
+    grid-column: 1;
+    align-self: end;
+    translate: 0 var(--dl-icon-y, 0);
     font-family: var(--dl-font);
-    font-size: 1.1em;
+    font-size: 2.2em;
     font-weight: normal;
+    line-height: 1;
+    color: var(--color);
     -webkit-font-smoothing: antialiased;
+}
+
+.dl:not([style*="dl-icon"]) > .dl-tt:not([style*="dl-icon"]),
+:is(.dl, .dl-tt)[style*="E7F6" i] {
+    --dl-icon-y: 0.09em;
+}
+
+.dl-tt::after {
+    content: "TALK";
+    grid-row: 1;
+    grid-column: 2;
+    align-self: end;
+    font: 400 0.7em/1 "Jost", sans-serif;
+    letter-spacing: 0.32em;
+    color: var(--color);
 }
 
 .dl-it {
@@ -8240,6 +8258,30 @@ main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:is(add ~ add ~ add ~ d
 .dl-it.n,
 .dl-it.n::before {
     color: var(--nanami);
+}
+
+.dl .dl-it {
+    display: grid;
+    grid-template-columns: 1.6em 1fr;
+    align-items: baseline;
+}
+
+.dl .dl-it::before {
+    margin-right: 0;
+    justify-self: start;
+}
+
+.dl .dl-it.g + .dl-it.n,
+.dl .dl-it.n + .dl-it.g {
+    margin-top: 0.2em;
+}
+
+.dl .dl-it.g {
+    color: color-mix(in oklch, var(--gjo) 82%, white);
+}
+
+.dl .dl-it.n {
+    color: color-mix(in oklch, var(--nanami) 82%, white);
 }
 
 /* =======================================
@@ -10669,19 +10711,19 @@ details.gm .cl-li::before {
     background:
         radial-gradient(ellipse 9px 0.6px at 8.1% 627px, oklch(95% 0.045 238 / 0.55), oklch(95% 0.045 238 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
         radial-gradient(ellipse 0.6px 9px at 8.1% 627px, oklch(95% 0.045 238 / 0.55), oklch(95% 0.045 238 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
-        radial-gradient(ellipse 9px 0.6px at 78.0% 106px, oklch(98% 0.012 225 / 0.55), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
-        radial-gradient(ellipse 0.6px 9px at 78.0% 106px, oklch(98% 0.012 225 / 0.55), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
-        radial-gradient(ellipse 9px 0.6px at 21.0% 268px, oklch(93% 0.065 80 / 0.55), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
-        radial-gradient(ellipse 0.6px 9px at 21.0% 268px, oklch(93% 0.065 80 / 0.55), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 13px 0.7px at 88.0% 56px, oklch(98% 0.012 225 / 0.7), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 0.7px 13px at 88.0% 56px, oklch(98% 0.012 225 / 0.7), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 13px 0.7px at 22.0% 24px, oklch(93% 0.065 80 / 0.7), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 0.7px 13px at 22.0% 24px, oklch(93% 0.065 80 / 0.7), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 79.2% 333px, oklch(98% 0.012 225 / 0.9) 0 1.05px, oklch(98% 0.012 225 / 0.28) 1.75px, oklch(98% 0.012 225 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 8.1% 627px, oklch(95% 0.045 238 / 1) 0 1.5px, oklch(95% 0.045 238 / 0.34) 2.3px, oklch(95% 0.045 238 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 78.0% 106px, oklch(98% 0.012 225 / 1) 0 1.5px, oklch(98% 0.012 225 / 0.34) 2.3px, oklch(98% 0.012 225 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 88.0% 56px, oklch(98% 0.012 225 / 1) 0 1.5px, oklch(98% 0.012 225 / 0.34) 2.3px, oklch(98% 0.012 225 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 42.5% 445px, oklch(94% 0.045 300 / 0.75) 0 0.75px, oklch(94% 0.045 300 / 0.22) 1.35px, oklch(94% 0.045 300 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 55.6% 161px, oklch(94% 0.045 300 / 0.9) 0 1.05px, oklch(94% 0.045 300 / 0.28) 1.75px, oklch(94% 0.045 300 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 70.2% 206px, oklch(98% 0.012 225 / 0.75) 0 0.75px, oklch(98% 0.012 225 / 0.22) 1.35px, oklch(98% 0.012 225 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 22.9% 450px, oklch(93% 0.065 80 / 0.9) 0 1.05px, oklch(93% 0.065 80 / 0.28) 1.75px, oklch(93% 0.065 80 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 58.7% 565px, oklch(95% 0.045 238 / 0.75) 0 0.75px, oklch(95% 0.045 238 / 0.22) 1.35px, oklch(95% 0.045 238 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 21.0% 268px, oklch(93% 0.065 80 / 1) 0 1.5px, oklch(93% 0.065 80 / 0.34) 2.3px, oklch(93% 0.065 80 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 22.0% 24px, oklch(93% 0.065 80 / 1) 0 1.5px, oklch(93% 0.065 80 / 0.34) 2.3px, oklch(93% 0.065 80 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 40.5% 664px, oklch(94% 0.045 300 / 0.9) 0 1.05px, oklch(94% 0.045 300 / 0.28) 1.75px, oklch(94% 0.045 300 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 33.3% 362px, oklch(93% 0.065 80 / 0.75) 0 0.75px, oklch(93% 0.065 80 / 0.22) 1.35px, oklch(93% 0.065 80 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 16.3% 332px, oklch(95% 0.045 238 / 0.9) 0 1.05px, oklch(95% 0.045 238 / 0.28) 1.75px, oklch(95% 0.045 238 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
@@ -22537,7 +22579,7 @@ header > .an-bt {
         justify-content: center;
         gap: 12px;
         height: 220px;
-        padding: 58px 4px 0;
+        padding: 6px 4px 0;
         writing-mode: vertical-rl;
         font: 340 8px/1 "JostL", sans-serif;
         letter-spacing: 0.34em;
@@ -22553,28 +22595,18 @@ header > .an-bt {
     }
 
     > summary > i {
-        position: relative;
         display: block;
+        width: 11px;
+        height: 11px;
         margin: 0;
-        writing-mode: horizontal-tb;
-        font-size: 13px;
-        line-height: 13px;
-        letter-spacing: 0;
-        color: oklch(88% 0.05 84 / 0.6);
-        text-shadow: 0 0 5px oklch(90% 0.05 85 / 0.35);
-        transition: color 0.4s;
-    }
-
-    > summary > i::after {
-        content: "";
-        position: absolute;
-        bottom: calc(100% + 14px);
-        left: calc(50% - 0.25px);
-        width: 0.5px;
-        height: 38px;
-        background: oklch(90% 0.03 80 / 0.34);
-        box-shadow: 0 0 3px oklch(92% 0.04 85 / 0.25);
-        transition: background-color 0.4s;
+        font-size: 0;
+        background:
+            radial-gradient(circle, var(--cn) 0 1.1px, transparent 1.8px),
+            linear-gradient(90deg, transparent, var(--cn) 45% 55%, transparent) center / 100% 1px no-repeat,
+            linear-gradient(transparent, var(--cn) 45% 55%, transparent) center / 1px 100% no-repeat;
+        filter: drop-shadow(0 0 3px color-mix(in oklch, var(--nanami) 60%, transparent));
+        opacity: 0.85;
+        transition: opacity 0.4s;
     }
 
     &[open] > summary {
@@ -22582,11 +22614,7 @@ header > .an-bt {
     }
 
     &[open] > summary > i {
-        color: oklch(92% 0.05 85 / 0.9);
-    }
-
-    &[open] > summary > i::after {
-        background: oklch(92% 0.03 85 / 0.5);
+        opacity: 1;
     }
 
     > summary::after {
