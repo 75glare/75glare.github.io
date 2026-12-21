@@ -6892,10 +6892,6 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-star:is(add ~ add ~ add ~ details):not
     --mv-en: "Two stars, one letter.";
 }
 
-main.lib:has(> .ti-tr.cv) > details.mv.ic-sun:is(add ~ add ~ add ~ details):not(add ~ add ~ add ~ add ~ details) {
-    --mv-en: "When the light was hidden.";
-}
-
 main.lib:has(> .ti-tr.cv) > details.mv.ic-binoculars:is(add ~ add ~ add ~ add ~ details) {
     --mv-en: "The night we looked up.";
 }
@@ -7955,6 +7951,15 @@ main.lib details.cv-lt.pn > summary.ti-tr.cv small::before {
     }
 }
 
+@media screen and (min-width: 768px) {
+    main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) :is(span, small)::before,
+    main.lib.lib:not(.xm) > div.ti-tr.cv:not(.at) span::after,
+    main.lib details.cv-lt.pn > summary.ti-tr.cv :is(span, small)::before,
+    main.lib details.cv-lt.pn > summary.ti-tr.cv span::after {
+        font-size: calc(var(--z) * 5px);
+    }
+}
+
 main.lib:has(> .ti-tr.cv) details.mv:where([class*=" ic-"]):not([open]) > summary {
     padding: 10px 4px 8px;
     gap: 0;
@@ -7967,7 +7972,8 @@ main.lib:has(> .ti-tr.cv) details.mv:where([class*=" ic-"]):not([open]) > summar
     text-shadow: 0 0 8px color-mix(in srgb, oklch(84% 0.07 84) 40%, transparent);
 }
 
-main.lib:has(> .ti-tr.cv) > details.mv:is(.ic-moon, .ic-star, .ic-sparkle, .ic-rain, .ic-snow, .ic-wave, .ic-drop, .ic-flower, .ic-moon-stars, .ic-sun, .ic-notebook, .ic-notepad, .ic-bookmark, .ic-binoculars, .ic-clock, .ic-phone, .ic-reel):not([open]) > summary::after {
+main.lib:has(> .ti-tr.cv) > details.mv:is(.ic-moon, .ic-star, .ic-sparkle, .ic-rain, .ic-snow, .ic-wave, .ic-drop, .ic-flower, .ic-moon-stars, .ic-notebook, .ic-notepad, .ic-bookmark, .ic-binoculars, .ic-clock, .ic-phone, .ic-reel):not([open]) > summary::after,
+main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-shootingstar:not([open]) > summary::after {
     display: block !important;
     position: static !important;
     translate: none !important;
@@ -8014,10 +8020,6 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-moon-stars:not([open]) > summary::afte
     content: "Schedar";
 }
 
-main.lib:has(> .ti-tr.cv) > details.mv.ic-sun:not([open]) > summary::after {
-    content: "Ruchbah";
-}
-
 main.lib:has(> .ti-tr.cv) > details.mv.ic-notebook:not([open]) > summary::after {
     content: "Notebook";
 }
@@ -8044,6 +8046,10 @@ main.lib:has(> .ti-tr.cv) > details.mv.ic-phone:not([open]) > summary::after {
 
 main.lib:has(> .ti-tr.cv) > details.mv.ic-reel:not([open]) > summary::after {
     content: "Film";
+}
+
+main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-shootingstar:not([open]) > summary::after {
+    content: "Field Log";
 }
 
 main.lib:has(> .ti-tr.cv) > add ~ add ~ add ~ details.mv.ic-star:not([open]) > summary::after {
@@ -8141,30 +8147,6 @@ main.lib details.mv[class]>details[open].dn-sw.dn-pl>summary:not(.cl-sm)::before
 main.lib details.mv[class]>details[open].dn-sw.dn-pl>summary::after {
     color: oklch(82% 0.05 235);
     border-color: oklch(82% 0.05 235 / 0.7);
-}
-
-main.lib details.mv[class]>details.dn-sw.dn-ec>summary:not(.cl-sm)::before {
-    content: "Field Log";
-    color: oklch(82% 0.05 235);
-    border-color: oklch(82% 0.05 235 / 0.7);
-}
-
-main.lib details.mv[class]>details.dn-sw.dn-ec>summary::after {
-    content: "Gilt Plate";
-}
-
-main.lib details.mv[class]>details[open].dn-sw.dn-ec>summary:not(.cl-sm)::before {
-    color: color-mix(in srgb, var(--black) 40%, transparent);
-    border-color: transparent;
-}
-
-main.lib details.mv[class]>details[open].dn-sw.dn-ec>summary::after {
-    color: oklch(84% 0.06 84);
-    border-color: oklch(84% 0.06 84 / 0.7);
-}
-
-main.lib details.mv:has(> details.dn-sw[open]) > div:has(> .ec) {
-    display: none;
 }
 
 main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:not([open]) > summary::after {
@@ -11171,7 +11153,7 @@ details.gm .cl-li::before {
     bottom: 0;
     z-index: 0;
     width: 1px;
-    background: linear-gradient(transparent, oklch(96% 0.015 215 / 0.28)) center top / 1px 60px no-repeat;
+    background: linear-gradient(transparent, oklch(96% 0.015 215 / 0.28) 84%, oklch(96% 0.015 215 / 0.1) 94%, transparent) center top / 1px 60px no-repeat;
     pointer-events: none;
     transform-origin: top center;
     animation: rn-fall linear infinite;
@@ -11344,7 +11326,7 @@ details.gm .cl-li::before {
 .rn>div:nth-child(19),
 .rn>div:nth-child(21),
 .rn>div:nth-child(25) {
-    background: linear-gradient(transparent, oklch(96% 0.015 215 / 0.34)) center top / 1px 84px no-repeat;
+    background: linear-gradient(transparent, oklch(96% 0.015 215 / 0.34) 84%, oklch(96% 0.015 215 / 0.12) 94%, transparent) center top / 1px 84px no-repeat;
     opacity: 0.95;
 }
 
@@ -11356,7 +11338,7 @@ details.gm .cl-li::before {
 .rn>div:nth-child(16),
 .rn>div:nth-child(20),
 .rn>div:nth-child(22) {
-    background: linear-gradient(transparent, oklch(96% 0.015 215 / 0.22)) center top / 1px 38px no-repeat;
+    background: linear-gradient(transparent, oklch(96% 0.015 215 / 0.22) 84%, oklch(96% 0.015 215 / 0.08) 94%, transparent) center top / 1px 38px no-repeat;
     opacity: 0.55;
 }
 
@@ -11393,6 +11375,7 @@ details.gm .cl-li::before {
         radial-gradient(ellipse 4.0% 0.45em at 87.0% calc(100% - 7.75em), oklch(99% 0.005 240 / 0.3), oklch(98% 0.008 240 / 0.12) 45%, transparent 75%),
         radial-gradient(ellipse 3.2% 0.90em at 93.0% calc(100% - 5.60em), oklch(99% 0.005 240 / 0.5), oklch(98% 0.008 240 / 0.20) 45%, transparent 75%),
         radial-gradient(ellipse 1.8% 0.80em at 94.5% calc(100% - 5.95em), oklch(99% 0.005 240 / 0.4), oklch(98% 0.008 240 / 0.16) 45%, transparent 75%),
+        linear-gradient(to top, transparent 5em, oklch(92% 0.035 222 / 0.4) 5em, oklch(90% 0.035 225 / 0.17) 6.8em, transparent 9em),
         linear-gradient(to bottom, oklch(40% 0.13 257) 0%, oklch(49% 0.125 248) 50%, oklch(62% 0.095 235) calc(100% - 5em));
     border: 1px solid oklch(100% 0 0 / 0.16);
     background-origin: border-box;
@@ -11413,7 +11396,7 @@ details.gm .cl-li::before {
     bottom: 0;
     z-index: 1;
     height: 1.4em;
-    background: linear-gradient(to bottom, transparent, oklch(84% 0.025 85 / 0.9) 40%, oklch(81% 0.028 85));
+    background: linear-gradient(to bottom, transparent, oklch(72% 0.035 80 / 0.85) 35%, oklch(78% 0.03 82) 60%, oklch(84% 0.025 85));
     pointer-events: none;
 }
 
@@ -11586,7 +11569,7 @@ details.gm .cl-li::before {
 }
 
 .um.yk::before {
-    background: linear-gradient(to bottom, transparent, oklch(76% 0.035 40 / 0.9) 40%, oklch(72% 0.04 35));
+    background: linear-gradient(to bottom, transparent, oklch(64% 0.04 35 / 0.85) 35%, oklch(70% 0.04 38) 60%, oklch(76% 0.035 40));
 }
 
 /* =======================================
@@ -11610,7 +11593,7 @@ details.gm .cl-li::before {
 
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj) {
     background:
-        radial-gradient(ellipse 130% 55% at 55% 112%, oklch(79% 0.09 90 / 0.55), oklch(76% 0.08 95 / 0.38) 25%, oklch(72% 0.065 105 / 0.2) 50%, oklch(68% 0.05 115 / 0.08) 72%, oklch(68% 0.05 115 / 0) 100%),
+        radial-gradient(ellipse 130% 55% at 55% 112%, oklch(72% 0.07 188 / 0.5), oklch(68% 0.065 192 / 0.34) 25%, oklch(64% 0.055 198 / 0.18) 50%, oklch(60% 0.045 205 / 0.07) 72%, oklch(60% 0.045 205 / 0) 100%),
         linear-gradient(180deg in oklch,
             oklch(22% 0.05 280),
             oklch(25% 0.045 258) 30%,
@@ -12393,7 +12376,7 @@ details.gm .cl-li::before {
     top: 0;
     bottom: 0;
     width: var(--s);
-    opacity: calc(var(--o) * 0.6);
+    opacity: calc(var(--o) * 0.8);
     pointer-events: none;
     animation: yu-fall var(--t) var(--dl) linear infinite, yu-sway var(--swt) var(--dl) ease-in-out infinite alternate;
 }
@@ -12535,7 +12518,7 @@ details.gm .cl-li::before {
 
 .yu>div:not([class]):nth-child(11) {
     left: 14.5%;
-    --s: 6px;
+    --s: 12px;
     --t: 7.4s;
     --dl: -7.2s;
     --o: 0.95;
@@ -12612,7 +12595,7 @@ details.gm .cl-li::before {
 
 .yu>div:not([class]):nth-child(18) {
     left: 65.5%;
-    --s: 7px;
+    --s: 10px;
     --t: 8.2s;
     --dl: -0.3s;
     --o: 0.95;
@@ -12678,7 +12661,7 @@ details.gm .cl-li::before {
 
 .yu>div:not([class]):nth-child(24) {
     left: 37.8%;
-    --s: 7.5px;
+    --s: 14px;
     --t: 8.6s;
     --dl: -3.8s;
     --o: 0.95;
@@ -12801,6 +12784,14 @@ details.gm .cl-li::before {
 
 .yu.yl>div:not([class])::after {
     background: radial-gradient(circle closest-side, oklch(96% 0.0165 62 / 0.55) 0%, oklch(92% 0.022 62 / 0.3) 45%, transparent 100%);
+}
+
+.yu>div:not([class]):is(:nth-child(11), :nth-child(18), :nth-child(24))::before {
+    background: radial-gradient(circle closest-side, oklch(95% 0.02 240 / 0.62) 0%, oklch(90% 0.03 240 / 0.32) 45%, oklch(88% 0.04 240 / 0.08) 78%, transparent 100%);
+}
+
+.yu.yl>div:not([class]):is(:nth-child(11), :nth-child(18), :nth-child(24))::before {
+    background: radial-gradient(circle closest-side, oklch(97% 0.011 62 / 0.62) 0%, oklch(92% 0.02 62 / 0.32) 45%, oklch(90% 0.022 62 / 0.08) 78%, transparent 100%);
 }
 
 /* =======================================
@@ -13574,9 +13565,10 @@ details.ss.g {
 }
 
 details.ss > summary {
+    position: relative;
     display: block;
     width: 100%;
-    padding: 0.6em 0 1.4em;
+    padding: 0.6em 0 0.5em;
     text-align: center;
     cursor: pointer;
 }
@@ -13590,12 +13582,11 @@ main details.mv[class][class][class] :is(details.tc, details.ss)[class] > summar
     content: none;
 }
 
-main details.mv[class][class][class] :is(.nb-bt, .fm-bt, .ec, .bo) > details > summary:not(.cl-sm)::before {
+main details.mv[class][class][class] :is(.nb-bt, .fm-bt, .bo) > details > summary:not(.cl-sm)::before {
     content: none;
 }
 
-main details.mv > div > :is(.sc, .nb, .ec, .fm, .bo),
-main details.mv > details.dn-sw > div > .ec {
+main details.mv > div > :is(.sc, .nb, .ec, .fm, .bo) {
     margin-top: 26px;
 }
 
@@ -13814,18 +13805,30 @@ details.ss:not([open]) .ss-sky::after {
     color: color-mix(in srgb, var(--color) 85%, transparent);
 }
 
-details.ss:not([open]) .ss-ti small::after {
+details.ss .ss-ti small::after {
     content: "touch the stars";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 0.1em);
     display: block;
-    margin-top: 1.4em;
+    margin: 1.4em 0 0;
     font-size: 0.9em;
     letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    line-height: 1;
     color: color-mix(in srgb, var(--black) 62%, transparent);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+details.ss[open] .ss-ti small::after {
+    opacity: 0;
 }
 
 details.ss > .ss-tx {
-    margin: 0.4em 0 0;
-    padding: 2.8em 1.4em 2.4em;
+    margin: 0;
+    padding: 1.1em 1.4em 2.4em;
     text-align: left;
     letter-spacing: 0.06em;
     line-height: 2.2;
@@ -14476,7 +14479,7 @@ details.ss > .ss-tx {
 
 @media screen and (min-width: 768px) {
     .ss-sky {
-        zoom: 1.4;
+        zoom: 1.1;
         left: 50%;
         translate: -50% 0;
         margin-right: 0;
@@ -14597,7 +14600,7 @@ details.tc.g {
 details.tc > summary {
     display: block;
     width: 100%;
-    padding: 2.6em 0 1.8em;
+    padding: 1.9em 0 1.8em;
     text-align: center;
 }
 
@@ -14794,7 +14797,7 @@ details.tc > summary {
 }
 
 details.tc > summary {
-    padding-bottom: 1.2em;
+    padding-bottom: 0.5em;
 }
 
 details.tc .tc-nt {
@@ -14811,8 +14814,8 @@ details:is(.tc, .ss)[open] .tc-nt::after {
 }
 
 details.tc > .tc-tx {
-    margin: 0.4em 0 0;
-    padding: 2em 1.4em 2.4em;
+    margin: 0;
+    padding: 1.1em 1.4em 2.4em;
     text-align: left;
     letter-spacing: 0.06em;
     line-height: 2.2;
@@ -14945,6 +14948,15 @@ details.tc .tc-art:has(> .tc-cat) {
 details.tc[open] .tc-ce {
     scale: 1 1;
     transition-delay: 0.35s;
+}
+
+@media (max-resolution: 1.5dppx) {
+    .tc-ce {
+        top: 0.38em;
+        left: 0.26em;
+        width: 0.24em;
+        height: 0.24em;
+    }
 }
 
 .tc-ct {
@@ -17639,19 +17651,6 @@ details.tc .tc-sub {
     color: color-mix(in srgb, var(--black) 60%, transparent);
 }
 
-.ec > details {
-    text-align: center !important;
-}
-
-.ec > details > summary {
-    display: block;
-    width: 100%;
-    padding: 0;
-    perspective: 1000px;
-}
-
-:is(.g_box, .n_box, main) .ec > details > summary:not(.cl-sm)::before,
-:is(.g_box, .n_box, main) .ec > details[open] > summary:not(.cl-sm)::before,
 :is(.g_box, .n_box, main) .fm-bt > details > summary:not(.cl-sm)::before,
 :is(.g_box, .n_box, main) .fm-bt > details[open] > summary:not(.cl-sm)::before {
     content: none;
@@ -17662,59 +17661,28 @@ details.tc .tc-sub {
 }
 
 /* =======================================
-    Eclipse Cards (.ob / .eg)
+    Field Log (.ob)
 ======================================= */
-main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-sm)::before {
-    content: none;
-}
-
-:is(.ob, .eg) > details > summary::before,
-:is(.ob, .eg) > details > summary::after {
-    content: none !important;
-    display: none !important;
-}
-
-:is(.ob, .eg) > details > summary {
-    display: block;
-    padding: 0;
-    list-style: none;
-    cursor: pointer;
-}
-
-:is(.ob, .eg) > details > summary::-webkit-details-marker {
-    display: none;
-}
-
-:is(.ob, .eg) {
+.ob {
     --ln: color-mix(in srgb, var(--black) 22%, transparent);
     --tx: color-mix(in srgb, var(--black) 88%, transparent);
     --mu: color-mix(in srgb, var(--black) 52%, transparent);
-    --gd: oklch(86% 0.06 84);
+}
+
+.ob.k {
+    --c: oklch(84% 0.05 305);
 }
 
 .ob-cd {
     width: min(100%, 300px);
     margin: 0 auto;
+    padding: 16px 18px 0;
     text-align: left;
-}
-
-.ob-cd > summary,
-.ob-cd[open] {
     background: oklch(16% 0.03 254 / 0.75);
     border: 1px solid var(--ln);
     box-shadow:
         inset 0 0 0 4px oklch(16% 0.03 254 / 0.75),
         inset 0 0 0 5px color-mix(in srgb, var(--black) 10%, transparent);
-}
-
-.ob-cd > summary {
-    padding: 16px 18px 14px !important;
-}
-
-.ob-cd[open] > summary {
-    background: none;
-    border-color: transparent;
-    box-shadow: none;
 }
 
 .ob-tp {
@@ -17783,10 +17751,9 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
     height: 26px;
     background: radial-gradient(circle 13.4px, oklch(10% 0.02 258) 99%, transparent);
     box-shadow:
-        0 0 0 1px oklch(98% 0.02 90 / 0.85),
-        0 0 8px 2px color-mix(in oklch, var(--c) 45%, transparent),
-        0 0 18px 5px color-mix(in oklch, var(--c) 18%, transparent);
-    transition: box-shadow 1.2s ease;
+        0 0 0 1px oklch(99% 0.02 90),
+        0 0 10px 3px color-mix(in oklch, var(--c) 60%, transparent),
+        0 0 24px 8px color-mix(in oklch, var(--c) 28%, transparent);
 }
 
 .ob-ph > i:nth-child(5) {
@@ -17843,36 +17810,10 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
     color: var(--mu);
 }
 
-.ob-hn {
-    display: block;
-    margin-top: 14px;
-    text-align: center;
-    font: 300 8.5px/1 var(--en-font);
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: var(--mu);
-    transition: opacity 0.5s ease;
-}
-
-.ob-cd[open] .ob-hn {
-    opacity: 0;
-    height: 0;
-    margin: 0;
-    transition: none;
-}
-
-.ob-cd[open] .ob-ph > i:nth-child(4) {
-    box-shadow:
-        0 0 0 1px oklch(99% 0.02 90),
-        0 0 10px 3px color-mix(in oklch, var(--c) 60%, transparent),
-        0 0 24px 8px color-mix(in oklch, var(--c) 28%, transparent);
-}
-
 .ob-nt {
-    margin: 0 18px;
+    margin-top: 14px;
     padding: 14px 0 18px;
     border-top: 1px solid var(--ln);
-    animation: ob-in 0.9s ease both;
     text-align: left;
 }
 
@@ -17894,194 +17835,245 @@ main details.mv[class][class][class] :is(.ob, .eg) > details > summary:not(.cl-s
     color: var(--tx);
 }
 
-.ob-nt .ob-to {
-    font: 400 26px/1.1 "Waterfall", cursive;
-    color: color-mix(in oklch, var(--c) 85%, transparent);
-}
-
-.ob-nt .ob-fr {
-    text-align: right;
-    font: 400 26px/1.1 "Waterfall", cursive;
-    color: color-mix(in oklch, var(--c) 85%, transparent);
-}
-
-.eg-cd {
-    width: min(100%, 300px);
-    margin: 0 auto;
-}
-
-.eg-fr {
-    position: relative;
-    display: block;
-    padding: 16px;
-    background: oklch(14% 0.025 255 / 0.8);
-    border: 1px solid color-mix(in srgb, var(--gd) 45%, transparent);
-    outline: 1px solid color-mix(in srgb, var(--gd) 22%, transparent);
-    outline-offset: 3px;
-}
-
-.eg-fg {
-    position: relative;
-    display: block;
-    height: 172px;
-}
-
-.eg-fg::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 75px;
-    width: 150px;
-    height: 150px;
-    margin: -75px 0 0 -75px;
-    border-radius: 50%;
-    background: repeating-conic-gradient(color-mix(in srgb, var(--gd) 55%, transparent) 0 0.6deg, transparent 0.6deg 6deg);
-    -webkit-mask: radial-gradient(circle, transparent 0 34px, #000 35px, oklch(0% 0 0 / 0.5) 56px, transparent 75px);
-    mask: radial-gradient(circle, transparent 0 34px, #000 35px, oklch(0% 0 0 / 0.5) 56px, transparent 75px);
-    opacity: 0.35;
-    transition: opacity 1.6s ease 0.6s, transform 2.4s ease 0.6s;
-    transform: scale(0.85) rotate(-4deg);
-}
-
-.eg-fg::after {
-    content: "";
-    position: absolute;
-    left: 6px;
-    right: 6px;
-    bottom: 4px;
-    height: 7px;
-    background:
-        linear-gradient(color-mix(in srgb, var(--gd) 45%, transparent), color-mix(in srgb, var(--gd) 45%, transparent)) 0 0 / 100% 1px no-repeat,
-        repeating-linear-gradient(90deg, color-mix(in srgb, var(--gd) 45%, transparent) 0 1px, transparent 1px 10px) 0 0 / 100% 4px no-repeat,
-        repeating-linear-gradient(90deg, color-mix(in srgb, var(--gd) 55%, transparent) 0 1px, transparent 1px 50px) 0 0 / 100% 7px no-repeat;
-}
-
-.eg-sn,
-.eg-mn {
-    position: absolute;
-    left: 50%;
-    top: 75px;
-    width: 66px;
-    height: 66px;
-    margin: -33px 0 0 -33px;
-    border-radius: 50%;
-}
-
-.eg-sn {
-    border: 1px solid color-mix(in srgb, var(--gd) 80%, transparent);
-    background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--gd) 45%, transparent) 0 0.7px, transparent 0.7px 3.2px);
-}
-
-.eg-mn {
-    width: 64px;
-    height: 64px;
-    margin: -32px 0 0 -32px;
-    border: 1px solid color-mix(in srgb, var(--gd) 70%, transparent);
-    background:
-        repeating-linear-gradient(0deg, color-mix(in srgb, var(--gd) 30%, transparent) 0 0.6px, transparent 0.6px 1.8px),
-        oklch(12% 0.022 256);
-    transform: translate(-46px, 18px);
-    transition: transform 2.4s cubic-bezier(0.25, 0.6, 0.25, 1);
-}
-
-.eg-cd[open] .eg-mn {
-    transform: none;
-}
-
-.eg-cd[open] .eg-fg::before {
-    opacity: 1;
-    transform: none;
-}
-
-.eg-lb {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 7px;
-    margin-top: 12px;
-    font: italic 400 10.5px/1 "Shippori Mincho", serif;
-    letter-spacing: 0.12em;
-    color: color-mix(in srgb, var(--gd) 75%, transparent);
-}
-
-.eg-lb > small:first-child {
-    text-align: left;
-}
-
-.eg-lb > small:last-child {
-    text-align: right;
-}
-
-.eg-lb > b {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    font-weight: 400;
-}
-
-.eg-lb small {
-    font: 300 8px/1 var(--en-font);
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    font-style: normal;
-    color: var(--mu);
-}
-
-.eg-hn {
-    display: block;
-    margin-top: 12px;
-    font: 300 8.5px/1 var(--en-font);
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: var(--mu);
-}
-
-.eg-cd[open] .eg-hn {
-    display: none;
-}
-
-.eg-cp {
-    padding: 16px 6px 0;
-    text-align: center;
-    animation: ob-in 1.2s ease 1.6s both;
-}
-
-.eg-cp p {
-    margin: 0;
-    font-size: 0.86em;
-    line-height: 2;
-    letter-spacing: 0.06em;
-    color: var(--tx);
-}
-
-.eg-cp .eg-to {
-    font: 400 26px/1.1 "Waterfall", cursive;
-    letter-spacing: 0.02em;
-    color: color-mix(in oklch, var(--c) 85%, transparent);
-}
-
-.eg-cp .eg-by {
-    margin-top: 2px;
-    font: 400 26px/1.1 "Waterfall", cursive;
-    letter-spacing: 0.02em;
-    color: color-mix(in oklch, var(--c) 85%, transparent);
-}
-
-.ob.n .ob-nt :is(.ob-to, .ob-fr),
-.eg.n .eg-cp :is(.eg-to, .eg-by) {
-    font: 400 21px/1.3 "Mr De Haviland", cursive;
-    letter-spacing: 0.01em;
-}
-
-.ob.n .ob-nt p:not(.ob-to, .ob-fr),
-.eg.n .eg-cp p:not(.eg-to, .eg-by) {
+.ob.n .ob-nt p {
     font-family: var(--klee-font);
     letter-spacing: 0.007em;
 }
 
-@keyframes ob-in {
-    from {
-        opacity: 0;
-        transform: translateY(-6px);
-    }
+.ob.lt .ob-ph > i {
+    width: var(--s);
+    height: var(--s);
+    background: radial-gradient(circle, oklch(99% 0.01 90) 0 22%, oklch(94% 0.05 85 / 0.85) 40%, oklch(90% 0.07 82 / 0) 72%);
+    box-shadow: none;
+}
+
+.ob.lt .ob-ph > i:is(:nth-child(1), :nth-child(7)) {
+    --s: 8px;
+    opacity: 0.55;
+}
+
+.ob.lt .ob-ph > i:is(:nth-child(2), :nth-child(6)) {
+    --s: 11px;
+    opacity: 0.7;
+}
+
+.ob.lt .ob-ph > i:is(:nth-child(3), :nth-child(5)) {
+    --s: 15px;
+    opacity: 0.85;
+}
+
+.ob.lt .ob-ph > i:nth-child(4) {
+    --s: 34px;
+    background:
+        linear-gradient(90deg, transparent 12%, oklch(98% 0.02 90 / 0.85) 50%, transparent 88%) 50% 50% / 100% 1px no-repeat,
+        linear-gradient(transparent 12%, oklch(98% 0.02 90 / 0.85) 50%, transparent 88%) 50% 50% / 1px 100% no-repeat,
+        radial-gradient(circle, oklch(99% 0.01 90) 0 8%, color-mix(in oklch, var(--c) 55%, white) 16%, color-mix(in oklch, var(--c) 35%, transparent) 30%, color-mix(in oklch, var(--c) 12%, transparent) 50%, transparent 70%);
+    box-shadow: none;
+}
+
+.ob.mo .ob-ph > i {
+    --lit: radial-gradient(circle at 42% 40%, oklch(97% 0.018 95), oklch(87% 0.035 88));
+    --dk: oklch(16% 0.025 256);
+    background:
+        radial-gradient(circle 11.4px at calc(50% + var(--o)) 50%, var(--dk) 99%, transparent),
+        var(--lit);
+    box-shadow: 0 0 0 0.5px oklch(90% 0.03 90 / 0.25), 0 0 6px oklch(92% 0.03 90 / 0.25);
+}
+
+.ob.mo .ob-ph > i:nth-child(1) {
+    --o: -6px;
+}
+
+.ob.mo .ob-ph > i:nth-child(3) {
+    --o: -17px;
+}
+
+.ob.mo .ob-ph > i:nth-child(5) {
+    --o: 17px;
+}
+
+.ob.mo .ob-ph > i:nth-child(7) {
+    --o: 6px;
+}
+
+.ob.mo .ob-ph > i:nth-child(2) {
+    background: linear-gradient(90deg, var(--dk) 50%, transparent 50%), var(--lit);
+}
+
+.ob.mo .ob-ph > i:nth-child(6) {
+    background: linear-gradient(90deg, transparent 50%, var(--dk) 50%), var(--lit);
+}
+
+.ob.mo .ob-ph > i:nth-child(4) {
+    width: 26px;
+    height: 26px;
+    background: var(--lit);
+    box-shadow: 0 0 10px 2px oklch(92% 0.04 90 / 0.4), 0 0 22px 6px color-mix(in oklch, var(--c) 22%, transparent);
+}
+
+.ob.fw .ob-ph {
+    height: 78px;
+}
+
+.ob.fw .ob-ph::before {
+    content: none;
+}
+
+.ob.fw .ob-ph > i {
+    width: var(--s);
+    height: var(--s);
+    background: radial-gradient(circle closest-side, oklch(100% 0 0 / 0.9) 0 3%, color-mix(in oklch, var(--fc) 30%, transparent) 8%, transparent 20%);
+    box-shadow: none;
+    translate: 0 var(--y, 0px);
+    opacity: var(--a);
+}
+
+.ob.fw .ob-ph > i::before,
+.ob.fw .ob-ph > i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle closest-side, transparent 0 28%, color-mix(in oklch, var(--fc) 45%, white) 40%, var(--fc) 64%, transparent 65%),
+        repeating-radial-gradient(circle closest-side, var(--ft) 0 1.1px, transparent 1.1px 2.6px);
+    -webkit-mask: repeating-conic-gradient(from var(--r, 0deg), #000 0 2.2deg, transparent 2.2deg 20deg), radial-gradient(circle closest-side, transparent 0 28%, #000 42%, #000 80%, transparent 99%);
+    -webkit-mask-composite: source-in;
+    mask: repeating-conic-gradient(from var(--r, 0deg), #000 0 2.2deg, transparent 2.2deg 20deg), radial-gradient(circle closest-side, transparent 0 28%, #000 42%, #000 80%, transparent 99%);
+    mask-composite: intersect;
+}
+
+.ob.fw .ob-ph > i::after {
+    inset: 14%;
+    --r: 10deg;
+    opacity: 0.55;
+}
+
+.ob.fw .ob-ph > i:nth-child(1) {
+    --s: 16px;
+    --a: 0.75;
+    --y: 6px;
+    --fc: oklch(80% 0.08 75);
+    --ft: oklch(74% 0.08 70);
+}
+
+.ob.fw .ob-ph > i:nth-child(2) {
+    --s: 24px;
+    --a: 0.95;
+    --y: -10px;
+    --fc: oklch(72% 0.1 10);
+    --ft: oklch(76% 0.08 80);
+}
+
+.ob.fw .ob-ph > i:nth-child(3) {
+    --s: 30px;
+    --a: 1;
+    --y: 8px;
+    --fc: oklch(80% 0.075 210);
+    --ft: oklch(76% 0.08 75);
+}
+
+.ob.fw .ob-ph > i:nth-child(4) {
+    --s: 48px;
+    --a: 1;
+    --y: -4px;
+    --fc: oklch(84% 0.1 78);
+    --ft: oklch(72% 0.1 10);
+    filter: drop-shadow(0 0 4px oklch(80% 0.1 75 / 0.45));
+}
+
+.ob.fw .ob-ph > i:nth-child(5) {
+    --s: 32px;
+    --a: 0.95;
+    --y: 10px;
+    --fc: oklch(72% 0.1 10);
+    --ft: oklch(80% 0.075 210);
+}
+
+.ob.fw .ob-ph > i:nth-child(6) {
+    --s: 24px;
+    --a: 0.7;
+    --y: -8px;
+    --fc: oklch(80% 0.08 75);
+    --ft: oklch(72% 0.08 60);
+}
+
+.ob.fw .ob-ph > i:nth-child(7) {
+    --s: 18px;
+    --a: 0.5;
+    --y: 5px;
+    --fc: oklch(76% 0.08 65);
+    --ft: oklch(70% 0.08 55);
+}
+
+.ob.fw .ob-ph::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 0.5px);
+    top: calc(50% + 4px);
+    width: 1px;
+    height: calc(50% - 4px);
+    background: repeating-linear-gradient(transparent 0 1px, oklch(80% 0.08 75 / 0.7) 1px 3px), linear-gradient(transparent, black);
+    -webkit-mask: linear-gradient(oklch(0% 0 0 / 0.9), transparent);
+    mask: linear-gradient(oklch(0% 0 0 / 0.9), transparent);
+}
+
+.ob.ms .ob-ph > i {
+    width: var(--l);
+    height: 1.5px;
+    border-radius: 0 1px 1px 0;
+    background: linear-gradient(90deg, transparent, oklch(88% 0.04 235 / 0.3) 45%, oklch(97% 0.02 235 / 0.95) 92%, white);
+    clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+    box-shadow: none;
+    rotate: 30deg;
+    opacity: var(--a);
+}
+
+.ob.ms .ob-ph > i:is(:nth-child(1), :nth-child(7)) {
+    --l: 14px;
+    --a: 0.55;
+}
+
+.ob.ms .ob-ph > i:is(:nth-child(2), :nth-child(6)) {
+    --l: 20px;
+    --a: 0.7;
+}
+
+.ob.ms .ob-ph > i:is(:nth-child(3), :nth-child(5)) {
+    --l: 27px;
+    --a: 0.85;
+}
+
+.ob.ms .ob-ph > i:nth-child(1) {
+    translate: 0 -13px;
+}
+
+.ob.ms .ob-ph > i:nth-child(2) {
+    translate: 0 9px;
+}
+
+.ob.ms .ob-ph > i:nth-child(3) {
+    translate: 0 -8px;
+}
+
+.ob.ms .ob-ph > i:nth-child(5) {
+    translate: 0 11px;
+}
+
+.ob.ms .ob-ph > i:nth-child(6) {
+    translate: 0 -12px;
+}
+
+.ob.ms .ob-ph > i:nth-child(7) {
+    translate: 0 6px;
+}
+
+.ob.ms .ob-ph > i:nth-child(4) {
+    --l: 42px;
+    translate: 0 -2px;
+    --a: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--c) 40%, transparent) 40%, color-mix(in oklch, var(--c) 35%, white) 90%, white);
+    filter: drop-shadow(0 0 2px color-mix(in oklch, var(--c) 70%, transparent));
 }
 
 /* =======================================
