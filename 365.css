@@ -18107,6 +18107,215 @@ details.tc .tc-sub {
     letter-spacing: 0.007em;
 }
 
+/* =======================================
+    Field Log：メモを折りたたむ形（details.ob-nt）
+    <div class="ec ob …">
+      <div class="ec-hd">…</div>
+      <div class="ob-cd">（カード：ob-tp / ob-ph / ob-tm / ob-fd）</div>
+      <details class="ob-nt"><summary>Observer's note</summary><p>…</p></details>
+    </div>
+    上のカードだけを飾り、メモは押すと開く。
+======================================= */
+.ec.ob.ec.ob:has(> details.ob-nt) {
+    display: block;
+    margin: 3em 10px;
+    padding: 3.5em 30px 2.8em;
+    text-align: left;
+}
+
+/* 見出し：左上に置き、細い線で区切る */
+.ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd {
+    margin: 0 0 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid color-mix(in srgb, var(--black) 14%, transparent);
+    justify-self: stretch;
+    writing-mode: horizontal-tb;
+    rotate: none;
+    text-align: left;
+    color: color-mix(in srgb, var(--black) 66%, transparent);
+}
+
+/* カード：箱の幅いっぱいに広げ、文字を一回り大きく */
+.ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd {
+    width: auto;
+    padding: 24px 24px 20px;
+}
+
+.ec.ob:has(> details.ob-nt) .ob-tp {
+    padding-bottom: 12px;
+}
+
+.ec.ob:has(> details.ob-nt) .ob-tp b {
+    font-size: 19px;
+    letter-spacing: 0.1em;
+}
+
+.ec.ob:has(> details.ob-nt) .ob-ph {
+    height: 72px;
+    margin: 14px 8px 0;
+}
+
+.ec.ob:has(> details.ob-nt) .ob-tm {
+    font-size: 8.5px;
+}
+
+.ec.ob:has(> details.ob-nt) .ob-fd {
+    margin-top: 16px;
+}
+
+.ec.ob:has(> details.ob-nt) .ob-fd > span {
+    padding-top: 10px;
+    font-size: 11px;
+}
+
+/* メモ：上下を細い線で区切った一行。押すと開く */
+.ec.ob > details.ob-nt {
+    margin: 16px 0 0;
+    padding: 0;
+    border-top: 1px solid color-mix(in srgb, var(--black) 14%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--black) 14%, transparent);
+    word-break: normal;
+}
+
+.ec.ob > details.ob-nt::before {
+    content: none;
+}
+
+.ec.ob > details.ob-nt > summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    width: auto;
+    padding: 15px 0;
+    font: 300 0.69em/1 var(--en-font);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black) 66%, transparent);
+}
+
+.ec.ob > details.ob-nt > summary::before {
+    content: none !important;
+}
+
+.ec.ob > details.ob-nt > summary::after {
+    content: "Open\2002+";
+    letter-spacing: 0.3em;
+    color: color-mix(in oklch, var(--c) 70%, transparent);
+    transition: color 0.3s ease;
+}
+
+.ec.ob > details.ob-nt[open] > summary::after {
+    content: "Close\2002\2212";
+}
+
+@media (hover: hover) {
+    .ec.ob > details.ob-nt > summary:hover {
+        color: color-mix(in srgb, var(--black) 90%, transparent);
+    }
+
+    .ec.ob > details.ob-nt > summary:hover::after {
+        color: var(--c);
+    }
+}
+
+.ec.ob > details.ob-nt > p {
+    margin: 0;
+    padding: 4px 0 20px;
+    font-size: 0.86em;
+    line-height: 2;
+    letter-spacing: 0.05em;
+    color: var(--tx);
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+.ec.ob > details.ob-nt > p + p {
+    padding-top: 0;
+}
+
+/* ふわっと開く：文字を少し下から、ぼかしをほどきながら浮かび上がらせる */
+.ec.ob > details.ob-nt[open] > p {
+    animation: ob-nt-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ec.ob > details.ob-nt[open] > p + p {
+    animation-delay: 0.08s;
+}
+
+@keyframes ob-nt-in {
+    from {
+        opacity: 0;
+        translate: 0 6px;
+        filter: blur(2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ec.ob > details.ob-nt[open] > p {
+        animation: none;
+    }
+}
+
+.ec.ob.n > details.ob-nt > p {
+    font-family: var(--klee-font);
+    letter-spacing: 0.007em;
+}
+
+/* 締めの言葉：右下に小さく */
+.ec.ob.ec.ob:has(> details.ob-nt)::after {
+    justify-self: stretch;
+    margin: 16px 0 0;
+    writing-mode: horizontal-tb;
+    text-align: right;
+    font-size: 0.6em;
+    color: color-mix(in srgb, var(--black) 52%, transparent);
+}
+
+@media (min-width: 768px) {
+    .ec.ob.ec.ob:has(> details.ob-nt) {
+        margin-inline: 8px;
+    }
+}
+
+/* 広いカードでは流れ星を大きくして、まばらに見えないようにする */
+@media (min-width: 700px) {
+    .ec.ob.ms:has(> details.ob-nt) .ob-ph > i {
+        scale: 1.45;
+    }
+
+    /* 広いカードでは小さな文字を 1px ずつ上げる */
+    .ec.ob:has(> details.ob-nt) .ob-tp {
+        font-size: 10px;
+    }
+
+    .ec.ob:has(> details.ob-nt) .ob-tm {
+        font-size: 9.5px;
+    }
+
+    .ec.ob:has(> details.ob-nt) .ob-fd small {
+        font-size: 9px;
+    }
+
+    .ec.ob:has(> details.ob-nt) .ob-fd > span {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 699px) {
+    .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd {
+        padding: 20px 18px 18px;
+    }
+
+    .ec.ob:has(> details.ob-nt) .ob-tp b {
+        font-size: 14px;
+    }
+
+    .ec.ob:has(> details.ob-nt) .ob-fd > span {
+        padding-inline: 2px;
+        font-size: 10px;
+    }
+}
+
 .ob.lt .ob-ph > i {
     width: var(--s);
     height: var(--s);
