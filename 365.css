@@ -18115,7 +18115,7 @@ details.tc .tc-sub {
     column-gap: 16px;
     align-items: baseline;
     margin: 2.85em 10px;
-    padding: 36.575px 31.35px 58.925px;
+    padding: 36.575px 31.35px 35.925px;
     text-align: left;
 }
 
@@ -18124,7 +18124,7 @@ details.tc .tc-sub {
 }
 
 .ec.ob.n.ec.ob:has(> details.ob-nt) {
-    padding: 38.5px 33px 62.5px;
+    padding: 38.5px 33px 35.5px;
 }
 
 .ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd {
@@ -18141,12 +18141,29 @@ details.tc .tc-sub {
 }
 
 .ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd::after {
-    content: "Field record";
-    margin-left: auto;
+    content: none;
 }
 
-.ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd::after,
+.ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd {
+    grid-row: 1;
+}
+
+.ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd {
+    grid-row: 2;
+}
+
+.ec.ob.ec.ob:has(> details.ob-nt) > details.ob-nt {
+    grid-row: 4;
+}
+
 .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd::after {
+    content: "Field record";
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 13px);
+    font: 300 0.69em/1 var(--en-font);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
     padding-left: 16px;
     color: var(--lb);
     background: radial-gradient(circle at 2px 50%, color-mix(in srgb, var(--black) var(--ob-rec), transparent) 2px, transparent 2.6px) no-repeat;
@@ -18166,8 +18183,9 @@ details.tc .tc-sub {
 }
 
 .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd {
+    position: relative;
     width: auto;
-    margin: 21px 0 0;
+    margin: 39px 0 0;
     padding: 24px 24px 20px;
     box-shadow: none;
 }
@@ -18200,7 +18218,7 @@ details.tc .tc-sub {
 }
 
 .ec.ob > details.ob-nt {
-    margin: 21px 0 0;
+    margin: 18px 0 0;
     padding: 0;
     border: 0;
     border-top: 1px solid var(--rl);
@@ -18322,8 +18340,8 @@ details.tc .tc-sub {
 
 .ec.ob.ec.ob:has(> details.ob-nt)::after {
     content: "\2727\2002 Clear skies \2014  365\00D7 N";
-    grid-row: 4;
-    grid-column: 2;
+    grid-row: 5;
+    grid-column: 1 / -1;
     justify-self: end;
     margin: 20px 0 0;
     writing-mode: horizontal-tb;
@@ -18334,9 +18352,10 @@ details.tc .tc-sub {
 
 .ec.ob.ec.ob:has(> details.ob-nt)::before {
     content: "Witnessed by two";
-    grid-row: 4;
-    grid-column: 1;
-    margin: 20px 0 0;
+    grid-row: 3;
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin: 13px -0.4em 0 0;
     font: 300 0.69em/1 var(--en-font);
     letter-spacing: 0.4em;
     text-transform: uppercase;
@@ -18377,30 +18396,8 @@ details.tc .tc-sub {
         padding-inline: 30px;
     }
 
-    .ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd::after {
-        content: none;
-    }
-
-    .ec.ob.ec.ob:has(> details.ob-nt)::before,
-    .ec.ob.ec.ob:has(> details.ob-nt)::after {
-        letter-spacing: 0.25em;
-        white-space: nowrap;
-    }
-
     .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd {
-        position: relative;
-        margin-top: 41px;
         padding: 20px 18px 18px;
-    }
-
-    .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd::after {
-        content: "Field record";
-        position: absolute;
-        right: -1px;
-        bottom: calc(100% + 13px);
-        font: 300 7.59px/1 var(--en-font);
-        letter-spacing: 0.4em;
-        text-transform: uppercase;
     }
 
     .ec.ob:has(> details.ob-nt) .ob-tp b {
