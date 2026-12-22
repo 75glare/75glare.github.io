@@ -4771,3 +4771,49 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx):not(:has(> .
         animation: none;
     }
 }
+
+@media (min-width: 768px) {
+    main.lib.xm.xm:has(> .ti-tr.cv) {
+        gap: 10px 10px !important;
+    }
+
+    main.lib.xm.xm > details.mv:not([open]) {
+        flex: 0 0 56px !important;
+        max-width: 56px !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary {
+        zoom: 0.7778;
+    }
+
+    main.lib.xm.xm > details.mv:not([open]):nth-of-type(5n + 1) {
+        margin-left: calc((100% - 320px) / 2 - 1px) !important;
+    }
+
+    main.lib.xm.xm > details.mv:not([open]):nth-of-type(5n) {
+        margin-right: calc((100% - 320px) / 2 - 1px) !important;
+    }
+}
+
+@media (max-width: 767px) {
+    main.lib.xm.xm:has(> .ti-tr.cv) {
+        gap: 9px 9px !important;
+    }
+
+    main.lib.xm.xm > details.mv:not([open]) {
+        flex: 0 0 40px !important;
+        max-width: 40px !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary {
+        zoom: 0.8696;
+    }
+
+    main.lib.xm.xm > details.mv:not([open]):nth-of-type(5n + 1) {
+        margin-left: calc((100% - 236px) / 2 - 1px) !important;
+    }
+
+    main.lib.xm.xm > details.mv:not([open]):nth-of-type(5n) {
+        margin-right: calc((100% - 236px) / 2 - 1px) !important;
+    }
+}
