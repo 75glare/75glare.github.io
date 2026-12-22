@@ -6087,41 +6087,40 @@ main:has(> .bpk) {
 
 /* =======================================
     Storage Tabs — Constellation
-    5つのリンクを星にして、細かい点線でつなぐ。
-    名前はアイコンの種類から付く（HTML の変更は不要）。
 ======================================= */
-/* 見出し：タイトル＋添え書きと星座を、同じ高さに並べてひとまとまりにする */
 main:has(> .bpk) > .ti-tr {
+    --st: 50px;
+    --sz: 24px;
+    --top: 15px;
     position: relative;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     box-sizing: border-box;
-    min-height: 70px;
+    min-height: calc(var(--top) + var(--sz));
     margin-top: -4.08px;
-    padding: 0 0 4px;
+    padding: 0;
     border-bottom: none;
 }
 
 main:has(> .bpk) > .ti-tr::after {
     content: "Things we kept, star by star";
-    margin-top: 9px;
-    font: 300 0.5em/1 var(--en-font);
+    margin-top: 10px;
+    font: 300 7.524px/1 var(--en-font);
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--sky-text) 58%, transparent);
+    color: color-mix(in srgb, var(--sky-text) 62%, transparent);
 }
 
 main:has(> .bpk) > .ti-tr .ic-tr {
-    --st: 50px;
-    --sz: 24px;
     position: absolute;
-    top: 13px;
+    top: 50%;
     right: calc((var(--st) - var(--sz)) / -2);
     z-index: 6;
     align-items: flex-start;
     gap: 0;
     margin: 0;
+    translate: 0 -50%;
 }
 
 main:has(> .bpk) > .ti-tr .icon {
@@ -6129,10 +6128,10 @@ main:has(> .bpk) > .ti-tr .icon {
     --ny: 0px;
     position: relative;
     display: flex;
+    align-items: flex-start;
     justify-content: center;
     width: var(--st);
-    height: var(--sz);
-    margin-top: var(--y);
+    height: calc(var(--top) + var(--sz));
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -6149,7 +6148,6 @@ main:has(> .bpk) > .ti-tr .icon:nth-child(5n+3) { --y: 12px; --ny: 0px; }
 main:has(> .bpk) > .ti-tr .icon:nth-child(5n+4) { --y: 0px; --ny: 15px; }
 main:has(> .bpk) > .ti-tr .icon:nth-child(5n+5) { --y: 15px; --ny: 14px; }
 
-/* 星 */
 main:has(> .bpk) > .ti-tr .icon i {
     position: relative;
     z-index: 1;
@@ -6157,6 +6155,7 @@ main:has(> .bpk) > .ti-tr .icon i {
     place-items: center;
     width: var(--sz);
     height: var(--sz);
+    margin-top: var(--y);
     border-radius: 50%;
     font-size: 11px;
     color: color-mix(in srgb, var(--sky-text) 86%, transparent);
@@ -6168,7 +6167,6 @@ main:has(> .bpk) > .ti-tr .icon i {
     transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, box-shadow 0.45s ease;
 }
 
-/* 触れたときの光芒 */
 main:has(> .bpk) > .ti-tr .icon i::after {
     content: "";
     position: absolute;
@@ -6182,11 +6180,10 @@ main:has(> .bpk) > .ti-tr .icon i::after {
     transition: opacity 0.35s ease, scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 次の星へ伸びる点線 */
 main:has(> .bpk) > .ti-tr .icon:not(:last-child)::before {
     content: "";
     position: absolute;
-    top: calc(var(--sz) / 2 - 0.5px);
+    top: calc(var(--y) + var(--sz) / 2 - 0.5px);
     left: 50%;
     width: calc(hypot(var(--st), var(--ny) - var(--y)) - var(--sz) - 6px);
     height: 1px;
@@ -6196,22 +6193,20 @@ main:has(> .bpk) > .ti-tr .icon:not(:last-child)::before {
     transform-origin: 0 50%;
     transform: rotate(atan2(calc(var(--ny) - var(--y)), var(--st))) translateX(calc(var(--sz) / 2 + 3px));
     pointer-events: none;
-    transition: opacity 0.3s ease;
 }
 
-/* 星の名前（ふだんは隠し、パソコンで触れたときだけ出す） */
 main:has(> .bpk) > .ti-tr .icon::after {
     position: absolute;
-    top: calc(var(--sz) + 6px);
+    top: calc(var(--top) + var(--sz) + 9px);
     left: 50%;
     translate: -50% -3px;
     opacity: 0;
     padding-left: 0.24em;
-    font: 400 7.5px/1 var(--en-font);
+    font: 300 7.524px/1 var(--en-font);
     letter-spacing: 0.24em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: color-mix(in srgb, var(--sky-text) 52%, transparent);
+    color: color-mix(in srgb, var(--sky-text) 88%, transparent);
     pointer-events: none;
     transition: opacity 0.35s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -6222,13 +6217,6 @@ main:has(> .bpk) > .ti-tr .icon:has(.ph-fork-knife)::after { content: "Tables fo
 main:has(> .bpk) > .ti-tr .icon:has(.ph-film-reel)::after { content: "Films we watched"; }
 main:has(> .bpk) > .ti-tr .icon:has(.ph-game-controller)::after { content: "Games we played"; }
 
-/* 両端の星は、名前を内側に寄せてはみ出さないようにする */
-main:has(> .bpk) > .ti-tr .icon:first-child::after {
-    left: calc((var(--st) - var(--sz)) / 2);
-    translate: 0 -3px;
-    padding-left: 0;
-}
-
 main:has(> .bpk) > .ti-tr .icon:last-child::after {
     left: auto;
     right: calc((var(--st) - var(--sz)) / 2);
@@ -6236,8 +6224,13 @@ main:has(> .bpk) > .ti-tr .icon:last-child::after {
     padding-left: 0;
 }
 
-main:has(> .bpk) > .ti-tr .icon:is(:first-child, :last-child):is(:hover, :focus-visible)::after {
-    translate: 0 0;
+main:has(> .bpk) > .ti-tr .icon:focus-visible {
+    outline: none;
+}
+
+main:has(> .bpk) > .ti-tr .icon:focus-visible i {
+    outline: 1px solid color-mix(in srgb, var(--sky-text) 70%, transparent);
+    outline-offset: 3px;
 }
 
 @media (hover: hover) {
@@ -6246,9 +6239,7 @@ main:has(> .bpk) > .ti-tr .icon:is(:first-child, :last-child):is(:hover, :focus-
         box-shadow: none;
         transform: none;
     }
-}
 
-@media (hover: hover) {
     main:has(> .bpk) > .ti-tr .icon:hover i {
         scale: 1.14;
         color: var(--sky-text);
@@ -6261,11 +6252,16 @@ main:has(> .bpk) > .ti-tr .icon:is(:first-child, :last-child):is(:hover, :focus-
         opacity: 1;
         scale: 1;
     }
+}
 
-    main:has(> .bpk) > .ti-tr .icon:hover::after {
+@media (hover: hover) and (min-width: 561px) {
+    main:has(> .bpk) > .ti-tr .icon:is(:hover, :focus-visible)::after {
         opacity: 1;
         translate: -50% 0;
-        color: color-mix(in srgb, var(--sky-text) 88%, transparent);
+    }
+
+    main:has(> .bpk) > .ti-tr .icon:last-child:is(:hover, :focus-visible)::after {
+        translate: 0 0;
     }
 }
 
@@ -6285,52 +6281,53 @@ main:has(> .bpk) > .ti-tr .icon:is(:first-child, :last-child):is(:hover, :focus-
     }
 }
 
-main:has(> .bpk) > .ti-tr .icon:focus-visible {
-    outline: none;
-}
-
-main:has(> .bpk) > .ti-tr .icon:focus-visible::after {
-    opacity: 1;
-    translate: -50% 0;
-}
-
-main:has(> .bpk) > .ti-tr .icon:focus-visible i {
-    outline: 1px solid color-mix(in srgb, var(--sky-text) 70%, transparent);
-    outline-offset: 3px;
-}
-
-@media (max-width: 767px) {
-    main:has(> .bpk) > .ti-tr .ic-tr {
-        --st: 40px;
-        --sz: 22px;
-    }
-}
-
-/* 狭い画面：星座を見出しの下に、中央そろえで置く */
 @media (max-width: 560px) {
     main:has(> .bpk) > .ti-tr {
+        --top: 22.5px;
+        container-type: inline-size;
         min-height: 0;
-        padding-bottom: 4px;
     }
 
     main:has(> .bpk) > .ti-tr .ic-tr {
+        --st: calc((100cqw - var(--sz)) / 4);
         position: relative;
         top: auto;
         right: auto;
         order: 1;
-        align-self: center;
-        margin: 16px 0 0;
-        padding-bottom: 4px;
+        width: calc(var(--st) * 5);
+        margin: 22px 0 0 calc((var(--st) - var(--sz)) / -2);
+        translate: none;
     }
+
+    main:has(> .bpk) > .ti-tr .icon::after {
+        content: none;
+    }
+
+    main:has(> .bpk) > .ti-tr .icon:nth-child(5n+1) { --y: 21px; --ny: 3px; }
+    main:has(> .bpk) > .ti-tr .icon:nth-child(5n+2) { --y: 3px; --ny: 18px; }
+    main:has(> .bpk) > .ti-tr .icon:nth-child(5n+3) { --y: 18px; --ny: 0px; }
+    main:has(> .bpk) > .ti-tr .icon:nth-child(5n+4) { --y: 0px; --ny: 22.5px; }
+    main:has(> .bpk) > .ti-tr .icon:nth-child(5n+5) { --y: 22.5px; --ny: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    main:has(> .bpk) > .ti-tr .icon,
     main:has(> .bpk) > .ti-tr .icon i,
     main:has(> .bpk) > .ti-tr .icon i::after,
     main:has(> .bpk) > .ti-tr .icon::after {
-        animation: none;
         transition: none;
+    }
+}
+
+@media (max-width: 430px) {
+    main:has(> .bpk) .bpk-no {
+        scale: 0.8;
+        transform-origin: 100% 50%;
+    }
+}
+
+@media (max-width: 401px) {
+    main:has(> .bpk) > dl.il .il-ti a {
+        font-size: 0.86em;
     }
 }
 
@@ -18108,37 +18105,71 @@ details.tc .tc-sub {
 }
 
 /* =======================================
-    Field Log：メモを折りたたむ形（details.ob-nt）
-    <div class="ec ob …">
-      <div class="ec-hd">…</div>
-      <div class="ob-cd">（カード：ob-tp / ob-ph / ob-tm / ob-fd）</div>
-      <details class="ob-nt"><summary>Observer's note</summary><p>…</p></details>
-    </div>
-    上のカードだけを飾り、メモは押すと開く。
+    Field Log Note
 ======================================= */
 .ec.ob.ec.ob:has(> details.ob-nt) {
-    display: block;
-    margin: 3em 10px;
-    padding: 3.5em 30px 2.8em;
+    --rl: color-mix(in srgb, var(--black) 14%, transparent);
+    --lb: color-mix(in srgb, var(--black) 66%, transparent);
+    display: grid;
+    grid-template: auto / 1fr auto;
+    column-gap: 16px;
+    align-items: baseline;
+    margin: 2.85em 10px;
+    padding: 36.575px 31.35px 58.925px;
     text-align: left;
 }
 
-/* 見出し：左上に置き、細い線で区切る */
+.ec.ob.ec.ob:has(> details.ob-nt) > * {
+    grid-area: auto / 1 / auto / -1;
+}
+
+.ec.ob.n.ec.ob:has(> details.ob-nt) {
+    padding: 38.5px 33px 62.5px;
+}
+
 .ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd {
-    margin: 0 0 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid color-mix(in srgb, var(--black) 14%, transparent);
+    display: flex;
+    align-items: center;
     justify-self: stretch;
+    margin: 0;
+    padding: 0 0 18.5px;
+    border-bottom: 1px solid var(--rl);
     writing-mode: horizontal-tb;
     rotate: none;
     text-align: left;
-    color: color-mix(in srgb, var(--black) 66%, transparent);
+    color: var(--lb);
 }
 
-/* カード：箱の幅いっぱいに広げ、文字を一回り大きく */
+.ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd::after {
+    content: "Field record";
+    margin-left: auto;
+}
+
+.ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd::after,
+.ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd::after {
+    padding-left: 16px;
+    color: var(--lb);
+    background: radial-gradient(circle at 2px 50%, color-mix(in srgb, var(--black) var(--ob-rec), transparent) 2px, transparent 2.6px) no-repeat;
+    animation: ob-rec 3s ease-in-out 7 both;
+}
+
+@property --ob-rec {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 80%;
+}
+
+@keyframes ob-rec {
+    50% {
+        --ob-rec: 16%;
+    }
+}
+
 .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd {
     width: auto;
+    margin: 21px 0 0;
     padding: 24px 24px 20px;
+    box-shadow: none;
 }
 
 .ec.ob:has(> details.ob-nt) .ob-tp {
@@ -18168,12 +18199,11 @@ details.tc .tc-sub {
     font-size: 11px;
 }
 
-/* メモ：上下を細い線で区切った一行。押すと開く */
 .ec.ob > details.ob-nt {
-    margin: 16px 0 0;
+    margin: 21px 0 0;
     padding: 0;
-    border-top: 1px solid color-mix(in srgb, var(--black) 14%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--black) 14%, transparent);
+    border: 0;
+    border-top: 1px solid var(--rl);
     word-break: normal;
 }
 
@@ -18181,16 +18211,31 @@ details.tc .tc-sub {
     content: none;
 }
 
+.ec.ob > details.ob-nt[open] {
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--rl);
+}
+
+.ec.ob.n > details.ob-nt[open] {
+    padding-bottom: 14px;
+}
+
+.ec.ob > details.ob-nt:not([open])::details-content {
+    display: none;
+}
+
 .ec.ob > details.ob-nt > summary {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     width: auto;
-    padding: 15px 0;
+    padding: 20px 2px 19px 0;
+    border-bottom: 1px solid var(--rl);
     font: 300 0.69em/1 var(--en-font);
     letter-spacing: 0.4em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--black) 66%, transparent);
+    color: var(--lb);
+    cursor: pointer;
 }
 
 .ec.ob > details.ob-nt > summary::before {
@@ -18198,14 +18243,19 @@ details.tc .tc-sub {
 }
 
 .ec.ob > details.ob-nt > summary::after {
-    content: "Open\2002+";
-    letter-spacing: 0.3em;
-    color: color-mix(in oklch, var(--c) 70%, transparent);
-    transition: color 0.3s ease;
+    content: "";
+    width: 5px;
+    height: 5px;
+    border: solid var(--lb);
+    border-width: 0 1px 1px 0;
+    translate: 0 -2px;
+    rotate: 45deg;
+    transition: rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1), translate 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
 }
 
 .ec.ob > details.ob-nt[open] > summary::after {
-    content: "Close\2002\2212";
+    translate: 0 1px;
+    rotate: -135deg;
 }
 
 @media (hover: hover) {
@@ -18214,26 +18264,38 @@ details.tc .tc-sub {
     }
 
     .ec.ob > details.ob-nt > summary:hover::after {
-        color: var(--c);
+        border-color: color-mix(in srgb, var(--black) 90%, transparent);
     }
 }
 
 .ec.ob > details.ob-nt > p {
     margin: 0;
-    padding: 4px 0 20px;
-    font-size: 0.86em;
-    line-height: 2;
-    letter-spacing: 0.05em;
+    padding: 0;
+    font: 400 0.95em/2.2 var(--en-font);
+    letter-spacing: 0.06em;
     color: var(--tx);
+    text-align: justify;
+    text-justify: inter-character;
+    font-feature-settings: "palt";
+    text-spacing-trim: trim-start;
     word-break: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 
-.ec.ob > details.ob-nt > p + p {
-    padding-top: 0;
+.ec.ob > details.ob-nt > p:first-of-type {
+    margin-top: 14px;
 }
 
-/* ふわっと開く：文字を少し下から、ぼかしをほどきながら浮かび上がらせる */
+.ec.ob.n > details.ob-nt > p {
+    font: 400 1em/1.94 var(--klee-font);
+    letter-spacing: 0.007em;
+    font-feature-settings: normal;
+}
+
+.ec.ob.n > details.ob-nt > p:first-of-type {
+    margin-top: 14px;
+}
+
 .ec.ob > details.ob-nt[open] > p {
     animation: ob-nt-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -18251,24 +18313,34 @@ details.tc .tc-sub {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ec.ob > details.ob-nt[open] > p {
+    .ec.ob > details.ob-nt[open] > p,
+    .ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd::after,
+    .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd::after {
         animation: none;
     }
 }
 
-.ec.ob.n > details.ob-nt > p {
-    font-family: var(--klee-font);
-    letter-spacing: 0.007em;
-}
-
-/* 締めの言葉：右下に小さく */
 .ec.ob.ec.ob:has(> details.ob-nt)::after {
-    justify-self: stretch;
-    margin: 16px 0 0;
+    content: "\2727\2002 Clear skies \2014  365\00D7 N";
+    grid-row: 4;
+    grid-column: 2;
+    justify-self: end;
+    margin: 20px 0 0;
     writing-mode: horizontal-tb;
     text-align: right;
-    font-size: 0.6em;
-    color: color-mix(in srgb, var(--black) 52%, transparent);
+    font-size: 0.69em;
+    color: var(--lb);
+}
+
+.ec.ob.ec.ob:has(> details.ob-nt)::before {
+    content: "Witnessed by two";
+    grid-row: 4;
+    grid-column: 1;
+    margin: 20px 0 0;
+    font: 300 0.69em/1 var(--en-font);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--lb);
 }
 
 @media (min-width: 768px) {
@@ -18277,13 +18349,11 @@ details.tc .tc-sub {
     }
 }
 
-/* 広いカードでは流れ星を大きくして、まばらに見えないようにする */
 @media (min-width: 700px) {
     .ec.ob.ms:has(> details.ob-nt) .ob-ph > i {
         scale: 1.45;
     }
 
-    /* 広いカードでは小さな文字を 1px ずつ上げる */
     .ec.ob:has(> details.ob-nt) .ob-tp {
         font-size: 10px;
     }
@@ -18302,8 +18372,35 @@ details.tc .tc-sub {
 }
 
 @media (max-width: 699px) {
+    .ec.ob.ec.ob:has(> details.ob-nt),
+    .ec.ob.n.ec.ob:has(> details.ob-nt) {
+        padding-inline: 30px;
+    }
+
+    .ec.ob.ec.ob:has(> details.ob-nt) > .ec-hd::after {
+        content: none;
+    }
+
+    .ec.ob.ec.ob:has(> details.ob-nt)::before,
+    .ec.ob.ec.ob:has(> details.ob-nt)::after {
+        letter-spacing: 0.25em;
+        white-space: nowrap;
+    }
+
     .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd {
+        position: relative;
+        margin-top: 41px;
         padding: 20px 18px 18px;
+    }
+
+    .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd::after {
+        content: "Field record";
+        position: absolute;
+        right: -1px;
+        bottom: calc(100% + 13px);
+        font: 300 7.59px/1 var(--en-font);
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
     }
 
     .ec.ob:has(> details.ob-nt) .ob-tp b {

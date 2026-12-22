@@ -1677,6 +1677,13 @@ details.ck-row {
     margin-top: 0;
 }
 
+textarea.lsc-wd {
+    field-sizing: content;
+    min-height: 42px;
+    max-height: 9.6em;
+    resize: none;
+}
+
 .lsc-it .lsc-t,
 #lsc-section .lsc-t {
     flex: 0 0 5.2em;
@@ -2969,7 +2976,7 @@ details.ck-row > summary span {
         <div class="tools" id="st-who"><button type="button" data-who="g">五条</button><button type="button" data-who="n">七海</button></div>
         </div>
         <div id="ec-box">
-            <p class="hint">折りたたまない 1 枚の記録カード。絵を選んで、題・時刻・日付・場所・メモを書く。真ん中の時刻と、いちばん大きな絵の光が色になる（花火だけは金と赤）。</p>
+            <p class="hint">1 枚の記録カード。絵を選んで、題・時刻・日付・場所・メモを書く。真ん中の時刻と、いちばん大きな絵の光が色になる（花火だけは金と赤）。</p>
             <p>絵</p>
             <div class="tools" id="ec-pic"><button type="button" data-v="">日食</button><button type="button" data-v="lt">光</button><button type="button" data-v="mo">月</button><button type="button" data-v="fw">花火</button><button type="button" data-v="ms">流れ星</button></div>
             <p>色</p>
@@ -2991,7 +2998,10 @@ details.ck-row > summary span {
                 <div><p>Observer</p><input id="ec-ob" type="text" autocomplete="off" placeholder="S. Gojo"></div>
             </div>
             <div><p>上の英文</p><input id="ec-hd" type="text" autocomplete="off" placeholder="Observation log — Eclipse"></div>
-            <div><p>メモ（改行で行が分かれる。1 行 21 字くらいまで）</p><textarea id="ec-text" class="short" placeholder="例：暗くなった数分だけ、街が静かだった。"></textarea></div>
+            <p>メモの置き方</p>
+            <div class="tools" id="ec-nt"><button type="button" data-v="">カードの中に書く</button><button type="button" data-v="f">カードの下で折りたたむ</button></div>
+            <p class="hint" id="ec-nt-hint">折りたたむ形は、Observer's note を押すとメモが開く。日記の箱の外にそのまま置く用で、日記の箱と同じ大きさのガラスになる。メモは日記の本文と同じ字で折り返すので、字数は気にしなくていい。</p>
+            <div><p id="ec-text-lb">メモ（改行で行が分かれる。1 行 21 字くらいまで）</p><textarea id="ec-text" class="short" placeholder="例：暗くなった数分だけ、街が静かだった。"></textarea></div>
             <p class="hint" id="ec-warn" hidden></p>
             <div class="tools"><button type="button" id="ec-insert">この観測記録を入れる</button></div>
         </div>
@@ -3016,6 +3026,7 @@ details.ck-row > summary span {
 
     st.ep = '';
     st.ek = '';
+    st.en = '';
     const EC_EX = {
         '': ['No. 07', 'Total solar eclipse', '13:52', '14:31 — totality', '15:08', '2026.11.29', 'Our window', 'Eclipse', '暗くなった数分だけ、街が静かだった。'],
         lt: ['No. 08', 'Fireflies', '19:40', '20:15 — most', '21:00', '2026.06.20', 'By the stream', 'Light', '思っていたより多く飛んでいた。'],
@@ -3027,11 +3038,15 @@ details.ck-row > summary span {
         const ex = EC_EX[st.ep];
         const ln = stLines('ec-text', [ex[8]]).map((l) => `<p>${l}</p>`).join('');
         const cls = ['ec', 'ob', stWho(), st.ep, st.ek].filter((x) => x).join(' ');
-        return `<div class="${cls}"><div class="ec-hd">${skyV('ec-hd')}</div><div class="ob-cd"><span class="ob-tp"><span>${skyV('ec-no')}</span><b>${skyV('ec-ti')}</b></span><span class="ob-ph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ob-tm"><span>${skyV('ec-t1')}</span><span>${skyV('ec-t2')}</span><span>${skyV('ec-t3')}</span></span><span class="ob-fd"><span><small>Date</small>${skyV('ec-dt')}</span><span><small>Place</small>${skyV('ec-pl')}</span><span><small>Observer</small>${skyV('ec-ob')}</span></span><div class="ob-nt">${ln}</div></div></div>`;
+        return `<div class="${cls}"><div class="ec-hd">${skyV('ec-hd')}</div><div class="ob-cd"><span class="ob-tp"><span>${skyV('ec-no')}</span><b>${skyV('ec-ti')}</b></span><span class="ob-ph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ob-tm"><span>${skyV('ec-t1')}</span><span>${skyV('ec-t2')}</span><span>${skyV('ec-t3')}</span></span><span class="ob-fd"><span><small>Date</small>${skyV('ec-dt')}</span><span><small>Place</small>${skyV('ec-pl')}</span><span><small>Observer</small>${skyV('ec-ob')}</span></span>${st.en ? '' : `<div class="ob-nt">${ln}</div>`}</div>${st.en ? `<details class="ob-nt"><summary>Observer's note</summary>${ln}</details>` : ''}</div>`;
     }
     const showEc = () => {
         document.querySelectorAll('#ec-pic button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.ep));
         document.querySelectorAll('#ec-col button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.ek));
+        document.querySelectorAll('#ec-nt button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.en));
+        $('ec-nt-hint').hidden = !st.en;
+        $('ec-text-lb').textContent = st.en ? 'メモ（改行で段落が分かれる）' : 'メモ（改行で行が分かれる。1 行 21 字くらいまで）';
+        $('ec-text').dispatchEvent(new Event('input'));
         const ex = EC_EX[st.ep];
         ['ec-no', 'ec-ti', 'ec-t1', 'ec-t2', 'ec-t3', 'ec-dt', 'ec-pl'].forEach((id, k) => { $(id).placeholder = ex[k]; });
         $('ec-hd').placeholder = 'Observation log — ' + ex[7];
@@ -3048,6 +3063,12 @@ details.ck-row > summary span {
         const b = ev.target.closest('button');
         if (!b) return;
         st.ek = b.dataset.v;
+        showEc();
+    });
+    $('ec-nt').addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        st.en = b.dataset.v;
         showEc();
     });
     $('st-who').addEventListener('click', () => setTimeout(showEc));
@@ -3077,7 +3098,7 @@ details.ck-row > summary span {
     $('ec-insert').addEventListener('click', () => insertAtCursor(eclipseHTML(), true));
     $('ec-text').addEventListener('input', () => {
         const ls = $('ec-text').value.split('\n').map((l) => l.trim()).filter((l) => l);
-        const over = ls.some((l) => [...l].length > 21);
+        const over = !st.en && ls.some((l) => [...l].length > 21);
         $('ec-warn').hidden = !over;
         $('ec-warn').textContent = over ? '1 行が長いよ。21 字をこえると、スマホでは途中で折り返す。' : '';
     });
@@ -3243,6 +3264,7 @@ details.ck-row > summary span {
     function lscDraw() {
         const L = state.lsc;
         const v = (x) => attr(x || '');
+        const lscTa = (x) => (x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
         lscBox.innerHTML = `
             <p class="hint">閉じているときはロック画面（日付・時刻・通知）。押すとトークが開いて、下まで読むと持ち主の返事が「入力中…」のあとに届くよ。例の言葉が最初から入っているので、書きかえて使ってね。</p>
             <details class="ck-row" open><summary><b>ロック画面</b><span id="lsc-sum0"></span></summary>
@@ -3265,15 +3287,15 @@ details.ck-row > summary span {
             </div>
             </details>`).join('')}
             <details class="ck-row" id="lsc-chat"><summary><b>トーク</b><span id="lsc-sum-c"></span></summary>
-            <p class="hint">上から順に並ぶよ。「札」は真ん中に出る小さな文字（日付や「不在着信　1:48」など）。「写真」はプリンの写真になる。持ち主が送った言葉には「既読」が付くよ。</p>
+            <p class="hint">上から順に並ぶよ。「札」は真ん中に出る小さな文字（日付や「不在着信　1:48」など）。「写真」はプリンの写真になる。持ち主が送った言葉には「既読」が付くよ。言葉の中で改行すると、吹き出しの中もそこで改行して、吹き出しの幅がいちばん長い行に合う。</p>
             ${L.ch.map((r, i) => `<div class="ex-it lsc-it" data-i="${i}">
                 <div class="ls-head">${r.k === 'cd' ? '<span></span>' : pk('w', [['g', '五条'], ['n', '七海']], r.w)}${pk('k', LSC_CH, r.k)}</div>
-                <div class="row lsc-tr">${r.k === 'cd' ? '' : `<div class="lsc-t"><input type="text" autocomplete="off" inputmode="numeric" data-f="t" value="${v(r.t)}" placeholder="時刻"></div>`}${r.k === 'pic' ? '<div></div>' : `<div><input type="text" autocomplete="off" data-f="s" value="${v(r.s)}" placeholder="${r.k === 'cd' ? '例：11/17' : '言葉'}"></div>`}</div>
+                <div class="row lsc-tr">${r.k === 'cd' ? '' : `<div class="lsc-t"><input type="text" autocomplete="off" inputmode="numeric" data-f="t" value="${v(r.t)}" placeholder="時刻"></div>`}${r.k === 'pic' ? '<div></div>' : r.k === 'cd' ? `<div><input type="text" autocomplete="off" data-f="s" value="${v(r.s)}" placeholder="例：11/17"></div>` : `<div><textarea class="lsc-wd" rows="1" autocomplete="off" data-f="s" placeholder="言葉">${lscTa(r.s)}</textarea></div>`}</div>
                 <div class="tools lsc-act"><button type="button" data-a="add">＋ 下に足す</button><button type="button" data-a="del">消す</button></div>
             </div>`).join('')}
             <div class="tools"><button type="button" data-a="push">＋ いちばん下に足す</button></div>
             <p>最後の返事（持ち主が送る。下まで読むと届く。空けると出ない）</p>
-            <div class="row lsc-tr"><div class="lsc-t"><input type="text" autocomplete="off" inputmode="numeric" data-f="rt" value="${v(L.rt)}" placeholder="時刻"></div><div><input type="text" autocomplete="off" data-f="rp" value="${v(L.rp)}" placeholder="言葉"></div></div>
+            <div class="row lsc-tr"><div class="lsc-t"><input type="text" autocomplete="off" inputmode="numeric" data-f="rt" value="${v(L.rt)}" placeholder="時刻"></div><div><textarea class="lsc-wd" rows="1" autocomplete="off" data-f="rp" placeholder="言葉">${lscTa(L.rp)}</textarea></div></div>
             </details>
             <div class="tools"><button type="button" data-a="ex">例の中身に戻す（${L.own === 'g' ? '五条' : '七海'}のスマホ）</button></div>`;
         if (matchMedia('(min-width: 521px)').matches) lscBox.querySelectorAll('details.ck-row').forEach((d) => { d.open = true; });
@@ -3329,7 +3351,7 @@ details.ck-row > summary span {
         if (b.dataset.a === 'add' || b.dataset.a === 'push') {
             const rows = lscBox.querySelectorAll('.lsc-it');
             const row = rows[b.dataset.a === 'push' ? rows.length - 1 : Number(it.dataset.i) + 1];
-            if (row) row.querySelector('input[data-f="s"]')?.focus();
+            if (row) row.querySelector('[data-f="s"]')?.focus();
         }
         render();
     });
@@ -3364,14 +3386,15 @@ details.ck-row > summary span {
             return `<span class="${cls}"><small>${n.k === 'call' ? '電話' : n.k === 'rem' ? 'リマインダー' : 'メッセージ'}${t ? `<i>${safe(t)}</i>` : ''}</small>${h ? `<b>${h}</b>` : ''}${s}${many ? `<em>ほか ${Number(more)} 件</em>` : ''}${n.k === 'pic' ? '<i class="lsc-th"></i>' : ''}</span>`;
         }).join('');
         const dt = (x) => (num(x) ? ` data-t="${attr(num(x))}"` : '');
+        const lines = (x) => flat(x).split('\n').map((l) => safe(l.trim())).filter((l) => l).join('\n');
         const rows = L.ch.map((r) => {
-            const s = safe(r.s.trim());
+            const s = r.k === 'cd' ? safe(r.s.trim()) : lines(r.s);
             if (r.k === 'cd') return s ? `<i class="cd">${s}</i>` : '';
             const rd = r.w === o ? ' data-r="既読"' : '';
             if (r.k === 'pic') return `<div class="${tag(r.w)} lsc-pic"${rd}${dt(r.t)}>写真</div>`;
             return s ? `<div class="${tag(r.w)}"${rd}${dt(r.t)}>${s}</div>` : '';
         }).join('');
-        const rp = safe(L.rp.trim());
+        const rp = lines(L.rp);
         const bv = parseInt(num(L.bt || ''), 10);
         const bt = Number.isNaN(bv) ? 80 : Math.max(0, Math.min(100, bv));
         const tp = safe(num(L.tp || ''));
