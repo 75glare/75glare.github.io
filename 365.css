@@ -21254,6 +21254,31 @@ details.lsc {
     overflow: clip;
 }
 
+@media (max-width: 401px) {
+    details.lsc {
+        width: 250px;
+        zoom: 0.964;
+    }
+}
+
+@media (max-width: 389px) {
+    details.lsc {
+        zoom: 0.91;
+    }
+}
+
+@media (max-width: 374px) {
+    details.lsc {
+        zoom: 0.856;
+    }
+}
+
+@media (max-width: 359px) {
+    details.lsc {
+        zoom: 0.71;
+    }
+}
+
 .lsc-nf > small::before {
     content: var(--li, "\E168");
     position: absolute;
@@ -21601,6 +21626,10 @@ details.lsc > .cw > .cb {
 details.lsc .cb > .cd:first-child {
     margin-bottom: 6px !important;
     margin-top: 2px !important;
+}
+
+details.lsc > .cw > .cb > * {
+    flex-shrink: 0;
 }
 
 details.lsc:not([open]) {
