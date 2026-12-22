@@ -4642,3 +4642,132 @@ details.vg-s:nth-child(24) > summary > i::before {
     rotate: -59.0deg;
     animation: vg-arc 1.6s ease-out both;
 }
+
+/* =======================================
+    Advent Frame, Doors and Snow
+======================================= */
+
+main.lib.xm.xm {
+    border-radius: 0 !important;
+    box-shadow:
+        inset 0 1px 0 oklch(100% 0 0 / 0.13),
+        inset 0 0 0 1px oklch(100% 0 0 / 0.07),
+        inset 0 -90px 80px -70px oklch(12% 0.04 255 / 0.35),
+        0 28px 56px -30px oklch(8% 0.03 255 / 0.6) !important;
+    background:
+        linear-gradient(oklch(80% 0.06 84 / 0.16), oklch(80% 0.06 84 / 0.16)) 9px 9px / calc(100% - 18px) 1px no-repeat,
+        linear-gradient(oklch(80% 0.06 84 / 0.16), oklch(80% 0.06 84 / 0.16)) 9px calc(100% - 9px) / calc(100% - 18px) 1px no-repeat,
+        linear-gradient(oklch(80% 0.06 84 / 0.16), oklch(80% 0.06 84 / 0.16)) 9px 9px / 1px calc(100% - 18px) no-repeat,
+        linear-gradient(oklch(80% 0.06 84 / 0.16), oklch(80% 0.06 84 / 0.16)) calc(100% - 9px) 9px / 1px calc(100% - 18px) no-repeat,
+        var(--glass-bg) !important;
+}
+
+main.lib.xm.xm::before {
+    opacity: 0.7;
+    color: oklch(97% 0.015 240 / 0.4);
+    text-shadow: 0 0 3px oklch(92% 0.03 240 / 0.35);
+}
+
+main.lib.xm.xm::after {
+    content: "" !important;
+    position: absolute;
+    top: -840px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle 3.2px at 69.7% 43.3%, oklch(98% 0.01 240 / 0.5) 0, oklch(96% 0.02 240 / 0.23) 1.4px, transparent),
+        radial-gradient(circle 6.0px at 86.1% 77.2%, oklch(98% 0.01 240 / 0.5) 0, oklch(96% 0.02 240 / 0.23) 2.7px, transparent),
+        radial-gradient(circle 3.8px at 29.8% 18.2%, oklch(98% 0.01 240 / 0.58) 0, oklch(96% 0.02 240 / 0.26) 1.7px, transparent),
+        radial-gradient(circle 6.0px at 89.7% 60.4%, oklch(98% 0.01 240 / 0.58) 0, oklch(96% 0.02 240 / 0.26) 2.7px, transparent),
+        radial-gradient(circle 3.2px at 60.7% 94.4%, oklch(98% 0.01 240 / 0.58) 0, oklch(96% 0.02 240 / 0.26) 1.4px, transparent),
+        radial-gradient(circle 3.8px at 43.8% 45.0%, oklch(98% 0.01 240 / 0.58) 0, oklch(96% 0.02 240 / 0.26) 1.7px, transparent),
+        radial-gradient(circle 3.8px at 80.8% 12.2%, oklch(98% 0.01 240 / 0.42) 0, oklch(96% 0.02 240 / 0.19) 1.7px, transparent),
+        radial-gradient(circle 4.4px at 13.9% 53.2%, oklch(98% 0.01 240 / 0.42) 0, oklch(96% 0.02 240 / 0.19) 2.0px, transparent),
+        radial-gradient(circle 3.2px at 13.3% 6.5%, oklch(98% 0.01 240 / 0.58) 0, oklch(96% 0.02 240 / 0.26) 1.4px, transparent),
+        radial-gradient(circle 13px at 23.5% 66.2%, oklch(96% 0.02 240 / 0.07) 0, oklch(96% 0.02 240 / 0.03) 8px, transparent),
+        radial-gradient(circle 13px at 75.0% 46.9%, oklch(96% 0.02 240 / 0.07) 0, oklch(96% 0.02 240 / 0.03) 8px, transparent),
+        radial-gradient(circle 11px at 37.5% 27.4%, oklch(96% 0.02 240 / 0.07) 0, oklch(96% 0.02 240 / 0.03) 7px, transparent) !important;
+    background-size: 100% 420px !important;
+    will-change: transform;
+    animation: xm-near 75s linear infinite, xm-sway 9s ease-in-out infinite alternate;
+}
+
+@keyframes xm-near {
+    to {
+        transform: translateY(840px);
+    }
+}
+
+@keyframes xm-sway {
+    from {
+        translate: -5px 0;
+    }
+
+    to {
+        translate: 5px 0;
+    }
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary,
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary:hover {
+    background:
+        linear-gradient(172deg, oklch(79% 0.018 84), oklch(74% 0.022 79)) !important;
+    box-shadow:
+        inset 0 1px 0 oklch(100% 0 0 / 0.32),
+        inset 0 -1px 0 oklch(42% 0.05 70 / 0.18),
+        0 1px 1px oklch(8% 0.03 255 / 0.3),
+        0 9px 16px -10px oklch(8% 0.03 255 / 0.8) !important;
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary,
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary:hover {
+    background:
+        radial-gradient(130% 90% at 28% 8%, oklch(30% 0.055 248 / 0.7), transparent 62%),
+        linear-gradient(172deg, oklch(25% 0.05 250), oklch(18.5% 0.045 257)) !important;
+    box-shadow:
+        inset 0 1px 0 oklch(100% 0 0 / 0.2),
+        inset 0 0 0 1px oklch(100% 0 0 / 0.06),
+        inset 0 -1px 0 oklch(0% 0 0 / 0.35),
+        0 1px 1px oklch(8% 0.03 255 / 0.4),
+        0 9px 16px -10px oklch(8% 0.03 255 / 0.85) !important;
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:last-of-type:not([open]) > summary,
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:last-of-type:not([open]) > summary:hover {
+    background:
+        radial-gradient(130% 90% at 28% 8%, oklch(37% 0.065 23 / 0.7), transparent 62%),
+        linear-gradient(172deg, oklch(32% 0.056 22), oklch(24% 0.048 18)) !important;
+    box-shadow:
+        inset 0 1px 0 oklch(100% 0 0 / 0.18),
+        inset 0 0 0 1px oklch(100% 0 0 / 0.05),
+        inset 0 -1px 0 oklch(0% 0 0 / 0.35),
+        0 1px 1px oklch(8% 0.03 255 / 0.4),
+        0 9px 16px -10px oklch(8% 0.03 255 / 0.85),
+        0 0 26px -8px oklch(70% 0.09 40 / 0.35) !important;
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.xm-lk:not(:has(> .xm-tx)):not(:last-of-type):not([open]) > summary,
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.xm-lk:not(:has(> .xm-tx)):not(:last-of-type):not([open]) > summary:hover {
+    background: linear-gradient(172deg, oklch(19% 0.04 254 / 0.5), oklch(24% 0.048 250 / 0.42)) !important;
+    box-shadow:
+        inset 0 2px 5px oklch(6% 0.02 255 / 0.55),
+        inset 0 -1px 0 oklch(100% 0 0 / 0.07),
+        inset 0 0 0 1px oklch(100% 0 0 / 0.035) !important;
+}
+
+main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not([open]) > summary > span > b {
+    text-shadow: 0 1px 0 oklch(100% 0 0 / 0.45);
+}
+
+:is(main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) > summary, main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:last-of-type:not([open]) > summary) > span > b {
+    text-shadow: 0 1px 0 oklch(0% 0 0 / 0.55), 0 0 10px oklch(80% 0.08 82 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.lib.xm.xm::after {
+        animation: none;
+    }
+}
