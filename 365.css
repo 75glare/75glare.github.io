@@ -6086,80 +6086,250 @@ main:has(> .bpk) {
 }
 
 /* =======================================
-    Storage Tabs
+    Storage Tabs — Constellation
+    5つのリンクを星にして、細かい点線でつなぐ。
+    名前はアイコンの種類から付く（HTML の変更は不要）。
 ======================================= */
+/* 見出し：タイトル＋添え書きと星座を、同じ高さに並べてひとまとまりにする */
 main:has(> .bpk) > .ti-tr {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 70px;
     margin-top: -4.08px;
-    padding-left: 0;
-    padding-bottom: 0;
+    padding: 0 0 4px;
     border-bottom: none;
 }
 
+main:has(> .bpk) > .ti-tr::after {
+    content: "Things we kept, star by star";
+    margin-top: 9px;
+    font: 300 0.5em/1 var(--en-font);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--sky-text) 58%, transparent);
+}
+
 main:has(> .bpk) > .ti-tr .ic-tr {
+    --st: 50px;
+    --sz: 24px;
     position: absolute;
-    top: 0;
-    right: 31.35px;
+    top: 13px;
+    right: calc((var(--st) - var(--sz)) / -2);
     z-index: 6;
     align-items: flex-start;
-    gap: 6px;
+    gap: 0;
     margin: 0;
 }
 
 main:has(> .bpk) > .ti-tr .icon {
-    align-items: flex-end;
-    width: 24px;
-    height: 40px;
-    box-sizing: border-box;
-    padding-bottom: 5px;
-    border: 1px solid oklch(84.5% 0.03 250 / 0.18);
-    border-top: none;
-    border-radius: 0 0 3px 3px;
-    background: oklch(40% 0.075 252 / 0.26);
-    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    --y: 0px;
+    --ny: 0px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: var(--st);
+    height: var(--sz);
+    margin-top: var(--y);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
+main:has(> .bpk) > .ti-tr .icon:nth-child(5n+1) { --y: 14px; --ny: 2px; }
+main:has(> .bpk) > .ti-tr .icon:nth-child(5n+2) { --y: 2px; --ny: 12px; }
+main:has(> .bpk) > .ti-tr .icon:nth-child(5n+3) { --y: 12px; --ny: 0px; }
+main:has(> .bpk) > .ti-tr .icon:nth-child(5n+4) { --y: 0px; --ny: 15px; }
+main:has(> .bpk) > .ti-tr .icon:nth-child(5n+5) { --y: 15px; --ny: 14px; }
+
+/* 星 */
 main:has(> .bpk) > .ti-tr .icon i {
-    font-size: 12.5px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--sz);
+    height: var(--sz);
+    border-radius: 50%;
+    font-size: 11px;
+    color: color-mix(in srgb, var(--sky-text) 86%, transparent);
+    background: radial-gradient(circle, oklch(82% 0.05 220 / 0.2), oklch(62% 0.06 235 / 0.05) 66%, transparent 71%);
+    box-shadow:
+        inset 0 0 0 1px oklch(100% 0 0 / 0.12),
+        0 0 12px oklch(80% 0.08 215 / 0.24);
+    text-shadow: 0 0 6px oklch(85% 0.08 215 / 0.55);
+    transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, box-shadow 0.45s ease;
+}
+
+/* 触れたときの光芒 */
+main:has(> .bpk) > .ti-tr .icon i::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    background:
+        linear-gradient(90deg, transparent, oklch(95% 0.03 215 / 0.5), transparent) center / 100% 1px no-repeat,
+        linear-gradient(transparent, oklch(95% 0.03 215 / 0.5), transparent) center / 1px 100% no-repeat;
+    opacity: 0;
+    scale: 0.4;
+    pointer-events: none;
+    transition: opacity 0.35s ease, scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 次の星へ伸びる点線 */
+main:has(> .bpk) > .ti-tr .icon:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--sz) / 2 - 0.5px);
+    left: 50%;
+    width: calc(hypot(var(--st), var(--ny) - var(--y)) - var(--sz) - 6px);
+    height: 1px;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--sky-text) 55%, transparent) 0 1px, transparent 1px 3px);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    transform-origin: 0 50%;
+    transform: rotate(atan2(calc(var(--ny) - var(--y)), var(--st))) translateX(calc(var(--sz) / 2 + 3px));
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* 星の名前（ふだんは隠し、パソコンで触れたときだけ出す） */
+main:has(> .bpk) > .ti-tr .icon::after {
+    position: absolute;
+    top: calc(var(--sz) + 6px);
+    left: 50%;
+    translate: -50% -3px;
+    opacity: 0;
+    padding-left: 0.24em;
+    font: 400 7.5px/1 var(--en-font);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--sky-text) 52%, transparent);
+    pointer-events: none;
+    transition: opacity 0.35s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main:has(> .bpk) > .ti-tr .icon:has(.ph-ticket)::after { content: "Stubs we kept"; }
+main:has(> .bpk) > .ti-tr .icon:has(.ph-gift)::after { content: "Gifts between us"; }
+main:has(> .bpk) > .ti-tr .icon:has(.ph-fork-knife)::after { content: "Tables for two"; }
+main:has(> .bpk) > .ti-tr .icon:has(.ph-film-reel)::after { content: "Films we watched"; }
+main:has(> .bpk) > .ti-tr .icon:has(.ph-game-controller)::after { content: "Games we played"; }
+
+/* 両端の星は、名前を内側に寄せてはみ出さないようにする */
+main:has(> .bpk) > .ti-tr .icon:first-child::after {
+    left: calc((var(--st) - var(--sz)) / 2);
+    translate: 0 -3px;
+    padding-left: 0;
+}
+
+main:has(> .bpk) > .ti-tr .icon:last-child::after {
+    left: auto;
+    right: calc((var(--st) - var(--sz)) / 2);
+    translate: 0 -3px;
+    padding-left: 0;
+}
+
+main:has(> .bpk) > .ti-tr .icon:is(:first-child, :last-child):is(:hover, :focus-visible)::after {
+    translate: 0 0;
 }
 
 @media (hover: hover) {
     main:has(> .bpk) > .ti-tr .icon:hover {
-        height: 49px;
-        opacity: 1;
-        background: linear-gradient(oklch(33% 0.06 252 / 0.9), oklch(28% 0.055 252 / 0.96));
-        border-color: oklch(93% 0.03 250 / 0.45);
-        box-shadow: 0 6px 14px oklch(12% 0.03 255 / 0.45);
+        background: none;
+        box-shadow: none;
         transform: none;
     }
 }
 
+@media (hover: hover) {
+    main:has(> .bpk) > .ti-tr .icon:hover i {
+        scale: 1.14;
+        color: var(--sky-text);
+        box-shadow:
+            inset 0 0 0 1px oklch(100% 0 0 / 0.3),
+            0 0 18px oklch(85% 0.1 215 / 0.6);
+    }
+
+    main:has(> .bpk) > .ti-tr .icon:hover i::after {
+        opacity: 1;
+        scale: 1;
+    }
+
+    main:has(> .bpk) > .ti-tr .icon:hover::after {
+        opacity: 1;
+        translate: -50% 0;
+        color: color-mix(in srgb, var(--sky-text) 88%, transparent);
+    }
+}
+
 @media (hover: none) {
-    main:has(> .bpk) > .ti-tr .icon:is(:hover, :active) {
-        height: 49px;
-        background: linear-gradient(oklch(33% 0.06 252 / 0.9), oklch(28% 0.055 252 / 0.96));
-        border-color: oklch(93% 0.03 250 / 0.45);
-        box-shadow: 0 6px 14px oklch(12% 0.03 255 / 0.45);
+    main:has(> .bpk) > .ti-tr .icon:active i {
+        scale: 1.14;
+        color: var(--sky-text);
+        box-shadow:
+            inset 0 0 0 1px oklch(100% 0 0 / 0.3),
+            0 0 18px oklch(85% 0.1 215 / 0.6);
         transition-duration: 0.12s;
     }
 
-    main:has(> .bpk) > .ti-tr .icon:is(:hover, :active) i {
-        color: var(--black);
+    main:has(> .bpk) > .ti-tr .icon:active i::after {
+        opacity: 1;
+        scale: 1;
     }
 }
 
 main:has(> .bpk) > .ti-tr .icon:focus-visible {
-    height: 49px;
+    outline: none;
+}
+
+main:has(> .bpk) > .ti-tr .icon:focus-visible::after {
     opacity: 1;
+    translate: -50% 0;
+}
+
+main:has(> .bpk) > .ti-tr .icon:focus-visible i {
+    outline: 1px solid color-mix(in srgb, var(--sky-text) 70%, transparent);
+    outline-offset: 3px;
 }
 
 @media (max-width: 767px) {
     main:has(> .bpk) > .ti-tr .ic-tr {
-        right: 30px;
+        --st: 40px;
+        --sz: 22px;
+    }
+}
+
+/* 狭い画面：星座を見出しの下に、中央そろえで置く */
+@media (max-width: 560px) {
+    main:has(> .bpk) > .ti-tr {
+        min-height: 0;
+        padding-bottom: 4px;
+    }
+
+    main:has(> .bpk) > .ti-tr .ic-tr {
+        position: relative;
+        top: auto;
+        right: auto;
+        order: 1;
+        align-self: center;
+        margin: 16px 0 0;
+        padding-bottom: 4px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    main:has(> .bpk) > .ti-tr .icon {
+    main:has(> .bpk) > .ti-tr .icon,
+    main:has(> .bpk) > .ti-tr .icon i,
+    main:has(> .bpk) > .ti-tr .icon i::after,
+    main:has(> .bpk) > .ti-tr .icon::after {
+        animation: none;
         transition: none;
     }
 }
@@ -10711,19 +10881,19 @@ details.gm .cl-li::before {
     background:
         radial-gradient(ellipse 9px 0.6px at 8.1% 627px, oklch(95% 0.045 238 / 0.55), oklch(95% 0.045 238 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
         radial-gradient(ellipse 0.6px 9px at 8.1% 627px, oklch(95% 0.045 238 / 0.55), oklch(95% 0.045 238 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
-        radial-gradient(ellipse 13px 0.7px at 88.0% 56px, oklch(98% 0.012 225 / 0.7), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
-        radial-gradient(ellipse 0.7px 13px at 88.0% 56px, oklch(98% 0.012 225 / 0.7), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
-        radial-gradient(ellipse 13px 0.7px at 22.0% 24px, oklch(93% 0.065 80 / 0.7), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
-        radial-gradient(ellipse 0.7px 13px at 22.0% 24px, oklch(93% 0.065 80 / 0.7), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 14px 0.7px at 80.0% 44px, oklch(98% 0.012 225 / 0.7), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 0.7px 14px at 80.0% 44px, oklch(98% 0.012 225 / 0.7), oklch(98% 0.012 225 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 11px 0.6px at 89.5% 88px, oklch(93% 0.065 80 / 0.7), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
+        radial-gradient(ellipse 0.6px 11px at 89.5% 88px, oklch(93% 0.065 80 / 0.7), oklch(93% 0.065 80 / 0.12) 55%, transparent) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 79.2% 333px, oklch(98% 0.012 225 / 0.9) 0 1.05px, oklch(98% 0.012 225 / 0.28) 1.75px, oklch(98% 0.012 225 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 8.1% 627px, oklch(95% 0.045 238 / 1) 0 1.5px, oklch(95% 0.045 238 / 0.34) 2.3px, oklch(95% 0.045 238 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 88.0% 56px, oklch(98% 0.012 225 / 1) 0 1.5px, oklch(98% 0.012 225 / 0.34) 2.3px, oklch(98% 0.012 225 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 80.0% 44px, oklch(98% 0.012 225 / 1) 0 1.5px, oklch(98% 0.012 225 / 0.34) 2.3px, oklch(98% 0.012 225 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 42.5% 445px, oklch(94% 0.045 300 / 0.75) 0 0.75px, oklch(94% 0.045 300 / 0.22) 1.35px, oklch(94% 0.045 300 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 55.6% 161px, oklch(94% 0.045 300 / 0.9) 0 1.05px, oklch(94% 0.045 300 / 0.28) 1.75px, oklch(94% 0.045 300 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 70.2% 206px, oklch(98% 0.012 225 / 0.75) 0 0.75px, oklch(98% 0.012 225 / 0.22) 1.35px, oklch(98% 0.012 225 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 22.9% 450px, oklch(93% 0.065 80 / 0.9) 0 1.05px, oklch(93% 0.065 80 / 0.28) 1.75px, oklch(93% 0.065 80 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 58.7% 565px, oklch(95% 0.045 238 / 0.75) 0 0.75px, oklch(95% 0.045 238 / 0.22) 1.35px, oklch(95% 0.045 238 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
-        radial-gradient(circle at 22.0% 24px, oklch(93% 0.065 80 / 1) 0 1.5px, oklch(93% 0.065 80 / 0.34) 2.3px, oklch(93% 0.065 80 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
+        radial-gradient(circle at 89.5% 88px, oklch(93% 0.065 80 / 1) 0 1.1px, oklch(93% 0.065 80 / 0.34) 2.3px, oklch(93% 0.065 80 / 0.09) 3.8px, transparent 6.2px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 40.5% 664px, oklch(94% 0.045 300 / 0.9) 0 1.05px, oklch(94% 0.045 300 / 0.28) 1.75px, oklch(94% 0.045 300 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 33.3% 362px, oklch(93% 0.065 80 / 0.75) 0 0.75px, oklch(93% 0.065 80 / 0.22) 1.35px, oklch(93% 0.065 80 / 0.05) 2.4px, transparent 3.6px) 0 0 / 100% 760px repeat-y,
         radial-gradient(circle at 16.3% 332px, oklch(95% 0.045 238 / 0.9) 0 1.05px, oklch(95% 0.045 238 / 0.28) 1.75px, oklch(95% 0.045 238 / 0.07) 2.95px, transparent 4.5px) 0 0 / 100% 760px repeat-y,
