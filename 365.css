@@ -21094,7 +21094,10 @@ details.lsc .cb > :is(.nk, .gs) {
     border-radius: 12px;
     font-size: 10px;
     line-height: 15px;
-    word-break: auto-phrase;
+    /* 文の途中では折らず、「。」「、」の後ろで折り返す（iPhone でも PC でも同じ折れ方）。
+       句読点のない長い文は、本文に <wbr> を入れた位置で折れる。それもなければ端で折る */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     text-wrap: pretty;
     box-shadow: none;
     color: oklch(97% 0.005 240);
