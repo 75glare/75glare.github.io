@@ -18397,6 +18397,19 @@ details.tc .tc-sub {
     .ec.ob:has(> details.ob-nt) .ob-fd > span {
         font-size: 12px;
     }
+
+    .ec.ob.ec.ob:has(> details.ob-nt) > .ob-cd {
+        width: 480px;
+        justify-self: center;
+    }
+
+    .ec.ob.ec.ob:has(> details.ob-nt)::before {
+        margin-right: calc((100% - 480px) / 2 - 0.4em);
+    }
+
+    .ec.ob:has(> details.ob-nt) .ob-tp b {
+        font-size: 16px;
+    }
 }
 
 @media (max-width: 699px) {
@@ -18410,12 +18423,16 @@ details.tc .tc-sub {
     }
 
     .ec.ob:has(> details.ob-nt) .ob-tp b {
-        font-size: 14px;
+        font-size: 12px;
+    }
+
+    .ec.ob:has(> details.ob-nt) .ob-fd {
+        grid-template-columns: 1fr 1.3fr 1fr;
     }
 
     .ec.ob:has(> details.ob-nt) .ob-fd > span {
         padding-inline: 2px;
-        font-size: 10px;
+        font-size: 9.5px;
     }
 }
 
