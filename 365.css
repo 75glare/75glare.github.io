@@ -28059,12 +28059,22 @@ details.fs[open] > summary {
         padding: 6px 0 16px;
     }
 
+    .fs-sh > p {
+        font-size: 10.2px;
+    }
+
+    .fs.g .fs-sh > p {
+        font-size: 9.7px;
+    }
+
     .fs-sh > b {
         margin-top: 10px;
+        font-size: 9.5px;
     }
 
     .fs-sh > p > span {
         text-wrap: wrap;
+        word-break: normal;
     }
 }
 
