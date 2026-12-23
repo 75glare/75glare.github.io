@@ -28081,7 +28081,7 @@ details.fs:not([open])::details-content {
     --ink: rgb(196 186 140);
     --ring: rgb(167 160 113 / 0.45);
     --glow: rgb(167 160 113 / 0.16);
-    --edge: rgb(127 124 101 / 0.85);
+    --edge: rgb(127 124 101 / 0.4);
     --inner: rgb(167 160 113 / 0.14);
     --dot: rgb(214 204 158);
     --bg: oklch(27.5% 0.045 254);
@@ -28092,7 +28092,7 @@ details.fs:not([open])::details-content {
     --ink: rgb(132 180 214);
     --ring: rgb(108 168 196 / 0.45);
     --glow: rgb(108 168 196 / 0.16);
-    --edge: rgb(86 124 152 / 0.85);
+    --edge: rgb(86 124 152 / 0.4);
     --inner: rgb(108 168 196 / 0.14);
     --dot: rgb(150 196 226);
     --bg: oklch(27.5% 0.05 243);
