@@ -44,7 +44,7 @@ main.lib.xm > .ti-tr.cv::before {
 }
 
 main.lib.xm > .ti-tr.cv span {
-    font-family: "Mr De Haviland", cursive;
+    font-family: "Italianno", cursive;
     font-size: 3.4em;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -1815,12 +1815,12 @@ main.lib.xm > add:not(:first-child):last-child {
 }
 
 .xm-tx.n > p:last-of-type::after {
-    font: 400 2.7em/0.5 "Mr De Haviland", cursive;
+    font: 400 2.7em/0.5 "Italianno", cursive;
     letter-spacing: 0.02em;
 }
 
 .xm-tx.n .xm-om::before {
-    font: 400 2.1em/0.762 "Mr De Haviland", cursive !important;
+    font: 400 2.1em/0.762 "Italianno", cursive !important;
     letter-spacing: 0.02em;
 }
 
@@ -1918,7 +1918,7 @@ main.lib.xm details.mv[open] .xm-cv > summary::after {
 }
 
 .xm-cv > summary > span {
-    font: 400 2.4em/1 "Mr De Haviland", cursive;
+    font: 400 2.4em/1 "Italianno", cursive;
     letter-spacing: 0.02em;
     color: oklch(90% 0.06 88);
     text-shadow: 0 0 12px oklch(88% 0.07 88 / 0.25);
@@ -2021,7 +2021,7 @@ main.lib.xm details.mv[open] .xm-cv[open] > summary::after {
 
 .xm-pg.n > p:last-of-type::after {
     content: "— Kento";
-    font: 400 2.7em/0.5 "Mr De Haviland", cursive;
+    font: 400 2.7em/0.5 "Italianno", cursive;
     color: color-mix(in srgb, var(--nanami) 85%, transparent);
 }
 
@@ -4076,7 +4076,7 @@ details.omk > div > small {
 .vg-sk::before,
 .vg-sk::after {
     position: absolute;
-    font: 400 13px/1 "Mr De Haviland", cursive;
+    font: 400 13px/1 "Italianno", cursive;
     letter-spacing: 0.02em;
     white-space: nowrap;
     color: oklch(88% 0.02 240 / 0.4);
@@ -4225,7 +4225,7 @@ details.vg-s::after {
 .vg-c > span {
     display: block;
     text-align: right;
-    font: 400 15px/1.2 "Mr De Haviland", cursive;
+    font: 400 15px/1.2 "Italianno", cursive;
     letter-spacing: 0.02em;
     color: oklch(88% 0.03 85 / 0.8);
 }
@@ -4274,7 +4274,7 @@ details.vg-s::after {
 }
 
 .vg-l > summary > em {
-    font: 400 15px/1 "Mr De Haviland", cursive;
+    font: 400 15px/1 "Italianno", cursive;
     letter-spacing: 0.02em;
     color: oklch(45% 0.04 60);
 }
@@ -4305,7 +4305,7 @@ details.vg-s::after {
 .vg-lt > span {
     display: block;
     text-align: right;
-    font: 400 16px/1.2 "Mr De Haviland", cursive;
+    font: 400 16px/1.2 "Italianno", cursive;
 }
 
 .vg:not(:has(span.vg-s))::before {

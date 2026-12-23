@@ -81,6 +81,14 @@
 }
 
 @font-face {
+    font-family: "Italianno";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/italianno@5.3.1/latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
     font-family: "Ms Madi";
     src: url("https://cdn.jsdelivr.net/fontsource/fonts/ms-madi@5.3.1/latin-400-normal.woff2") format("woff2");
     font-weight: 400;
@@ -7776,7 +7784,7 @@ details.cv-lt.l > .cv-tx > p.cv-to {
 
 details.cv-lt.l.n > .cv-tx > p.cv-to {
     margin-bottom: 0.97em;
-    font: 400 1.95em/1.11 "Mr De Haviland", cursive;
+    font: 400 1.95em/1.11 "Italianno", cursive;
     letter-spacing: 0.01em;
 }
 
@@ -7810,7 +7818,7 @@ details.cv-lt.l > .cv-tx > p.cv-fr {
 }
 
 details.cv-lt.l.n .cv-fr b {
-    font: 400 1.95em/1.11 "Mr De Haviland", cursive;
+    font: 400 1.95em/1.11 "Italianno", cursive;
     letter-spacing: 0.01em;
 }
 
@@ -10421,11 +10429,11 @@ details.gm .cl-li::before {
     box-sizing: border-box;
     width: 1.6em;
     height: 1.6em;
-    padding: 0.27em 0.274em 0 0;
+    padding: 0.183em 0.234em 0 0;
     border: 0.5px solid color-mix(in srgb, var(--g) 60%, transparent);
     border-radius: 50%;
     background: radial-gradient(circle closest-side, transparent calc(100% - 3.6px), color-mix(in srgb, var(--g) 40%, transparent) calc(100% - 3.4px) calc(100% - 2.8px), transparent calc(100% - 2.6px));
-    font: 400 1.64em/1 "Mr De Haviland", cursive;
+    font: 400 1.64em/1 "Italianno", cursive;
     color: var(--g);
 }
 
@@ -15539,7 +15547,7 @@ details.tc.ln > .tc-tx {
 
 details.tc.n .tc-tx > p.tc-to {
     margin-bottom: 0.97em;
-    font: 400 1.95em/1.11 "Mr De Haviland", cursive;
+    font: 400 1.95em/1.11 "Italianno", cursive;
     letter-spacing: 0.01em;
 }
 
@@ -15573,7 +15581,7 @@ details.tc.n .tc-tx > p.tc-to {
 }
 
 details.tc.n .tc-fr b {
-    font: 400 1.95em/1.11 "Mr De Haviland", cursive;
+    font: 400 1.95em/1.11 "Italianno", cursive;
     letter-spacing: 0.01em;
 }
 
@@ -26185,16 +26193,16 @@ body:has(.an-bt) > .on-this-day {
 }
 
 .post:has(a.name[href="mailto:n" i]) .post-lock::before {
-    font-family: "Mr De Haviland", "Snell Roundhand", cursive;
+    font-family: "Italianno", "Snell Roundhand", cursive;
     font-size: 24px;
 }
 
 :is(div.ti-tr.cv, div.cv-tx, details.cv-lt) + add na {
-    font: 400 2.542em/1.007 "Mr De Haviland", cursive !important;
+    font: 400 2.542em/1.007 "Italianno", cursive !important;
 }
 
 .nb:is(.sb, .wn):not(.g, .ex) .nb-st .nb-lb i {
-    font: 400 1.78em/0.881 "Mr De Haviland", cursive;
+    font: 400 1.78em/0.881 "Italianno", cursive;
     letter-spacing: 0.02em;
 }
 
