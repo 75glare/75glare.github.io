@@ -13459,18 +13459,17 @@ main:has(> .np:only-child) {
 @media screen and (min-width: 768px) {
     .np {
         display: grid;
-        grid-template-columns: 164px 1fr;
+        grid-template-columns: 164px calc(50% - 184px) calc(224px - 50%) calc(50% - 184px) 1fr;
         grid-template-rows: 1fr auto auto auto 1fr;
         grid-template-areas:
-            "dk ."
-            "dk hd"
-            "dk tr"
-            "dk ti"
-            "dk ."
-            "tm tm"
-            "ct ct"
-            "ly nt";
-        column-gap: 40px;
+            "dk . . . ."
+            "dk . . hd hd"
+            "dk . . tr tr"
+            "dk . . ti ti"
+            "dk . . . ."
+            "tm tm tm tm tm"
+            "ct ct ct ct ct"
+            "ly ly . . nt";
         align-items: start;
         max-width: 500px;
         padding: 42px 44px 38px;
@@ -13498,11 +13497,11 @@ main:has(> .np:only-child) {
     }
 
     .np-hd::before {
-        content: "Heard Under\A The Same Moon";
+        content: "Heard Under The Same Moon";
         order: 1;
         flex-basis: 100%;
         margin: 1.5em 0 0.5em;
-        white-space: pre;
+        white-space: nowrap;
         font: 300 8px/1.8 var(--en-font);
         letter-spacing: 0.18em;
         text-transform: uppercase;
@@ -13579,6 +13578,7 @@ main:has(> .np:only-child) {
         margin-top: 34px;
         font-size: 1em;
         text-wrap: pretty;
+        word-break: auto-phrase;
     }
 
     .np > .np-nt {
@@ -13586,6 +13586,7 @@ main:has(> .np:only-child) {
         margin-top: 34px;
         font-size: 1em;
         text-wrap: pretty;
+        word-break: auto-phrase;
     }
 
     .np[data-ch="na"] > .np-nt {
