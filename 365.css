@@ -18702,7 +18702,7 @@ details.tc .tc-sub {
 }
 
 .ec.ob.dp.ec.ob:has(> details.ob-nt) > .ob-cd {
-    margin-top: 26px;
+    margin-top: 18px;
     padding: 0;
     background: none;
     border: 0;
