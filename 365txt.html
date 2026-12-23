@@ -3794,7 +3794,8 @@ details.ck-row > summary span {
     // アドベントカレンダー：鍵をかけた投稿に 25 日分のタイルを置き、その日の分を書き足す
     const AD_ICONS = ['snow', 'star4', 'gift', 'tree', 'bell', 'moon', 'coffee', 'cookie', 'fire', 'heart', 'letter', 'music'];
     const adEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const adTx = (t) => adEsc(t).replace(/&lt;(q|i) class=&quot;(ph(?:-light|-fill|-bold|-thin|-duotone)? ph-[a-z0-9-]+(?: [a-z0-9-]+)*)&quot;&gt;&lt;\/\1&gt;/g, '<$1 class="$2"></$1>');
+    // スマホの入力で " が “ ” に変わっても、アイコンとして通す
+    const adTx = (t) => adEsc(t).replace(/&lt;(q|i) class=(?:&quot;|[“”＂])(ph(?:-light|-fill|-bold|-thin|-duotone)? ph-[a-z0-9-]+(?: [a-z0-9-]+)*)(?:&quot;|[“”＂]) ?&gt;\s*&lt;\/\1&gt;/g, '<$1 class="$2"></$1>');
     const adDD = (d) => '12.' + String(d).padStart(2, '0');
     const AD_DAY_ICONS = ['snow', 'star4', 'gift', 'book', 'bell', 'moon', 'cake', 'cookie', 'headphones', 'heart', 'camera', 'music', 'confetti', 'sock', 'icecream', 'film', 'pizza', 'shootingstar', 'coffee', 'balloon', 'forkknife', 'wine', 'bread', 'cheers'];
     const adIcon = (d) => (d === 25 ? 'tree' : AD_DAY_ICONS[d - 1]);
