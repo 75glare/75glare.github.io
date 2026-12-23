@@ -28015,7 +28015,7 @@ details.fs[open] > summary {
 }
 
 .fs-sh > p::before {
-    content: "Observer's note";
+    content: "Margin note";
     display: block;
     margin-bottom: 10px;
     padding: 4px 0 17px;
@@ -28061,6 +28061,10 @@ details.fs[open] > summary {
 
     .fs-sh > b {
         margin-top: 10px;
+    }
+
+    .fs-sh > p > span {
+        text-wrap: wrap;
     }
 }
 
