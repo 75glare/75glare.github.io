@@ -13577,16 +13577,12 @@ main:has(> .np:only-child) {
         grid-area: ly;
         margin-top: 34px;
         font-size: 1em;
-        text-wrap: pretty;
-        word-break: auto-phrase;
     }
 
     .np > .np-nt {
         grid-area: nt;
         margin-top: 34px;
         font-size: 1em;
-        text-wrap: pretty;
-        word-break: auto-phrase;
     }
 
     .np[data-ch="na"] > .np-nt {
@@ -28291,8 +28287,7 @@ details.fs[open] > summary {
 
 .fs-sh > p > span {
     display: block;
-    text-wrap: pretty;
-    word-break: auto-phrase;
+    word-break: normal;
 }
 
 .fs-sh > b {
@@ -28332,11 +28327,6 @@ details.fs[open] > summary {
     .fs-sh > b {
         margin-top: 10px;
         font-size: 9.5px;
-    }
-
-    .fs-sh > p > span {
-        text-wrap: wrap;
-        word-break: normal;
     }
 }
 
