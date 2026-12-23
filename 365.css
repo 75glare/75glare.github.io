@@ -26186,7 +26186,7 @@ body:has(.an-bt) > .on-this-day {
 
 .post:has(a.name[href="mailto:n" i]) .post-lock::before {
     font-family: "Mr De Haviland", "Snell Roundhand", cursive;
-    font-size: 18.3px;
+    font-size: 24px;
 }
 
 :is(div.ti-tr.cv, div.cv-tx, details.cv-lt) + add na {
