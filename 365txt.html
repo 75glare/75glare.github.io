@@ -3792,14 +3792,15 @@ details.ck-row > summary span {
     // アドベントカレンダー：鍵をかけた投稿に 25 日分のタイルを置き、その日の分を書き足す
     const AD_ICONS = ['snow', 'star4', 'gift', 'tree', 'bell', 'moon', 'coffee', 'cookie', 'fire', 'heart', 'letter', 'music'];
     const adEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const adTx = (t) => adEsc(t).replace(/&lt;(q|i) class=&quot;(ph(?:-light|-fill|-bold|-thin|-duotone)? ph-[a-z0-9-]+(?: [a-z0-9-]+)*)&quot;&gt;&lt;\/\1&gt;/g, '<$1 class="$2"></$1>');
     const adDD = (d) => '12.' + String(d).padStart(2, '0');
     const AD_DAY_ICONS = ['snow', 'star4', 'gift', 'book', 'bell', 'moon', 'cake', 'cookie', 'headphones', 'heart', 'camera', 'music', 'confetti', 'sock', 'icecream', 'film', 'pizza', 'shootingstar', 'coffee', 'balloon', 'forkknife', 'wine', 'bread', 'cheers'];
     const adIcon = (d) => (d === 25 ? 'tree' : AD_DAY_ICONS[d - 1]);
     const adTile = (d, who, lines, en, an, ok, ot) => {
         if (!lines.length) return `<details class="mv ic-${adIcon(d)} xm-lk"><summary><span><small>December</small><b>${d}</b></span></summary></details>`;
         const e = en.replace(/['\\]/g, '’');
-        const om = (an ? `<div class="xm-om an">${adEsc(an)}</div>` : '') + (ok && ot ? `<div class="xm-om ${ok}">${adEsc(ot)}</div>` : '');
-        return `<details class="mv ic-${adIcon(d)}"${e ? ` style="--mv-en:'${adEsc(e)}'"` : ''}><summary><span><small>December</small><b>${d}</b></span></summary><div class="xm-tx${who === 'n' ? ' n' : ''}">${lines.map((l) => `<p>${adEsc(l)}</p>`).join('')}${om}</div></details>`;
+        const om = (an ? `<div class="xm-om an">${adTx(an)}</div>` : '') + (ok && ot ? `<div class="xm-om ${ok}">${adTx(ot)}</div>` : '');
+        return `<details class="mv ic-${adIcon(d)}"${e ? ` style="--mv-en:'${adEsc(e)}'"` : ''}><summary><span><small>December</small><b>${d}</b></span></summary><div class="xm-tx${who === 'n' ? ' n' : ''}">${lines.map((l) => `<p>${adTx(l)}</p>`).join('')}${om}</div></details>`;
     };
     const adCalendar = () => {
         let t = '';
@@ -3818,7 +3819,7 @@ details.ck-row > summary span {
     const adRe = (d) => new RegExp(`<details class="mv ic-[a-z0-9]+(?: xm-lk)?"(?: style="[^"]*")?><summary>(?:<span>)?(?:<small>December</small><b>${d}</b>|${adDD(d).replace('.', '\\.')})(?:</span>)?</summary>(?:<div class="xm-cd">.*?</details></div>|.*?)</details>`);
     const adCard = (gl, nl) => {
         if (!gl.length && !nl.length) return adTile(25, 'g', [], '', '', '', '');
-        const ps = (ls) => ls.map((l) => `<p>${adEsc(l)}</p>`).join('');
+        const ps = (ls) => ls.map((l) => `<p>${adTx(l)}</p>`).join('');
         return `<details class="mv ic-tree"><summary><span><small>December</small><b>25</b></span></summary><div class="xm-cd"><details class="xm-cv"><summary><span>Merry Christmas</span><small>Gojo &amp; Nanami — 2026</small></summary><div class="xm-in"><div class="xm-pg">${ps(gl)}</div><div class="xm-pg n">${ps(nl)}</div></div></details></div></details>`;
     };
     let adWho = 'g', adOk = '';
