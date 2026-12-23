@@ -4797,23 +4797,179 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx):not(:has(> .
 
 @media (max-width: 767px) {
     main.lib.xm.xm:has(> .ti-tr.cv) {
-        gap: 9px 9px !important;
+        gap: 8px 8px !important;
     }
 
     main.lib.xm.xm > details.mv:not([open]) {
-        flex: 0 0 40px !important;
-        max-width: 40px !important;
-    }
-
-    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:not([open]) > summary {
-        zoom: 0.8696;
+        flex: 0 0 46px !important;
+        max-width: 46px !important;
     }
 
     main.lib.xm.xm > details.mv:not([open]):nth-of-type(5n + 1) {
-        margin-left: calc((100% - 236px) / 2 - 1px) !important;
+        margin-left: calc((100% - 262px) / 2 - 1px) !important;
     }
 
     main.lib.xm.xm > details.mv:not([open]):nth-of-type(5n) {
-        margin-right: calc((100% - 236px) / 2 - 1px) !important;
+        margin-right: calc((100% - 262px) / 2 - 1px) !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary,
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary:hover {
+        zoom: 0.92 !important;
+        scale: 1 !important;
+        width: 50px !important;
+        height: 50px !important;
+        isolation: isolate;
+        border-radius: 3px !important;
+        background: linear-gradient(160deg, oklch(31% 0.045 250), oklch(22% 0.045 256)) !important;
+        box-shadow:
+            inset 0 1px 0 oklch(100% 0 0 / 0.16),
+            inset 0 -1px 0 oklch(0% 0 0 / 0.45),
+            inset 0 0 0 1px oklch(75% 0.06 82 / 0.1),
+            0 1px 1px oklch(8% 0.03 255 / 0.4),
+            0 8px 14px -8px oklch(8% 0.03 255 / 0.9) !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary::before {
+        font-size: 8px !important;
+        margin-bottom: 2px;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary > span > b {
+        font-size: 15px !important;
+        line-height: 1 !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary > span::before {
+        inset: 5px !important;
+        width: auto !important;
+        height: auto !important;
+        z-index: -1;
+        border-radius: 1.5px !important;
+        border: 1px solid var(--pl) !important;
+        background: var(--pb) !important;
+        box-shadow: var(--ps) !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary > span::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        top: 15px !important;
+        left: 2px !important;
+        width: 1px !important;
+        height: 20px !important;
+        margin: 0 !important;
+        opacity: 1 !important;
+        background: linear-gradient(var(--hg) 0 26%, transparent 26% 74%, var(--hg) 74%) !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not(:last-of-type):not([open]) {
+        --pb: radial-gradient(75% 70% at 50% 46%, oklch(84% 0.018 84), transparent 78%), linear-gradient(172deg, oklch(79% 0.018 84), oklch(74% 0.022 79));
+        --pl: oklch(58% 0.06 75 / 0.4);
+        --ps: inset 0 0 6px oklch(100% 0 0 / 0.22), 0 0 10px oklch(82% 0.03 84 / 0.16);
+        --hg: oklch(78% 0.05 82 / 0.55);
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) {
+        --pb: radial-gradient(120% 90% at 30% 10%, oklch(27% 0.05 248 / 0.7), transparent 62%), linear-gradient(172deg, oklch(22% 0.048 252), oklch(17% 0.044 258));
+        --pl: oklch(72% 0.055 80 / 0.32);
+        --ps: inset 0 1px 3px oklch(0% 0 0 / 0.4);
+        --hg: oklch(78% 0.05 82 / 0.5);
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:not(:has(> .xm-tx)):not(:last-of-type):not([open]) {
+        --pb: linear-gradient(172deg, oklch(20% 0.044 254), oklch(16% 0.04 258));
+        --pl: oklch(72% 0.055 80 / 0.14);
+        --ps: inset 0 1px 3px oklch(0% 0 0 / 0.45);
+        --hg: oklch(78% 0.05 82 / 0.22);
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:last-of-type:not([open]) {
+        --pb: radial-gradient(120% 90% at 30% 10%, oklch(37% 0.065 23 / 0.6), transparent 62%), linear-gradient(172deg, oklch(32% 0.056 22), oklch(24% 0.048 18));
+        --pl: oklch(74% 0.06 82 / 0.5);
+        --ps: inset 0 1px 3px oklch(0% 0 0 / 0.3), 0 0 12px oklch(70% 0.09 40 / 0.25);
+        --hg: oklch(80% 0.055 82 / 0.55);
+    }
+}
+
+@media (min-width: 768px) {
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary,
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary:hover {
+        zoom: 1.12 !important;
+        scale: 1 !important;
+        width: 50px !important;
+        height: 50px !important;
+        isolation: isolate;
+        border-radius: 3px !important;
+        background: linear-gradient(160deg, oklch(31% 0.045 250), oklch(22% 0.045 256)) !important;
+        box-shadow:
+            inset 0 1px 0 oklch(100% 0 0 / 0.16),
+            inset 0 -1px 0 oklch(0% 0 0 / 0.45),
+            inset 0 0 0 1px oklch(75% 0.06 82 / 0.1),
+            0 1px 1px oklch(8% 0.03 255 / 0.4),
+            0 8px 14px -8px oklch(8% 0.03 255 / 0.9) !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary::before {
+        font-size: 8px !important;
+        margin-bottom: 2px;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary > span > b {
+        font-size: 15px !important;
+        line-height: 1 !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary > span::before {
+        inset: 5px !important;
+        width: auto !important;
+        height: auto !important;
+        z-index: -1;
+        border-radius: 1.5px !important;
+        border: 1px solid var(--pl) !important;
+        background: var(--pb) !important;
+        box-shadow: var(--ps) !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary > span::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        top: 15px !important;
+        left: 2px !important;
+        width: 1px !important;
+        height: 20px !important;
+        margin: 0 !important;
+        opacity: 1 !important;
+        background: linear-gradient(var(--hg) 0 26%, transparent 26% 74%, var(--hg) 74%) !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):not(:last-of-type):not([open]) {
+        --pb: radial-gradient(75% 70% at 50% 46%, oklch(84% 0.018 84), transparent 78%), linear-gradient(172deg, oklch(79% 0.018 84), oklch(74% 0.022 79));
+        --pl: oklch(58% 0.06 75 / 0.4);
+        --ps: inset 0 0 6px oklch(100% 0 0 / 0.22), 0 0 10px oklch(82% 0.03 84 / 0.16);
+        --hg: oklch(78% 0.05 82 / 0.55);
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx.n):not(:last-of-type):not([open]) {
+        --pb: radial-gradient(120% 90% at 30% 10%, oklch(27% 0.05 248 / 0.7), transparent 62%), linear-gradient(172deg, oklch(22% 0.048 252), oklch(17% 0.044 258));
+        --pl: oklch(72% 0.055 80 / 0.32);
+        --ps: inset 0 1px 3px oklch(0% 0 0 / 0.4);
+        --hg: oklch(78% 0.05 82 / 0.5);
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:not(:has(> .xm-tx)):not(:last-of-type):not([open]) {
+        --pb: linear-gradient(172deg, oklch(20% 0.044 254), oklch(16% 0.04 258));
+        --pl: oklch(72% 0.055 80 / 0.14);
+        --ps: inset 0 1px 3px oklch(0% 0 0 / 0.45);
+        --hg: oklch(78% 0.05 82 / 0.22);
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv:last-of-type:not([open]) {
+        --pb: radial-gradient(120% 90% at 30% 10%, oklch(37% 0.065 23 / 0.6), transparent 62%), linear-gradient(172deg, oklch(32% 0.056 22), oklch(24% 0.048 18));
+        --pl: oklch(74% 0.06 82 / 0.5);
+        --ps: inset 0 1px 3px oklch(0% 0 0 / 0.3), 0 0 12px oklch(70% 0.09 40 / 0.25);
+        --hg: oklch(80% 0.055 82 / 0.55);
     }
 }

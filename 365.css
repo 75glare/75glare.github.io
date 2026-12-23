@@ -17892,12 +17892,6 @@ details.tc .tc-sub {
     padding: 6px 32px 6px 0;
 }
 
-.nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details:not([open], :first-child) > summary {
-    font: 300 7.5px/1 var(--en-font);
-    letter-spacing: 0.24em;
-    color: var(--fl, oklch(92% 0.01 220 / 0.8));
-}
-
 .nb:is(.sb, .wn):is(.sb, .wn) .nb-bt > details:first-child:not([open]) > summary::after {
     content: "OPEN";
 }
