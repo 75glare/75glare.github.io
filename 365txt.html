@@ -1846,6 +1846,8 @@ details.ck-row > summary span {
             <input id="np-artist" type="text" autocomplete="off" placeholder="例：PEOPLE 1">
             <label for="np-len">曲の長さ（例：5:10）</label>
             <input id="np-len" type="text" autocomplete="off" inputmode="numeric" placeholder="例：5:10">
+            <label for="np-no">曲番（何曲目か。例：9）</label>
+            <input id="np-no" type="text" autocomplete="off" inputmode="numeric" placeholder="例：9">
             <label>誰が選んだ曲？</label>
             <div class="tools" id="np-who"><button type="button" data-who="g" aria-pressed="true">五条</button><button type="button" data-who="n" aria-pressed="false">七海</button></div>
             <label>真ん中の印</label>
@@ -2394,7 +2396,7 @@ details.ck-row > summary span {
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
-    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-total', 'rc-cm', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src', 'tw-hd-top', 'tw-hd-num', 'tw-hd-title', 'tw-hd-sub'];
+    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-total', 'rc-cm', 'np-song', 'np-artist', 'np-len', 'np-no', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src', 'tw-hd-top', 'tw-hd-num', 'tw-hd-title', 'tw-hd-sub'];
     const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more', 'bt-take', 'bt-own', 'tw-hd-under'];
     const PER_MODE = ['title', 'date', 'tag', 'body', 'fs-text', 'fs-src', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }], bt: { who: 'g', qs: [{ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] }] } };
@@ -5935,7 +5937,9 @@ details.ck-row > summary span {
         const lines = (id) => flat($(id).value).trim().split('\n').map((l) => safe(l.trim())).join('\n');
         const ly = lines('np-ly');
         const nt = lines('np-nt');
-        return `<div class="np" data-ch="${np.who === 'g' ? 'gjo' : 'na'}" data-ic="${attr(np.ic)}" style="--len: ${sec}"><div class="np-hd"><i></i><i></i><i></i><i></i></div><div class="np-dk"><i class="np-tk"></i><i class="np-vn"></i></div><div class="np-ti">${title}${artist ? `<small>${artist}</small>` : ''}</div><div class="np-tm" data-len="${len}"></div><div class="np-ct"></div>${ly ? `<p class="np-ly">${ly}</p>` : ''}<p class="np-nt">${nt}</p></div>`;
+        const no = $('np-no').value.trim().replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '');
+        const tr = no ? `<div class="np-tr">${String(Number(no)).padStart(2, '0')}<small>Track</small></div>` : '';
+        return `<div class="np" data-ch="${np.who === 'g' ? 'gjo' : 'na'}" data-ic="${attr(np.ic)}" style="--len: ${sec}"><div class="np-hd"><i></i><i></i><i></i><i></i></div><div class="np-dk"><i class="np-tk"></i><i class="np-vn"></i></div>${tr}<div class="np-ti">${title}${artist ? `<small>${artist}</small>` : ''}</div><div class="np-tm" data-len="${len}"></div><div class="np-ct"></div>${ly ? `<p class="np-ly">${ly}</p>` : ''}<p class="np-nt">${nt}</p></div>`;
     }
 
     $('bgm-insert').addEventListener('click', () => {
@@ -6723,7 +6727,7 @@ details.ck-row > summary span {
         // 書きかけの描き直しが後から走って、消した内容を戻さないように止める
         clearTimeout(renderTimer);
         remember();
-        ['title', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-note', 'sw-after', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-cm', 'dl-title', 'dl-code', 'vs-title', 'bgm-song', 'bgm-artist', 'line-free', 'np-song', 'np-artist', 'np-len', 'np-ly', 'np-nt', 'cv-title', 'cv-en', 'cv-text', 'cv-top', 'cv-top2', 'cv-sign', 'cv-date', 'cv-to', 'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'].forEach((f) => { if ($(f)) $(f).value = ''; });
+        ['title', 'tag', 'body', 'song', 'artist', 'sw-name', 'sw-note', 'sw-after', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-cm', 'dl-title', 'dl-code', 'vs-title', 'bgm-song', 'bgm-artist', 'line-free', 'np-song', 'np-artist', 'np-len', 'np-no', 'np-ly', 'np-nt', 'cv-title', 'cv-en', 'cv-text', 'cv-top', 'cv-top2', 'cv-sign', 'cv-date', 'cv-to', 'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src'].forEach((f) => { if ($(f)) $(f).value = ''; });
         $('fs-wrap').open = false;
         $('fs-src').dispatchEvent(new Event('input'));
         $('bt-take').checked = false;
