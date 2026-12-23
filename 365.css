@@ -2456,9 +2456,7 @@ main>*:last-child,
     :is(header, .hs, .gx, .rn, .yu, .um, .aj, .mz, .bgm, details:has(> :is(.hs, .gx, .rn, .yu, .um, .aj, .bgm, .mz))):not(:is(.hs, .gx, .rn, .yu, .um, .aj, details:has(> :is(.hs, .gx, .rn, .yu, .um, .aj, .bgm, .mz))) *) *::after {
         animation-play-state: var(--box-ps) !important;
     }
-}
 
-@supports (animation-timeline: view()) {
     details:not([open]):has(> :is(.hs, .gx, .rn, .yu, .um, .aj, .bgm, .mz)) {
         animation: none !important;
     }
@@ -19155,6 +19153,726 @@ details.tc .tc-sub {
     mask-image: linear-gradient(calc(var(--mw) + 4deg), #0000 62%, #000 74%, #000 79%, #0000 90%);
 }
 
+.lr-dl::before {
+    content: "";
+    position: absolute;
+    left: -60px;
+    top: -60px;
+    width: 286px;
+    height: 228px;
+    background: radial-gradient(circle at 153.2px 85.5px, oklch(95% 0.01 240 / 0.5) 0 0.6px, transparent 1.40px),
+        radial-gradient(circle at 186.7px 117.8px, oklch(95% 0.01 95 / 0.5) 0 0.6px, transparent 1.40px),
+        radial-gradient(circle at 155.9px 129.2px, oklch(95% 0.01 240 / 0.5) 0 0.6px, transparent 1.40px),
+        radial-gradient(circle at 191.6px 170.0px, oklch(95% 0.01 240 / 0.5) 0 0.6px, transparent 1.40px);
+    pointer-events: none;
+}
+
+.lr-dl > b:nth-child(5)::before,
+.lr-dl > b:nth-child(5)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 1px;
+    translate: -50% -50%;
+    background: linear-gradient(90deg, transparent, oklch(96% 0.03 245 / 0.95) 50%, transparent);
+    scale: 0;
+    opacity: 0;
+}
+
+.lr-dl > b:nth-child(5)::after {
+    rotate: 90deg;
+}
+
+.ec.ob.dp:has(> details.ob-nt[open]) .lr-dl > b:nth-child(5)::before,
+.ec.ob.dp:has(> details.ob-nt[open]) .lr-dl > b:nth-child(5)::after {
+    animation: lr-spk 1.5s ease-out 2.4s both;
+}
+
+@keyframes lr-spk {
+    0% {
+        scale: 0;
+        opacity: 0;
+    }
+
+    14% {
+        scale: 1;
+        opacity: 1;
+    }
+
+    32% {
+        scale: 0.35;
+        opacity: 0.35;
+    }
+
+    50% {
+        scale: 0.8;
+        opacity: 0.9;
+    }
+
+    100% {
+        scale: 0;
+        opacity: 0;
+    }
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(1) {
+    --z: 5.0px;
+    --c: oklch(95% 0.03 238);
+    --h: oklch(84% 0.07 238 / 0.8);
+    left: 21.8px;
+    top: 8.0px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(2) {
+    --z: 5.4px;
+    --c: oklch(96% 0.035 90);
+    --h: oklch(86% 0.07 86 / 0.8);
+    left: 8.4px;
+    top: 38.0px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(3) {
+    --z: 2.7px;
+    --c: oklch(93% 0.045 70);
+    --h: oklch(82% 0.06 65 / 0.55);
+    left: 58.3px;
+    top: 13.3px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(4) {
+    --z: 2.9px;
+    --c: oklch(94% 0.04 80);
+    --h: oklch(84% 0.06 75 / 0.5);
+    left: 23.7px;
+    top: 43.4px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(5) {
+    --z: 3.5px;
+    --c: oklch(94% 0.04 80);
+    --h: oklch(84% 0.06 75 / 0.5);
+    left: 107.0px;
+    top: 41.4px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(6) {
+    --z: 3.2px;
+    --c: oklch(95% 0.012 95);
+    --h: oklch(88% 0.03 90 / 0.45);
+    left: 53.3px;
+    top: 73.5px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(7) {
+    --z: 3.6px;
+    --c: oklch(90% 0.06 50);
+    --h: oklch(78% 0.08 45 / 0.55);
+    left: 144.6px;
+    top: 53.6px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(8) {
+    --z: 3.0px;
+    --c: oklch(94% 0.04 80);
+    --h: oklch(84% 0.06 75 / 0.5);
+    left: 80.9px;
+    top: 78.8px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(9) {
+    --z: 3.4px;
+    --c: oklch(90% 0.06 50);
+    --h: oklch(78% 0.08 45 / 0.55);
+    left: 157.6px;
+    top: 51.4px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(10) {
+    --z: 4.2px;
+    --c: oklch(95% 0.015 240);
+    --h: oklch(88% 0.03 240 / 0.45);
+    left: 130.1px;
+    top: 100.0px;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(11) {
+    --z: 3.1px;
+    --c: oklch(93% 0.045 70);
+    --h: oklch(82% 0.06 65 / 0.55);
+    left: 38.7px;
+    top: 34.3px;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(1) {
+    left: 26.6px;
+    top: 8.7px;
+    width: 28.4px;
+    rotate: 8.2deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(1) {
+    animation-delay: 0.00s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(2) {
+    left: 12.5px;
+    top: 39.4px;
+    width: 8.9px;
+    rotate: 19.5deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(2) {
+    animation-delay: 0.00s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(3) {
+    left: 61.5px;
+    top: 15.1px;
+    width: 48.5px;
+    rotate: 30.0deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(3) {
+    animation-delay: 0.44s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(4) {
+    left: 26.3px;
+    top: 46.1px;
+    width: 34.5px;
+    rotate: 45.4deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(4) {
+    animation-delay: 0.44s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(5) {
+    left: 110.9px;
+    top: 42.7px;
+    width: 31.3px;
+    rotate: 17.9deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(5) {
+    animation-delay: 0.88s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(6) {
+    left: 57.2px;
+    top: 74.2px;
+    width: 20.4px;
+    rotate: 10.9deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(6) {
+    animation-delay: 0.88s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(7) {
+    left: 147.7px;
+    top: 53.0px;
+    width: 7.1px;
+    rotate: -9.5deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(7) {
+    animation-delay: 1.32s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(8) {
+    left: 84.4px;
+    top: 80.3px;
+    width: 45.4px;
+    rotate: 23.3deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(8) {
+    animation-delay: 1.32s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(9) {
+    left: 55.8px;
+    top: 15.9px;
+    width: 21.3px;
+    rotate: 133.1deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(9) {
+    animation-delay: 1.76s;
+}
+
+.dp.lr-gm .lr-dl > i:nth-of-type(10) {
+    left: 35.8px;
+    top: 36.0px;
+    width: 11.0px;
+    rotate: 148.7deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(10) {
+    animation-delay: 2.20s;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(1) {
+    animation: lr-lit 1s ease-out 0.00s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(2) {
+    animation: lr-lit 1s ease-out 0.00s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(3) {
+    animation: lr-lit 1s ease-out 0.50s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(4) {
+    animation: lr-lit 1s ease-out 0.50s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(5) {
+    animation: lr-lit 1s ease-out 0.94s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(6) {
+    animation: lr-lit 1s ease-out 0.94s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(7) {
+    animation: lr-lit 1s ease-out 1.38s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(8) {
+    animation: lr-lit 1s ease-out 1.38s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(9) {
+    animation: lr-lit 1s ease-out 1.82s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(10) {
+    animation: lr-lit 1s ease-out 1.82s both;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(11) {
+    animation: lr-lit 1s ease-out 2.26s both;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(4)::before,
+.dp.lr-gm .lr-dl > b:nth-child(4)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 1px;
+    translate: -50% -50%;
+    background: linear-gradient(90deg, transparent, oklch(96% 0.03 245 / 0.95) 50%, transparent);
+    scale: 0;
+    opacity: 0;
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(4)::after {
+    rotate: 90deg;
+}
+
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(4)::before,
+.ec.ob.dp.lr-gm:has(> details.ob-nt[open]) .lr-dl > b:nth-child(4)::after {
+    animation: lr-spk 1.5s ease-out 2.8s both;
+}
+
+.dp.lr-gm .lr-dl::before {
+    content: "";
+    position: absolute;
+    left: -60px;
+    top: -60px;
+    width: 286px;
+    height: 228px;
+    background: radial-gradient(circle at 198.7px 131.1px, oklch(92% 0.03 240 / 0.62) 0 0.75px, transparent 1.55px),
+        radial-gradient(circle at 140.6px 42.7px, oklch(95% 0.01 240 / 0.8) 0 0.95px, transparent 1.75px),
+        radial-gradient(circle at 72.2px 123.4px, oklch(93% 0.03 80 / 0.8) 0 0.95px, transparent 1.75px),
+        radial-gradient(circle at 122.6px 171.0px, oklch(95% 0.01 240 / 0.8) 0 0.95px, transparent 1.75px),
+        radial-gradient(circle at 153.3px 156.8px, oklch(95% 0.01 240 / 0.5) 0 0.6px, transparent 1.40px);
+    pointer-events: none;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(1) {
+    --z: 5.0px;
+    --c: oklch(95% 0.03 238);
+    --h: oklch(84% 0.07 238 / 0.8);
+    left: 107.9px;
+    top: 109.9px;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(2) {
+    --z: 5.4px;
+    --c: oklch(96% 0.035 90);
+    --h: oklch(86% 0.07 86 / 0.8);
+    left: 64.9px;
+    top: 7.7px;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(3) {
+    --z: 2.7px;
+    --c: oklch(94% 0.03 245);
+    --h: oklch(84% 0.06 245 / 0.5);
+    left: 96.7px;
+    top: -2.0px;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(4) {
+    --z: 4.2px;
+    --c: oklch(94% 0.03 245);
+    --h: oklch(84% 0.06 245 / 0.5);
+    left: 107.6px;
+    top: 21.6px;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(5) {
+    --z: 3.4px;
+    --c: oklch(94% 0.03 245);
+    --h: oklch(84% 0.06 245 / 0.5);
+    left: 90.7px;
+    top: 59.0px;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(6) {
+    --z: 3.4px;
+    --c: oklch(94% 0.03 245);
+    --h: oklch(84% 0.06 245 / 0.5);
+    left: 83.6px;
+    top: 63.2px;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(7) {
+    --z: 3.4px;
+    --c: oklch(94% 0.03 245);
+    --h: oklch(84% 0.06 245 / 0.5);
+    left: 76.1px;
+    top: 66.4px;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(8) {
+    --z: 3.8px;
+    --c: oklch(94% 0.03 245);
+    --h: oklch(84% 0.06 245 / 0.5);
+    left: 58.1px;
+    top: 110.0px;
+}
+
+.dp.lr-or .lr-dl > i:nth-of-type(1) {
+    left: 93.2px;
+    top: -0.9px;
+    width: 24.6px;
+    rotate: 163.0deg;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(1) {
+    animation-delay: 0.00s;
+}
+
+.dp.lr-or .lr-dl > i:nth-of-type(2) {
+    left: 98.2px;
+    top: 1.3px;
+    width: 18.0px;
+    rotate: 65.2deg;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(2) {
+    animation-delay: 0.00s;
+}
+
+.dp.lr-or .lr-dl > i:nth-of-type(3) {
+    left: 65.8px;
+    top: 12.7px;
+    width: 50.7px;
+    rotate: 79.2deg;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(3) {
+    animation-delay: 0.45s;
+}
+
+.dp.lr-or .lr-dl > i:nth-of-type(4) {
+    left: 105.8px;
+    top: 25.7px;
+    width: 32.6px;
+    rotate: 114.3deg;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(4) {
+    animation-delay: 0.45s;
+}
+
+.dp.lr-or .lr-dl > i:nth-of-type(5) {
+    left: 87.7px;
+    top: 60.5px;
+    width: 9.7px;
+    rotate: 153.0deg;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(5) {
+    animation-delay: 0.90s;
+}
+
+.dp.lr-or .lr-dl > i:nth-of-type(6) {
+    left: 92.0px;
+    top: 62.8px;
+    width: 44.9px;
+    rotate: 71.4deg;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(6) {
+    animation-delay: 1.35s;
+}
+
+.dp.lr-or .lr-dl > i:nth-of-type(7) {
+    left: 74.6px;
+    top: 70.1px;
+    width: 39.0px;
+    rotate: 112.5deg;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(7) {
+    animation-delay: 1.35s;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(1) {
+    animation: lr-lit 1s ease-out 1.85s both;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(2) {
+    animation: lr-lit 1s ease-out 0.50s both;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(3) {
+    animation: lr-lit 1s ease-out 0.00s both;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(4) {
+    animation: lr-lit 1s ease-out 0.50s both;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(5) {
+    animation: lr-lit 1s ease-out 0.95s both;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(6) {
+    animation: lr-lit 1s ease-out 0.00s both;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(7) {
+    animation: lr-lit 1s ease-out 0.95s both;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(8) {
+    animation: lr-lit 1s ease-out 1.85s both;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(8)::before,
+.dp.lr-or .lr-dl > b:nth-child(8)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 1px;
+    translate: -50% -50%;
+    background: linear-gradient(90deg, transparent, oklch(96% 0.03 245 / 0.95) 50%, transparent);
+    scale: 0;
+    opacity: 0;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(8)::after {
+    rotate: 90deg;
+}
+
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(8)::before,
+.ec.ob.dp.lr-or:has(> details.ob-nt[open]) .lr-dl > b:nth-child(8)::after {
+    animation: lr-spk 1.5s ease-out 1.95s both;
+}
+
+.dp.lr-or .lr-dl::before {
+    content: "";
+    position: absolute;
+    left: -60px;
+    top: -60px;
+    width: 286px;
+    height: 228px;
+    background: radial-gradient(circle at 139.9px 151.1px, oklch(92% 0.03 240 / 0.8) 0 0.95px, transparent 1.75px),
+        radial-gradient(circle at 140.6px 148.0px, oklch(92% 0.03 240 / 0.62) 0 0.75px, transparent 1.55px),
+        radial-gradient(circle at 138.4px 130.7px, oklch(92% 0.03 240 / 0.62) 0 0.75px, transparent 1.55px),
+        radial-gradient(circle at 159.6px 133.3px, oklch(92% 0.03 240 / 0.8) 0 0.95px, transparent 1.75px),
+        radial-gradient(circle at 219.7px 87.1px, oklch(95% 0.01 95 / 0.8) 0 0.95px, transparent 1.75px),
+        radial-gradient(circle at 220.3px 75.5px, oklch(95% 0.01 240 / 0.62) 0 0.75px, transparent 1.55px);
+    pointer-events: none;
+}
+
+.dp.lr-cs .lr-dl > b:nth-child(1) {
+    --z: 5.0px;
+    --c: oklch(95% 0.03 238);
+    --h: oklch(84% 0.07 238 / 0.8);
+    left: 84.7px;
+    top: 47.4px;
+}
+
+.dp.lr-cs .lr-dl > b:nth-child(2) {
+    --z: 5.4px;
+    --c: oklch(96% 0.035 90);
+    --h: oklch(86% 0.07 86 / 0.8);
+    left: 110.8px;
+    top: 98.9px;
+}
+
+.dp.lr-cs .lr-dl > b:nth-child(3) {
+    --z: 4.2px;
+    --c: oklch(95% 0.012 95);
+    --h: oklch(88% 0.03 90 / 0.45);
+    left: 158.0px;
+    top: 68.9px;
+}
+
+.dp.lr-cs .lr-dl > b:nth-child(4) {
+    --z: 3.7px;
+    --c: oklch(95% 0.015 240);
+    --h: oklch(88% 0.03 240 / 0.45);
+    left: 40.9px;
+    top: 51.7px;
+}
+
+.dp.lr-cs .lr-dl > b:nth-child(5) {
+    --z: 2.7px;
+    --c: oklch(94% 0.03 245);
+    --h: oklch(84% 0.06 245 / 0.5);
+    left: 8.0px;
+    top: 9.1px;
+}
+
+.dp.lr-cs .lr-dl > i:nth-of-type(1) {
+    left: 154.3px;
+    top: 71.3px;
+    width: 46.5px;
+    rotate: 147.5deg;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(1) {
+    animation-delay: 0.00s;
+}
+
+.dp.lr-cs .lr-dl > i:nth-of-type(2) {
+    left: 108.6px;
+    top: 94.5px;
+    width: 48.0px;
+    rotate: -116.9deg;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(2) {
+    animation-delay: 0.45s;
+}
+
+.dp.lr-cs .lr-dl > i:nth-of-type(3) {
+    left: 79.9px;
+    top: 47.9px;
+    width: 35.0px;
+    rotate: 174.4deg;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(3) {
+    animation-delay: 0.90s;
+}
+
+.dp.lr-cs .lr-dl > i:nth-of-type(4) {
+    left: 38.4px;
+    top: 48.5px;
+    width: 46.1px;
+    rotate: -127.7deg;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > i:nth-of-type(4) {
+    animation-delay: 1.35s;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > b:nth-child(1) {
+    animation: lr-lit 1s ease-out 0.95s both;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > b:nth-child(2) {
+    animation: lr-lit 1s ease-out 0.50s both;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > b:nth-child(3) {
+    animation: lr-lit 1s ease-out 0.00s both;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > b:nth-child(4) {
+    animation: lr-lit 1s ease-out 1.40s both;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > b:nth-child(5) {
+    animation: lr-lit 1s ease-out 1.85s both;
+}
+
+.dp.lr-cs .lr-dl > b:nth-child(5)::before,
+.dp.lr-cs .lr-dl > b:nth-child(5)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 1px;
+    translate: -50% -50%;
+    background: linear-gradient(90deg, transparent, oklch(96% 0.03 245 / 0.95) 50%, transparent);
+    scale: 0;
+    opacity: 0;
+}
+
+.dp.lr-cs .lr-dl > b:nth-child(5)::after {
+    rotate: 90deg;
+}
+
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > b:nth-child(5)::before,
+.ec.ob.dp.lr-cs:has(> details.ob-nt[open]) .lr-dl > b:nth-child(5)::after {
+    animation: lr-spk 1.5s ease-out 1.95s both;
+}
+
+.dp.lr-cs .lr-dl::before {
+    content: "";
+    position: absolute;
+    left: -60px;
+    top: -60px;
+    width: 286px;
+    height: 228px;
+    background: radial-gradient(circle at 156.3px 142.9px, oklch(93% 0.03 80 / 0.8) 0 0.95px, transparent 1.75px),
+        radial-gradient(circle at 177.8px 81.8px, oklch(92% 0.03 240 / 0.62) 0 0.75px, transparent 1.55px),
+        radial-gradient(circle at 38.8px 22.9px, oklch(95% 0.01 240 / 0.62) 0 0.75px, transparent 1.55px);
+    pointer-events: none;
+}
+
+@media (max-width: 699px) {
+    .dp.lr-or .lr-dl {
+        scale: 0.9;
+    }
+}
+
+.dp.lr-gm .lr-dl > b:nth-child(5)::before,
+.dp.lr-gm .lr-dl > b:nth-child(5)::after {
+    content: none;
+}
+
+.dp.lr-or .lr-dl > b:nth-child(5)::before,
+.dp.lr-or .lr-dl > b:nth-child(5)::after {
+    content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ec.ob.dp .lr-dl > :is(b, i),
+    .ec.ob.dp .lr-dl > b::before,
+    .ec.ob.dp .lr-dl > b::after {
+        animation: none !important;
+    }
+}
+
 /* =======================================
     Film
 ======================================= */
@@ -27798,12 +28516,6 @@ details.hp::after {
     pointer-events: none;
 }
 
-details.hp::before {
-    background:
-        radial-gradient(70% 60% at 50% 50%, oklch(26% 0.04 270 / 0.9), transparent),
-        radial-gradient(110% 90% at 50% 50%, oklch(22% 0.035 266), oklch(15% 0.03 262));
-}
-
 details.hp::after {
     background: inherit;
     opacity: 0;
@@ -27845,7 +28557,6 @@ details.hp > summary {
     inset: 7px;
     z-index: 2;
     display: block !important;
-    border: 1px solid oklch(1 0 0 / 0.08);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
@@ -27917,18 +28628,6 @@ details.hp[open]:not(#_) > summary::before {
     background: radial-gradient(closest-side, #fff 0 4.5%, oklch(90% 0.1 318) 8%, oklch(74% 0.2 308) 12%, oklch(62% 0.24 304 / 0.75) 17%, oklch(52% 0.22 300 / 0.36) 26%, oklch(47% 0.2 298 / 0.15) 37%, oklch(45% 0.18 296 / 0.06) 51%, oklch(45% 0.16 295 / 0.022) 70%, transparent);
 }
 
-details.hp:not(#_) > summary::after {
-    background: radial-gradient(circle, oklch(90% 0.08 310 / 0.9), oklch(60% 0.2 300 / 0.6) 45%, oklch(40% 0.15 295 / 0) 70%);
-}
-
-details.hp[open] > summary > .hp-r {
-    animation: hp-in-r 0.9s cubic-bezier(0.55, 0, 0.9, 0.4) both;
-}
-
-details.hp[open] > summary > .hp-b {
-    animation: hp-in-b 0.9s cubic-bezier(0.55, 0, 0.9, 0.4) both;
-}
-
 details.hp[open]:not(#_) > summary::before {
     animation: hp-core 1.5s linear 0.82s both;
 }
@@ -27974,12 +28673,6 @@ details.hp > .hp-m > p + p {
     color: oklch(76% 0.05 300);
 }
 
-@media (min-width: 768px) {
-    :is(details.hp > .hp-m, details.jk > .jk-m) > p:first-child {
-        font-size: 12px;
-    }
-}
-
 @keyframes hp-idle {
     to { scale: 1.12; }
 }
@@ -27987,16 +28680,6 @@ details.hp > .hp-m > p + p {
 @keyframes hp-breath {
     0%, 100% { scale: 1; }
     50% { scale: 1.06; }
-}
-
-@keyframes hp-in-r {
-    0% { left: 22%; scale: 1; }
-    100% { left: 50%; scale: 0.7; opacity: 0; }
-}
-
-@keyframes hp-in-b {
-    0% { left: 78%; scale: 1; }
-    100% { left: 50%; scale: 0.7; opacity: 0; }
 }
 
 @keyframes hp-core {

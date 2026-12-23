@@ -3116,8 +3116,9 @@ details.ck-row > summary span {
         const lrToday = `${t.getFullYear()}.${String(t.getMonth() + 1).padStart(2, '0')}.${String(t.getDate()).padStart(2, '0')}`;
         $('st-section').insertAdjacentHTML('afterend', `
         <div id="lr-section" hidden>
-            <p class="hint">ほかの日記に宛てて、二人で書く手紙。夜空の窓にいるか座が出て、Open the letter を押すと手紙が開き、星座の線が順につながる。日記の箱の外にそのまま置く用で、日記の箱と同じ大きさのガラスになる。何通か続けて貼っても大丈夫。</p>
+            <p class="hint">ほかの日記に宛てて、二人で書く手紙。夜空の窓に選んだ星座が出て、Open the letter を押すと手紙が開き、星座の線が順につながる（最後の星がきらっと光る）。日記の箱の外にそのまま置く用で、日記の箱と同じ大きさのガラスになる。何通か続けて貼っても大丈夫。</p>
             <p class="hint">空けた欄は、薄く出ている字のまま入る。</p>
+            <div><p>星座</p><select id="lr-cn"><option value="">いるか座</option><option value="gm">ふたご座</option><option value="or">オリオン座</option><option value="cs">カシオペヤ座</option></select></div>
             <div class="row">
                 <div><p>相手の日記名</p><input id="lr-to" type="text" autocomplete="off" placeholder="Our friend"></div>
                 <div><p>番号</p><input id="lr-no" type="text" autocomplete="off" placeholder="No.01"></div>
@@ -3135,7 +3136,8 @@ details.ck-row > summary span {
         `);
         const lrHTML = () => {
             const ln = stLines('lr-text', ['ここに手紙の本文。']).map((l) => `<p>${l}</p>`).join('');
-            return `<div class="ec ob g k dp"><div class="ec-hd">${skyV('lr-hd')}</div><div class="ob-cd"><span class="lr-sky"><span class="lr-no">${skyV('lr-no')}</span><span class="lr-dl"><b></b><b></b><b></b><b></b><b></b><i></i><i></i><i></i><i></i><i></i></span><span class="lr-to"><small>For your eyes only</small><b>${skyV('lr-to')}</b><span>${skyV('lr-dt')}<i></i>${skyV('lr-me')}</span></span></span><span class="lr-cap">Delphinus<span><i>Sualocin</i><i>Rotanev</i></span></span></div><details class="ob-nt"><summary>Open the letter</summary>${ln}</details></div>`;
+            const cn = { '': ['Delphinus', 'Sualocin', 'Rotanev', 5, 5], gm: ['Gemini', 'Castor', 'Pollux', 11, 10], or: ['Orion', 'Rigel', 'Betelgeuse', 8, 7], cs: ['Cassiopeia', 'Navi', 'Schedar', 5, 4] }[$('lr-cn').value];
+            return `<div class="ec ob g k dp${$('lr-cn').value ? ' lr-' + $('lr-cn').value : ''}"><div class="ec-hd">${skyV('lr-hd')}</div><div class="ob-cd"><span class="lr-sky"><span class="lr-no">${skyV('lr-no')}</span><span class="lr-dl">${'<b></b>'.repeat(cn[3])}${'<i></i>'.repeat(cn[4])}</span><span class="lr-to"><small>For your eyes only</small><b>${skyV('lr-to')}</b><span>${skyV('lr-dt')}<i></i>${skyV('lr-me')}</span></span></span><span class="lr-cap">${cn[0]}<span><i>${cn[1]}</i><i>${cn[2]}</i></span></span></div><details class="ob-nt"><summary>Open the letter</summary>${ln}</details></div>`;
         };
         $('lr-text').addEventListener('input', () => grow($('lr-text')));
         $('lr-insert').addEventListener('click', () => cardCopy(lrHTML(), $('lr-insert'), $('lr-copy-box')));
