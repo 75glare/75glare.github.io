@@ -13459,7 +13459,7 @@ main:has(> .np:only-child) {
 @media screen and (min-width: 768px) {
     .np {
         display: grid;
-        grid-template-columns: 200px 1fr;
+        grid-template-columns: 164px 1fr;
         grid-template-rows: 1fr auto auto auto 1fr;
         grid-template-areas:
             "dk ."
@@ -13470,16 +13470,15 @@ main:has(> .np:only-child) {
             "tm tm"
             "ct ct"
             "ly nt";
-        column-gap: 2.8em;
+        column-gap: 40px;
         align-items: start;
-        max-width: 560px;
-        padding: 2.8em 2.6em 2.6em;
-        font-size: 1.12em;
+        max-width: 500px;
+        padding: 42px 44px 38px;
         text-align: left;
     }
 
     :not(main) > .np {
-        margin: calc(2.85em / 1.12) auto calc(3.8em / 1.12);
+        margin: 2.85em auto 3.8em;
     }
 
     .np > .np-hd {
@@ -13494,13 +13493,17 @@ main:has(> .np:only-child) {
         height: 8px;
     }
 
+    .np-hd::after {
+        font-size: 8.5px;
+    }
+
     .np-hd::before {
         content: "Heard Under\A The Same Moon";
         order: 1;
         flex-basis: 100%;
         margin: 1.5em 0 0.5em;
         white-space: pre;
-        font: 300 0.6rem/1.8 var(--en-font);
+        font: 300 8px/1.8 var(--en-font);
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: color-mix(in srgb, var(--black) 40%, transparent);
@@ -13508,14 +13511,14 @@ main:has(> .np:only-child) {
 
     .np > .np-dk {
         grid-area: dk;
-        width: 200px;
-        height: 200px;
+        width: 164px;
+        height: 164px;
         margin: 0;
     }
 
     .np-vn::before {
-        font-size: calc(150px * var(--s, 1));
-        translate: calc(var(--dx, 0) * 150px * var(--s, 1)) calc(var(--dy, 0) * 150px * var(--s, 1));
+        font-size: calc(123px * var(--s, 1));
+        translate: calc(var(--dx, 0) * 123px * var(--s, 1)) calc(var(--dy, 0) * 123px * var(--s, 1));
     }
 
     .np > .np-tr {
@@ -13531,7 +13534,7 @@ main:has(> .np:only-child) {
 
     .np-tr small {
         margin-left: 0.6em;
-        font-size: 0.56em;
+        font-size: 7px;
         letter-spacing: 0.22em;
         text-transform: uppercase;
         color: color-mix(in srgb, var(--black) 45%, transparent);
@@ -13542,7 +13545,7 @@ main:has(> .np:only-child) {
         margin-top: 0;
         padding-top: 1.4em;
         border-top: 1px solid oklch(100% 0 0 / 0.1);
-        font-size: 1.5em;
+        font-size: 14px;
         text-indent: 0;
     }
 
@@ -13553,37 +13556,40 @@ main:has(> .np:only-child) {
 
     .np-ti small {
         margin-top: 0.6em;
-        font-size: 0.56em;
+        font-size: 10px;
         text-indent: 0;
     }
 
     .np > .np-tm {
         grid-area: tm;
         width: 100%;
-        margin-top: 2.6em;
+        margin-top: 30px;
+        font-size: 9px;
     }
 
     .np > .np-ct {
         grid-area: ct;
         margin-top: 16px;
-        font-size: 20px;
+        font-size: 18px;
         text-align: center;
     }
 
     .np > .np-ly {
         grid-area: ly;
-        margin-top: 36px;
-        font-size: 0.9em;
+        margin-top: 34px;
+        font-size: 1em;
+        text-wrap: pretty;
     }
 
     .np > .np-nt {
         grid-area: nt;
-        margin-top: 36px;
-        font-size: 0.92em;
+        margin-top: 34px;
+        font-size: 1em;
+        text-wrap: pretty;
     }
 
     .np[data-ch="na"] > .np-nt {
-        font-size: 0.968em;
+        font-size: 1.053em;
     }
 
     .np > .np-ly:empty + .np-nt,
@@ -13594,6 +13600,11 @@ main:has(> .np:only-child) {
     .np-ly::before,
     .np-nt::before {
         margin-left: 0;
+        font-size: 8.5px;
+    }
+
+    .np-nt::after {
+        font-size: 10px;
     }
 }
 
