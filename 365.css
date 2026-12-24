@@ -18366,6 +18366,18 @@ details.tc .tc-sub {
     letter-spacing: 0.007em;
 }
 
+@media (min-width: 700px) {
+    .ec.ob:is(main *) .ob-nt p {
+        font-size: 1em;
+    }
+
+    .ec.ob.n:is(main *) .ob-nt p {
+        font-size: 1.05em;
+        line-height: 1.81;
+        -webkit-text-stroke: 0.065px currentColor;
+    }
+}
+
 /* =======================================
     Field Log Note
 ======================================= */
