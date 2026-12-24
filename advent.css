@@ -6041,3 +6041,13 @@ main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv.xm-cv 
         background: oklch(26.7% 0.0545 250.9);
     }
 }
+
+@media (min-width: 768px) {
+    main.lib.xm.xm details.mv[open] > .xm-cd.xm-cd {
+        width: min(100%, 340px) !important;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg > p {
+        margin-inline: 30px;
+    }
+}
