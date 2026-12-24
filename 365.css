@@ -8357,56 +8357,71 @@ main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:is(add ~ add ~ add ~ d
     Dialogue Log (.dl)
 ======================================= */
 .dl {
-    margin: 1.8em 0 1.6em;
     --dl-icon: "\E7F6";
     --dl-font: "Phosphor-Fill";
-    padding: 0.2em 0;
+    --ln: color-mix(in srgb, var(--color) 42%, transparent);
+    --d: 30px;
+    margin: calc(2.1em + 3px) 0 1.9em;
+    padding: 0;
 }
 
 .dl-tt {
     display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 0.6em;
-    row-gap: 0.1em;
-    margin: 0 0 0.4em;
+    grid-template-columns: 38.5px 1fr;
+    grid-template-rows: auto calc(21px - 0.175em);
+    align-items: end;
+    margin: 0 0 calc(0.75em + 2px);
     line-height: 1.35;
-    font-size: 0.88em;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    font-size: 1em;
+    font-weight: inherit;
+    letter-spacing: 0.1em;
     color: var(--black);
-}
-
-.n_box .dl-tt {
-    font-size: 0.95em;
+    background:
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--color) 70%, transparent) 1.7px, transparent 2.2px) right 0 bottom 13.5px / 5px 5px no-repeat,
+        linear-gradient(var(--ln), var(--ln)) right 2.5px bottom 15.5px / calc(100% - var(--d) - 2.5px) 1px no-repeat;
 }
 
 .dl-tt::before {
     content: var(--dl-icon);
     grid-row: 1 / 3;
     grid-column: 1;
-    align-self: end;
-    translate: 0 var(--dl-icon-y, 0);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--d);
+    height: var(--d);
+    margin-bottom: 1px;
+    padding-top: 0.8px;
+    border: 1px solid var(--ln);
+    border-radius: 50%;
+    outline: 1px solid color-mix(in srgb, var(--color) 24%, transparent);
+    outline-offset: -3.5px;
     font-family: var(--dl-font);
-    font-size: 2.2em;
+    font-size: 14px;
     font-weight: normal;
     line-height: 1;
+    letter-spacing: 0;
     color: var(--color);
     -webkit-font-smoothing: antialiased;
 }
 
-.dl:not([style*="dl-icon"]) > .dl-tt:not([style*="dl-icon"]),
-:is(.dl, .dl-tt)[style*="E7F6" i] {
-    --dl-icon-y: 0.09em;
-}
-
 .dl-tt::after {
     content: "TALK";
-    grid-row: 1;
+    grid-row: 2;
     grid-column: 2;
-    align-self: end;
-    font: 400 0.7em/1 "Jost", sans-serif;
-    letter-spacing: 0.32em;
+    margin: 0 0 4px 0.8px;
+    font: 400 8px/1 "Jost", sans-serif;
+    letter-spacing: 0.26em;
     color: var(--color);
+    opacity: 0.8;
+}
+
+@media (min-width: 768px) {
+    .dl-tt {
+        width: fit-content;
+        min-width: 320px;
+        max-width: 100%;
+    }
 }
 
 .dl-it {
@@ -8451,6 +8466,7 @@ main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:is(add ~ add ~ add ~ d
     display: grid;
     grid-template-columns: 1.6em 1fr;
     align-items: baseline;
+    padding-left: 9.9px;
 }
 
 .dl .dl-it::before {
