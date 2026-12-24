@@ -5733,7 +5733,7 @@ main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.
     font: 36px/1 'XmasHd';
     color: oklch(98% 0.04 92);
     -webkit-text-stroke: 0.5px oklch(96% 0.05 90);
-    text-shadow: 0 0 3px oklch(90% 0.09 86 / 0.5), 0 0 8px oklch(86% 0.1 82 / 0.3);
+    text-shadow: 0 0 3px oklch(90% 0.09 86 / 0.3), 0 0 7px oklch(86% 0.1 82 / 0.18);
     pointer-events: none;
 }
 
@@ -5814,6 +5814,10 @@ main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-
     min-height: 396px;
 }
 
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
+    overflow-x: hidden;
+}
+
 @media (max-width: 767px) {
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
         max-height: calc(100dvh - 12px);
@@ -5837,7 +5841,8 @@ main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-
 @media (max-width: 767px) and (max-height: 700px) {
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
         max-height: calc(100dvh - 4px);
-        padding-bottom: 18px !important;
+        padding-top: 20px !important;
+        padding-bottom: 16px !important;
     }
 
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd)::before {
@@ -5850,6 +5855,20 @@ main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-
     }
 
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd)::after {
-        margin-top: 38px;
+        margin-top: 36px;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > summary,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-in {
+        min-height: 384px;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg:not(.n) {
+        padding-top: 18px;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg.n {
+        padding-bottom: 20px;
     }
 }
