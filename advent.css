@@ -5250,10 +5250,6 @@ main.lib.xm.xm > details.mv[open] > .xm-tx:not(.n) > .xm-om::before {
     font-weight: 400 !important;
 }
 
-main.lib.xm.xm > details.mv > .xm-tx > p {
-    text-wrap: balance;
-}
-
 .xm-cd .xm-cv::after {
     content: "\E330";
     position: absolute;
@@ -5358,26 +5354,32 @@ main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open] > .xm-in.xm-in {
 }
 
 @keyframes xm-front {
-    0% { transform: perspective(1300px) rotateY(0deg); opacity: 1; }
-    99% { transform: perspective(1300px) rotateY(180deg); opacity: 1; }
-    99.1% { transform: none; opacity: 0; }
-    100% { transform: none; opacity: 0; }
+    0% { transform: perspective(1300px) rotateY(0deg); }
+    0%, 38% { opacity: 1; }
+    38.1%, 100% { opacity: 0; }
+    99% { transform: perspective(1300px) rotateY(180deg); }
+    99.1%, 100% { transform: none; }
 }
 
 @keyframes xm-back {
     0% { transform: perspective(1300px) rotateY(-180deg); }
-    99% { transform: perspective(1300px) rotateY(0deg); }
-    100% { transform: perspective(1300px) rotateY(0deg); }
+    0%, 38% { opacity: 0; }
+    38.1%, 100% { opacity: 1; }
+    99%, 100% { transform: perspective(1300px) rotateY(0deg); }
 }
 
 @keyframes xm-front-in {
-    from { transform: perspective(1300px) rotateY(180deg); }
-    to { transform: perspective(1300px) rotateY(0deg); }
+    0% { transform: perspective(1300px) rotateY(180deg); }
+    0%, 38.4% { opacity: 0; }
+    38.5%, 100% { opacity: 1; }
+    100% { transform: perspective(1300px) rotateY(0deg); }
 }
 
 @keyframes xm-back-in {
-    from { transform: perspective(1300px) rotateY(0deg); }
-    to { transform: perspective(1300px) rotateY(-180deg); }
+    0% { transform: perspective(1300px) rotateY(0deg); }
+    0%, 38.4% { opacity: 1; }
+    38.5%, 100% { opacity: 0; }
+    100% { transform: perspective(1300px) rotateY(-180deg); }
 }
 
 @keyframes xm-lift {
@@ -5538,13 +5540,7 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd):
     margin-top: 60px;
 }
 
-main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
-    transition: outline-color 0.6s 0.6s;
-}
-
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd):has(.xm-cv[open]) {
-    outline-color: transparent !important;
-    transition-delay: 0s;
     animation: xm-ov 1.35s linear, xm-sh 0.25s ease, xm-ov2 2.3s linear !important;
 }
 
