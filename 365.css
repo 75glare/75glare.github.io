@@ -20126,6 +20126,14 @@ details.tc .tc-sub {
 /* =======================================
     Film
 ======================================= */
+@font-face {
+    font-family: "FmPlay";
+    src: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/Phosphor-Fill.woff2") format("woff2");
+    size-adjust: 70%;
+    unicode-range: U+E3D0;
+    font-display: block;
+}
+
 .fm {
     --c: var(--gjo);
     --fw: 196px;
@@ -20303,14 +20311,15 @@ details.tc .tc-sub {
 }
 
 .fm-ld::after {
-    content: "\25B8\A 3\A 2\A 1";
+    content: "\E3D0\A 3\A 2\A 1";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     white-space: pre;
     text-align: center;
-    font: 300 34px/64px var(--en-font);
+    translate: 0 -2px;
+    font: 300 34px/64px "FmPlay", var(--en-font);
     color: oklch(95% 0.03 85 / 0.92);
     text-shadow: 0 0 10px oklch(85% 0.08 75 / 0.5);
 }
@@ -20653,8 +20662,6 @@ details.tc .tc-sub {
         radial-gradient(8% 22% at 100% 20%, oklch(50% 0.13 26 / 0.6), oklch(43% 0.119 26 / 0.3) 50%, transparent),
         radial-gradient(8% 22% at 100% 80%, oklch(50% 0.13 26 / 0.6), oklch(43% 0.119 26 / 0.3) 50%, transparent),
         radial-gradient(30% 34% at 88% 20%, oklch(48% 0.05 203 / 0.5), oklch(40% 0.04 203 / 0.2) 55%, transparent);
-    transform-origin: 100% 50%;
-    scale: 0.95 1;
     opacity: 0;
     transition: opacity 1.6s ease;
 }
@@ -20720,7 +20727,7 @@ details.tc .tc-sub {
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-wd::before {
-    animation: fm-bwA 16.1s linear both, fm-bgA 16.1s linear both;
+    animation: fm-bwA 16.1s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-rl > div:nth-child(2),
@@ -20779,11 +20786,6 @@ details.tc .tc-sub {
     100% { opacity: 0; }
 }
 
-@keyframes fm-bgA {
-    0%, 81.37% { scale: 0.55 1; }
-    95.34%, 100% { scale: 0.95 1; }
-}
-
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-wd::after {
     animation: fm-duA 0.36s steps(1) 44;
 }
@@ -20811,7 +20813,7 @@ details.tc .tc-sub {
     0%, 5.58% { translate: 0 -64px; }
     5.59%, 11.17% { translate: 0 -128px; }
     11.18%, 96.27% { translate: 0 -192px; }
-    96.28%, 100% { translate: 0 0; }
+    96.28%, 100% { translate: 0 -2px; }
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl {
@@ -20865,7 +20867,7 @@ details.tc .tc-sub {
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-wd::before {
-    animation: fm-bwB 16.1s linear both, fm-bgB 16.1s linear both;
+    animation: fm-bwB 16.1s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2),
@@ -20924,11 +20926,6 @@ details.tc .tc-sub {
     100% { opacity: 0; }
 }
 
-@keyframes fm-bgB {
-    0%, 81.37% { scale: 0.55 1; }
-    95.34%, 100% { scale: 0.95 1; }
-}
-
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-wd::after {
     animation: fm-duB 0.36s steps(1) 44;
 }
@@ -20956,7 +20953,7 @@ details.tc .tc-sub {
     0%, 5.58% { translate: 0 -64px; }
     5.59%, 11.17% { translate: 0 -128px; }
     11.18%, 96.27% { translate: 0 -192px; }
-    96.28%, 100% { translate: 0 0; }
+    96.28%, 100% { translate: 0 -2px; }
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl {
@@ -21010,7 +21007,7 @@ details.tc .tc-sub {
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-wd::before {
-    animation: fm-bwC 16.1s linear both, fm-bgC 16.1s linear both;
+    animation: fm-bwC 16.1s linear both;
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-rl > div:nth-child(2),
@@ -21069,11 +21066,6 @@ details.tc .tc-sub {
     100% { opacity: 0; }
 }
 
-@keyframes fm-bgC {
-    0%, 81.37% { scale: 0.55 1; }
-    95.34%, 100% { scale: 0.95 1; }
-}
-
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-wd::after {
     animation: fm-duC 0.36s steps(1) 44;
 }
@@ -21101,7 +21093,7 @@ details.tc .tc-sub {
     0%, 5.58% { translate: 0 -64px; }
     5.59%, 11.17% { translate: 0 -128px; }
     11.18%, 96.27% { translate: 0 -192px; }
-    96.28%, 100% { translate: 0 0; }
+    96.28%, 100% { translate: 0 -2px; }
 }
 
 /* =======================================
@@ -28989,15 +28981,6 @@ details.jk {
     box-shadow: 0 4px 14px oklch(0% 0 0 / 0.18);
 }
 
-details.jk::after {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    z-index: 3;
-    border: 1px solid oklch(1 0 0 / 0.08);
-    pointer-events: none;
-}
-
 details.jk > summary {
     all: unset;
     position: absolute !important;
@@ -29259,19 +29242,6 @@ details.jk > summary > .tq-c {
 
 details.hp > summary {
     border: 1px solid transparent;
-    border-image: linear-gradient(90deg, oklch(72% 0.14 28 / 0.32), oklch(1 0 0 / 0.08) 32%, oklch(1 0 0 / 0.08) 68%, oklch(74% 0.12 240 / 0.34)) 1;
-}
-
-details.hp[open] > summary {
-    animation: hp-frame 0s linear 2.2s forwards;
-}
-
-@keyframes hp-frame {
-    to { border-image: linear-gradient(oklch(78% 0.1 305 / 0.2), oklch(78% 0.1 305 / 0.2)) 1; }
-}
-
-details.jk::after {
-    border-color: oklch(85% 0.07 85 / 0.13);
 }
 
 details.hp > summary > .hp-l {
@@ -29595,10 +29565,6 @@ main.at .int-ti:has(> .int-tq) {
 
 @keyframes tq-fade-out {
     to { opacity: 0; }
-}
-
-.tq-pop details.hp[open] > summary {
-    animation-delay: 3s;
 }
 
 .tq-pop :is(details.hp, details.jk)[open] > :is(.hp-m, .jk-m) > p,
