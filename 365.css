@@ -51,6 +51,16 @@
     font-display: block;
 }
 
+/* 縦の基準値を Mac と Windows でそろえた版（--dx / --dy で中心を合わせる箇所用） */
+@font-face {
+    font-family: 'SiteSymbolC';
+    src: url('https://75glare.github.io/symbol-sub.woff2') format('woff2');
+    ascent-override: 75%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+    font-display: block;
+}
+
 @font-face {
     font-family: 'EllipsisFix';
     src: local('HiraginoSans-W3'),
@@ -13258,7 +13268,8 @@ main:has(> .np:only-child) {
     inset: 0;
     display: grid;
     place-items: center;
-    font: calc(128px * var(--s, 1))/1 'SiteSymbol';
+    place-content: center;
+    font: calc(128px * var(--s, 1))/1 'SiteSymbolC';
     color: transparent;
     background: linear-gradient(160deg, oklch(90% 0.025 235 / 0.72), oklch(82% 0.05 230 / 0.68) 80%);
     -webkit-background-clip: text;
@@ -13762,7 +13773,7 @@ main.pl > h3[data-sub]::after {
     border-radius: 50%;
     background: radial-gradient(circle, color-mix(in srgb, var(--c) 26%, transparent) 0 30%, transparent 70%);
     box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.06);
-    font: var(--g)/1 'SiteSymbol';
+    font: var(--g)/1 'SiteSymbolC';
     color: oklch(88% 0.035 233 / 0.78);
 }
 
@@ -27480,7 +27491,7 @@ main .bf .bf-ar.bf-ar0::after {
 .pp-vn::before {
     display: grid;
     place-items: center;
-    font: calc(40px * var(--s, 1))/1 'SiteSymbol';
+    font: calc(40px * var(--s, 1))/1 'SiteSymbolC';
     color: transparent;
 }
 
@@ -27732,7 +27743,7 @@ main .pp-wr > details.plf.pp-ls > .pl-sum {
     inset: 0;
     display: grid;
     place-items: center;
-    font: 28px/1 'SiteSymbol';
+    font: 28px/1 'SiteSymbolC';
     color: transparent;
     background: linear-gradient(160deg, oklch(97% 0.012 235 / 0.95), oklch(90% 0.03 230 / 0.85));
     -webkit-background-clip: text;
