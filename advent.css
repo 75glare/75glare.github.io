@@ -5701,3 +5701,84 @@ main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > summary > span::after 
         animation: none;
     }
 }
+
+main.lib.xm.xm > details.mv > .xm-tx.n > p:last-of-type::after {
+    margin-top: 17.5px;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg.n > p:last-of-type::after {
+    margin-top: 19px;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg {
+    padding-top: 23.75px;
+    padding-bottom: 32.25px;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg.n {
+    padding-top: 27.75px;
+    padding-bottom: 28.25px;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg + .xm-pg {
+    border-image: linear-gradient(90deg, transparent 20%, oklch(76% 0.08 82 / 0.45) 40.5%, transparent 41% 59%, oklch(76% 0.08 82 / 0.45) 59.5%, transparent 80%) 1;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg.n::before {
+    content: "K";
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    translate: -50% -50%;
+    font: 46px/1 'XmasHd';
+    color: oklch(98% 0.04 92);
+    -webkit-text-stroke: 0.5px oklch(96% 0.05 90);
+    text-shadow: 0 0 1px oklch(98% 0.04 92), 0 0 4px oklch(90% 0.09 86), 0 0 10px oklch(86% 0.1 82 / 0.6);
+    pointer-events: none;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg:not(.n) {
+    background:
+        radial-gradient(circle at 33% 90%, oklch(90% 0.08 86 / 0.6) 0 0.7px, oklch(90% 0.08 86 / 0.15) 1.2999999999999998px, transparent 2.4px),
+        radial-gradient(circle at 68% 93%, oklch(90% 0.08 86 / 0.65) 0 0.8px, oklch(90% 0.08 86 / 0.15) 1.4px, transparent 2.8px);
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg.n {
+    background:
+        radial-gradient(circle at 31% 9%, oklch(90% 0.08 86 / 0.65) 0 0.8px, oklch(90% 0.08 86 / 0.15) 1.4px, transparent 2.8px),
+        radial-gradient(circle at 70% 7%, oklch(90% 0.08 86 / 0.6) 0 0.7px, oklch(90% 0.08 86 / 0.15) 1.2999999999999998px, transparent 2.4px);
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: xm-twinkle 2.8s ease-in-out infinite alternate;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg:not(.n)::after {
+    background:
+        radial-gradient(0.8px 6px at 39% 86%, oklch(90% 0.08 86 / 0.9), transparent),
+        radial-gradient(6px 0.8px at 39% 86%, oklch(90% 0.08 86 / 0.9), transparent),
+        radial-gradient(circle at 39% 86%, oklch(98% 0.03 90 / 0.95) 0 0.9px, oklch(90% 0.08 86 / 0.25) 1.6px, transparent 4.8px);
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg.n::after {
+    background:
+        radial-gradient(0.8px 6px at 62% 13%, oklch(90% 0.08 86 / 0.9), transparent),
+        radial-gradient(6px 0.8px at 62% 13%, oklch(90% 0.08 86 / 0.9), transparent),
+        radial-gradient(circle at 62% 13%, oklch(98% 0.03 90 / 0.95) 0 0.9px, oklch(90% 0.08 86 / 0.25) 1.6px, transparent 4.8px);
+    animation-delay: -1.4s;
+}
+
+@keyframes xm-twinkle {
+    from { opacity: 0.25; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg::after {
+        animation: none;
+    }
+}
