@@ -13768,7 +13768,7 @@ main.pl > h3[data-sub]::after {
     box-sizing: border-box;
     width: calc(var(--pl-fs) * 3.6);
     height: calc(var(--pl-fs) * 3.6);
-    padding: calc(var(--dy, 0) * var(--g) * 2) 0 0 calc(var(--dx, 0) * var(--g) * 2);
+    padding: calc(var(--dy, 0) * var(--g) * 2) 0 calc(var(--dy, 0) * var(--g) * -2) calc(var(--dx, 0) * var(--g) * 2);
     translate: 0 calc(var(--pl-fs) * -0.21);
     border-radius: 50%;
     background: radial-gradient(circle, color-mix(in srgb, var(--c) 26%, transparent) 0 30%, transparent 70%);
@@ -17580,6 +17580,7 @@ details.tc .tc-sub {
 
 .nb:is(.sb, .wn):not(.g, .ex) {
     --ic: "H";
+    --iy: 3.8px;
     --ink: linear-gradient(160deg, oklch(86% 0.06 92), oklch(70% 0.065 85));
 }
 
@@ -17675,6 +17676,7 @@ details.tc .tc-sub {
 
 .nb:is(.sb, .wn).g {
     --ic: "6";
+    --iy: 2.1px;
     --cov:
         radial-gradient(55% 38% at 22% 18%, oklch(48% 0.07 250 / 0.55), transparent 70%),
         radial-gradient(60% 42% at 84% 30%, oklch(26% 0.07 272 / 0.6), transparent 70%),
@@ -17703,6 +17705,7 @@ details.tc .tc-sub {
 
 .nb:is(.sb, .wn).ex {
     --ic: "Y";
+    --iy: 5.7px;
     --cov:
         radial-gradient(120% 70% at 80% -10%, oklch(32% 0.05 282 / 0.5), transparent 70%),
         linear-gradient(in oklch 180deg, oklch(37% 0.05 286), oklch(45% 0.05 310) 50%, oklch(50% 0.055 335) 80%, oklch(53% 0.055 350));
@@ -17736,7 +17739,7 @@ details.tc .tc-sub {
     width: 56%;
     height: 0;
     aspect-ratio: auto;
-    padding: 28% 0;
+    padding: calc(28% + var(--iy, 0px)) 0 calc(28% - var(--iy, 0px));
     box-sizing: content-box;
     align-content: center;
     overflow: visible;
@@ -17746,7 +17749,7 @@ details.tc .tc-sub {
     translate: -50% 0;
     outline: 0;
     box-shadow: 0 6px 16px oklch(0% 0 0 / 0.28);
-    font: 66px/1 'SiteSymbol';
+    font: 66px/1 'SiteSymbolC';
     color: transparent;
     background:
         var(--ink),
@@ -25819,7 +25822,7 @@ body:has(.an-bt) > .on-this-day {
     Ornamentos Icon (.or)
 ======================================= */
 .or {
-    font-family: 'SiteSymbol';
+    font-family: 'SiteSymbolC';
     font-style: normal;
     font-weight: normal;
     font-variant: normal;
@@ -25883,6 +25886,7 @@ body:has(.an-bt) > .on-this-day {
     place-items: center;
     box-sizing: border-box;
     padding-top: calc(var(--m, 0.06) * 2em);
+    padding-bottom: calc(var(--m, 0.06) * -2em);
     font-size: 14rem;
     color: oklch(100% 0 0 / 0.08);
 }
@@ -26012,8 +26016,8 @@ body:has(.an-bt) > .on-this-day {
 }
 
 .or-bg[data-o="="] {
-    --d: 0.223;
-    --m: 0.027;
+    --d: 0.357;
+    --m: 0.062;
 }
 
 .or-bg[data-o=">"] {
