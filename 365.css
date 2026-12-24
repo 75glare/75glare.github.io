@@ -20276,7 +20276,6 @@ details.tc .tc-sub {
     background:
         radial-gradient(circle at 17.8% 79.2%, oklch(8% 0.01 50 / 0.48) 0 1.0px, transparent 1.5px),
         radial-gradient(circle at 49.6% 45.8%, oklch(8% 0.01 50 / 0.64) 0 1.0px, transparent 1.5px),
-        linear-gradient(oklch(92% 0.02 80 / 0.12), oklch(92% 0.02 80 / 0.12)) 0 37% / 100% 0.5px no-repeat,
         radial-gradient(ellipse 70% 80% at 50% 46%, oklch(30% 0.02 72), oklch(21% 0.016 64) 55%, oklch(12% 0.01 55) 100%);
 }
 
@@ -20290,7 +20289,6 @@ details.tc .tc-sub {
     background:
         radial-gradient(circle at 26.9% 53.7%, oklch(8% 0.01 50 / 0.58) 0 0.8px, transparent 1.3px),
         radial-gradient(circle at 61.1% 13.5%, oklch(8% 0.01 50 / 0.65) 0 0.5px, transparent 1.0px),
-        linear-gradient(oklch(92% 0.02 80 / 0.1), oklch(92% 0.02 80 / 0.1)) 0 71% / 100% 0.5px no-repeat,
         radial-gradient(ellipse 70% 80% at 50% 46%, oklch(30% 0.02 72), oklch(21% 0.016 64) 55%, oklch(12% 0.01 55) 100%);
 }
 
