@@ -5000,3 +5000,295 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv.mv:not([open])
     font-size: 10px !important;
     margin-bottom: 2px;
 }
+
+/* =======================================
+    Advent: Opening Door, Tonight, Letters
+======================================= */
+@font-face {
+    font-family: "XmIcon";
+    src: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/Phosphor-Light.woff2") format("woff2");
+    size-adjust: 46%;
+    unicode-range: U+E000-F8FF;
+    font-display: block;
+}
+
+/* 1. 扉が開く */
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open] {
+    --dr: linear-gradient(155deg, oklch(29% 0.05 255), oklch(18% 0.045 258));
+    --dl: oklch(76% 0.07 82 / 0.5);
+    --dt: oklch(80% 0.07 82);
+    --lg: oklch(86% 0.09 80);
+    border: 0 !important;
+    padding: 36px 30px 40px !important;
+    animation: xm-ov 1.35s linear, xm-sh 0.25s ease !important;
+}
+
+main.lib.xm.xm > details.mv[open]::details-content {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+
+main.lib.xm.xm > details.mv[open] > .xm-cd > .xm-cv {
+    animation: xm-rise 0.8s ease 0.85s both;
+}
+
+main.lib.xm.xm > details.mv[open] > :is(.xm-tx, .xm-cd) {
+    position: static;
+    perspective: none;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+}
+
+main.lib.xm.xm > details.mv[open] > :is(.xm-tx, .xm-cd)::before {
+    content: var(--sm-icon, "") "\A" counter(mvn);
+    white-space: pre;
+    padding-bottom: 38px;
+    text-align: center;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    font: 400 84px/0.86 "XmIcon", "Shippori Mincho", serif;
+    letter-spacing: 0;
+    text-indent: 0;
+    color: var(--dt);
+    background:
+        linear-gradient(90deg, oklch(0% 0 0 / 0.35), transparent 14px),
+        var(--dr);
+    outline: 1px solid var(--dl);
+    outline-offset: -20px;
+    transform-origin: 0 50%;
+    backface-visibility: hidden;
+    pointer-events: none;
+    animation: xm-door 1.2s cubic-bezier(0.55, 0.05, 0.3, 1) 0.12s both;
+}
+
+main.lib.xm.xm > details.mv[open] > :is(.xm-tx, .xm-cd)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background:
+        radial-gradient(90% 70% at 50% 50%, oklch(from var(--lg) l c h / 0.95), oklch(from var(--lg) l c h / 0.4) 55%, transparent);
+    pointer-events: none;
+    animation: xm-light 1.7s ease-out 0.12s both;
+}
+
+main.lib.xm.xm > details.mv[open] > .xm-tx > * {
+    animation: xm-rise 0.8s ease 0.85s both;
+}
+
+main.lib.xm.xm > details.mv[open] > .xm-tx > .xm-om {
+    animation-delay: 1.1s;
+}
+
+@keyframes xm-door {
+    0% { transform: perspective(1500px) rotateY(0deg); opacity: 1; }
+    75% { opacity: 1; }
+    100% { transform: perspective(1500px) rotateY(-104deg); opacity: 0; }
+}
+
+@keyframes xm-light {
+    0%, 15% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes xm-rise {
+    from { opacity: 0; translate: 0 8px; }
+}
+
+@keyframes xm-ov {
+    from, to { overflow: hidden; }
+}
+
+@keyframes xm-sh {
+    from { opacity: 0; scale: 0.97; }
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv[open]::before {
+    top: 65px !important;
+    left: calc((100% - min(76%, 340px)) / 2) !important;
+}
+
+/* 2. 今日の扉だけ灯る */
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open], .xm-lk):not(:has(~ details.mv:not(.xm-lk))) {
+    position: relative;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv:not([open], .xm-lk):not(:has(~ details.mv:not(.xm-lk)))::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: auto;
+    height: auto;
+    border-radius: 3px;
+    background: none;
+    filter: none;
+    box-shadow:
+        inset 0 0 0 1px oklch(90% 0.09 84 / 0.95),
+        0 0 8px 1px oklch(86% 0.11 78 / 0.75),
+        0 0 26px 4px oklch(80% 0.12 68 / 0.5);
+    pointer-events: none;
+    animation: xm-candle 3.6s ease-in-out infinite;
+}
+
+main.lib.xm.xm > .ti-tr.cv::after {
+    content: "" !important;
+    top: calc(var(--ty, 0) * 1px - 13px) !important;
+    left: calc(50% + var(--tx, 0) * 1px - 13px) !important;
+    width: 26px !important;
+    height: 26px !important;
+    zoom: 1 !important;
+    translate: none;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, oklch(99% 0.03 90) 0 1.6px, oklch(92% 0.09 84 / 0.75) 3px, oklch(86% 0.1 80 / 0.28) 6px, transparent 12px) !important;
+    animation: xm-candle 3.6s ease-in-out infinite !important;
+}
+
+@keyframes xm-candle {
+    0%, 100% { opacity: 0.45; }
+    38% { opacity: 0.95; }
+    52% { opacity: 0.75; }
+    68% { opacity: 1; }
+}
+
+main.lib.xm:has(> details.mv:nth-of-type(1):not(.xm-lk)) > .ti-tr.cv { --tx: -13.5; --ty: 30.5; }
+main.lib.xm:has(> details.mv:nth-of-type(2):not(.xm-lk)) > .ti-tr.cv { --tx: -30.5; --ty: 73.0; }
+main.lib.xm:has(> details.mv:nth-of-type(3):not(.xm-lk)) > .ti-tr.cv { --tx: -36.5; --ty: 105.0; }
+main.lib.xm:has(> details.mv:nth-of-type(4):not(.xm-lk)) > .ti-tr.cv { --tx: -26.5; --ty: 130.5; }
+main.lib.xm:has(> details.mv:nth-of-type(5):not(.xm-lk)) > .ti-tr.cv { --tx: -15.0; --ty: 49.5; }
+main.lib.xm:has(> details.mv:nth-of-type(6):not(.xm-lk)) > .ti-tr.cv { --tx: -38.0; --ty: 90.5; }
+main.lib.xm:has(> details.mv:nth-of-type(7):not(.xm-lk)) > .ti-tr.cv { --tx: 5.5; --ty: 114.0; }
+main.lib.xm:has(> details.mv:nth-of-type(8):not(.xm-lk)) > .ti-tr.cv { --tx: -13.5; --ty: 140.0; }
+main.lib.xm:has(> details.mv:nth-of-type(9):not(.xm-lk)) > .ti-tr.cv { --tx: 21.0; --ty: 70.0; }
+main.lib.xm:has(> details.mv:nth-of-type(10):not(.xm-lk)) > .ti-tr.cv { --tx: 12.5; --ty: 98.5; }
+main.lib.xm:has(> details.mv:nth-of-type(11):not(.xm-lk)) > .ti-tr.cv { --tx: 33.0; --ty: 129.0; }
+main.lib.xm:has(> details.mv:nth-of-type(12):not(.xm-lk)) > .ti-tr.cv { --tx: 10.5; --ty: 49.0; }
+main.lib.xm:has(> details.mv:nth-of-type(13):not(.xm-lk)) > .ti-tr.cv { --tx: 22.0; --ty: 84.5; }
+main.lib.xm:has(> details.mv:nth-of-type(14):not(.xm-lk)) > .ti-tr.cv { --tx: 20.0; --ty: 121.0; }
+main.lib.xm:has(> details.mv:nth-of-type(15):not(.xm-lk)) > .ti-tr.cv { --tx: 11.0; --ty: 136.5; }
+main.lib.xm:has(> details.mv:nth-of-type(16):not(.xm-lk)) > .ti-tr.cv { --tx: -10.0; --ty: 68.0; }
+main.lib.xm:has(> details.mv:nth-of-type(17):not(.xm-lk)) > .ti-tr.cv { --tx: -2.5; --ty: 91.0; }
+main.lib.xm:has(> details.mv:nth-of-type(18):not(.xm-lk)) > .ti-tr.cv { --tx: -47.0; --ty: 125.5; }
+main.lib.xm:has(> details.mv:nth-of-type(19):not(.xm-lk)) > .ti-tr.cv { --tx: 2.0; --ty: 35.0; }
+main.lib.xm:has(> details.mv:nth-of-type(20):not(.xm-lk)) > .ti-tr.cv { --tx: -2.0; --ty: 78.0; }
+main.lib.xm:has(> details.mv:nth-of-type(21):not(.xm-lk)) > .ti-tr.cv { --tx: 27.5; --ty: 106.5; }
+main.lib.xm:has(> details.mv:nth-of-type(22):not(.xm-lk)) > .ti-tr.cv { --tx: -4.0; --ty: 132.5; }
+main.lib.xm:has(> details.mv:nth-of-type(23):not(.xm-lk)) > .ti-tr.cv { --tx: 4.0; --ty: 58.0; }
+main.lib.xm:has(> details.mv:nth-of-type(24):not(.xm-lk)) > .ti-tr.cv { --tx: 31.0; --ty: 94.0; }
+main.lib.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv { --tx: 40.5; --ty: 116.5; }
+
+/* 3. 手紙を二人で描き分ける */
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-tx.n) {
+    --ag: oklch(78% 0.075 82 / 0.9);
+    background: linear-gradient(165deg, oklch(26% 0.05 255), oklch(19% 0.045 258)) !important;
+    outline: 1px solid oklch(76% 0.07 82 / 0.42);
+    outline-offset: -11px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-tx:not(.n)) {
+    --black: oklch(31% 0.045 256);
+    --color: oklch(31% 0.045 256);
+    --gjo: oklch(47% 0.09 240);
+    --nanami: oklch(52% 0.09 72);
+    --ag: oklch(50% 0.075 70);
+    --dr: linear-gradient(155deg, oklch(86% 0.018 82), oklch(76% 0.026 78));
+    --dl: oklch(55% 0.06 75 / 0.55);
+    --dt: oklch(44% 0.075 70);
+    --lg: oklch(95% 0.06 88);
+    color: var(--black);
+    background:
+        radial-gradient(120% 90% at 50% 0, oklch(90% 0.016 86), oklch(84% 0.022 82) 70%, oklch(79% 0.028 78)) !important;
+    outline: 1px solid oklch(55% 0.06 75 / 0.38);
+    outline-offset: -11px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-tx:not(.n))::after {
+    color: oklch(50% 0.075 70);
+    background:
+        radial-gradient(circle at calc(50% - 27px) 50%, var(--gjo) 0 1px, transparent 1.6px),
+        radial-gradient(circle at calc(50% - 17.75px) 50%, var(--gjo) 0 1.25px, transparent 1.9px),
+        radial-gradient(circle at calc(50% + 17.75px) 50%, var(--nanami) 0 1.25px, transparent 1.9px),
+        radial-gradient(circle at calc(50% + 27px) 50%, var(--nanami) 0 1px, transparent 1.6px),
+        linear-gradient(90deg, transparent, oklch(50% 0.06 72 / 0.5)) 0 50% / calc(50% - 35px) 1px no-repeat,
+        linear-gradient(90deg, oklch(50% 0.06 72 / 0.5), transparent) 100% 50% / calc(50% - 35px) 1px no-repeat;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
+    --ag: oklch(82% 0.075 82 / 0.9);
+    --dr: linear-gradient(155deg, oklch(37% 0.105 22), oklch(25% 0.08 20));
+    --dl: oklch(80% 0.08 82 / 0.6);
+    --dt: oklch(86% 0.07 84);
+    background: linear-gradient(165deg, oklch(29% 0.075 20), oklch(20% 0.055 18)) !important;
+    outline: 1px solid oklch(78% 0.08 82 / 0.45);
+    outline-offset: -11px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.xm-cd .xm-cv::after {
+    content: "\E330";
+    position: absolute;
+    bottom: 7px;
+    left: calc(50% - 22px);
+    z-index: 5;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    border-radius: 48% 52% 50% 50% / 52% 49% 51% 48%;
+    font: 17px/44px "Phosphor-Light";
+    text-align: center;
+    color: oklch(30% 0.1 22);
+    text-shadow: 0 1px 0 oklch(66% 0.15 24 / 0.7);
+    background:
+        radial-gradient(circle, transparent 0 14px, oklch(28% 0.1 22 / 0.6) 14.6px 15.4px, oklch(64% 0.15 24 / 0.35) 16.2px, transparent 17px),
+        radial-gradient(circle at 34% 28%, oklch(64% 0.17 25), oklch(47% 0.16 23) 45%, oklch(34% 0.12 21));
+    box-shadow:
+        inset 0 1px 1px oklch(80% 0.1 26 / 0.45),
+        inset 0 -2px 3px oklch(20% 0.08 20 / 0.6),
+        0 4px 9px oklch(5% 0.03 250 / 0.6);
+    pointer-events: none;
+}
+
+.xm-cd .xm-cv[open]::after {
+    animation: xm-seal 0.55s ease both;
+}
+
+@keyframes xm-seal {
+    30% { scale: 0.94; opacity: 1; }
+    100% { scale: 1.18; opacity: 0; }
+}
+
+@media (max-width: 767px) {
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open] {
+        padding: 36px 26px 40px !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv[open]::before {
+        left: 26px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.lib.xm.xm > details.mv[open] > :is(.xm-tx, .xm-cd)::before,
+    main.lib.xm.xm > details.mv[open] > :is(.xm-tx, .xm-cd)::after {
+        display: none;
+    }
+
+    main.lib.xm.xm > details.mv > .xm-tx > *,
+    main.lib.xm.xm > .ti-tr.cv::after,
+    main.lib.xm.xm > details.mv.mv::after {
+        animation: none !important;
+    }
+}
