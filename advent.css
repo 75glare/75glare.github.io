@@ -5873,11 +5873,12 @@ main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summ
 @media (max-width: 767px) {
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
         max-height: calc(100dvh - 4px);
-        padding-top: 22px !important;
-        padding-bottom: 22px !important;
+        width: calc(100vw - 28px) !important;
+        padding: 22px 47px !important;
     }
 
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd)::before {
+        left: 47px !important;
         margin-top: -20px;
     }
 
