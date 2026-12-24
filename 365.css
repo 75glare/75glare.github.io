@@ -26747,7 +26747,7 @@ main:has(> .bpk) > dl.il:not(.sg) .il-it::after {
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ti {
-    font: 400 1.06em/1.45 "Shippori Mincho", serif;
+    font: 400 1em/1.5 var(--en-font);
     letter-spacing: 0.06em;
     text-wrap: balance;
 }
