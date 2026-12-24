@@ -20533,6 +20533,16 @@ details.tc .tc-sub {
     color: color-mix(in srgb, var(--black) 80%, transparent);
 }
 
+.fm::before {
+    content: "";
+    grid-column: 2;
+    grid-row: 3;
+    z-index: 5;
+    height: 180px;
+    border-radius: 6px;
+    pointer-events: none;
+}
+
 .fm > .fm-wd {
     grid-column: 2;
     grid-row: 3;
@@ -20812,15 +20822,15 @@ details.tc .tc-sub {
     100% { opacity: 0; }
 }
 
-.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-wd::after {
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open]))::before {
     animation: fm-duA 0.36s steps(1) 44;
 }
 
 @keyframes fm-duA {
-    0% { background: radial-gradient(circle at 60.3% 68.4%, oklch(8% 0.01 50 / 0.78) 0 1.2px, transparent 1.7px), radial-gradient(circle at 70.2% 82.1%, oklch(8% 0.01 50 / 0.64) 0 0.7px, transparent 1.2px), linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    25% { background: linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    50% { background: radial-gradient(circle at 87.2% 61.3%, oklch(8% 0.01 50 / 0.53) 0 1.2px, transparent 1.7px), linear-gradient(90deg, transparent, oklch(94% 0.02 80 / 0.22) 50%, transparent) 63% 0 / 0.6px 100% no-repeat, linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    75% { background: linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
+    0% { background: radial-gradient(circle at 60.3% 68.4%, oklch(8% 0.01 50 / 0.78) 0 1.2px, transparent 1.7px), radial-gradient(circle at 70.2% 82.1%, oklch(8% 0.01 50 / 0.64) 0 0.7px, transparent 1.2px); }
+    25% { background: none; }
+    50% { background: radial-gradient(circle at 87.2% 61.3%, oklch(8% 0.01 50 / 0.53) 0 1.2px, transparent 1.7px), linear-gradient(90deg, transparent, oklch(94% 0.02 80 / 0.22) 50%, transparent) 63% 0 / 0.6px 100% no-repeat; }
+    75% { background: none; }
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):not(:has(.fm-pl > details:nth-child(2)[open])) .fm-ld::before {
@@ -20952,15 +20962,15 @@ details.tc .tc-sub {
     100% { opacity: 0; }
 }
 
-.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-wd::after {
+.fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open])::before {
     animation: fm-duB 0.36s steps(1) 44;
 }
 
 @keyframes fm-duB {
-    0% { background: radial-gradient(circle at 60.3% 68.4%, oklch(8% 0.01 50 / 0.78) 0 1.2px, transparent 1.7px), radial-gradient(circle at 70.2% 82.1%, oklch(8% 0.01 50 / 0.64) 0 0.7px, transparent 1.2px), linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    25% { background: linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    50% { background: radial-gradient(circle at 87.2% 61.3%, oklch(8% 0.01 50 / 0.53) 0 1.2px, transparent 1.7px), linear-gradient(90deg, transparent, oklch(94% 0.02 80 / 0.22) 50%, transparent) 63% 0 / 0.6px 100% no-repeat, linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    75% { background: linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
+    0% { background: radial-gradient(circle at 60.3% 68.4%, oklch(8% 0.01 50 / 0.78) 0 1.2px, transparent 1.7px), radial-gradient(circle at 70.2% 82.1%, oklch(8% 0.01 50 / 0.64) 0 0.7px, transparent 1.2px); }
+    25% { background: none; }
+    50% { background: radial-gradient(circle at 87.2% 61.3%, oklch(8% 0.01 50 / 0.53) 0 1.2px, transparent 1.7px), linear-gradient(90deg, transparent, oklch(94% 0.02 80 / 0.22) 50%, transparent) 63% 0 / 0.6px 100% no-repeat; }
+    75% { background: none; }
 }
 
 .fm:not(:has(.fm-bt > details[open])):has(.fm-pl > details:nth-child(1)[open]):has(.fm-pl > details:nth-child(2)[open]) .fm-ld::before {
@@ -21092,15 +21102,15 @@ details.tc .tc-sub {
     100% { opacity: 0; }
 }
 
-.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-wd::after {
+.fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open])::before {
     animation: fm-duC 0.36s steps(1) 44;
 }
 
 @keyframes fm-duC {
-    0% { background: radial-gradient(circle at 60.3% 68.4%, oklch(8% 0.01 50 / 0.78) 0 1.2px, transparent 1.7px), radial-gradient(circle at 70.2% 82.1%, oklch(8% 0.01 50 / 0.64) 0 0.7px, transparent 1.2px), linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    25% { background: linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    50% { background: radial-gradient(circle at 87.2% 61.3%, oklch(8% 0.01 50 / 0.53) 0 1.2px, transparent 1.7px), linear-gradient(90deg, transparent, oklch(94% 0.02 80 / 0.22) 50%, transparent) 63% 0 / 0.6px 100% no-repeat, linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
-    75% { background: linear-gradient(90deg, oklch(6% 0.01 60 / 0.9), transparent 22%, transparent 78%, oklch(6% 0.01 60 / 0.9)); }
+    0% { background: radial-gradient(circle at 60.3% 68.4%, oklch(8% 0.01 50 / 0.78) 0 1.2px, transparent 1.7px), radial-gradient(circle at 70.2% 82.1%, oklch(8% 0.01 50 / 0.64) 0 0.7px, transparent 1.2px); }
+    25% { background: none; }
+    50% { background: radial-gradient(circle at 87.2% 61.3%, oklch(8% 0.01 50 / 0.53) 0 1.2px, transparent 1.7px), linear-gradient(90deg, transparent, oklch(94% 0.02 80 / 0.22) 50%, transparent) 63% 0 / 0.6px 100% no-repeat; }
+    75% { background: none; }
 }
 
 .fm:not(:has(.fm-bt > details[open])):not(:has(.fm-pl > details:nth-child(1)[open])):has(.fm-pl > details:nth-child(2)[open]) .fm-ld::before {
