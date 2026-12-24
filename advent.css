@@ -4973,3 +4973,13 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv:has(> .xm-tx):not(:has(> .
         --hg: oklch(80% 0.055 82 / 0.55);
     }
 }
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary,
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv.mv.mv.mv:not([open]) > summary:hover {
+    background: linear-gradient(165deg, oklch(24% 0.045 252), oklch(18% 0.042 257)) !important;
+    box-shadow:
+        inset 0 1px 0 oklch(100% 0 0 / 0.09),
+        inset 0 0 0 1px oklch(78% 0.06 82 / 0.2),
+        inset 0 -1px 0 oklch(0% 0 0 / 0.35),
+        0 6px 12px -8px oklch(6% 0.03 255 / 0.75) !important;
+}
