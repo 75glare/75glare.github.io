@@ -5089,7 +5089,8 @@ main.lib.xm.xm > details.mv[open] > .xm-tx > .xm-om {
 @keyframes xm-door {
     0% { transform: perspective(1500px) rotateY(0deg); opacity: 1; }
     75% { opacity: 1; }
-    100% { transform: perspective(1500px) rotateY(-104deg); opacity: 0; }
+    99.9% { transform: perspective(1500px) rotateY(-104deg); opacity: 0; }
+    100% { transform: scale(0); opacity: 0; }
 }
 
 @keyframes xm-light {
@@ -5198,9 +5199,9 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-tx.n) {
 main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-tx:not(.n)) {
     --black: oklch(31% 0.045 256);
     --color: oklch(31% 0.045 256);
-    --gjo: oklch(47% 0.09 240);
+    --gjo: oklch(40% 0.09 243);
     --nanami: oklch(52% 0.09 72);
-    --ag: oklch(50% 0.075 70);
+    --ag: oklch(44% 0.075 68);
     --dr: linear-gradient(155deg, oklch(86% 0.018 82), oklch(76% 0.026 78));
     --dl: oklch(55% 0.06 75 / 0.55);
     --dt: oklch(44% 0.075 70);
@@ -5235,6 +5236,22 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
     outline-offset: -11px;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-tx:not(.n))::before {
+    color: oklch(31% 0.045 256 / 0.8);
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-cd)::after {
+    margin-top: 58px;
+}
+
+main.lib.xm.xm > details.mv[open] > .xm-tx:not(.n) > .xm-om::before {
+    font-weight: 400 !important;
+}
+
+main.lib.xm.xm > details.mv > .xm-tx > p {
+    text-wrap: balance;
 }
 
 .xm-cd .xm-cv::after {
@@ -5275,8 +5292,23 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
         padding: 36px 26px 40px !important;
     }
 
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open] {
+        outline-offset: -8px !important;
+    }
+
+    main.lib.xm.xm > details.mv[open] > :is(.xm-tx, .xm-cd)::before {
+        outline-offset: -14px;
+    }
+
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv[open]::before {
         left: 26px !important;
+    }
+}
+
+/* 画面が低くてスクロールするときは、文字と枠線が重ならないように枠線を消す */
+@media (max-height: 640px) {
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open] {
+        outline-color: transparent !important;
     }
 }
 
@@ -5290,5 +5322,408 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
     main.lib.xm.xm > .ti-tr.cv::after,
     main.lib.xm.xm > details.mv.mv::after {
         animation: none !important;
+    }
+}
+
+/* =======================================
+    Advent: The Twenty-fifth
+======================================= */
+/* 封蝋 */
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
+    --wax: url("data:image/webp;base64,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");
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv::before,
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv::after {
+    content: "";
+    position: absolute;
+    top: auto;
+    right: auto;
+    bottom: -17px;
+    left: calc(50% - 36px);
+    z-index: 5;
+    width: 72px;
+    height: 72px;
+    border-radius: 0;
+    background: var(--wax) center / contain no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(0 1px 1px oklch(5% 0.03 250 / 0.6)) drop-shadow(0 4px 6px oklch(5% 0.03 250 / 0.5));
+    pointer-events: none;
+    animation: xm-seal-in 0.45s cubic-bezier(0.3, 0, 0.3, 1) 0.95s both;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv::before {
+    filter: none;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open]::before {
+    clip-path: polygon(0 0, 54% 0, 46% 18%, 57% 36%, 45% 55%, 55% 74%, 48% 100%, 0 100%);
+    animation: xm-seal-l 0.95s cubic-bezier(0.3, 0, 0.6, 1) both;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open]::after {
+    clip-path: polygon(54% 0, 100% 0, 100% 100%, 48% 100%, 55% 74%, 45% 55%, 57% 36%, 46% 18%);
+    animation: xm-seal-r 0.95s cubic-bezier(0.3, 0, 0.6, 1) both;
+}
+
+@keyframes xm-seal-in {
+    from { transform: scale(1.22); opacity: 0; }
+}
+
+@keyframes xm-seal-l {
+    25% { transform: translate(-1.5px, 0) rotate(-2deg); opacity: 1; }
+    100% { transform: translate(-20px, 34px) rotate(-38deg); opacity: 0; }
+}
+
+@keyframes xm-seal-r {
+    25% { transform: translate(1.5px, 0) rotate(2deg); opacity: 1; }
+    100% { transform: translate(22px, 38px) rotate(42deg); opacity: 0; }
+}
+
+/* 表紙: 左をとじ目にして開き、同じ道を通って閉じる */
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv > summary {
+    z-index: 3;
+    transform-origin: 0 50%;
+    animation: xm-cover-in 0.9s cubic-bezier(0.35, 0, 0.3, 1) both;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open].xm-cv > summary {
+    animation: xm-cover 1.3s cubic-bezier(0.5, 0.02, 0.45, 1) 0.45s both;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv:not([open]) > summary::after {
+    translate: 0 14px;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open].xm-cv > summary::after {
+    content: none !important;
+}
+
+@keyframes xm-cover {
+    0% { transform: perspective(1300px) rotateY(0deg); filter: brightness(1); opacity: 1; }
+    99% { transform: perspective(1300px) rotateY(-90deg); filter: brightness(0.55); opacity: 1; }
+    99.1% { transform: none; filter: none; opacity: 0; }
+    100% { transform: none; filter: none; opacity: 0; }
+}
+
+@keyframes xm-cover-in {
+    from { transform: perspective(1300px) rotateY(-90deg); filter: brightness(0.55); }
+    to { transform: perspective(1300px) rotateY(0deg); filter: brightness(1); }
+}
+
+@keyframes xm-cap {
+    from { opacity: 0; }
+}
+
+/* 中の紙: はじめから表紙の下にあり、閉じきるまで残る */
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv::details-content {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+    transition: content-visibility 0.95s allow-discrete;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in {
+    z-index: auto;
+    animation: xm-shade-in 0.9s ease-in both;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open] > .xm-in.xm-in {
+    animation: xm-shade 1.3s ease-out 0.45s both;
+}
+
+@keyframes xm-shade {
+    from { box-shadow: 0 14px 34px oklch(0% 0 0 / 0.45), inset 290px 0 90px -20px oklch(8% 0.03 255 / 0.75); }
+    to { box-shadow: 0 14px 34px oklch(0% 0 0 / 0.45), inset 0 0 90px -20px oklch(8% 0.03 255 / 0); }
+}
+
+@keyframes xm-shade-in {
+    from { box-shadow: 0 14px 34px oklch(0% 0 0 / 0.45), inset 0 0 90px -20px oklch(8% 0.03 255 / 0); }
+    to { box-shadow: 0 14px 34px oklch(0% 0 0 / 0.45), inset 290px 0 90px -20px oklch(8% 0.03 255 / 0.75); }
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open] > .xm-in.xm-in::after {
+    translate: 0 14px;
+    animation: xm-cap 0.6s ease 1.7s both;
+}
+
+/* 文章は最初から書いてあり、署名だけ開いてから書かれる */
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg > p {
+    animation: none;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open] > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg > p:last-of-type::after {
+    animation-duration: 1.2s;
+    animation-delay: 1.5s;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open] > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg.n > p:last-of-type::after {
+    animation-delay: 2.3s;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg + .xm-pg {
+    border-top: 1px solid;
+    border-image: linear-gradient(90deg, transparent 12%, oklch(76% 0.08 82 / 0.45) 50%, transparent 88%) 1;
+}
+
+/* 封蝋が割れたときの金の粉 */
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open] > .xm-in.xm-in::before {
+    content: "";
+    position: absolute;
+    bottom: -116px;
+    left: calc(50% - 135px);
+    z-index: 5;
+    width: 270px;
+    height: 270px;
+    background:
+        radial-gradient(circle at 257.5px 135px, oklch(88% 0.11 86) 0 0.9px, transparent 2.1px),
+        radial-gradient(circle at 161.6px 240.3px, oklch(80% 0.12 78) 0 1.2px, transparent 2.7px),
+        radial-gradient(circle at 82.3px 231.9px, oklch(95% 0.06 92) 0 1.5px, transparent 3.3px),
+        radial-gradient(circle at 33.6px 107px, oklch(88% 0.11 86) 0 1.3px, transparent 3px),
+        radial-gradient(circle at 162px 74.4px, oklch(80% 0.12 78) 0 1px, transparent 2.3px),
+        radial-gradient(circle at 107.2px 32.5px, oklch(95% 0.06 92) 0 0.6px, transparent 1.4px),
+        radial-gradient(circle at 99.7px 54.9px, oklch(88% 0.11 86) 0 1.7px, transparent 3.8px),
+        radial-gradient(circle at 153.6px 85.8px, oklch(80% 0.12 78) 0 1.2px, transparent 2.7px),
+        radial-gradient(circle at 228.4px 86px, oklch(95% 0.06 92) 0 1.3px, transparent 3px),
+        radial-gradient(circle at 27.3px 78px, oklch(88% 0.11 86) 0 1.6px, transparent 3.8px),
+        radial-gradient(circle at 82.5px 189.4px, oklch(80% 0.12 78) 0 1.6px, transparent 3.6px),
+        radial-gradient(circle at 107.2px 183.9px, oklch(95% 0.06 92) 0 0.9px, transparent 2.1px),
+        radial-gradient(circle at 70.4px 166.1px, oklch(88% 0.11 86) 0 1.7px, transparent 3.8px),
+        radial-gradient(circle at 33.4px 96.7px, oklch(80% 0.12 78) 0 1.6px, transparent 3.7px),
+        radial-gradient(circle at 199.9px 160px, oklch(95% 0.06 92) 0 1.2px, transparent 2.8px),
+        radial-gradient(circle at 51.6px 130.4px, oklch(88% 0.11 86) 0 0.8px, transparent 1.8px),
+        radial-gradient(circle at 171px 111.8px, oklch(80% 0.12 78) 0 1px, transparent 2.3px),
+        radial-gradient(circle at 77.2px 221px, oklch(95% 0.06 92) 0 1.7px, transparent 3.8px),
+        radial-gradient(circle at 77.4px 129.6px, oklch(88% 0.11 86) 0 1px, transparent 2.4px),
+        radial-gradient(circle at 118.6px 211.6px, oklch(80% 0.12 78) 0 1.1px, transparent 2.4px),
+        radial-gradient(circle at 88.9px 215.7px, oklch(95% 0.06 92) 0 1.3px, transparent 3px),
+        radial-gradient(circle at 147.8px 255.8px, oklch(88% 0.11 86) 0 1.1px, transparent 2.5px),
+        radial-gradient(circle at 201.1px 58.2px, oklch(80% 0.12 78) 0 1.3px, transparent 3px),
+        radial-gradient(circle at 44.7px 125.8px, oklch(95% 0.06 92) 0 1.4px, transparent 3.2px),
+        radial-gradient(circle at 210.5px 104.9px, oklch(88% 0.11 86) 0 1.4px, transparent 3.2px),
+        radial-gradient(circle at 134.3px 232.5px, oklch(80% 0.12 78) 0 1px, transparent 2.2px),
+        radial-gradient(circle at 95.8px 205.7px, oklch(95% 0.06 92) 0 1.5px, transparent 3.4px),
+        radial-gradient(circle at 171.7px 99.5px, oklch(88% 0.11 86) 0 1.5px, transparent 3.5px),
+        radial-gradient(circle at 207.6px 173.6px, oklch(80% 0.12 78) 0 0.7px, transparent 1.7px),
+        radial-gradient(circle at 247.7px 195px, oklch(95% 0.06 92) 0 0.8px, transparent 1.9px),
+        radial-gradient(circle at 97.8px 94.2px, oklch(88% 0.11 86) 0 1.1px, transparent 2.5px),
+        radial-gradient(circle at 89.5px 105px, oklch(80% 0.12 78) 0 1.7px, transparent 3.8px),
+        radial-gradient(circle at 225.1px 55.2px, oklch(95% 0.06 92) 0 1.6px, transparent 3.7px),
+        radial-gradient(circle at 227.8px 74.2px, oklch(88% 0.11 86) 0 0.9px, transparent 2px),
+        radial-gradient(circle at 201.8px 139.4px, oklch(80% 0.12 78) 0 0.7px, transparent 1.5px),
+        radial-gradient(circle at 234.9px 136px, oklch(95% 0.06 92) 0 0.8px, transparent 1.9px),
+        radial-gradient(circle at 130px 45.7px, oklch(88% 0.11 86) 0 1.4px, transparent 3.2px),
+        radial-gradient(circle at 144px 254.4px, oklch(80% 0.12 78) 0 0.8px, transparent 1.9px),
+        radial-gradient(circle at 50.3px 220.9px, oklch(95% 0.06 92) 0 0.7px, transparent 1.6px),
+        radial-gradient(circle at 103.4px 137.1px, oklch(88% 0.11 86) 0 1.6px, transparent 3.8px),
+        radial-gradient(circle at 55.1px 42.1px, oklch(80% 0.12 78) 0 0.6px, transparent 1.3px),
+        radial-gradient(circle at 183.9px 99.5px, oklch(95% 0.06 92) 0 1.7px, transparent 3.9px),
+        radial-gradient(circle at 38.9px 93.2px, oklch(88% 0.11 86) 0 0.9px, transparent 2px),
+        radial-gradient(circle at 145.7px 196.8px, oklch(80% 0.12 78) 0 1.2px, transparent 2.8px),
+        radial-gradient(circle at 240.6px 171px, oklch(95% 0.06 92) 0 1.4px, transparent 3.2px),
+        radial-gradient(circle at 114.8px 47.1px, oklch(88% 0.11 86) 0 0.6px, transparent 1.4px),
+        radial-gradient(circle at 229.1px 213.2px, oklch(80% 0.12 78) 0 0.7px, transparent 1.6px),
+        radial-gradient(circle at 89.1px 23.5px, oklch(95% 0.06 92) 0 0.6px, transparent 1.4px),
+        radial-gradient(circle at 222.8px 55.7px, oklch(88% 0.11 86) 0 1.7px, transparent 4px),
+        radial-gradient(circle at 241.7px 103.5px, oklch(80% 0.12 78) 0 1.1px, transparent 2.4px),
+        radial-gradient(circle at 136.2px 243.4px, oklch(95% 0.06 92) 0 1.6px, transparent 3.7px),
+        radial-gradient(circle at 82.4px 174.1px, oklch(88% 0.11 86) 0 1px, transparent 2.4px),
+        radial-gradient(circle at 207.2px 72.9px, oklch(80% 0.12 78) 0 1px, transparent 2.2px),
+        radial-gradient(circle at 56.3px 59.6px, oklch(95% 0.06 92) 0 1px, transparent 2.2px),
+        radial-gradient(circle at 122px 52.4px, oklch(88% 0.11 86) 0 0.8px, transparent 1.8px),
+        radial-gradient(circle at 87px 252.6px, oklch(80% 0.12 78) 0 1.7px, transparent 4px),
+        radial-gradient(circle at 54.8px 47px, oklch(95% 0.06 92) 0 1.7px, transparent 3.8px),
+        radial-gradient(circle at 166.8px 232px, oklch(88% 0.11 86) 0 0.7px, transparent 1.6px),
+        radial-gradient(circle at 39.9px 136.5px, oklch(80% 0.12 78) 0 1.5px, transparent 3.4px),
+        radial-gradient(circle at 218.7px 105.3px, oklch(95% 0.06 92) 0 0.8px, transparent 1.8px),
+        radial-gradient(circle at 80.3px 154px, oklch(88% 0.11 86) 0 1.3px, transparent 3.1px),
+        radial-gradient(circle at 40.5px 122px, oklch(80% 0.12 78) 0 1.2px, transparent 2.7px),
+        radial-gradient(circle at 138.5px 56.9px, oklch(95% 0.06 92) 0 1.5px, transparent 3.3px),
+        radial-gradient(circle at 206.1px 146.7px, oklch(88% 0.11 86) 0 1.2px, transparent 2.8px);
+    pointer-events: none;
+    animation: xm-dust 1.7s cubic-bezier(0.1, 0.7, 0.3, 1) 0.15s both;
+}
+
+@keyframes xm-dust {
+    0% { transform: scale(0.12); opacity: 0; }
+    12% { opacity: 1; }
+    55% { opacity: 1; }
+    99% { transform: scale(1.12); opacity: 0; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd)::after {
+    margin-top: 74px;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
+    transition: outline-color 0.6s 0.5s;
+}
+
+main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd):has(.xm-cv[open]) {
+    outline-color: transparent !important;
+    transition-delay: 0s;
+    animation: xm-ov 1.35s linear, xm-sh 0.25s ease, xm-ov2 2s linear !important;
+}
+
+@keyframes xm-ov2 {
+    from, to { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv::before,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv::after,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv > summary,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in::after,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg > p:last-of-type::after {
+        animation: none !important;
+        clip-path: none !important;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open]::before,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open]::after,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open] > .xm-in.xm-in::before {
+        display: none;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv[open].xm-cv > summary {
+        opacity: 0;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv::details-content {
+        transition: none;
+    }
+}
+
+/* 金の雪 */
+main.lib.xm.xm:has(> details.mv[open] > .xm-cd)::before,
+main.lib.xm.xm:has(> details.mv[open] > .xm-cd)::after {
+    content: "" !important;
+    visibility: visible;
+    position: fixed;
+    top: -520px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 1;
+    pointer-events: none;
+    background-repeat: repeat !important;
+    will-change: transform;
+}
+
+main.lib.xm.xm:has(> details.mv[open] > .xm-cd)::before {
+    z-index: -1;
+    background:
+        radial-gradient(circle at 330.8px 152.9px, oklch(88% 0.11 86 / 0.44) 0 0.6px, oklch(88% 0.11 86 / 0.16) 1.3px, transparent 2.6px),
+        radial-gradient(circle at 38.9px 399.1px, oklch(95% 0.06 92 / 0.51) 0 0.8px, oklch(95% 0.06 92 / 0.18) 1.7px, transparent 3.4px),
+        radial-gradient(circle at 310.6px 491.9px, oklch(88% 0.11 86 / 0.47) 0 1.1px, oklch(88% 0.11 86 / 0.16) 2.5px, transparent 4.9px),
+        radial-gradient(circle at 330.4px 462.4px, oklch(88% 0.11 86 / 0.31) 0 0.9px, oklch(88% 0.11 86 / 0.11) 2px, transparent 3.9px),
+        radial-gradient(circle at 52.4px 46.9px, oklch(88% 0.11 86 / 0.43) 0 0.5px, oklch(88% 0.11 86 / 0.15) 1.1px, transparent 2.3px),
+        radial-gradient(circle at 93px 75px, oklch(88% 0.11 86 / 0.45) 0 1.1px, oklch(88% 0.11 86 / 0.16) 2.5px, transparent 5px),
+        radial-gradient(circle at 210.3px 512.7px, oklch(80% 0.12 78 / 0.45) 0 0.6px, oklch(80% 0.12 78 / 0.16) 1.4px, transparent 2.8px),
+        radial-gradient(circle at 184px 217.7px, oklch(88% 0.11 86 / 0.34) 0 1px, oklch(88% 0.11 86 / 0.12) 2.2px, transparent 4.5px),
+        radial-gradient(circle at 441.7px 84px, oklch(95% 0.06 92 / 0.41) 0 1px, oklch(95% 0.06 92 / 0.14) 2.3px, transparent 4.6px) !important;
+    background-size: 460px 520px !important;
+    animation: xm-gold 48s linear infinite, xm-sway 8s ease-in-out infinite alternate;
+}
+
+main.lib.xm.xm:has(> details.mv[open] > .xm-cd)::after {
+    z-index: 10001;
+    background:
+        radial-gradient(circle at 89.4px 313px, oklch(88% 0.11 86 / 0.30) 0 0.3px, oklch(88% 0.11 86 / 0.10) 0.7px, transparent 1.3px),
+        radial-gradient(circle at 270.9px 288.9px, oklch(80% 0.12 78 / 0.53) 0 0.3px, oklch(80% 0.12 78 / 0.18) 0.7px, transparent 1.5px),
+        radial-gradient(circle at 174px 164.2px, oklch(88% 0.11 86 / 0.28) 0 0.3px, oklch(88% 0.11 86 / 0.10) 0.6px, transparent 1.3px),
+        radial-gradient(circle at 40.3px 123.1px, oklch(95% 0.06 92 / 0.47) 0 0.4px, oklch(95% 0.06 92 / 0.17) 0.8px, transparent 1.6px),
+        radial-gradient(circle at 183.8px 442.5px, oklch(95% 0.06 92 / 0.48) 0 0.4px, oklch(95% 0.06 92 / 0.17) 1px, transparent 2px),
+        radial-gradient(circle at 239.9px 181.8px, oklch(80% 0.12 78 / 0.40) 0 0.4px, oklch(80% 0.12 78 / 0.14) 0.9px, transparent 1.9px) !important;
+    background-size: 420px 520px !important;
+    animation: xm-gold 34s linear infinite, xm-sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes xm-gold {
+    to { transform: translateY(520px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.lib.xm.xm:has(> details.mv[open] > .xm-cd)::before,
+    main.lib.xm.xm:has(> details.mv[open] > .xm-cd)::after,
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > summary > span::after {
+        animation: none;
+    }
+}
+
+/* 両開きの扉 */
+main.lib.xm.xm > details.mv.mv[open] > .xm-cd::before,
+main.lib.xm.xm > details.mv.mv[open] > .xm-cd::after {
+    content: var(--sm-icon, "") "\A" counter(mvn);
+    white-space: pre;
+    text-align: center;
+    padding-bottom: 38px;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    font: 400 84px/0.86 "XmIcon", "Shippori Mincho", serif;
+    letter-spacing: 0;
+    color: var(--dt);
+    background:
+        linear-gradient(90deg, transparent calc(50% - 22px), oklch(88% 0.1 82 / 0.28) calc(50% - 1px), oklch(92% 0.09 86) calc(50% - 1px) calc(50% + 1px), oklch(88% 0.1 82 / 0.28) calc(50% + 1px), transparent calc(50% + 22px)),
+        linear-gradient(90deg, oklch(0% 0 0 / 0.35), transparent 14px calc(100% - 14px), oklch(0% 0 0 / 0.35)),
+        var(--dr);
+    outline: 1px solid var(--dl);
+    outline-offset: -20px;
+    backface-visibility: hidden;
+}
+
+main.lib.xm.xm > details.mv.mv[open] > .xm-cd::before {
+    clip-path: inset(0 50% 0 0);
+    transform-origin: 0 50%;
+    animation: xm-door 1.5s cubic-bezier(0.55, 0.05, 0.3, 1) 0.3s both;
+}
+
+main.lib.xm.xm > details.mv.mv[open] > .xm-cd::after {
+    clip-path: inset(0 0 0 50%);
+    transform-origin: 100% 50%;
+    animation: xm-door-r 1.5s cubic-bezier(0.55, 0.05, 0.3, 1) 0.3s both;
+}
+
+@keyframes xm-door-r {
+    0% { transform: perspective(1500px) rotateY(0deg); opacity: 1; }
+    75% { opacity: 1; }
+    99.9% { transform: perspective(1500px) rotateY(104deg); opacity: 0; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+/* ツリーの星が輝く */
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > summary > span::after {
+    content: "";
+    position: absolute;
+    top: calc(11% + 13px - 40px);
+    left: calc(50% - 44px);
+    width: 80px;
+    height: 80px;
+    background:
+        radial-gradient(circle, oklch(94% 0.07 90 / 0.42), oklch(88% 0.09 86 / 0.14) 16%, oklch(86% 0.1 82 / 0.04) 38%, transparent 60%);
+    pointer-events: none;
+    animation: xm-star 6s ease-in-out infinite;
+}
+
+@keyframes xm-star {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.lib.xm.xm > details.mv.mv[open] > .xm-cd::before,
+    main.lib.xm.xm > details.mv.mv[open] > .xm-cd::after {
+        display: none;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv > summary > span::after {
+        animation: none;
     }
 }
