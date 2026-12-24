@@ -8406,12 +8406,12 @@ main.lib:not(.xm):has(> .ti-tr.cv) > details.mv.ic-letter:is(add ~ add ~ add ~ d
 }
 
 .dl-tt::after {
-    content: "TALK";
+    content: "Between us";
     grid-row: 2;
     grid-column: 2;
-    margin: 0 0 4px 0.8px;
-    font: 400 8px/1 "Jost", sans-serif;
-    letter-spacing: 0.26em;
+    margin: 0 0 3px 0;
+    font: 400 9px/1 "Jost", sans-serif;
+    letter-spacing: 0.14em;
     color: var(--color);
     opacity: 0.8;
 }
