@@ -5818,9 +5818,61 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) 
     overflow-x: hidden;
 }
 
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary {
+    background:
+        radial-gradient(circle 5.50px at calc(50% + -14.5px) 87.0px, oklch(97% 0.03 90 / calc(var(--a1, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o1, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o1, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -32.6px) 132.6px, oklch(97% 0.03 90 / calc(var(--a2, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o2, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o2, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -39.1px) 167.0px, oklch(97% 0.03 90 / calc(var(--a3, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o3, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o3, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -28.4px) 194.2px, oklch(97% 0.03 90 / calc(var(--a4, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o4, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o4, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -16.1px) 107.4px, oklch(97% 0.03 90 / calc(var(--a5, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o5, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o5, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -40.7px) 151.4px, oklch(97% 0.03 90 / calc(var(--a6, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o6, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o6, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 5.9px) 176.6px, oklch(97% 0.03 90 / calc(var(--a7, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o7, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o7, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -14.5px) 204.4px, oklch(97% 0.03 90 / calc(var(--a8, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o8, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o8, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 22.6px) 129.4px, oklch(97% 0.03 90 / calc(var(--a9, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o9, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o9, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 13.4px) 159.9px, oklch(97% 0.03 90 / calc(var(--a10, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o10, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o10, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 35.4px) 192.6px, oklch(97% 0.03 90 / calc(var(--a11, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o11, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o11, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 11.3px) 107.0px, oklch(97% 0.03 90 / calc(var(--a12, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o12, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o12, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 23.5px) 144.9px, oklch(97% 0.03 90 / calc(var(--a13, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o13, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o13, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 21.5px) 184.0px, oklch(97% 0.03 90 / calc(var(--a14, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o14, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o14, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 11.8px) 200.7px, oklch(97% 0.03 90 / calc(var(--a15, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o15, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o15, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -10.7px) 127.2px, oklch(97% 0.03 90 / calc(var(--a16, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o16, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o16, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -2.6px) 151.8px, oklch(97% 0.03 90 / calc(var(--a17, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o17, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o17, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -50.4px) 188.9px, oklch(97% 0.03 90 / calc(var(--a18, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o18, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o18, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 2.2px) 91.8px, oklch(97% 0.03 90 / calc(var(--a19, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o19, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o19, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -2.2px) 137.9px, oklch(97% 0.03 90 / calc(var(--a20, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o20, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o20, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 29.5px) 168.5px, oklch(97% 0.03 90 / calc(var(--a21, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o21, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o21, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + -4.3px) 196.4px, oklch(97% 0.03 90 / calc(var(--a22, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o22, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o22, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 4.3px) 116.6px, oklch(97% 0.03 90 / calc(var(--a23, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o23, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o23, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 33.2px) 155.1px, oklch(97% 0.03 90 / calc(var(--a24, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o24, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o24, transparent) 22%, transparent) 3.25px, transparent),
+        radial-gradient(circle 5.50px at calc(50% + 43.4px) 179.2px, oklch(97% 0.03 90 / calc(var(--a25, 0) * 0.7)) 0 0.78px, color-mix(in srgb, var(--o25, transparent) 80%, transparent) 1.46px 2.24px, color-mix(in srgb, var(--o25, transparent) 22%, transparent) 3.25px, transparent),
+        linear-gradient(var(--cg), var(--cg)) 12px 12px / calc(100% - 24px) 1px no-repeat,
+        linear-gradient(var(--cg), var(--cg)) 12px calc(100% - 12px) / calc(100% - 24px) 1px no-repeat,
+        linear-gradient(var(--cg), var(--cg)) 12px 12px / 1px calc(100% - 24px) no-repeat,
+        linear-gradient(var(--cg), var(--cg)) calc(100% - 12px) 12px / 1px calc(100% - 24px) no-repeat,
+        linear-gradient(160deg, oklch(28% 0.055 250), oklch(20% 0.048 256));
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary::before {
+    top: 54.4px;
+    font-size: 180px !important;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary > span::before {
+    top: 208.8px;
+    scale: 1.12;
+    transform-origin: 50% 0;
+}
+
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary > span::after {
+    top: 10.0px;
+    left: calc(50% - 52.8px);
+    width: 96px;
+    height: 96px;
+}
+
 @media (max-width: 767px) {
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
-        max-height: calc(100dvh - 12px);
+        max-height: calc(100dvh - 4px);
         padding-top: 22px !important;
         padding-bottom: 22px !important;
     }
@@ -5830,45 +5882,98 @@ main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) 
     }
 
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) > summary {
-        margin-top: 54px;
+        margin-top: 0;
+        padding: 54px 0 0;
+        border-top: 0;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) > summary::before,
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) > summary > span {
+        display: none !important;
+    }
+
+    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) > summary::after {
+        top: 8px;
     }
 
     main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd)::after {
         margin-top: 42px;
     }
-}
-
-@media (max-width: 767px) and (max-height: 700px) {
-    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) {
-        max-height: calc(100dvh - 4px);
-        padding-top: 20px !important;
-        padding-bottom: 16px !important;
-    }
-
-    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd)::before {
-        margin-top: -27px;
-    }
-
-    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd) > summary {
-        margin-top: 47px;
-        margin-bottom: 13px;
-    }
-
-    main.lib.xm.xm:has(> .ti-tr.cv) > details.mv.mv.mv.mv.mv.mv[open]:has(> .xm-cd)::after {
-        margin-top: 36px;
-    }
 
     main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv,
     main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > summary,
     main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-in {
-        min-height: 384px;
+        min-height: 462px;
     }
 
     main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg:not(.n) {
-        padding-top: 18px;
+        padding-top: 36px;
+        padding-bottom: 54px;
     }
 
     main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg.n {
-        padding-bottom: 20px;
+        padding-top: 44px;
+        padding-bottom: 40px;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv > .xm-in.xm-in > .xm-pg.xm-pg.xm-pg > p {
+        line-height: 2.25;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary {
+        padding-bottom: 25%;
+        background:
+            radial-gradient(circle 6.14px at calc(50% + -18.7px) 105.5px, oklch(97% 0.03 90 / calc(var(--a1, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o1, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o1, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -42.2px) 164.4px, oklch(97% 0.03 90 / calc(var(--a2, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o2, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o2, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -50.5px) 208.7px, oklch(97% 0.03 90 / calc(var(--a3, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o3, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o3, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -36.8px) 243.9px, oklch(97% 0.03 90 / calc(var(--a4, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o4, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o4, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -20.8px) 131.9px, oklch(97% 0.03 90 / calc(var(--a5, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o5, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o5, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -52.6px) 188.6px, oklch(97% 0.03 90 / calc(var(--a6, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o6, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o6, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 7.6px) 221.1px, oklch(97% 0.03 90 / calc(var(--a7, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o7, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o7, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -18.7px) 257.1px, oklch(97% 0.03 90 / calc(var(--a8, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o8, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o8, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 29.1px) 160.2px, oklch(97% 0.03 90 / calc(var(--a9, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o9, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o9, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 17.4px) 199.6px, oklch(97% 0.03 90 / calc(var(--a10, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o10, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o10, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 45.7px) 241.9px, oklch(97% 0.03 90 / calc(var(--a11, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o11, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o11, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 14.6px) 131.2px, oklch(97% 0.03 90 / calc(var(--a12, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o12, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o12, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 30.3px) 180.3px, oklch(97% 0.03 90 / calc(var(--a13, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o13, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o13, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 27.8px) 230.8px, oklch(97% 0.03 90 / calc(var(--a14, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o14, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o14, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 15.2px) 252.3px, oklch(97% 0.03 90 / calc(var(--a15, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o15, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o15, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -13.8px) 157.5px, oklch(97% 0.03 90 / calc(var(--a16, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o16, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o16, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -3.4px) 189.2px, oklch(97% 0.03 90 / calc(var(--a17, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o17, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o17, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -65.1px) 237.1px, oklch(97% 0.03 90 / calc(var(--a18, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o18, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o18, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 2.8px) 111.7px, oklch(97% 0.03 90 / calc(var(--a19, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o19, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o19, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -2.8px) 171.2px, oklch(97% 0.03 90 / calc(var(--a20, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o20, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o20, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 38.1px) 210.7px, oklch(97% 0.03 90 / calc(var(--a21, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o21, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o21, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + -5.5px) 246.7px, oklch(97% 0.03 90 / calc(var(--a22, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o22, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o22, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 5.5px) 143.6px, oklch(97% 0.03 90 / calc(var(--a23, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o23, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o23, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 43.0px) 193.4px, oklch(97% 0.03 90 / calc(var(--a24, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o24, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o24, transparent) 22%, transparent) 3.62px, transparent),
+            radial-gradient(circle 6.14px at calc(50% + 56.1px) 224.6px, oklch(97% 0.03 90 / calc(var(--a25, 0) * 0.7)) 0 0.88px, color-mix(in srgb, var(--o25, transparent) 80%, transparent) 1.62px 2.50px, color-mix(in srgb, var(--o25, transparent) 22%, transparent) 3.62px, transparent),
+            linear-gradient(var(--cg), var(--cg)) 12px 12px / calc(100% - 24px) 1px no-repeat,
+            linear-gradient(var(--cg), var(--cg)) 12px calc(100% - 12px) / calc(100% - 24px) 1px no-repeat,
+            linear-gradient(var(--cg), var(--cg)) 12px 12px / 1px calc(100% - 24px) no-repeat,
+            linear-gradient(var(--cg), var(--cg)) calc(100% - 12px) 12px / 1px calc(100% - 24px) no-repeat,
+            linear-gradient(160deg, oklch(28% 0.055 250), oklch(20% 0.048 256));
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary::before {
+        top: 63.4px;
+        font-size: 232px !important;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary > span {
+        font-size: 2.9em;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary > span::before {
+        top: 263.9px;
+        scale: 1.28;
+        transform-origin: 50% 0;
+    }
+
+    main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary > span::after {
+        top: 6.0px;
+        left: calc(50% - 68.2px);
+        width: 124px;
+        height: 124px;
     }
 }
