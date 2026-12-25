@@ -2777,7 +2777,16 @@ main {
 :is(.g_box, .n_box) a,
 :is(.g_box, .n_box) a:visited {
     --lk: color-mix(in oklch, var(--black), var(--gjo) 85%);
-    background: linear-gradient(color-mix(in oklch, var(--lk) 55%, transparent), color-mix(in oklch, var(--lk) 55%, transparent)) 0 100% / 100% 1px no-repeat;
+    --lk-hi: color-mix(in oklch, var(--lk) 35%, white);
+    --lk-ln: 50%;
+    --lk-st: 55%;
+    padding-bottom: 6px;
+    background:
+        radial-gradient(1.6px 1.6px at calc(100% - 6px) calc(100% - 5.5px), white 40%, transparent),
+        radial-gradient(6px 0.8px at calc(100% - 6px) calc(100% - 5.5px), var(--lk-hi), transparent),
+        radial-gradient(0.8px 5.5px at calc(100% - 6px) calc(100% - 5.5px), var(--lk-hi), transparent),
+        radial-gradient(7px 5.5px at calc(100% - 6px) calc(100% - 5.5px), color-mix(in oklch, var(--lk) var(--lk-st), transparent), transparent),
+        linear-gradient(90deg, color-mix(in oklch, var(--lk) 12%, transparent), color-mix(in oklch, var(--lk) var(--lk-ln), transparent) 55%, var(--lk-hi)) 0 calc(100% - 5px) / calc(100% - 6px) 1px no-repeat;
     color: var(--lk) !important;
     text-shadow: none !important;
 }
@@ -2790,12 +2799,12 @@ main {
 @media (hover: hover) {
     :is(.g_box, .n_box) a,
     :is(.g_box, .n_box) a:visited {
-        background-image: linear-gradient(color-mix(in oklch, var(--lk) 28%, transparent), color-mix(in oklch, var(--lk) 28%, transparent));
         transition: color 0.35s ease, text-shadow 0.35s ease;
     }
 
     :is(.g_box, .n_box) a:is(:hover, :focus-visible) {
-        background-image: linear-gradient(color-mix(in oklch, var(--lk) 80%, transparent), color-mix(in oklch, var(--lk) 80%, transparent));
+        --lk-ln: 85%;
+        --lk-st: 90%;
         color: color-mix(in oklch, var(--lk) 45%, white) !important;
         text-shadow: 0 0 8px color-mix(in oklch, var(--lk) 60%, transparent), 0 0 18px color-mix(in oklch, var(--lk) 30%, transparent) !important;
         outline: none;
@@ -2804,7 +2813,8 @@ main {
 
 @media (hover: none) {
     :is(.g_box, .n_box) a:active {
-        background-image: linear-gradient(color-mix(in oklch, var(--lk) 80%, transparent), color-mix(in oklch, var(--lk) 80%, transparent));
+        --lk-ln: 85%;
+        --lk-st: 90%;
         color: color-mix(in oklch, var(--lk) 45%, white) !important;
         text-shadow: 0 0 8px color-mix(in oklch, var(--lk) 60%, transparent), 0 0 18px color-mix(in oklch, var(--lk) 30%, transparent) !important;
     }
