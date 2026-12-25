@@ -2908,7 +2908,7 @@ main.lib.xm:has(> .ti-tr.cv) > details.mv:has(> .xm-tx):not(:has(> .xm-tx.n)):no
 }
 
 main.lib.xm:has(> details.mv:nth-of-type(25) > .xm-cd) > .ti-tr.cv {
-    --o25: oklch(92% 0.06 90);
+    --o25: oklch(78% 0.1 88);
     --a25: 1;
 }
 
@@ -6207,8 +6207,7 @@ main.lib.xm.xm:has(> .ti-tr.cv) > .ti-tr.cv > span::after {
         radial-gradient(circle 6.5px at 77.5px 131px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(82% 0.09 230 / 0.6) 2.2px, oklch(82% 0.09 230 / 0.2) 4px, transparent),
         radial-gradient(circle 6.5px at 82px 75px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(82% 0.09 230 / 0.6) 2.2px, oklch(82% 0.09 230 / 0.2) 4px, transparent),
         radial-gradient(circle 6.5px at 107.5px 146.5px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(82% 0.09 230 / 0.6) 2.2px, oklch(82% 0.09 230 / 0.2) 4px, transparent),
-        radial-gradient(circle 6.5px at 84px 98px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(82% 0.09 230 / 0.6) 2.2px, oklch(82% 0.09 230 / 0.2) 4px, transparent),
-        radial-gradient(circle 6.5px at 120.5px 156.5px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(95% 0.045 90 / 0.6) 2.2px, oklch(95% 0.045 90 / 0.2) 4px, transparent) !important;
+        radial-gradient(circle 6.5px at 84px 98px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(82% 0.09 230 / 0.6) 2.2px, oklch(82% 0.09 230 / 0.2) 4px, transparent) !important;
     animation: xm-lamp 2.4s ease-in-out infinite alternate !important;
 }
 
@@ -6227,7 +6226,8 @@ main.lib.xm.xm:has(> .ti-tr.cv) > .ti-tr.cv > span::after {
         radial-gradient(circle 6.5px at 33px 165.5px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(87% 0.09 84 / 0.6) 2.2px, oklch(87% 0.09 84 / 0.2) 4px, transparent),
         radial-gradient(circle 6.5px at 78px 118px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(87% 0.09 84 / 0.6) 2.2px, oklch(87% 0.09 84 / 0.2) 4px, transparent),
         radial-gradient(circle 6.5px at 76px 172.5px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(87% 0.09 84 / 0.6) 2.2px, oklch(87% 0.09 84 / 0.2) 4px, transparent),
-        radial-gradient(circle 6.5px at 111px 134px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(87% 0.09 84 / 0.6) 2.2px, oklch(87% 0.09 84 / 0.2) 4px, transparent) !important;
+        radial-gradient(circle 6.5px at 111px 134px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(87% 0.09 84 / 0.6) 2.2px, oklch(87% 0.09 84 / 0.2) 4px, transparent),
+        radial-gradient(circle 6.5px at 120.5px 156.5px, oklch(99% 0.02 90 / 0.95) 0 1px, oklch(87% 0.09 84 / 0.6) 2.2px, oklch(87% 0.09 84 / 0.2) 4px, transparent) !important;
     animation-delay: -2.4s !important;
 }
 
