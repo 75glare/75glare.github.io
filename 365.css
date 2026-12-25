@@ -29753,3 +29753,27 @@ main.at .int-ti:has(> .int-tq) {
 .tq-pop details.jk[open] > summary > :is(.jk-a, .jk-b) {
     animation-delay: 2.25s;
 }
+
+.tq-pop :is(details.hp, details.jk)[open] > :is(.hp-m, .jk-m) {
+    z-index: 2;
+}
+
+.tq-pop :is(details.hp, details.jk)[open] > :is(.hp-m, .jk-m)::before,
+.tq-pop :is(details.hp, details.jk)[open] > :is(.hp-m, .jk-m)::after {
+    animation: none;
+}
+
+.tq-pop details.hp[open]::before,
+.tq-pop details.hp[open]::after,
+.tq-pop details.jk[open] > summary > .jk-a::before,
+.tq-pop details.jk[open] > summary > .jk-a::after {
+    color: transparent;
+}
+
+.tq-pop :is(details.hp, details.jk)[open]::details-content {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
