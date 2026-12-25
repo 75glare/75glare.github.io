@@ -6335,6 +6335,26 @@ main.lib.xm.xm:not(:has(> details.mv:nth-of-type(25))) > .ti-tr.cv.cv::after, ma
 @keyframes xl-hold { from, to { --o1: transparent; --a1: 0; --o2: transparent; --a2: 0; --o3: transparent; --a3: 0; --o4: transparent; --a4: 0; --o5: transparent; --a5: 0; --o6: transparent; --a6: 0; --o7: transparent; --a7: 0; --o8: transparent; --a8: 0; --o9: transparent; --a9: 0; --o10: transparent; --a10: 0; --o11: transparent; --a11: 0; --o12: transparent; --a12: 0; --o13: transparent; --a13: 0; --o14: transparent; --a14: 0; --o15: transparent; --a15: 0; --o16: transparent; --a16: 0; --o17: transparent; --a17: 0; --o18: transparent; --a18: 0; --o19: transparent; --a19: 0; --o20: transparent; --a20: 0; --o21: transparent; --a21: 0; --o22: transparent; --a22: 0; --o23: transparent; --a23: 0; --o24: transparent; --a24: 0; --o25: transparent; --a25: 0; } }
 @keyframes xl-dim { from, to { opacity: 0.3; } }
 @keyframes xl-hide { from, to { opacity: 0; } }
+/* 点灯式の終わりに、てっぺんの星がきらんと光る。描いてある光の濃さだけを変える(塗り直すとちらつく)。
+   場所は下の飾り線の ::after を使い、飾り線は背景へ移す */
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv + add { background:
+    linear-gradient(90deg, transparent, oklch(84% 0.08 84 / 0.48)) calc(50% - 62px) calc(100% - 4px) / 96px 1px no-repeat,
+    linear-gradient(270deg, transparent, oklch(84% 0.08 84 / 0.48)) calc(50% + 62px) calc(100% - 4px) / 96px 1px no-repeat,
+    linear-gradient(90deg, transparent, oklch(84% 0.08 84 / 0.48) 50%, transparent) 50% calc(100% - 4px) / 9px 1px no-repeat,
+    linear-gradient(transparent, oklch(84% 0.08 84 / 0.48) 50%, transparent) 50% 100% / 1px 9px no-repeat,
+    radial-gradient(circle 1.6px at calc(50% - 9px) calc(100% - 4px), oklch(84% 0.08 84 / 0.48) 0 0.9px, transparent),
+    radial-gradient(circle 1.6px at calc(50% + 9px) calc(100% - 4px), oklch(84% 0.08 84 / 0.48) 0 0.9px, transparent);
+}
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv + add::after {
+    content: ""; left: calc(50% - 69.6px); top: var(--kt, -325.3px); bottom: auto; width: 130px; height: 130px; translate: none; pointer-events: none;
+    background:
+        radial-gradient(50% 0.75px, oklch(98% 0.04 90 / 0.77), transparent) 50% 50% / 110px 1.5px no-repeat,
+        radial-gradient(0.75px 50%, oklch(98% 0.04 90 / 0.77), transparent) 50% 50% / 1.5px 110px no-repeat,
+        radial-gradient(circle 91.9px, oklch(97% 0.05 90 / 0.68), oklch(88% 0.09 86 / 0.18) 18%, oklch(86% 0.1 82 / 0.05) 42%, transparent 66%);
+    opacity: 0; will-change: opacity; animation: xl-kira 2.8s ease-in-out 5.4s backwards !important;
+}
+@media (min-width: 768px) { main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv + add::after { --kt: -322.5px; } }
+@keyframes xl-kira { from, to { opacity: 0; } 34% { opacity: 1; } }
 /* ツリーが画面に入るまで始めない */
 @property --xl-w { syntax: "<number>"; inherits: true; initial-value: 0; }
 @supports (animation-timeline: view()) {
@@ -6342,6 +6362,7 @@ main.lib.xm.xm:not(:has(> details.mv:nth-of-type(25))) > .ti-tr.cv.cv::after, ma
 }
 @keyframes xl-wait { from, to { --xl-w: 1; } }
 @container style(--xl-w: 1) {
+    main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv + add:not(.a)::after { animation: none !important; }
     main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv::after, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv > span::after { animation: none !important; opacity: 0; }
     main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv::before, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv > span::before { animation: none !important; opacity: 0.3; }
     main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv { animation: none !important;
@@ -6651,7 +6672,7 @@ main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > sp
 }
 @keyframes xl-tree { from { opacity: 0.3; } }
 main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span > small { margin-top: calc(2.5px - 287px) !important; padding-top: 287px !important; }
-@media (prefers-reduced-motion: reduce) { main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::before, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span::before { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv + add::after, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::before, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span::before { animation: none !important; } }
 
 /* 読み終えたあとの余韻 */
 @property --xg { syntax: "<number>"; inherits: true; initial-value: 1; }
