@@ -6326,10 +6326,11 @@ main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > add:last-child:no
 @property --o25 { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --a25 { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --lit { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --tree { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --body { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --star { syntax: "<number>"; inherits: true; initial-value: 0.3; }
-main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv { animation: xl-1 0.55s ease-out 0.80s backwards, xl-2 0.55s ease-out 0.95s backwards, xl-3 0.55s ease-out 1.10s backwards, xl-4 0.55s ease-out 1.25s backwards, xl-5 0.55s ease-out 1.40s backwards, xl-6 0.55s ease-out 1.55s backwards, xl-7 0.55s ease-out 1.70s backwards, xl-8 0.55s ease-out 1.85s backwards, xl-9 0.55s ease-out 2.00s backwards, xl-10 0.55s ease-out 2.15s backwards, xl-11 0.55s ease-out 2.30s backwards, xl-12 0.55s ease-out 2.45s backwards, xl-13 0.55s ease-out 2.60s backwards, xl-14 0.55s ease-out 2.75s backwards, xl-15 0.55s ease-out 2.90s backwards, xl-16 0.55s ease-out 3.05s backwards, xl-17 0.55s ease-out 3.20s backwards, xl-18 0.55s ease-out 3.35s backwards, xl-19 0.55s ease-out 3.50s backwards, xl-20 0.55s ease-out 3.65s backwards, xl-21 0.55s ease-out 3.80s backwards, xl-22 0.55s ease-out 3.95s backwards, xl-23 0.55s ease-out 4.10s backwards, xl-24 0.55s ease-out 4.25s backwards, xl-25 0.55s ease-out 4.40s backwards, xl-lit 1.2s ease 5.6s backwards, xl-star 2.6s ease-out 4.75s backwards, xl-tree 4.4s ease-in 0.5s backwards, xl-body 2.4s ease-in-out 4.3s backwards !important; }
+/* 灯りだけを塗り直せるよう、星くずと面を分ける */
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span { will-change: opacity; }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv { animation: xl-1 1.1s ease-in-out 1.40s backwards, xl-2 1.1s ease-in-out 1.55s backwards, xl-3 1.1s ease-in-out 1.70s backwards, xl-4 1.1s ease-in-out 1.85s backwards, xl-5 1.1s ease-in-out 2.00s backwards, xl-6 1.1s ease-in-out 2.15s backwards, xl-7 1.1s ease-in-out 2.30s backwards, xl-8 1.1s ease-in-out 2.45s backwards, xl-9 1.1s ease-in-out 2.60s backwards, xl-10 1.1s ease-in-out 2.75s backwards, xl-11 1.1s ease-in-out 2.90s backwards, xl-12 1.1s ease-in-out 3.05s backwards, xl-13 1.1s ease-in-out 3.20s backwards, xl-14 1.1s ease-in-out 3.35s backwards, xl-15 1.1s ease-in-out 3.50s backwards, xl-16 1.1s ease-in-out 3.65s backwards, xl-17 1.1s ease-in-out 3.80s backwards, xl-18 1.1s ease-in-out 3.95s backwards, xl-19 1.1s ease-in-out 4.10s backwards, xl-20 1.1s ease-in-out 4.25s backwards, xl-21 1.1s ease-in-out 4.40s backwards, xl-22 1.1s ease-in-out 4.55s backwards, xl-23 1.1s ease-in-out 4.70s backwards, xl-24 1.1s ease-in-out 4.85s backwards, xl-25 1.1s ease-in-out 5.00s backwards, xl-lit 1.2s ease 6.6s backwards, xl-star 2.8s ease-in-out 5.4s backwards, xl-body 2.4s ease-in-out 5s backwards !important; }
 /* ツリーが画面に入るまで始めない */
 @property --xl-w { syntax: "<number>"; inherits: true; initial-value: 0; }
 @supports (animation-timeline: view()) {
@@ -6337,7 +6338,8 @@ main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv { an
 }
 @keyframes xl-wait { from, to { --xl-w: 1; } }
 @container style(--xl-w: 1) {
-    main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv { animation: none !important; --tree: 0.3; --star: 0; --body: 0; --lit: 0;
+    main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv::before, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv > span::before { animation: none !important; opacity: 0.3; }
+    main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv { animation: none !important; --star: 0; --body: 0; --lit: 0;
         --o1: transparent; --a1: 0; --o2: transparent; --a2: 0; --o3: transparent; --a3: 0; --o4: transparent; --a4: 0; --o5: transparent; --a5: 0; --o6: transparent; --a6: 0; --o7: transparent; --a7: 0; --o8: transparent; --a8: 0; --o9: transparent; --a9: 0; --o10: transparent; --a10: 0; --o11: transparent; --a11: 0; --o12: transparent; --a12: 0; --o13: transparent; --a13: 0; --o14: transparent; --a14: 0; --o15: transparent; --a15: 0; --o16: transparent; --a16: 0; --o17: transparent; --a17: 0; --o18: transparent; --a18: 0; --o19: transparent; --a19: 0; --o20: transparent; --a20: 0; --o21: transparent; --a21: 0; --o22: transparent; --a22: 0; --o23: transparent; --a23: 0; --o24: transparent; --a24: 0; --o25: transparent; --a25: 0; }
 }
 @keyframes xl-1 { from { --o1: transparent; --a1: 0; } }
@@ -6368,13 +6370,14 @@ main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv { an
 @keyframes xl-lit { from { --lit: 0; } }
 @keyframes xl-star { from { --star: 0; } 32% { --star: 1; } }
 main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::after, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span::after { filter: opacity(var(--lit)); }
-main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::before, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span::before { opacity: var(--tree); }
+/* 本体と足元は不透明度だけで明るくする。毎コマ塗り直すとコマが飛んで、ちらついて見える */
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::before, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span::before { opacity: 1; will-change: opacity; animation: xl-tree 4.6s ease-in-out 1.2s backwards !important; }
 main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::before {
     background-image: linear-gradient(oklch(99% 0.02 92), oklch(94% 0.06 90) 45%, oklch(91% 0.085 86));
-    filter: drop-shadow(0 0 0.4px oklch(95% 0.05 90 / var(--body))) drop-shadow(0 0 1.5px oklch(92% 0.09 88 / calc(var(--body) * 0.95))) drop-shadow(0 0 5px oklch(86% 0.11 82 / calc(0.3 + var(--body) * 0.5)));
+    filter: drop-shadow(0 0 0.4px oklch(95% 0.05 90)) drop-shadow(0 0 1.5px oklch(92% 0.09 88 / 0.95)) drop-shadow(0 0 5px oklch(86% 0.11 82 / 0.8));
 }
 @keyframes xl-body { from { --body: 0; } }
-@keyframes xl-tree { from { --tree: 0.3; } }
+@keyframes xl-tree { from { opacity: 0.3; } }
 /* てっぺんの星 */
 main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span > small { background:
     radial-gradient(circle at calc(50% + -7.7px) 98.5px, oklch(94% 0.06 90 / calc(var(--body) * 0.53)) 0 0.31px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.56px, transparent 1.05px),
@@ -6476,7 +6479,7 @@ main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > sp
     radial-gradient(50% 50%, oklch(98% 0.04 90 / calc((var(--star) - 0.3) * 1.1)), transparent) calc(50% - 1.8px) 64.3px / 110px 1.5px no-repeat,
     radial-gradient(50% 50%, oklch(98% 0.04 90 / calc((var(--star) - 0.3) * 1.1)), transparent) calc(50% - 1.8px) 10px / 1.5px 110px no-repeat;
     margin-top: calc(2.5px - 287px) !important; padding-top: 287px !important; }
-@media (prefers-reduced-motion: reduce) { main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::before, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span::before { animation: none !important; } }
 
 /* 読み終えたあとの余韻 */
 @property --xg { syntax: "<number>"; inherits: true; initial-value: 1; }
