@@ -6244,3 +6244,382 @@ main.lib.xm.xm:has(> .ti-tr.cv) > .ti-tr.cv > span::after {
         animation: none !important;
     }
 }
+
+/* =======================================
+    Advent: Christmas Day
+======================================= */
+/* 当日の言葉 */
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span { color: transparent; text-shadow: none; padding-bottom: 12px; }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span > small { color: transparent !important; text-shadow: none; }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span > small::before,
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span > small::after { position: absolute; left: 50%; width: max-content; translate: -50% 0; white-space: nowrap; }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span > small::before {
+    content: "Merry Christmas"; top: 6px; padding: 0 0.2em 0.4em;
+    font: 400 32px/40px "Italianno", cursive; letter-spacing: 0.02em; color: transparent;
+    background: linear-gradient(180deg, oklch(98% 0.025 92) 15%, oklch(90% 0.07 88) 45%, oklch(80% 0.09 80) 75%);
+    -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 0 9px oklch(86% 0.09 84 / 0.35));
+}
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span > small::after { content: "The twenty-fifth night is here."; bottom: 0; color: oklch(82% 0.06 84 / 0.82); }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > add.add:not(:last-child), main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > add:not(:last-child) { color: transparent !important; }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > add:not(:last-child):not(.a)::before {
+    content: "\A Every door is open." !important; white-space: pre; text-align: center;
+    line-height: var(--ln, 18px); text-indent: 0; color: oklch(88% 0.065 85);
+}
+@media (min-width: 768px) { main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > add:not(:last-child):not(.a)::before { --ln: 13px; } }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > add:last-child:not(.a) { color: transparent !important; }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > add:last-child:not(.a)::after {
+    content: "See you next December" !important; display: block; inset: auto; left: 0; right: 0; bottom: 19px;
+    width: auto; height: auto; margin: 0; translate: none; transform: none; background: none; text-align: center;
+    color: oklch(86% 0.06 85 / 0.85);
+}
+
+/* 点灯式 */
+@property --o1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a1 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a2 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a3 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o4 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a4 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o5 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a5 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o6 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a6 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o7 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a7 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o8 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a8 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o9 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a9 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o10 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a10 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o11 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a11 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o12 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a12 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o13 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a13 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o14 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a14 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o15 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a15 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o16 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a16 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o17 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a17 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o18 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a18 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o19 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a19 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o20 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a20 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o21 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a21 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o22 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a22 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o23 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a23 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o24 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a24 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o25 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --a25 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --lit { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --tree { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --body { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --star { syntax: "<number>"; inherits: true; initial-value: 0.3; }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv { animation: xl-1 0.55s ease-out 0.80s backwards, xl-2 0.55s ease-out 0.95s backwards, xl-3 0.55s ease-out 1.10s backwards, xl-4 0.55s ease-out 1.25s backwards, xl-5 0.55s ease-out 1.40s backwards, xl-6 0.55s ease-out 1.55s backwards, xl-7 0.55s ease-out 1.70s backwards, xl-8 0.55s ease-out 1.85s backwards, xl-9 0.55s ease-out 2.00s backwards, xl-10 0.55s ease-out 2.15s backwards, xl-11 0.55s ease-out 2.30s backwards, xl-12 0.55s ease-out 2.45s backwards, xl-13 0.55s ease-out 2.60s backwards, xl-14 0.55s ease-out 2.75s backwards, xl-15 0.55s ease-out 2.90s backwards, xl-16 0.55s ease-out 3.05s backwards, xl-17 0.55s ease-out 3.20s backwards, xl-18 0.55s ease-out 3.35s backwards, xl-19 0.55s ease-out 3.50s backwards, xl-20 0.55s ease-out 3.65s backwards, xl-21 0.55s ease-out 3.80s backwards, xl-22 0.55s ease-out 3.95s backwards, xl-23 0.55s ease-out 4.10s backwards, xl-24 0.55s ease-out 4.25s backwards, xl-25 0.55s ease-out 4.40s backwards, xl-lit 1.2s ease 5.6s backwards, xl-star 2.6s ease-out 4.75s backwards, xl-tree 4.4s ease-in 0.5s backwards, xl-body 2.4s ease-in-out 4.3s backwards !important; }
+/* ツリーが画面に入るまで始めない */
+@property --xl-w { syntax: "<number>"; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) {
+    main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) { animation: box-in linear backwards, xl-wait linear backwards; animation-timeline: view(), view(); animation-range: entry 0 cover 30vh, entry 0px entry 260px; }
+}
+@keyframes xl-wait { from, to { --xl-w: 1; } }
+@container style(--xl-w: 1) {
+    main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv.cv { animation: none !important; --tree: 0.3; --star: 0; --body: 0; --lit: 0;
+        --o1: transparent; --a1: 0; --o2: transparent; --a2: 0; --o3: transparent; --a3: 0; --o4: transparent; --a4: 0; --o5: transparent; --a5: 0; --o6: transparent; --a6: 0; --o7: transparent; --a7: 0; --o8: transparent; --a8: 0; --o9: transparent; --a9: 0; --o10: transparent; --a10: 0; --o11: transparent; --a11: 0; --o12: transparent; --a12: 0; --o13: transparent; --a13: 0; --o14: transparent; --a14: 0; --o15: transparent; --a15: 0; --o16: transparent; --a16: 0; --o17: transparent; --a17: 0; --o18: transparent; --a18: 0; --o19: transparent; --a19: 0; --o20: transparent; --a20: 0; --o21: transparent; --a21: 0; --o22: transparent; --a22: 0; --o23: transparent; --a23: 0; --o24: transparent; --a24: 0; --o25: transparent; --a25: 0; }
+}
+@keyframes xl-1 { from { --o1: transparent; --a1: 0; } }
+@keyframes xl-2 { from { --o2: transparent; --a2: 0; } }
+@keyframes xl-3 { from { --o3: transparent; --a3: 0; } }
+@keyframes xl-4 { from { --o4: transparent; --a4: 0; } }
+@keyframes xl-5 { from { --o5: transparent; --a5: 0; } }
+@keyframes xl-6 { from { --o6: transparent; --a6: 0; } }
+@keyframes xl-7 { from { --o7: transparent; --a7: 0; } }
+@keyframes xl-8 { from { --o8: transparent; --a8: 0; } }
+@keyframes xl-9 { from { --o9: transparent; --a9: 0; } }
+@keyframes xl-10 { from { --o10: transparent; --a10: 0; } }
+@keyframes xl-11 { from { --o11: transparent; --a11: 0; } }
+@keyframes xl-12 { from { --o12: transparent; --a12: 0; } }
+@keyframes xl-13 { from { --o13: transparent; --a13: 0; } }
+@keyframes xl-14 { from { --o14: transparent; --a14: 0; } }
+@keyframes xl-15 { from { --o15: transparent; --a15: 0; } }
+@keyframes xl-16 { from { --o16: transparent; --a16: 0; } }
+@keyframes xl-17 { from { --o17: transparent; --a17: 0; } }
+@keyframes xl-18 { from { --o18: transparent; --a18: 0; } }
+@keyframes xl-19 { from { --o19: transparent; --a19: 0; } }
+@keyframes xl-20 { from { --o20: transparent; --a20: 0; } }
+@keyframes xl-21 { from { --o21: transparent; --a21: 0; } }
+@keyframes xl-22 { from { --o22: transparent; --a22: 0; } }
+@keyframes xl-23 { from { --o23: transparent; --a23: 0; } }
+@keyframes xl-24 { from { --o24: transparent; --a24: 0; } }
+@keyframes xl-25 { from { --o25: transparent; --a25: 0; } }
+@keyframes xl-lit { from { --lit: 0; } }
+@keyframes xl-star { from { --star: 0; } 32% { --star: 1; } }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::after, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span::after { filter: opacity(var(--lit)); }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::before, main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span::before { opacity: var(--tree); }
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv::before {
+    background-image: linear-gradient(oklch(99% 0.02 92), oklch(94% 0.06 90) 45%, oklch(91% 0.085 86));
+    filter: drop-shadow(0 0 0.4px oklch(95% 0.05 90 / var(--body))) drop-shadow(0 0 1.5px oklch(92% 0.09 88 / calc(var(--body) * 0.95))) drop-shadow(0 0 5px oklch(86% 0.11 82 / calc(0.3 + var(--body) * 0.5)));
+}
+@keyframes xl-body { from { --body: 0; } }
+@keyframes xl-tree { from { --tree: 0.3; } }
+/* てっぺんの星 */
+main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv > span > small { background:
+    radial-gradient(circle at calc(50% + -7.7px) 98.5px, oklch(94% 0.06 90 / calc(var(--body) * 0.53)) 0 0.31px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.56px, transparent 1.05px),
+    radial-gradient(circle at calc(50% + 23.8px) 146.1px, oklch(88% 0.1 85 / calc(var(--body) * 0.83)) 0 0.45px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.82px, transparent 1.54px),
+    radial-gradient(circle at calc(50% + 24.8px) 144.4px, oklch(98% 0.02 92 / calc(var(--body) * 0.86)) 0 0.36px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.64px, transparent 1.21px),
+    radial-gradient(circle at calc(50% + 33.5px) 180.7px, oklch(94% 0.06 90 / calc(var(--body) * 0.46)) 0 0.56px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.00px, transparent 1.90px),
+    radial-gradient(circle at calc(50% + -8.9px) 177.9px, oklch(88% 0.1 85 / calc(var(--body) * 0.58)) 0 0.56px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.00px, transparent 1.89px),
+    radial-gradient(circle at calc(50% + 19.7px) 137.9px, oklch(98% 0.02 92 / calc(var(--body) * 0.90)) 0 0.97px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 1.75px, transparent 3.30px),
+    radial-gradient(circle at calc(50% + -28.9px) 181.9px, oklch(94% 0.06 90 / calc(var(--body) * 0.73)) 0 0.47px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.85px, transparent 1.60px),
+    radial-gradient(circle at calc(50% + -9.1px) 173.6px, oklch(88% 0.1 85 / calc(var(--body) * 0.90)) 0 0.89px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 1.61px, transparent 3.04px),
+    radial-gradient(circle at calc(50% + -29.9px) 157.7px, oklch(98% 0.02 92 / calc(var(--body) * 0.51)) 0 0.41px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.73px, transparent 1.38px),
+    radial-gradient(circle at calc(50% + -34.8px) 193.2px, oklch(94% 0.06 90 / calc(var(--body) * 0.87)) 0 0.44px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.80px, transparent 1.51px),
+    radial-gradient(circle at calc(50% + 29.0px) 155.6px, oklch(88% 0.1 85 / calc(var(--body) * 0.57)) 0 0.61px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.10px, transparent 2.09px),
+    radial-gradient(circle at calc(50% + -41.9px) 182.8px, oklch(98% 0.02 92 / calc(var(--body) * 0.76)) 0 0.59px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.06px, transparent 2.01px),
+    radial-gradient(circle at calc(50% + 37.0px) 181.3px, oklch(94% 0.06 90 / calc(var(--body) * 0.86)) 0 0.49px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.88px, transparent 1.67px),
+    radial-gradient(circle at calc(50% + -38.4px) 189.2px, oklch(88% 0.1 85 / calc(var(--body) * 0.74)) 0 0.39px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.71px, transparent 1.34px),
+    radial-gradient(circle at calc(50% + -0.7px) 120.4px, oklch(98% 0.02 92 / calc(var(--body) * 0.84)) 0 0.44px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.79px, transparent 1.49px),
+    radial-gradient(circle at calc(50% + 16.3px) 119.0px, oklch(94% 0.06 90 / calc(var(--body) * 0.63)) 0 0.58px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.05px, transparent 1.98px),
+    radial-gradient(circle at calc(50% + -25.4px) 162.6px, oklch(88% 0.1 85 / calc(var(--body) * 0.46)) 0 0.56px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.00px, transparent 1.89px),
+    radial-gradient(circle at calc(50% + 34.5px) 165.9px, oklch(98% 0.02 92 / calc(var(--body) * 0.90)) 0 0.99px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 1.78px, transparent 3.35px),
+    radial-gradient(circle at calc(50% + -33.4px) 173.0px, oklch(94% 0.06 90 / calc(var(--body) * 0.71)) 0 0.55px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.00px, transparent 1.88px),
+    radial-gradient(circle at calc(50% + 18.1px) 185.6px, oklch(88% 0.1 85 / calc(var(--body) * 0.90)) 0 0.33px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.59px, transparent 1.11px),
+    radial-gradient(circle at calc(50% + 30.4px) 176.2px, oklch(98% 0.02 92 / calc(var(--body) * 0.69)) 0 0.56px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.00px, transparent 1.89px),
+    radial-gradient(circle at calc(50% + -6.9px) 131.9px, oklch(94% 0.06 90 / calc(var(--body) * 0.49)) 0 0.31px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.55px, transparent 1.04px),
+    radial-gradient(circle at calc(50% + -28.9px) 149.7px, oklch(88% 0.1 85 / calc(var(--body) * 0.82)) 0 0.32px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.58px, transparent 1.10px),
+    radial-gradient(circle at calc(50% + -20.1px) 140.4px, oklch(98% 0.02 92 / calc(var(--body) * 0.72)) 0 0.41px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.74px, transparent 1.39px),
+    radial-gradient(circle at calc(50% + 20.1px) 187.1px, oklch(94% 0.06 90 / calc(var(--body) * 0.70)) 0 0.68px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.22px, transparent 2.31px),
+    radial-gradient(circle at calc(50% + 17.8px) 148.8px, oklch(88% 0.1 85 / calc(var(--body) * 0.58)) 0 0.53px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.95px, transparent 1.79px),
+    radial-gradient(circle at calc(50% + 5.0px) 89.5px, oklch(98% 0.02 92 / calc(var(--body) * 0.79)) 0 0.52px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.93px, transparent 1.76px),
+    radial-gradient(circle at calc(50% + 34.8px) 166.0px, oklch(94% 0.06 90 / calc(var(--body) * 0.58)) 0 0.46px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.82px, transparent 1.56px),
+    radial-gradient(circle at calc(50% + -31.2px) 181.6px, oklch(88% 0.1 85 / calc(var(--body) * 0.77)) 0 0.67px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.21px, transparent 2.29px),
+    radial-gradient(circle at calc(50% + -17.7px) 124.2px, oklch(98% 0.02 92 / calc(var(--body) * 0.54)) 0 0.68px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.23px, transparent 2.33px),
+    radial-gradient(circle at calc(50% + -29.2px) 180.7px, oklch(94% 0.06 90 / calc(var(--body) * 0.72)) 0 0.48px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.86px, transparent 1.62px),
+    radial-gradient(circle at calc(50% + 36.2px) 173.9px, oklch(88% 0.1 85 / calc(var(--body) * 0.63)) 0 0.50px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.89px, transparent 1.69px),
+    radial-gradient(circle at calc(50% + -41.9px) 181.8px, oklch(98% 0.02 92 / calc(var(--body) * 0.90)) 0 1.05px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 1.89px, transparent 3.57px),
+    radial-gradient(circle at calc(50% + -42.5px) 193.2px, oklch(94% 0.06 90 / calc(var(--body) * 0.82)) 0 0.46px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.83px, transparent 1.58px),
+    radial-gradient(circle at calc(50% + 10.1px) 134.7px, oklch(88% 0.1 85 / calc(var(--body) * 0.80)) 0 0.65px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.16px, transparent 2.20px),
+    radial-gradient(circle at calc(50% + -15.6px) 121.5px, oklch(98% 0.02 92 / calc(var(--body) * 0.49)) 0 0.53px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.96px, transparent 1.81px),
+    radial-gradient(circle at calc(50% + 33.8px) 180.8px, oklch(94% 0.06 90 / calc(var(--body) * 0.63)) 0 0.47px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.84px, transparent 1.59px),
+    radial-gradient(circle at calc(50% + -6.4px) 124.6px, oklch(88% 0.1 85 / calc(var(--body) * 0.59)) 0 0.48px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.86px, transparent 1.62px),
+    radial-gradient(circle at calc(50% + 27.0px) 141.5px, oklch(98% 0.02 92 / calc(var(--body) * 0.67)) 0 0.41px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.74px, transparent 1.39px),
+    radial-gradient(circle at calc(50% + -21.7px) 134.1px, oklch(94% 0.06 90 / calc(var(--body) * 0.64)) 0 0.43px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.77px, transparent 1.46px),
+    radial-gradient(circle at calc(50% + -32.1px) 169.3px, oklch(88% 0.1 85 / calc(var(--body) * 0.68)) 0 0.59px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.05px, transparent 1.99px),
+    radial-gradient(circle at calc(50% + -22.9px) 148.2px, oklch(98% 0.02 92 / calc(var(--body) * 0.78)) 0 0.55px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.99px, transparent 1.87px),
+    radial-gradient(circle at calc(50% + -35.7px) 187.3px, oklch(94% 0.06 90 / calc(var(--body) * 0.67)) 0 0.50px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.90px, transparent 1.69px),
+    radial-gradient(circle at calc(50% + 12.5px) 112.6px, oklch(88% 0.1 85 / calc(var(--body) * 0.85)) 0 0.64px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.16px, transparent 2.19px),
+    radial-gradient(circle at calc(50% + 11.6px) 111.7px, oklch(98% 0.02 92 / calc(var(--body) * 0.82)) 0 0.43px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.77px, transparent 1.46px),
+    radial-gradient(circle at calc(50% + -25.2px) 134.7px, oklch(94% 0.06 90 / calc(var(--body) * 0.52)) 0 0.43px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.77px, transparent 1.45px),
+    radial-gradient(circle at calc(50% + -33.1px) 154.4px, oklch(88% 0.1 85 / calc(var(--body) * 0.53)) 0 0.63px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.14px, transparent 2.16px),
+    radial-gradient(circle at calc(50% + -22.9px) 186.1px, oklch(98% 0.02 92 / calc(var(--body) * 0.45)) 0 0.69px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.25px, transparent 2.36px),
+    radial-gradient(circle at calc(50% + -5.8px) 173.1px, oklch(94% 0.06 90 / calc(var(--body) * 0.90)) 0 0.84px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 1.52px, transparent 2.87px),
+    radial-gradient(circle at calc(50% + -35.5px) 192.9px, oklch(88% 0.1 85 / calc(var(--body) * 0.80)) 0 0.67px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.20px, transparent 2.28px),
+    radial-gradient(circle at calc(50% + 28.7px) 150.4px, oklch(98% 0.02 92 / calc(var(--body) * 0.61)) 0 0.53px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.95px, transparent 1.80px),
+    radial-gradient(circle at calc(50% + -23.9px) 158.2px, oklch(94% 0.06 90 / calc(var(--body) * 0.65)) 0 0.51px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.92px, transparent 1.74px),
+    radial-gradient(circle at calc(50% + 5.1px) 140.7px, oklch(88% 0.1 85 / calc(var(--body) * 0.68)) 0 0.64px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.15px, transparent 2.18px),
+    radial-gradient(circle at calc(50% + -37.2px) 178.8px, oklch(98% 0.02 92 / calc(var(--body) * 0.76)) 0 0.41px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.74px, transparent 1.39px),
+    radial-gradient(circle at calc(50% + -38.0px) 182.3px, oklch(94% 0.06 90 / calc(var(--body) * 0.62)) 0 0.46px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.83px, transparent 1.57px),
+    radial-gradient(circle at calc(50% + -7.7px) 119.8px, oklch(88% 0.1 85 / calc(var(--body) * 0.58)) 0 0.61px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.10px, transparent 2.08px),
+    radial-gradient(circle at calc(50% + 8.8px) 108.3px, oklch(98% 0.02 92 / calc(var(--body) * 0.74)) 0 0.66px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.18px, transparent 2.24px),
+    radial-gradient(circle at calc(50% + 25.5px) 182.6px, oklch(94% 0.06 90 / calc(var(--body) * 0.90)) 0 0.94px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 1.68px, transparent 3.18px),
+    radial-gradient(circle at calc(50% + -2.4px) 191.8px, oklch(88% 0.1 85 / calc(var(--body) * 0.48)) 0 0.64px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.16px, transparent 2.19px),
+    radial-gradient(circle at calc(50% + -42.3px) 186.8px, oklch(98% 0.02 92 / calc(var(--body) * 0.77)) 0 0.35px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.64px, transparent 1.20px),
+    radial-gradient(circle at calc(50% + -3.7px) 87.3px, oklch(94% 0.06 90 / calc(var(--body) * 0.49)) 0 0.56px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.01px, transparent 1.92px),
+    radial-gradient(circle at calc(50% + -18.7px) 192.8px, oklch(88% 0.1 85 / calc(var(--body) * 0.64)) 0 0.69px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.25px, transparent 2.36px),
+    radial-gradient(circle at calc(50% + -47.8px) 191.8px, oklch(98% 0.02 92 / calc(var(--body) * 0.75)) 0 0.32px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.58px, transparent 1.09px),
+    radial-gradient(circle at calc(50% + -29.0px) 167.5px, oklch(94% 0.06 90 / calc(var(--body) * 0.90)) 0 1.02px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 1.83px, transparent 3.46px),
+    radial-gradient(circle at calc(50% + -18.8px) 139.0px, oklch(88% 0.1 85 / calc(var(--body) * 0.74)) 0 0.60px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.07px, transparent 2.02px),
+    radial-gradient(circle at calc(50% + 7.4px) 93.9px, oklch(98% 0.02 92 / calc(var(--body) * 0.50)) 0 0.34px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.61px, transparent 1.15px),
+    radial-gradient(circle at calc(50% + -14.9px) 121.2px, oklch(94% 0.06 90 / calc(var(--body) * 0.58)) 0 0.53px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.96px, transparent 1.81px),
+    radial-gradient(circle at calc(50% + -18.2px) 135.5px, oklch(88% 0.1 85 / calc(var(--body) * 0.47)) 0 0.45px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.81px, transparent 1.53px),
+    radial-gradient(circle at calc(50% + 33.4px) 162.1px, oklch(98% 0.02 92 / calc(var(--body) * 0.61)) 0 0.30px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.54px, transparent 1.03px),
+    radial-gradient(circle at calc(50% + -22.0px) 141.5px, oklch(94% 0.06 90 / calc(var(--body) * 0.48)) 0 0.59px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.07px, transparent 2.02px),
+    radial-gradient(circle at calc(50% + 17.9px) 197.3px, oklch(88% 0.1 85 / calc(var(--body) * 0.81)) 0 0.44px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.79px, transparent 1.49px),
+    radial-gradient(circle at calc(50% + -14.0px) 167.9px, oklch(98% 0.02 92 / calc(var(--body) * 0.83)) 0 0.56px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.00px, transparent 1.90px),
+    radial-gradient(circle at calc(50% + 39.7px) 193.6px, oklch(94% 0.06 90 / calc(var(--body) * 0.47)) 0 0.49px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.89px, transparent 1.67px),
+    radial-gradient(circle at calc(50% + 16.5px) 136.5px, oklch(88% 0.1 85 / calc(var(--body) * 0.45)) 0 0.52px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.94px, transparent 1.77px),
+    radial-gradient(circle at calc(50% + 27.6px) 140.6px, oklch(98% 0.02 92 / calc(var(--body) * 0.80)) 0 0.61px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.11px, transparent 2.09px),
+    radial-gradient(circle at calc(50% + -34.7px) 167.0px, oklch(94% 0.06 90 / calc(var(--body) * 0.69)) 0 0.64px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.15px, transparent 2.17px),
+    radial-gradient(circle at calc(50% + -38.4px) 187.0px, oklch(88% 0.1 85 / calc(var(--body) * 0.90)) 0 1.11px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 2.00px, transparent 3.78px),
+    radial-gradient(circle at calc(50% + -6.2px) 124.7px, oklch(98% 0.02 92 / calc(var(--body) * 0.90)) 0 0.92px, oklch(88% 0.09 85 / calc(var(--body) * 0.25)) 1.66px, transparent 3.14px),
+    radial-gradient(circle at calc(50% + -11.9px) 135.2px, oklch(94% 0.06 90 / calc(var(--body) * 0.50)) 0 0.67px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.21px, transparent 2.28px),
+    radial-gradient(circle at calc(50% + -40.1px) 177.6px, oklch(88% 0.1 85 / calc(var(--body) * 0.75)) 0 0.42px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.76px, transparent 1.44px),
+    radial-gradient(circle at calc(50% + -21.0px) 195.8px, oklch(98% 0.02 92 / calc(var(--body) * 0.46)) 0 0.33px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.59px, transparent 1.11px),
+    radial-gradient(circle at calc(50% + -5.3px) 116.6px, oklch(94% 0.06 90 / calc(var(--body) * 0.62)) 0 0.65px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.17px, transparent 2.22px),
+    radial-gradient(circle at calc(50% + -17.9px) 129.3px, oklch(88% 0.1 85 / calc(var(--body) * 0.72)) 0 0.69px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.24px, transparent 2.33px),
+    radial-gradient(circle at calc(50% + 19.8px) 130.0px, oklch(98% 0.02 92 / calc(var(--body) * 0.77)) 0 0.54px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.96px, transparent 1.82px),
+    radial-gradient(circle at calc(50% + -27.4px) 160.0px, oklch(94% 0.06 90 / calc(var(--body) * 0.67)) 0 0.35px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.63px, transparent 1.20px),
+    radial-gradient(circle at calc(50% + 24.3px) 135.5px, oklch(88% 0.1 85 / calc(var(--body) * 0.84)) 0 0.47px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.85px, transparent 1.60px),
+    radial-gradient(circle at calc(50% + 1.6px) 133.3px, oklch(98% 0.02 92 / calc(var(--body) * 0.60)) 0 0.43px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.77px, transparent 1.45px),
+    radial-gradient(circle at calc(50% + -14.8px) 144.3px, oklch(94% 0.06 90 / calc(var(--body) * 0.89)) 0 0.32px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.58px, transparent 1.09px),
+    radial-gradient(circle at calc(50% + 41.4px) 178.1px, oklch(88% 0.1 85 / calc(var(--body) * 0.75)) 0 0.52px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.94px, transparent 1.78px),
+    radial-gradient(circle at calc(50% + -38.2px) 193.6px, oklch(98% 0.02 92 / calc(var(--body) * 0.74)) 0 0.43px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.77px, transparent 1.46px),
+    radial-gradient(circle at calc(50% + 33.3px) 161.6px, oklch(94% 0.06 90 / calc(var(--body) * 0.50)) 0 0.40px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.72px, transparent 1.37px),
+    radial-gradient(circle at calc(50% + -30.4px) 162.8px, oklch(88% 0.1 85 / calc(var(--body) * 0.77)) 0 0.40px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.72px, transparent 1.36px),
+    radial-gradient(circle at calc(50% + 21.2px) 131.6px, oklch(98% 0.02 92 / calc(var(--body) * 0.85)) 0 0.41px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.74px, transparent 1.39px),
+    radial-gradient(circle at calc(50% + 40.1px) 176.0px, oklch(94% 0.06 90 / calc(var(--body) * 0.83)) 0 0.52px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 0.93px, transparent 1.75px),
+    radial-gradient(circle at calc(50% + -45.0px) 196.3px, oklch(88% 0.1 85 / calc(var(--body) * 0.48)) 0 0.65px, oklch(88% 0.09 85 / calc(var(--body) * 0.12)) 1.16px, transparent 2.20px),
+    radial-gradient(circle, oklch(97% 0.05 90 / calc(var(--star) * 0.75)), oklch(88% 0.09 86 / calc(var(--star) * 0.24)) 18%, oklch(86% 0.1 82 / calc(var(--star) * 0.07)) 42%, transparent 66%) calc(50% - 1.8px) 0 / 130px 130px no-repeat,
+    radial-gradient(50% 50%, oklch(98% 0.04 90 / calc((var(--star) - 0.3) * 1.1)), transparent) calc(50% - 1.8px) 64.3px / 110px 1.5px no-repeat,
+    radial-gradient(50% 50%, oklch(98% 0.04 90 / calc((var(--star) - 0.3) * 1.1)), transparent) calc(50% - 1.8px) 10px / 1.5px 110px no-repeat;
+    margin-top: calc(2.5px - 287px) !important; padding-top: 287px !important; }
+@media (prefers-reduced-motion: reduce) { main.lib.xm.xm:has(> details.mv:nth-of-type(25):not(.xm-lk)) > .ti-tr.cv.cv { animation: none !important; } }
+
+/* 読み終えたあとの余韻 */
+@property --xg { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --xr { syntax: "<number>"; inherits: true; initial-value: 0; }
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv { --xg: 1; --xr: 0; transition: --xg 3s cubic-bezier(0.3, 0.3, 0.4, 1) 0.75s, --xr 0s linear 99999s; }
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv[open] { --xg: 0; --xr: 1; transition: none; }
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv:not([open])::after {
+    content: ""; position: absolute; inset: auto 0; top: calc(var(--ft, 251px) - 100px); z-index: 4; width: auto; height: 170px; border-radius: 0; box-shadow: none; pointer-events: none; animation: none;
+    background:
+        radial-gradient(circle at 18.6% 32.2%, oklch(88% 0.11 86 / 0.9) 0 1.2px, transparent 2.9px),
+        radial-gradient(circle at 72.2% 55.4%, oklch(95% 0.06 92 / 0.9) 0 0.9px, transparent 2.1px),
+        radial-gradient(circle at 58.3% 54.0%, oklch(80% 0.12 78 / 0.9) 0 0.8px, transparent 1.9px),
+        radial-gradient(circle at 81.9% 62.3%, oklch(88% 0.11 86 / 0.9) 0 0.9px, transparent 2.2px),
+        radial-gradient(circle at 77.7% 42.1%, oklch(95% 0.06 92 / 0.9) 0 1.1px, transparent 2.6px),
+        radial-gradient(circle at 74.5% 33.3%, oklch(80% 0.12 78 / 0.9) 0 1.0px, transparent 2.5px),
+        radial-gradient(circle at 61.8% 66.6%, oklch(88% 0.11 86 / 0.9) 0 1.0px, transparent 2.5px),
+        radial-gradient(circle at 37.0% 48.8%, oklch(95% 0.06 92 / 0.9) 0 1.3px, transparent 3.2px),
+        radial-gradient(circle at 53.5% 48.4%, oklch(80% 0.12 78 / 0.9) 0 1.2px, transparent 2.9px),
+        radial-gradient(circle at 21.2% 53.6%, oklch(88% 0.11 86 / 0.9) 0 1.5px, transparent 3.5px),
+        radial-gradient(circle at 27.2% 57.9%, oklch(95% 0.06 92 / 0.9) 0 1.1px, transparent 2.6px),
+        radial-gradient(circle at 27.2% 58.2%, oklch(80% 0.12 78 / 0.9) 0 0.8px, transparent 1.8px),
+        radial-gradient(circle at 80.9% 53.7%, oklch(88% 0.11 86 / 0.9) 0 0.7px, transparent 1.7px),
+        radial-gradient(circle at 52.6% 54.6%, oklch(95% 0.06 92 / 0.9) 0 1.2px, transparent 2.9px),
+        radial-gradient(circle at 34.6% 65.6%, oklch(80% 0.12 78 / 0.9) 0 0.8px, transparent 1.9px),
+        radial-gradient(circle at 20.6% 60.6%, oklch(88% 0.11 86 / 0.9) 0 1.3px, transparent 3.2px),
+        radial-gradient(circle at 22.5% 53.8%, oklch(95% 0.06 92 / 0.9) 0 1.5px, transparent 3.5px),
+        radial-gradient(circle at 32.2% 38.6%, oklch(80% 0.12 78 / 0.9) 0 1.3px, transparent 3.1px),
+        radial-gradient(circle at 24.4% 70.7%, oklch(88% 0.11 86 / 0.9) 0 1.5px, transparent 3.6px),
+        radial-gradient(circle at 58.3% 61.9%, oklch(95% 0.06 92 / 0.9) 0 0.9px, transparent 2.0px),
+        radial-gradient(circle at 30.8% 27.9%, oklch(80% 0.12 78 / 0.9) 0 1.1px, transparent 2.6px),
+        radial-gradient(circle at 70.2% 55.3%, oklch(88% 0.11 86 / 0.9) 0 0.8px, transparent 1.9px),
+        radial-gradient(46% 17% at 50% 59%, oklch(90% 0.1 84 / 0.6), oklch(84% 0.11 80 / 0.2) 50%, transparent),
+        radial-gradient(50% 42% at 50% 59%, oklch(84% 0.11 80 / 0.25), transparent);
+    opacity: calc(sin(var(--xg) * 180deg));
+    transform: translateY(calc(var(--xg) * -12px)) scale(calc(0.8 + var(--xg) * 0.25));
+}
+@media (min-width: 768px) { main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv { --ft: 226px; } }
+@container style(--xr: 1) { main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv:not([open]) > summary::after { content: "Merry Christmas, always" !important; } }
+@media (prefers-reduced-motion: reduce) { main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv:not([open])::after { display: none; } }
+
+/* カードのツリーにも星くず */
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary::before {
+    color: oklch(94% 0.06 90);
+    filter: drop-shadow(0 0 0.4px oklch(95% 0.05 90)) drop-shadow(0 0 1.5px oklch(92% 0.09 88 / 0.95)) drop-shadow(0 0 5px oklch(86% 0.11 82 / 0.8));
+}
+main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary > span {
+    --k: 1.232; --cy: 56px; --pt: 300px;
+    margin-top: calc(var(--pt) * -1); padding-top: var(--pt);
+    background:
+        radial-gradient(circle at calc(50% + var(--k) * -10.6px) calc(var(--cy) + var(--k) * 42.5px), oklch(94% 0.06 90 / 0.53) 0 0.34px, oklch(88% 0.09 85 / 0.12) 0.61px, transparent 1.16px),
+        radial-gradient(circle at calc(50% + var(--k) * 20.9px) calc(var(--cy) + var(--k) * 90.1px), oklch(88% 0.1 85 / 0.83) 0 0.50px, oklch(88% 0.09 85 / 0.12) 0.90px, transparent 1.70px),
+        radial-gradient(circle at calc(50% + var(--k) * 21.9px) calc(var(--cy) + var(--k) * 88.4px), oklch(98% 0.02 92 / 0.86) 0 0.39px, oklch(88% 0.09 85 / 0.12) 0.70px, transparent 1.33px),
+        radial-gradient(circle at calc(50% + var(--k) * 30.6px) calc(var(--cy) + var(--k) * 124.7px), oklch(94% 0.06 90 / 0.46) 0 0.61px, oklch(88% 0.09 85 / 0.12) 1.10px, transparent 2.09px),
+        radial-gradient(circle at calc(50% + var(--k) * -11.8px) calc(var(--cy) + var(--k) * 121.9px), oklch(88% 0.1 85 / 0.58) 0 0.61px, oklch(88% 0.09 85 / 0.12) 1.10px, transparent 2.08px),
+        radial-gradient(circle at calc(50% + var(--k) * 16.8px) calc(var(--cy) + var(--k) * 81.9px), oklch(98% 0.02 92 / 0.90) 0 1.07px, oklch(88% 0.09 85 / 0.25) 1.92px, transparent 3.63px),
+        radial-gradient(circle at calc(50% + var(--k) * -31.8px) calc(var(--cy) + var(--k) * 125.9px), oklch(94% 0.06 90 / 0.73) 0 0.52px, oklch(88% 0.09 85 / 0.12) 0.93px, transparent 1.77px),
+        radial-gradient(circle at calc(50% + var(--k) * -12.0px) calc(var(--cy) + var(--k) * 117.6px), oklch(88% 0.1 85 / 0.90) 0 0.98px, oklch(88% 0.09 85 / 0.25) 1.77px, transparent 3.34px),
+        radial-gradient(circle at calc(50% + var(--k) * -32.8px) calc(var(--cy) + var(--k) * 101.7px), oklch(98% 0.02 92 / 0.51) 0 0.45px, oklch(88% 0.09 85 / 0.12) 0.80px, transparent 1.52px),
+        radial-gradient(circle at calc(50% + var(--k) * -37.7px) calc(var(--cy) + var(--k) * 137.2px), oklch(94% 0.06 90 / 0.87) 0 0.49px, oklch(88% 0.09 85 / 0.12) 0.88px, transparent 1.66px),
+        radial-gradient(circle at calc(50% + var(--k) * 26.1px) calc(var(--cy) + var(--k) * 99.6px), oklch(88% 0.1 85 / 0.57) 0 0.67px, oklch(88% 0.09 85 / 0.12) 1.21px, transparent 2.29px),
+        radial-gradient(circle at calc(50% + var(--k) * -44.8px) calc(var(--cy) + var(--k) * 126.8px), oklch(98% 0.02 92 / 0.76) 0 0.65px, oklch(88% 0.09 85 / 0.12) 1.17px, transparent 2.21px),
+        radial-gradient(circle at calc(50% + var(--k) * 34.1px) calc(var(--cy) + var(--k) * 125.3px), oklch(94% 0.06 90 / 0.86) 0 0.54px, oklch(88% 0.09 85 / 0.12) 0.97px, transparent 1.84px),
+        radial-gradient(circle at calc(50% + var(--k) * -41.3px) calc(var(--cy) + var(--k) * 133.2px), oklch(88% 0.1 85 / 0.74) 0 0.43px, oklch(88% 0.09 85 / 0.12) 0.78px, transparent 1.47px),
+        radial-gradient(circle at calc(50% + var(--k) * -3.6px) calc(var(--cy) + var(--k) * 64.4px), oklch(98% 0.02 92 / 0.84) 0 0.48px, oklch(88% 0.09 85 / 0.12) 0.87px, transparent 1.64px),
+        radial-gradient(circle at calc(50% + var(--k) * 13.4px) calc(var(--cy) + var(--k) * 63.0px), oklch(94% 0.06 90 / 0.63) 0 0.64px, oklch(88% 0.09 85 / 0.12) 1.15px, transparent 2.18px),
+        radial-gradient(circle at calc(50% + var(--k) * -28.3px) calc(var(--cy) + var(--k) * 106.6px), oklch(88% 0.1 85 / 0.46) 0 0.61px, oklch(88% 0.09 85 / 0.12) 1.10px, transparent 2.08px),
+        radial-gradient(circle at calc(50% + var(--k) * 31.6px) calc(var(--cy) + var(--k) * 109.9px), oklch(98% 0.02 92 / 0.90) 0 1.09px, oklch(88% 0.09 85 / 0.25) 1.95px, transparent 3.69px),
+        radial-gradient(circle at calc(50% + var(--k) * -36.3px) calc(var(--cy) + var(--k) * 117.0px), oklch(94% 0.06 90 / 0.71) 0 0.61px, oklch(88% 0.09 85 / 0.12) 1.10px, transparent 2.07px),
+        radial-gradient(circle at calc(50% + var(--k) * 15.2px) calc(var(--cy) + var(--k) * 129.6px), oklch(88% 0.1 85 / 0.90) 0 0.36px, oklch(88% 0.09 85 / 0.12) 0.65px, transparent 1.22px),
+        radial-gradient(circle at calc(50% + var(--k) * 27.5px) calc(var(--cy) + var(--k) * 120.2px), oklch(98% 0.02 92 / 0.69) 0 0.61px, oklch(88% 0.09 85 / 0.12) 1.10px, transparent 2.08px),
+        radial-gradient(circle at calc(50% + var(--k) * -9.8px) calc(var(--cy) + var(--k) * 75.9px), oklch(94% 0.06 90 / 0.49) 0 0.34px, oklch(88% 0.09 85 / 0.12) 0.60px, transparent 1.14px),
+        radial-gradient(circle at calc(50% + var(--k) * -31.8px) calc(var(--cy) + var(--k) * 93.7px), oklch(88% 0.1 85 / 0.82) 0 0.36px, oklch(88% 0.09 85 / 0.12) 0.64px, transparent 1.22px),
+        radial-gradient(circle at calc(50% + var(--k) * -23.0px) calc(var(--cy) + var(--k) * 84.4px), oklch(98% 0.02 92 / 0.72) 0 0.45px, oklch(88% 0.09 85 / 0.12) 0.81px, transparent 1.53px),
+        radial-gradient(circle at calc(50% + var(--k) * 17.2px) calc(var(--cy) + var(--k) * 131.1px), oklch(94% 0.06 90 / 0.70) 0 0.75px, oklch(88% 0.09 85 / 0.12) 1.35px, transparent 2.54px),
+        radial-gradient(circle at calc(50% + var(--k) * 14.9px) calc(var(--cy) + var(--k) * 92.8px), oklch(88% 0.1 85 / 0.58) 0 0.58px, oklch(88% 0.09 85 / 0.12) 1.04px, transparent 1.97px),
+        radial-gradient(circle at calc(50% + var(--k) * 2.1px) calc(var(--cy) + var(--k) * 33.5px), oklch(98% 0.02 92 / 0.79) 0 0.57px, oklch(88% 0.09 85 / 0.12) 1.03px, transparent 1.94px),
+        radial-gradient(circle at calc(50% + var(--k) * 31.9px) calc(var(--cy) + var(--k) * 110.0px), oklch(94% 0.06 90 / 0.58) 0 0.50px, oklch(88% 0.09 85 / 0.12) 0.91px, transparent 1.71px),
+        radial-gradient(circle at calc(50% + var(--k) * -34.1px) calc(var(--cy) + var(--k) * 125.6px), oklch(88% 0.1 85 / 0.77) 0 0.74px, oklch(88% 0.09 85 / 0.12) 1.33px, transparent 2.52px),
+        radial-gradient(circle at calc(50% + var(--k) * -20.6px) calc(var(--cy) + var(--k) * 68.2px), oklch(98% 0.02 92 / 0.54) 0 0.75px, oklch(88% 0.09 85 / 0.12) 1.36px, transparent 2.56px),
+        radial-gradient(circle at calc(50% + var(--k) * -32.1px) calc(var(--cy) + var(--k) * 124.7px), oklch(94% 0.06 90 / 0.72) 0 0.52px, oklch(88% 0.09 85 / 0.12) 0.94px, transparent 1.78px),
+        radial-gradient(circle at calc(50% + var(--k) * 33.3px) calc(var(--cy) + var(--k) * 117.9px), oklch(88% 0.1 85 / 0.63) 0 0.55px, oklch(88% 0.09 85 / 0.12) 0.98px, transparent 1.86px),
+        radial-gradient(circle at calc(50% + var(--k) * -44.8px) calc(var(--cy) + var(--k) * 125.8px), oklch(98% 0.02 92 / 0.90) 0 1.15px, oklch(88% 0.09 85 / 0.25) 2.08px, transparent 3.92px),
+        radial-gradient(circle at calc(50% + var(--k) * -45.4px) calc(var(--cy) + var(--k) * 137.2px), oklch(94% 0.06 90 / 0.82) 0 0.51px, oklch(88% 0.09 85 / 0.12) 0.92px, transparent 1.73px),
+        radial-gradient(circle at calc(50% + var(--k) * 7.2px) calc(var(--cy) + var(--k) * 78.7px), oklch(88% 0.1 85 / 0.80) 0 0.71px, oklch(88% 0.09 85 / 0.12) 1.28px, transparent 2.42px),
+        radial-gradient(circle at calc(50% + var(--k) * -18.5px) calc(var(--cy) + var(--k) * 65.5px), oklch(98% 0.02 92 / 0.49) 0 0.59px, oklch(88% 0.09 85 / 0.12) 1.06px, transparent 2.00px),
+        radial-gradient(circle at calc(50% + var(--k) * 30.9px) calc(var(--cy) + var(--k) * 124.8px), oklch(94% 0.06 90 / 0.63) 0 0.51px, oklch(88% 0.09 85 / 0.12) 0.92px, transparent 1.74px),
+        radial-gradient(circle at calc(50% + var(--k) * -9.3px) calc(var(--cy) + var(--k) * 68.6px), oklch(88% 0.1 85 / 0.59) 0 0.52px, oklch(88% 0.09 85 / 0.12) 0.94px, transparent 1.78px),
+        radial-gradient(circle at calc(50% + var(--k) * 24.1px) calc(var(--cy) + var(--k) * 85.5px), oklch(98% 0.02 92 / 0.67) 0 0.45px, oklch(88% 0.09 85 / 0.12) 0.81px, transparent 1.53px),
+        radial-gradient(circle at calc(50% + var(--k) * -24.6px) calc(var(--cy) + var(--k) * 78.1px), oklch(94% 0.06 90 / 0.64) 0 0.47px, oklch(88% 0.09 85 / 0.12) 0.85px, transparent 1.60px),
+        radial-gradient(circle at calc(50% + var(--k) * -35.0px) calc(var(--cy) + var(--k) * 113.3px), oklch(88% 0.1 85 / 0.68) 0 0.64px, oklch(88% 0.09 85 / 0.12) 1.16px, transparent 2.19px),
+        radial-gradient(circle at calc(50% + var(--k) * -25.8px) calc(var(--cy) + var(--k) * 92.2px), oklch(98% 0.02 92 / 0.78) 0 0.60px, oklch(88% 0.09 85 / 0.12) 1.09px, transparent 2.06px),
+        radial-gradient(circle at calc(50% + var(--k) * -38.6px) calc(var(--cy) + var(--k) * 131.3px), oklch(94% 0.06 90 / 0.67) 0 0.55px, oklch(88% 0.09 85 / 0.12) 0.99px, transparent 1.86px),
+        radial-gradient(circle at calc(50% + var(--k) * 9.6px) calc(var(--cy) + var(--k) * 56.6px), oklch(88% 0.1 85 / 0.85) 0 0.71px, oklch(88% 0.09 85 / 0.12) 1.28px, transparent 2.41px),
+        radial-gradient(circle at calc(50% + var(--k) * 8.7px) calc(var(--cy) + var(--k) * 55.7px), oklch(98% 0.02 92 / 0.82) 0 0.47px, oklch(88% 0.09 85 / 0.12) 0.85px, transparent 1.61px),
+        radial-gradient(circle at calc(50% + var(--k) * -28.1px) calc(var(--cy) + var(--k) * 78.7px), oklch(94% 0.06 90 / 0.52) 0 0.47px, oklch(88% 0.09 85 / 0.12) 0.84px, transparent 1.59px),
+        radial-gradient(circle at calc(50% + var(--k) * -36.0px) calc(var(--cy) + var(--k) * 98.4px), oklch(88% 0.1 85 / 0.53) 0 0.70px, oklch(88% 0.09 85 / 0.12) 1.26px, transparent 2.37px),
+        radial-gradient(circle at calc(50% + var(--k) * -25.8px) calc(var(--cy) + var(--k) * 130.1px), oklch(98% 0.02 92 / 0.45) 0 0.76px, oklch(88% 0.09 85 / 0.12) 1.37px, transparent 2.59px),
+        radial-gradient(circle at calc(50% + var(--k) * -8.7px) calc(var(--cy) + var(--k) * 117.1px), oklch(94% 0.06 90 / 0.90) 0 0.93px, oklch(88% 0.09 85 / 0.25) 1.67px, transparent 3.15px),
+        radial-gradient(circle at calc(50% + var(--k) * -38.4px) calc(var(--cy) + var(--k) * 136.9px), oklch(88% 0.1 85 / 0.80) 0 0.74px, oklch(88% 0.09 85 / 0.12) 1.33px, transparent 2.50px),
+        radial-gradient(circle at calc(50% + var(--k) * 25.8px) calc(var(--cy) + var(--k) * 94.4px), oklch(98% 0.02 92 / 0.61) 0 0.58px, oklch(88% 0.09 85 / 0.12) 1.05px, transparent 1.98px),
+        radial-gradient(circle at calc(50% + var(--k) * -26.8px) calc(var(--cy) + var(--k) * 102.2px), oklch(94% 0.06 90 / 0.65) 0 0.56px, oklch(88% 0.09 85 / 0.12) 1.01px, transparent 1.91px),
+        radial-gradient(circle at calc(50% + var(--k) * 2.2px) calc(var(--cy) + var(--k) * 84.7px), oklch(88% 0.1 85 / 0.68) 0 0.71px, oklch(88% 0.09 85 / 0.12) 1.27px, transparent 2.40px),
+        radial-gradient(circle at calc(50% + var(--k) * -40.1px) calc(var(--cy) + var(--k) * 122.8px), oklch(98% 0.02 92 / 0.76) 0 0.45px, oklch(88% 0.09 85 / 0.12) 0.81px, transparent 1.53px),
+        radial-gradient(circle at calc(50% + var(--k) * -40.9px) calc(var(--cy) + var(--k) * 126.3px), oklch(94% 0.06 90 / 0.62) 0 0.51px, oklch(88% 0.09 85 / 0.12) 0.91px, transparent 1.73px),
+        radial-gradient(circle at calc(50% + var(--k) * -10.6px) calc(var(--cy) + var(--k) * 63.8px), oklch(88% 0.1 85 / 0.58) 0 0.67px, oklch(88% 0.09 85 / 0.12) 1.21px, transparent 2.28px),
+        radial-gradient(circle at calc(50% + var(--k) * 5.9px) calc(var(--cy) + var(--k) * 52.3px), oklch(98% 0.02 92 / 0.74) 0 0.72px, oklch(88% 0.09 85 / 0.12) 1.30px, transparent 2.46px),
+        radial-gradient(circle at calc(50% + var(--k) * 22.6px) calc(var(--cy) + var(--k) * 126.6px), oklch(94% 0.06 90 / 0.90) 0 1.03px, oklch(88% 0.09 85 / 0.25) 1.85px, transparent 3.50px),
+        radial-gradient(circle at calc(50% + var(--k) * -5.3px) calc(var(--cy) + var(--k) * 135.8px), oklch(88% 0.1 85 / 0.48) 0 0.71px, oklch(88% 0.09 85 / 0.12) 1.27px, transparent 2.41px),
+        radial-gradient(circle at calc(50% + var(--k) * -45.2px) calc(var(--cy) + var(--k) * 130.8px), oklch(98% 0.02 92 / 0.77) 0 0.39px, oklch(88% 0.09 85 / 0.12) 0.70px, transparent 1.32px),
+        radial-gradient(circle at calc(50% + var(--k) * -6.6px) calc(var(--cy) + var(--k) * 31.3px), oklch(94% 0.06 90 / 0.49) 0 0.62px, oklch(88% 0.09 85 / 0.12) 1.12px, transparent 2.11px),
+        radial-gradient(circle at calc(50% + var(--k) * -21.6px) calc(var(--cy) + var(--k) * 136.8px), oklch(88% 0.1 85 / 0.64) 0 0.76px, oklch(88% 0.09 85 / 0.12) 1.37px, transparent 2.60px),
+        radial-gradient(circle at calc(50% + var(--k) * -50.7px) calc(var(--cy) + var(--k) * 135.8px), oklch(98% 0.02 92 / 0.75) 0 0.35px, oklch(88% 0.09 85 / 0.12) 0.64px, transparent 1.20px),
+        radial-gradient(circle at calc(50% + var(--k) * -31.9px) calc(var(--cy) + var(--k) * 111.5px), oklch(94% 0.06 90 / 0.90) 0 1.12px, oklch(88% 0.09 85 / 0.25) 2.01px, transparent 3.81px),
+        radial-gradient(circle at calc(50% + var(--k) * -21.7px) calc(var(--cy) + var(--k) * 83.0px), oklch(88% 0.1 85 / 0.74) 0 0.66px, oklch(88% 0.09 85 / 0.12) 1.18px, transparent 2.23px),
+        radial-gradient(circle at calc(50% + var(--k) * 4.5px) calc(var(--cy) + var(--k) * 37.9px), oklch(98% 0.02 92 / 0.50) 0 0.37px, oklch(88% 0.09 85 / 0.12) 0.67px, transparent 1.26px),
+        radial-gradient(circle at calc(50% + var(--k) * -17.8px) calc(var(--cy) + var(--k) * 65.2px), oklch(94% 0.06 90 / 0.58) 0 0.59px, oklch(88% 0.09 85 / 0.12) 1.06px, transparent 1.99px),
+        radial-gradient(circle at calc(50% + var(--k) * -21.1px) calc(var(--cy) + var(--k) * 79.5px), oklch(88% 0.1 85 / 0.47) 0 0.50px, oklch(88% 0.09 85 / 0.12) 0.89px, transparent 1.69px),
+        radial-gradient(circle at calc(50% + var(--k) * 30.5px) calc(var(--cy) + var(--k) * 106.1px), oklch(98% 0.02 92 / 0.61) 0 0.33px, oklch(88% 0.09 85 / 0.12) 0.60px, transparent 1.13px),
+        radial-gradient(circle at calc(50% + var(--k) * -24.9px) calc(var(--cy) + var(--k) * 85.5px), oklch(94% 0.06 90 / 0.48) 0 0.65px, oklch(88% 0.09 85 / 0.12) 1.18px, transparent 2.23px),
+        radial-gradient(circle at calc(50% + var(--k) * 15.0px) calc(var(--cy) + var(--k) * 141.3px), oklch(88% 0.1 85 / 0.81) 0 0.48px, oklch(88% 0.09 85 / 0.12) 0.87px, transparent 1.64px),
+        radial-gradient(circle at calc(50% + var(--k) * -16.9px) calc(var(--cy) + var(--k) * 111.9px), oklch(98% 0.02 92 / 0.83) 0 0.61px, oklch(88% 0.09 85 / 0.12) 1.10px, transparent 2.08px),
+        radial-gradient(circle at calc(50% + var(--k) * 36.8px) calc(var(--cy) + var(--k) * 137.6px), oklch(94% 0.06 90 / 0.47) 0 0.54px, oklch(88% 0.09 85 / 0.12) 0.97px, transparent 1.84px),
+        radial-gradient(circle at calc(50% + var(--k) * 13.6px) calc(var(--cy) + var(--k) * 80.5px), oklch(88% 0.1 85 / 0.45) 0 0.57px, oklch(88% 0.09 85 / 0.12) 1.03px, transparent 1.95px),
+        radial-gradient(circle at calc(50% + var(--k) * 24.7px) calc(var(--cy) + var(--k) * 84.6px), oklch(98% 0.02 92 / 0.80) 0 0.68px, oklch(88% 0.09 85 / 0.12) 1.22px, transparent 2.30px),
+        radial-gradient(circle at calc(50% + var(--k) * -37.6px) calc(var(--cy) + var(--k) * 111.0px), oklch(94% 0.06 90 / 0.69) 0 0.70px, oklch(88% 0.09 85 / 0.12) 1.26px, transparent 2.39px),
+        radial-gradient(circle at calc(50% + var(--k) * -41.3px) calc(var(--cy) + var(--k) * 131.0px), oklch(88% 0.1 85 / 0.90) 0 1.22px, oklch(88% 0.09 85 / 0.25) 2.20px, transparent 4.15px),
+        radial-gradient(circle at calc(50% + var(--k) * -9.1px) calc(var(--cy) + var(--k) * 68.7px), oklch(98% 0.02 92 / 0.90) 0 1.02px, oklch(88% 0.09 85 / 0.25) 1.83px, transparent 3.46px),
+        radial-gradient(circle at calc(50% + var(--k) * -14.8px) calc(var(--cy) + var(--k) * 79.2px), oklch(94% 0.06 90 / 0.50) 0 0.74px, oklch(88% 0.09 85 / 0.12) 1.33px, transparent 2.51px),
+        radial-gradient(circle at calc(50% + var(--k) * -43.0px) calc(var(--cy) + var(--k) * 121.6px), oklch(88% 0.1 85 / 0.75) 0 0.47px, oklch(88% 0.09 85 / 0.12) 0.84px, transparent 1.59px),
+        radial-gradient(circle at calc(50% + var(--k) * -23.9px) calc(var(--cy) + var(--k) * 139.8px), oklch(98% 0.02 92 / 0.46) 0 0.36px, oklch(88% 0.09 85 / 0.12) 0.65px, transparent 1.22px),
+        radial-gradient(circle at calc(50% + var(--k) * -8.2px) calc(var(--cy) + var(--k) * 60.6px), oklch(94% 0.06 90 / 0.62) 0 0.72px, oklch(88% 0.09 85 / 0.12) 1.29px, transparent 2.44px),
+        radial-gradient(circle at calc(50% + var(--k) * -20.8px) calc(var(--cy) + var(--k) * 73.3px), oklch(88% 0.1 85 / 0.72) 0 0.76px, oklch(88% 0.09 85 / 0.12) 1.36px, transparent 2.57px),
+        radial-gradient(circle at calc(50% + var(--k) * 16.9px) calc(var(--cy) + var(--k) * 74.0px), oklch(98% 0.02 92 / 0.77) 0 0.59px, oklch(88% 0.09 85 / 0.12) 1.06px, transparent 2.00px),
+        radial-gradient(circle at calc(50% + var(--k) * -30.3px) calc(var(--cy) + var(--k) * 104.0px), oklch(94% 0.06 90 / 0.67) 0 0.39px, oklch(88% 0.09 85 / 0.12) 0.70px, transparent 1.31px),
+        radial-gradient(circle at calc(50% + var(--k) * 21.4px) calc(var(--cy) + var(--k) * 79.5px), oklch(88% 0.1 85 / 0.84) 0 0.52px, oklch(88% 0.09 85 / 0.12) 0.93px, transparent 1.76px),
+        radial-gradient(circle at calc(50% + var(--k) * -1.3px) calc(var(--cy) + var(--k) * 77.3px), oklch(98% 0.02 92 / 0.60) 0 0.47px, oklch(88% 0.09 85 / 0.12) 0.85px, transparent 1.60px),
+        radial-gradient(circle at calc(50% + var(--k) * -17.7px) calc(var(--cy) + var(--k) * 88.3px), oklch(94% 0.06 90 / 0.89) 0 0.35px, oklch(88% 0.09 85 / 0.12) 0.63px, transparent 1.20px),
+        radial-gradient(circle at calc(50% + var(--k) * 38.5px) calc(var(--cy) + var(--k) * 122.1px), oklch(88% 0.1 85 / 0.75) 0 0.58px, oklch(88% 0.09 85 / 0.12) 1.04px, transparent 1.96px),
+        radial-gradient(circle at calc(50% + var(--k) * -41.1px) calc(var(--cy) + var(--k) * 137.6px), oklch(98% 0.02 92 / 0.74) 0 0.47px, oklch(88% 0.09 85 / 0.12) 0.85px, transparent 1.60px),
+        radial-gradient(circle at calc(50% + var(--k) * 30.4px) calc(var(--cy) + var(--k) * 105.6px), oklch(94% 0.06 90 / 0.50) 0 0.44px, oklch(88% 0.09 85 / 0.12) 0.80px, transparent 1.50px),
+        radial-gradient(circle at calc(50% + var(--k) * -33.3px) calc(var(--cy) + var(--k) * 106.8px), oklch(88% 0.1 85 / 0.77) 0 0.44px, oklch(88% 0.09 85 / 0.12) 0.79px, transparent 1.50px),
+        radial-gradient(circle at calc(50% + var(--k) * 18.3px) calc(var(--cy) + var(--k) * 75.6px), oklch(98% 0.02 92 / 0.85) 0 0.45px, oklch(88% 0.09 85 / 0.12) 0.81px, transparent 1.53px),
+        radial-gradient(circle at calc(50% + var(--k) * 37.2px) calc(var(--cy) + var(--k) * 120.0px), oklch(94% 0.06 90 / 0.83) 0 0.57px, oklch(88% 0.09 85 / 0.12) 1.02px, transparent 1.93px),
+        radial-gradient(circle at calc(50% + var(--k) * -47.9px) calc(var(--cy) + var(--k) * 140.3px), oklch(88% 0.1 85 / 0.48) 0 0.71px, oklch(88% 0.09 85 / 0.12) 1.28px, transparent 2.42px);
+}
+@media (min-width: 768px) { main.lib.xm.xm details.mv[open] > .xm-cd > .xm-cv.xm-cv.xm-cv.xm-cv.xm-cv.xm-cv > summary > span { --k: 1.0714; --cy: 49.1px; --pt: 265px; } }
