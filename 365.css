@@ -18520,6 +18520,154 @@ details.tc .tc-sub {
     translate: none;
 }
 
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg {
+    overflow: visible;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg::after {
+    content: none;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st {
+    display: grid;
+    perspective: 2200px;
+    transform: none;
+    transition: none;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div {
+    position: relative;
+    z-index: calc(12 - var(--pn, 1));
+    grid-area: 1 / 1;
+    width: 100%;
+    background-color: var(--pp);
+    border-radius: 3px;
+    transform-origin: 0 50%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: transform 1.3s cubic-bezier(0.36, 0.08, 0.36, 1), filter 1.3s ease, box-shadow 1.3s ease, visibility 0s;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(2) {
+    --pn: 2;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(3) {
+    --pn: 3;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(4) {
+    --pn: 4;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(5) {
+    --pn: 5;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(6) {
+    --pn: 6;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(7) {
+    --pn: 7;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(8) {
+    --pn: 8;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(9) {
+    --pn: 9;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(10) {
+    --pn: 10;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:nth-child(11) {
+    --pn: 11;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:not(:first-child)::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.nb.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:not(:first-child)::before {
+    content: "";
+    background: repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--black) 6%, transparent) 25px 26px) 0 0 / 100% round(down, 100% - 40px, 26px) no-repeat;
+}
+
+.nb.nb.nb.sb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:not(:first-child)::before {
+    content: "";
+    background: radial-gradient(circle, color-mix(in srgb, var(--dotc, var(--cl)) 24%, transparent) 0.8px, transparent 1.2px) 0 0 / 13px 13px;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg > .nb-st > div:not(:first-child)::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid color-mix(in srgb, var(--ch) 15%, transparent);
+    background:
+        linear-gradient(var(--gl2), var(--gl2)) left 0 top 0 / 6px 1px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) left 0 top 0 / 1px 6px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) left 2px top 2px / 2px 2px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) right 0 top 0 / 6px 1px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) right 0 top 0 / 1px 6px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) right 2px top 2px / 2px 2px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) left 0 bottom 0 / 6px 1px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) left 0 bottom 0 / 1px 6px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) left 2px bottom 2px / 2px 2px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) right 0 bottom 0 / 6px 1px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) right 0 bottom 0 / 1px 6px no-repeat,
+        linear-gradient(var(--gl2), var(--gl2)) right 2px bottom 2px / 2px 2px no-repeat;
+    pointer-events: none;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(1)[open]) > .nb-pg > .nb-st > div:nth-child(1),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(2)[open]) > .nb-pg > .nb-st > div:nth-child(2),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(3)[open]) > .nb-pg > .nb-st > div:nth-child(3),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(4)[open]) > .nb-pg > .nb-st > div:nth-child(4),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(5)[open]) > .nb-pg > .nb-st > div:nth-child(5),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(6)[open]) > .nb-pg > .nb-st > div:nth-child(6),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(7)[open]) > .nb-pg > .nb-st > div:nth-child(7),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(8)[open]) > .nb-pg > .nb-st > div:nth-child(8),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(9)[open]) > .nb-pg > .nb-st > div:nth-child(9),
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details:nth-child(10)[open]) > .nb-pg > .nb-st > div:nth-child(10) {
+    visibility: hidden;
+    transform: rotateY(-92deg);
+    filter: brightness(0.84);
+    box-shadow: 10px 0 26px 2px oklch(0% 0 0 / 0.4);
+    transition-delay: 0s, 0s, 0s, 1.1s;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details > summary {
+    animation: nb-in 0.5s ease 0.8s backwards;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details[open] > summary,
+.nb.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details[open]) > .nb-bt::after {
+    animation: nb-in-b 0.5s ease 0.8s backwards;
+}
+
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details[open]) > .nb-pg::before {
+    transition: opacity 0.5s ease 0.8s;
+}
+
+@keyframes nb-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes nb-in-b {
+    from {
+        opacity: 0;
+    }
+}
+
 @media (max-width: 350px) {
     .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-hd::before {
         content: none;
@@ -18530,15 +18678,27 @@ details.tc .tc-sub {
     }
 }
 
-@media (min-width: 768px) {
+@media (max-width: 767px) {
     .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *),
     .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div.n {
-        --nfs: 1em;
+        --nfs: 0.931em;
     }
 
     .nb.nb.g:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *),
     .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div.g {
-        --nfs: 0.95em;
+        --nfs: 0.855em;
+    }
+}
+
+@media (min-width: 768px) {
+    .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *),
+    .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div.n {
+        --nfs: 0.969em;
+    }
+
+    .nb.nb.g:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *),
+    .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div.g {
+        --nfs: 0.903em;
     }
 
     .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) {
