@@ -18196,7 +18196,7 @@ details.tc .tc-sub {
 
 .nb.bk.ex .nb-st > div:first-child::after {
     --gd: oklch(72% 0.03 80);
-    --sky: oklch(73% 0.022 240);
+    --sky: oklch(72% 0.05 240);
 }
 
 .nb.bk.ex .nb-st > div:not(:first-child) {
@@ -18643,7 +18643,8 @@ details.tc .tc-sub {
     transition-delay: 0s, 0s, 0s, 1.1s;
 }
 
-.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details > summary {
+.nb.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details > summary,
+.nb.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::after {
     animation: nb-in 0.5s ease 0.8s backwards;
 }
 
