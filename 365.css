@@ -18292,7 +18292,7 @@ details.tc .tc-sub {
 
 .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::before,
 .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::before {
-    --dc: oklch(76% 0.12 238);
+    --dc: oklch(72% 0.075 240);
     padding-left: 13px;
     background: radial-gradient(circle at 3px 50%, var(--dc) 2.2px, transparent 2.8px) no-repeat;
     transition: opacity 0.6s ease;
@@ -18300,7 +18300,7 @@ details.tc .tc-sub {
 
 .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::before {
     content: "Nanami";
-    --dc: oklch(80% 0.115 82);
+    --dc: oklch(79% 0.075 100);
     grid-row: 3;
     grid-column: 1;
     justify-self: end;
