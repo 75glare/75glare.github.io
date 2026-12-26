@@ -3469,7 +3469,7 @@ details.ck-row > summary span {
     const nbMax = () => (nb.paper !== 'bk' || nb.tab !== 'top' ? 10 : 8);
     $('sky-section').insertAdjacentHTML('afterend', `
         <div id="nb-section">
-        <p class="hint">タブを押すと、ページが横にすべってめくれるノートだよ。最初は表紙が出ていて、ページはタブが右なら 10 枚、上なら 8 枚、方眼の点と無地なら 10 枚まで足せる。</p>
+        <p class="hint">タブを押すと、ページが横にすべってめくれるノートだよ。最初は表紙が出ていて、ページはタブが右なら 10 枚、上なら 8 枚、方眼の点と無地なら 10 枚まで足せる。日記の箱に入れずにそのまま貼ると、時計みたいな台がついて、タブの代わりに下の OPEN・NEXT・BACK でめくる形になるよ。</p>
         <p class="tw-step">① 前のノートを直す・相手のノートに落書きするときは、その書き込みを貼る<span class="tw-opt">（新しく作るなら空けておく）</span></p>
         <textarea id="nb-src" class="short no-grow src-paste" spellcheck="false" placeholder="ノートが入った書き込みの、編集画面の本文をまるごと貼る"></textarea>
         <p class="hint">ここに貼ってから「本文のノートを読み込む」を押して、直したり、ページの「落書き」に書いたりして「読み込んだノートを書き直す」を押すと、直したページが出てくるよ。できたものを、編集画面の本文とまるごと入れ替えてね。新しく作るときは空けておけば、ノートだけが出てくるから、本文に貼ってね。</p>
@@ -3492,7 +3492,7 @@ details.ck-row > summary span {
         </div>
         <div class="row">
             <div><p>持ち主</p><input id="nb-owner" type="text" autocomplete="off"></div>
-            <div><p>表紙の小さな字</p><input id="nb-hint" type="text" autocomplete="off" placeholder="Choose a date"></div>
+            <div><p>表紙の小さな字</p><input id="nb-hint" type="text" autocomplete="off" placeholder="例：Choose a date（空なら出ない）"></div>
         </div>
         <p style="margin-top: 14px;">書くページ</p>
         <div class="tools" id="nb-pick-row"><span id="nb-pick" style="display: contents;"></span><button type="button" id="nb-add">＋ ページを足す</button></div>
@@ -3597,7 +3597,7 @@ details.ck-row > summary span {
             const tx = txt.length ? (nb.quote ? `<blockquote>${txt.join('')}</blockquote>` : txt.map((l) => `<p>${l}</p>`).join('')) : '';
             return `${open}${t(pg.line) ? `<small>${t(pg.line)}</small>` : ''}${t(pg.title) ? `<b>${t(pg.title)}</b>` : ''}${t(pg.sub) ? `<small>${t(pg.sub)}</small>` : ''}${dl}${tx}${rkOf(pg)}</div>`;
         }).join('');
-        const cover = `<div><span class="nb-lb"><b>${v('nb-name')}</b><i>${v('nb-owner')}</i><small>${v('nb-hint')}</small></span></div>`;
+        const cover = `<div><span class="nb-lb"><b>${v('nb-name')}</b><i>${v('nb-owner')}</i>${t($('nb-hint').value) ? `<small>${t($('nb-hint').value)}</small>` : ''}</span></div>`;
         return `<div class="${cls}"><div class="nb-hd">${v('nb-hd')}</div><div class="nb-bt">${tabs}</div><div class="nb-pg"><div class="nb-st">${cover}${body}</div></div></div>`;
     }
 

@@ -18233,6 +18233,310 @@ details.tc .tc-sub {
         linear-gradient(in oklch 180deg, oklch(36% 0.045 230 / 0.5), transparent 55%, oklch(26% 0.05 240 / 0.5));
 }
 
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) {
+    --rl: color-mix(in srgb, var(--black) 14%, transparent);
+    --lb: color-mix(in srgb, var(--black) 66%, transparent);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 21px auto;
+    width: auto;
+    margin: 2.85em 10px;
+    padding: 36.575px 30px 35.925px;
+    translate: none;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    box-shadow: var(--glass-top), inset 0 0 0 1px oklch(100% 0 0 / 0.07);
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-hd {
+    grid-row: 1;
+    grid-column: 1;
+    margin: 0 0 24px;
+    padding: 0 0 18.5px;
+    border-bottom: 1px solid var(--rl);
+    text-align: left;
+    color: var(--lb);
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-hd::after {
+    content: "Kept between the two of us.";
+    display: block;
+    margin-top: 9px;
+    font: 300 8.5px/1 var(--en-font);
+    letter-spacing: 0.12em;
+    text-transform: none;
+    color: color-mix(in srgb, var(--black) 50%, transparent);
+}
+
+.nb.nb.ex:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-hd::after {
+    content: "One page for you, one page for me.";
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-hd::before,
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::before,
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::before {
+    font: 300 8px/8px var(--en-font);
+    letter-spacing: 0.3em;
+    text-indent: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--black) 58%, transparent);
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-hd::before {
+    content: "Written by";
+    position: absolute;
+    bottom: calc(35.925px + 0.69em + 41.7px);
+    left: max(30px, 50% - 150px);
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::before,
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::before {
+    --dc: oklch(76% 0.12 238);
+    padding-left: 13px;
+    background: radial-gradient(circle at 3px 50%, var(--dc) 2.2px, transparent 2.8px) no-repeat;
+    transition: opacity 0.6s ease;
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::before {
+    content: "Nanami";
+    --dc: oklch(80% 0.115 82);
+    grid-row: 3;
+    grid-column: 1;
+    justify-self: end;
+    margin: 13px 0 0;
+    margin-right: calc(max(0px, 50% - 150px) - 0.15em);
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::before {
+    content: "Gojo";
+    position: absolute;
+    right: 73px;
+    bottom: -21px;
+}
+
+.nb.nb.g:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::before,
+.nb.nb:not(.g, .ex):not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::before {
+    content: none;
+}
+
+.nb.nb.g:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::before {
+    right: -0.15em;
+}
+
+.nb.nb.ex:has(> .nb-bt > details.g[open]:last-child, > .nb-bt > details.g[open] + details:not([open])):not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::before,
+.nb.nb.ex:has(> .nb-bt > details.n[open]:last-child, > .nb-bt > details.n[open] + details:not([open])):not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::before {
+    opacity: 0.4;
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > :is(.nb-pg, .nb-bt) {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: center;
+    width: min(100%, 300px);
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::after {
+    content: "\2727\2002 Until the next page \2014  365\00D7 N";
+    grid-row: 4;
+    grid-column: 1;
+    margin-top: 18.5px;
+    padding-top: 21px;
+    margin-right: -0.3em;
+    background: linear-gradient(var(--rl), var(--rl)) 0 0 / calc(100% - 0.3em) 1px no-repeat;
+    font: 300 0.69em/1 var(--en-font);
+    letter-spacing: 0.4em;
+    text-indent: 0;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--lb);
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div:not(:first-child) {
+    min-height: auto;
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div > .nb-rk {
+    margin: 0 2px 0 auto;
+    rotate: -6deg;
+}
+
+.nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div:has(> .nb-rk):not(:first-child) {
+    padding-bottom: 58px;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) {
+    counter-reset: nb-p nb-a;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-pg {
+    background-size: 100% round(down, 100% - 40px, 26px), auto;
+    background-repeat: no-repeat;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt {
+    position: relative;
+    z-index: 3;
+    display: block;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details {
+    counter-increment: nb-a;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details[open] {
+    counter-increment: nb-a nb-p;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt.nb-bt > details > summary {
+    color: var(--lb);
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details > summary {
+    position: absolute;
+    bottom: 2px;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 109px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    pointer-events: auto;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details:not([open]):is(:first-child, [open] + details) > summary,
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details[open]:not(:has(+ details[open])) > summary {
+    display: flex;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details:not([open]) > summary {
+    right: 0;
+    padding-right: 21px;
+    justify-content: flex-end;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details[open] > summary {
+    left: 0;
+    padding-left: 21px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details:first-child:not([open]) > summary {
+    inset: 0;
+    align-items: flex-end;
+    height: auto;
+    padding: 0 34px 34px;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details > summary::before,
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details > summary::after,
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::after {
+    align-self: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font: 300 7.5px/8px var(--en-font);
+    letter-spacing: 0.3em;
+    text-indent: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: inherit;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details:not([open]) > summary::before {
+    content: "Next" !important;
+    position: static;
+    width: auto;
+    translate: none;
+    background: none;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details:first-child:not([open]) > summary::before {
+    content: "Open" !important;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details[open] > summary::before {
+    content: "Back" !important;
+    position: static;
+    width: auto;
+    translate: none;
+    background: none;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details > summary::after {
+    content: "";
+    width: 22px;
+    height: 6px;
+    background:
+        linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.7px), currentColor calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 100% 0 / 5px 50% no-repeat,
+        linear-gradient(to bottom right, transparent calc(50% - 0.7px), currentColor calc(50% - 0.45px) calc(50% + 0.45px), transparent calc(50% + 0.7px)) 100% 100% / 5px 50% no-repeat;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details:first-child:not([open]) > summary::before {
+    align-self: flex-end;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details:first-child:not([open]) > summary::after {
+    align-self: flex-end;
+    margin-bottom: 1px;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details[open] > summary::after {
+    rotate: 180deg;
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt::after {
+    content: counter(nb-p, decimal-leading-zero) " / " counter(nb-a, decimal-leading-zero);
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    translate: -50% 0;
+    color: var(--lb);
+}
+
+.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):not(:has(> .nb-bt > details[open])) > .nb-bt::after {
+    content: "Pages \2014  " counter(nb-a, decimal-leading-zero);
+    bottom: 34px;
+    left: 34px;
+    translate: none;
+}
+
+@media (max-width: 350px) {
+    .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-hd::before {
+        content: none;
+    }
+
+    .nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-bt > details:not(:first-child:not([open])) > summary::before {
+        content: "" !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) {
+        margin-inline: 8px;
+        padding-inline: 31.35px;
+    }
+}
+
 /* =======================================
     Eclipse
 ======================================= */
