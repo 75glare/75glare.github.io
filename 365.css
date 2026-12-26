@@ -18531,6 +18531,16 @@ details.tc .tc-sub {
 }
 
 @media (min-width: 768px) {
+    .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *),
+    .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div.n {
+        --nfs: 1em;
+    }
+
+    .nb.nb.g:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *),
+    .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) .nb-st > div.g {
+        --nfs: 0.95em;
+    }
+
     .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) {
         margin-inline: 8px;
         padding-inline: 31.35px;
@@ -27201,7 +27211,7 @@ main:has(> .bpk) > dl.il:not(.sg) .il-ds {
 }
 
 main:has(> .bpk) > dl.il:not(.sg) .il-ds::before {
-    content: "For two";
+    content: var(--bd, "For two");
     position: absolute;
     top: var(--oy);
     left: var(--ox);
