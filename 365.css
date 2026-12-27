@@ -20072,14 +20072,14 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
 
 .lr-dl > b:nth-child(1) {
     --z: 5px;
-    --c: oklch(95% 0.03 238);
-    --h: oklch(84% 0.07 238 / 0.8);
+    --c: oklch(90% 0.06 238);
+    --h: oklch(78% 0.11 238 / 0.85);
 }
 
 .lr-dl > b:nth-child(2) {
     --z: 5.4px;
-    --c: oklch(96% 0.035 90);
-    --h: oklch(86% 0.07 86 / 0.8);
+    --c: oklch(94% 0.065 96);
+    --h: oklch(87% 0.095 94 / 0.85);
 }
 
 .lr-dl > b:nth-child(3) {
@@ -20113,10 +20113,13 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
     height: 0;
     border-top: 1px solid oklch(100% 0 0 / 0.32);
     transform-origin: 0 0;
-    scale: 0 1;
+    opacity: 0;
+    transition: opacity 0.9s ease;
 }
 
 .ec.ob.dp:has(> details.ob-nt[open]) .lr-dl > i {
+    opacity: 1;
+    transition: none;
     animation: lr-draw 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
@@ -20194,7 +20197,8 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
 
 @media (prefers-reduced-motion: reduce) {
     .lr-dl > i {
-        scale: 1 1;
+        opacity: 1;
+        transition: none;
     }
 
     .lr-dl > b,
@@ -20279,13 +20283,13 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
 }
 
 .lr-cap > span > i:first-child::before {
-    background: oklch(96% 0.03 232);
-    box-shadow: 0 0 3px 0 oklch(86% 0.06 232 / 0.6);
+    background: oklch(84% 0.08 238);
+    box-shadow: 0 0 3px 0 oklch(76% 0.1 238 / 0.6);
 }
 
 .lr-cap > span > i:last-child::before {
-    background: oklch(96% 0.04 88);
-    box-shadow: 0 0 3px 0 oklch(84% 0.06 85 / 0.6);
+    background: oklch(90% 0.08 96);
+    box-shadow: 0 0 3px 0 oklch(83% 0.085 94 / 0.6);
 }
 
 @media (max-width: 699px) {
@@ -20504,16 +20508,16 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
 
 .dp.lr-gm .lr-dl > b:nth-child(1) {
     --z: 5.0px;
-    --c: oklch(95% 0.03 238);
-    --h: oklch(84% 0.07 238 / 0.8);
+    --c: oklch(90% 0.06 238);
+    --h: oklch(78% 0.11 238 / 0.85);
     left: 21.8px;
     top: 8.0px;
 }
 
 .dp.lr-gm .lr-dl > b:nth-child(2) {
     --z: 5.4px;
-    --c: oklch(96% 0.035 90);
-    --h: oklch(86% 0.07 86 / 0.8);
+    --c: oklch(94% 0.065 96);
+    --h: oklch(87% 0.095 94 / 0.85);
     left: 8.4px;
     top: 38.0px;
 }
@@ -20784,16 +20788,16 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
 
 .dp.lr-or .lr-dl > b:nth-child(1) {
     --z: 5.0px;
-    --c: oklch(95% 0.03 238);
-    --h: oklch(84% 0.07 238 / 0.8);
+    --c: oklch(90% 0.06 238);
+    --h: oklch(78% 0.11 238 / 0.85);
     left: 118.9px;
     top: 113.5px;
 }
 
 .dp.lr-or .lr-dl > b:nth-child(2) {
     --z: 5.4px;
-    --c: oklch(96% 0.035 90);
-    --h: oklch(86% 0.07 86 / 0.8);
+    --c: oklch(94% 0.065 96);
+    --h: oklch(87% 0.095 94 / 0.85);
     left: 47.1px;
     top: 2.1px;
 }
@@ -20981,16 +20985,16 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
 
 .dp.lr-cs .lr-dl > b:nth-child(1) {
     --z: 5.0px;
-    --c: oklch(95% 0.03 238);
-    --h: oklch(84% 0.07 238 / 0.8);
+    --c: oklch(90% 0.06 238);
+    --h: oklch(78% 0.11 238 / 0.85);
     left: 84.7px;
     top: 47.4px;
 }
 
 .dp.lr-cs .lr-dl > b:nth-child(2) {
     --z: 5.4px;
-    --c: oklch(96% 0.035 90);
-    --h: oklch(86% 0.07 86 / 0.8);
+    --c: oklch(94% 0.065 96);
+    --h: oklch(87% 0.095 94 / 0.85);
     left: 110.8px;
     top: 98.9px;
 }
