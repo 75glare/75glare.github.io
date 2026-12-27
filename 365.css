@@ -29213,6 +29213,221 @@ main .pp-wr > details.plf.pp-ls > summary::before {
 }
 
 /* =======================================
+    Storage Heading
+======================================= */
+main:has(> .bpk) > .ti-tr {
+    --gd: oklch(94% 0.02 220);
+    font: 300 16px/1.15 var(--en-font) !important;
+    letter-spacing: 0.02em;
+}
+
+main:has(> .bpk) > .ti-tr::before {
+    content: "Index\2002 —\2002 57\2002 /\2002 Storage";
+    margin-bottom: 9px;
+    font: 300 7.524px/1 var(--en-font);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--sky-text) 62%, transparent);
+}
+
+main:has(> .bpk) > .ti-tr {
+    background:
+        radial-gradient(circle 2.2px, var(--gd), transparent) var(--sx) var(--sy) / 9px 9px no-repeat,
+        linear-gradient(90deg, transparent, var(--gd), transparent) var(--sx) calc(var(--sy) + 4px) / 9px 1px no-repeat,
+        linear-gradient(transparent, var(--gd), transparent) calc(var(--sx) + 4px) var(--sy) / 1px 9px no-repeat;
+    --sx: 105px;
+    --sy: 18px;
+}
+
+main:has(> .bpk) > .ti-tr::after {
+    margin-top: 9px;
+}
+
+main:has(> .bpk) > .ti-tr .ic-tr::after {
+    content: "RA\00A0 05h\00A0 10m\2002 ·\2002 Dec\00A0 +04°\00A0 29′\2002 ·\2002 5\00A0 stars";
+    position: absolute;
+    top: calc(var(--top) + var(--sz) + 9px);
+    right: calc((var(--st) - var(--sz)) / 2);
+    font: 300 6.6px/1 var(--en-font);
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--sky-text) 45%, transparent);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+main:has(> .bpk) > .ti-tr .ic-tr:has(.icon:hover)::after {
+    opacity: 0;
+}
+
+.bpk > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+}
+
+main:has(> .bpk) > add.pp-h,
+main:has(> .bpk) > add:not(.pp-h):not(#_) {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.bpk > summary > b::before,
+main:has(> .bpk) > add.pp-h::before,
+main:has(> .bpk) > add:not(.pp-h):not(#_)::before {
+    flex: none;
+    margin-right: 1.1em;
+    letter-spacing: 0.2em;
+    color: color-mix(in srgb, var(--black) 48%, transparent);
+}
+
+.bpk > summary > b::before {
+    content: "01";
+}
+
+main:has(> .bpk) > add.pp-h::before {
+    content: "02";
+}
+
+main:has(> .bpk) > add:has(+ dl.il:not(.sg) + add):not(#_)::before {
+    content: "03";
+}
+
+main:has(> .bpk) > add:has(+ dl.il:not(.sg)):not(:has(+ dl.il + add)):not(#_)::before {
+    content: "04";
+}
+
+.bpk > summary > b {
+    flex: none;
+}
+
+main details.bpk > summary::after,
+main:has(> .bpk) > add.pp-h::after {
+    content: "";
+    order: 1;
+    flex: 1 1 0;
+    min-width: 18px;
+    height: 1px;
+    margin: 0 12px;
+}
+
+.bpk > summary > .bpk-no {
+    position: static;
+    order: 2;
+    flex: none;
+}
+
+.bpk > summary > .bpk-pp {
+    order: 3;
+}
+
+main:has(> .bpk) > add.pp-h > .pp-eq {
+    position: static;
+    order: 2;
+    flex: none;
+    margin: 0;
+}
+
+main:has(> .bpk) > add:not(.pp-h):not(#_) {
+    justify-content: flex-start;
+}
+
+main:has(> .bpk) > add:not(.pp-h):not(#_)::after {
+    margin-left: auto;
+}
+
+@media (max-width: 767px) {
+    .bpk > summary > .bpk-pp {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 430px) {
+    .bpk > summary > .bpk-no {
+        margin-left: -18.2px;
+    }
+
+    main details.bpk > summary::after {
+        margin: 0 8px;
+    }
+}
+
+@media (max-width: 560px) {
+    main:has(> .bpk) > .ti-tr .ic-tr {
+        margin-bottom: 39px;
+    }
+
+    main:has(> .bpk) > .ti-tr .ic-tr::after {
+        top: calc(100% + 32px);
+    }
+}
+
+/* =======================================
+    Baton Pocket Folders
+======================================= */
+.bpk-pp > i {
+    --pc: oklch(31% 0.05 250);
+    --tw: 62px;
+    --th: 12px;
+    --ts: 12px;
+    top: var(--th);
+    padding-top: 10px;
+    border-top: 0;
+    border-radius: 0 10px 10px 10px;
+    background:
+        linear-gradient(var(--fl), var(--fl)) calc(var(--tw) + var(--ts) - 2px) 0 / calc(100% - var(--tw) - var(--ts) - 8px) 1px no-repeat,
+        linear-gradient(oklch(100% 0 0 / 0.05), oklch(100% 0 0 / 0.05)),
+        var(--pc);
+    overflow: visible;
+}
+
+.bpk-pp > i::before,
+.bpk-pp > i[data-no]::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--th) * -1);
+    left: -1px;
+    box-sizing: border-box;
+    width: var(--tw);
+    height: var(--th);
+    margin: 0;
+    padding-left: 12px;
+    border: 1px solid var(--fl);
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 7px 0 0 0;
+    background: linear-gradient(oklch(100% 0 0 / 0.05), oklch(100% 0 0 / 0.05)), var(--pc);
+    line-height: calc(var(--th) - 1px);
+}
+
+.bpk-pp > i[data-no]::before {
+    content: "N\BA\2002" attr(data-no);
+}
+
+.bpk-pp > i::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--th) * -1);
+    left: calc(var(--tw) - 1px);
+    width: var(--ts);
+    height: var(--th);
+    background:
+        linear-gradient(to top right, transparent calc(50% - 0.6px), var(--fl) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+        linear-gradient(to top right, oklch(from var(--pc) calc(l + 0.03) c h) 50%, transparent 50%);
+}
+
+@media (max-width: 767px) {
+    .bpk-pp > i {
+        --tw: 58px;
+        top: calc(23px + var(--th));
+        width: min(63%, 198px);
+        padding-top: 11px;
+    }
+}
+
+/* =======================================
     Memo (.fs)
 ======================================= */
 details.fs {
