@@ -29217,8 +29217,8 @@ main .pp-wr > details.plf.pp-ls > summary::before {
 ======================================= */
 main:has(> .bpk) > .ti-tr {
     --gd: oklch(94% 0.02 220);
-    font: 300 16px/1.15 var(--en-font) !important;
-    letter-spacing: 0.02em;
+    font: 300 14px/1.2 var(--en-font) !important;
+    letter-spacing: 0.1em;
 }
 
 main:has(> .bpk) > .ti-tr::before {
@@ -29235,8 +29235,8 @@ main:has(> .bpk) > .ti-tr {
         radial-gradient(circle 2.2px, var(--gd), transparent) var(--sx) var(--sy) / 9px 9px no-repeat,
         linear-gradient(90deg, transparent, var(--gd), transparent) var(--sx) calc(var(--sy) + 4px) / 9px 1px no-repeat,
         linear-gradient(transparent, var(--gd), transparent) calc(var(--sx) + 4px) var(--sy) / 1px 9px no-repeat;
-    --sx: 105px;
-    --sy: 18px;
+    --sx: 107px;
+    --sy: 17px;
 }
 
 main:has(> .bpk) > .ti-tr::after {
