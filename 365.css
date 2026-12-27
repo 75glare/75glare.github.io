@@ -29427,6 +29427,57 @@ main:has(> .bpk) > add:not(.pp-h):not(#_)::after {
     }
 }
 
+@media (min-width: 768px) {
+    .bpk:not([open]) > summary {
+        height: auto;
+        padding: 0 0.2em;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        overflow: visible;
+    }
+
+    .bpk > summary > b::after {
+        content: "\2002—\2002 for the two of us";
+    }
+
+    .bpk > summary > .bpk-pp {
+        position: relative;
+        inset: auto;
+        display: block;
+        flex-basis: auto;
+        box-sizing: border-box;
+        width: calc(100% + 0.4em);
+        height: 131px;
+        margin: 17px -0.2em 0;
+        border: 1px solid var(--fl);
+        border-radius: 12px;
+        background: var(--fb);
+        overflow: hidden;
+    }
+
+    .bpk:not([open]) > summary > .bpk-no {
+        position: absolute;
+        top: auto;
+        right: 16px;
+        bottom: 16px;
+        z-index: 1;
+        margin: 0;
+    }
+
+    .bpk-pp::after {
+        height: 63px;
+    }
+
+    .bpk-pp > i {
+        top: calc(16px + var(--th));
+    }
+
+    .bpk-pp > i b {
+        display: none;
+    }
+}
+
 /* =======================================
     Memo (.fs)
 ======================================= */
