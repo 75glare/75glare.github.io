@@ -18323,7 +18323,7 @@ details.tc .tc-sub {
     --rl: color-mix(in srgb, var(--black) 14%, transparent);
     --lb: color-mix(in srgb, var(--black) 66%, transparent);
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto 21px auto;
+    grid-template-rows: auto auto 30px auto;
     width: auto;
     margin: 2.85em 10px;
     padding: 36.575px 30px 35.925px;
@@ -18372,7 +18372,7 @@ details.tc .tc-sub {
 .nb.nb:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *) > .nb-hd::before {
     content: "Written by";
     position: absolute;
-    bottom: calc(35.925px + 0.69em + 41.7px);
+    bottom: calc(35.925px + 0.69em + 49.2px);
     left: max(30px, 50% - 150px);
 }
 
@@ -18390,7 +18390,7 @@ details.tc .tc-sub {
     grid-row: 3;
     grid-column: 1;
     justify-self: end;
-    margin: 13px 0 0;
+    margin: 22px 0 0;
     margin-right: calc(max(0px, 50% - 150px) - 0.15em);
 }
 
@@ -18398,7 +18398,7 @@ details.tc .tc-sub {
     content: "Gojo";
     position: absolute;
     right: 73px;
-    bottom: -21px;
+    bottom: -30px;
 }
 
 .nb.nb.g:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *)::before,
@@ -18426,7 +18426,7 @@ details.tc .tc-sub {
     content: "\2727\2002 Until the next page \2014  365\00D7 N";
     grid-row: 4;
     grid-column: 1;
-    margin-top: 18.5px;
+    margin-top: 26px;
     padding-top: 21px;
     margin-right: -0.3em;
     background: linear-gradient(var(--rl), var(--rl)) 0 0 / calc(100% - 0.3em) 1px no-repeat;
