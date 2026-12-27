@@ -11966,29 +11966,30 @@ details.gm .cl-li::before {
     min-height: 20vh;
     padding-inline: 29px;
     background:
-        radial-gradient(ellipse 95% 55% at 50% 108%, oklch(57% 0.085 232 / 0.55), transparent 75%),
+        radial-gradient(ellipse 95% 55% at 50% 108%, oklch(55% 0.08 258 / 0.5), transparent 75%),
         linear-gradient(180deg in oklch,
-            oklch(21% 0.053 280),
-            oklch(23.5% 0.056 284) 30%,
-            oklch(29.5% 0.06 289) 60%,
-            oklch(36% 0.067 293) 85%,
-            oklch(39.5% 0.072 295));
+            oklch(19.5% 0.047 262),
+            oklch(22% 0.05 266) 30%,
+            oklch(26% 0.054 271) 60%,
+            oklch(30% 0.058 276) 85%,
+            oklch(32.5% 0.06 279));
     border: 1px solid oklch(100% 0 0 / 0.16);
     box-shadow: 0 4px 14px oklch(0% 0 0 / 0.18), 0 0 20px oklch(100% 0 0 / 0.04);
-    color: oklch(97% 0.01 300);
+    color: oklch(96% 0.012 278);
 }
 
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj) {
     background:
-        radial-gradient(ellipse 130% 55% at 55% 112%, oklch(72% 0.07 188 / 0.5), oklch(68% 0.065 192 / 0.34) 25%, oklch(64% 0.055 198 / 0.18) 50%, oklch(60% 0.045 205 / 0.07) 72%, oklch(60% 0.045 205 / 0) 100%),
+        radial-gradient(ellipse 110% 48% at 55% 114%, oklch(76% 0.035 85 / 0.24), oklch(68% 0.03 88 / 0.1) 42%, transparent 72%),
+        radial-gradient(ellipse 95% 55% at 50% 108%, oklch(52% 0.07 235 / 0.42), transparent 75%),
         linear-gradient(180deg in oklch,
-            oklch(22% 0.05 280),
-            oklch(25% 0.045 258) 30%,
-            oklch(31% 0.045 222) 60%,
-            oklch(38% 0.048 188) 85%,
-            oklch(42% 0.05 170));
+            oklch(19% 0.045 254),
+            oklch(21.5% 0.047 250) 30%,
+            oklch(25% 0.05 244) 60%,
+            oklch(29% 0.052 238) 85%,
+            oklch(31.5% 0.052 232));
     background-clip: padding-box;
-    color: oklch(97% 0.01 110);
+    color: oklch(96% 0.012 105);
 }
 
 .aj>*:not(.aj-f) {
@@ -12011,12 +12012,12 @@ details.gm .cl-li::before {
     position: absolute;
     inset: 6px;
     z-index: 0;
-    border: 1px solid oklch(92% 0.04 300 / 0.1);
+    border: 1px solid oklch(90% 0.04 280 / 0.1);
     pointer-events: none;
 }
 
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)::after {
-    border-color: oklch(93% 0.04 120 / 0.1);
+    border-color: oklch(92% 0.035 105 / 0.1);
 }
 
 .aj>.aj-f {
@@ -12088,6 +12089,16 @@ details.gm .cl-li::before {
     left: 10px;
 }
 
+.aj>.aj-f:is(:nth-of-type(4), :nth-of-type(5), :nth-of-type(9)) {
+    filter: blur(0.6px);
+    opacity: 0.85;
+}
+
+.aj>.aj-f:is(:nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(10), :nth-of-type(11)) {
+    filter: blur(1.4px);
+    opacity: 0.65;
+}
+
 .aj>.aj-f:nth-of-type(n+13) {
     display: none;
 }
@@ -12103,7 +12114,7 @@ details.gm .cl-li::before {
     width: 28px;
     height: 48px;
     border-radius: 50%;
-    background: radial-gradient(ellipse 90% 100% at 50% 100%, oklch(90% 0.04 300 / 0.06), oklch(92% 0.04 300 / 0.14) 60%, oklch(92% 0.04 300 / 0.1));
+    background: radial-gradient(ellipse 90% 100% at 50% 100%, oklch(88% 0.05 283 / 0.07), oklch(90% 0.05 283 / 0.18) 60%, oklch(90% 0.05 283 / 0.12));
     transform-origin: center bottom;
 }
 
@@ -12191,21 +12202,21 @@ details.gm .cl-li::before {
 .aj>.aj-f:nth-of-type(n+8)::after,
 .aj>.aj-f:nth-of-type(n+8)>div::before,
 .aj>.aj-f:nth-of-type(n+8)>div::after {
-    background: radial-gradient(ellipse 90% 100% at 50% 100%, oklch(88% 0.05 285 / 0.06), oklch(88% 0.05 285 / 0.15) 60%, oklch(88% 0.05 285 / 0.1));
+    background: radial-gradient(ellipse 90% 100% at 50% 100%, oklch(86% 0.052 270 / 0.06), oklch(88% 0.052 270 / 0.15) 60%, oklch(88% 0.052 270 / 0.1));
 }
 
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-f::before,
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-f::after,
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-f>div::before,
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-f>div::after {
-    background: radial-gradient(ellipse 90% 100% at 50% 100%, oklch(74% 0.06 232 / 0.08), oklch(78% 0.06 232 / 0.16) 60%, oklch(78% 0.06 232 / 0.11));
+    background: radial-gradient(ellipse 90% 100% at 50% 100%, oklch(80% 0.055 238 / 0.08), oklch(84% 0.055 238 / 0.18) 60%, oklch(84% 0.055 238 / 0.12));
 }
 
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-f:nth-of-type(n+8)::before,
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-f:nth-of-type(n+8)::after,
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-f:nth-of-type(n+8)>div::before,
 :is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-f:nth-of-type(n+8)>div::after {
-    background: radial-gradient(ellipse 90% 100% at 50% 100%, oklch(54% 0.08 245 / 0.1), oklch(60% 0.08 245 / 0.18) 60%, oklch(60% 0.08 245 / 0.13));
+    background: radial-gradient(ellipse 90% 100% at 50% 100%, oklch(58% 0.075 248 / 0.1), oklch(64% 0.075 248 / 0.19) 60%, oklch(64% 0.075 248 / 0.14));
 }
 
 .aj>.aj-p {
@@ -12247,7 +12258,7 @@ details.gm .cl-li::before {
     --r: 20deg;
     --f: 4.4s;
     --w: 10px;
-    --c: oklch(84% 0.06 290);
+    --c: oklch(82% 0.06 276);
 }
 
 .aj-p>i:nth-child(2) {
@@ -12260,7 +12271,7 @@ details.gm .cl-li::before {
     --r: 140deg;
     --f: 3.6s;
     --w: 7px;
-    --c: oklch(82% 0.06 250);
+    --c: oklch(80% 0.055 252);
 }
 
 .aj-p>i:nth-child(3) {
@@ -12273,7 +12284,7 @@ details.gm .cl-li::before {
     --r: 250deg;
     --f: 5.1s;
     --w: 13px;
-    --c: oklch(86% 0.05 305);
+    --c: oklch(84% 0.055 286);
 }
 
 .aj-p>i:nth-child(4) {
@@ -12286,7 +12297,7 @@ details.gm .cl-li::before {
     --r: 75deg;
     --f: 4.0s;
     --w: 9px;
-    --c: oklch(80% 0.06 240);
+    --c: oklch(78% 0.055 244);
 }
 
 .aj-p>i:nth-child(5) {
@@ -12299,7 +12310,7 @@ details.gm .cl-li::before {
     --r: 200deg;
     --f: 4.7s;
     --w: 12px;
-    --c: oklch(84% 0.06 290);
+    --c: oklch(82% 0.06 276);
 }
 
 .aj-p>i:nth-child(6) {
@@ -12312,7 +12323,7 @@ details.gm .cl-li::before {
     --r: 310deg;
     --f: 3.8s;
     --w: 8px;
-    --c: oklch(82% 0.06 250);
+    --c: oklch(80% 0.055 252);
 }
 
 .aj-p>i:nth-child(7) {
@@ -12325,7 +12336,7 @@ details.gm .cl-li::before {
     --r: 110deg;
     --f: 5.5s;
     --w: 11px;
-    --c: oklch(86% 0.05 305);
+    --c: oklch(84% 0.055 286);
 }
 
 .aj-p>i:nth-child(8) {
@@ -12338,13 +12349,13 @@ details.gm .cl-li::before {
     --r: 35deg;
     --f: 4.3s;
     --w: 10px;
-    --c: oklch(80% 0.06 240);
+    --c: oklch(78% 0.055 244);
 }
 
-:is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-p>i:nth-child(4n+1) { --c: oklch(84% 0.05 215); }
-:is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-p>i:nth-child(4n+2) { --c: oklch(82% 0.05 235); }
-:is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-p>i:nth-child(4n+3) { --c: oklch(86% 0.045 195); }
-:is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-p>i:nth-child(4n) { --c: oklch(80% 0.05 245); }
+:is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-p>i:nth-child(4n+1) { --c: oklch(84% 0.05 228); }
+:is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-p>i:nth-child(4n+2) { --c: oklch(82% 0.05 238); }
+:is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-p>i:nth-child(4n+3) { --c: oklch(86% 0.045 215); }
+:is(.aj:has(h2[data-name="Nanami Kento"]), .n_box .aj)>.aj-p>i:nth-child(4n) { --c: oklch(80% 0.05 248); }
 
 @keyframes aj-fall {
     0% {
@@ -18743,7 +18754,17 @@ details.tc .tc-sub {
     transition: opacity 0.5s ease 0.8s;
 }
 
+.nb.nb.nb.bk:not(:is(main, .g_box, .n_box, .gx, .hs, .rn, .yu, .um, .aj, .mz, details) *):has(> .nb-bt > details[open] + details:nth-child(odd):not([open]), > .nb-bt > details[open]:nth-child(even):last-child) > .nb-bt::after {
+    animation-name: nb-in-c;
+}
+
 @keyframes nb-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes nb-in-c {
     from {
         opacity: 0;
     }
