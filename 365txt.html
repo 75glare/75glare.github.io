@@ -1105,6 +1105,14 @@ iframe {
     margin-top: 6px;
 }
 
+#tw-prev-box {
+    margin: 14px 0 4px;
+}
+
+#tw-prev-box input {
+    margin-top: 6px;
+}
+
 .tw-hd-circle {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2331,6 +2339,11 @@ details.ck-row > summary span {
                             <label class="check"><input id="tw-hd-under" type="checkbox" checked>貼ったタイムラインのいちばん上の見出しの下に入れる</label>
                             <p class="hint">オン：その見出しの日の続きになる。オフ：見出しより上に入る。新しい見出しを書いたときは、いつも上に入るよ。</p>
                         </div>
+                        <div id="tw-prev-box">
+                            <p class="tw-step">ひとつ前の呟きの番号<span class="tw-opt">（なくてもOK）</span></p>
+                            <input type="text" id="tw-prev" inputmode="numeric" autocomplete="off" placeholder="例：151">
+                            <p class="hint">書くと、呟きの下にくるくる回る点の輪が入るよ。押すとその番号の呟きのページに飛ぶ。</p>
+                        </div>
                         <div class="tools" id="tw-insert-box"><button type="button" id="tw-insert">このタイムラインを本文に入れる</button></div>
                         <div id="tw-pin-box" hidden>
                             <label for="tw-pin-sel">固定する呟き（貼った呟きから選ぶ）</label>
@@ -2396,7 +2409,7 @@ details.ck-row > summary span {
     const BLOCK = /^(?:<add>.*?<\/add>)?<(p|div|ul|ol|details|blockquote|h[1-6])[\s>]|^<span class="cl-(lb|dt)">/;
 
     const $ = (id) => document.getElementById(id);
-    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-total', 'rc-cm', 'np-song', 'np-artist', 'np-len', 'np-no', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src', 'tw-hd-top', 'tw-hd-num', 'tw-hd-title', 'tw-hd-sub'];
+    const fields = ['dl-title', 'dl-code', 'vs-title', 'title', 'date', 'tag', 'time', 'body', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url', 'cw-title', 'cw-notice', 'cw-date', 'tw-src', 'rv-src', 'sw-src', 'dt-src', 'gf-src', 'gm-src', 'gm-name', 'gm-one', 'gm-rule', 'rv-one', 'rc-src', 'rc-name', 'rc-sub', 'rc-total', 'rc-cm', 'np-song', 'np-artist', 'np-len', 'np-no', 'np-ly', 'np-nt', 'xm-src', 'bt-title', 'bt-en', 'bt-no', 'bt-note', 'fs-text', 'fs-src', 'nb-src', 'tw-hd-top', 'tw-hd-num', 'tw-hd-title', 'tw-hd-sub', 'tw-prev'];
     const checks = ['links', 'klee', 'scroll', 'sw-done', 'tl-wrap', 'aj-rain', 'aj-petal', 'um-yk', 'ct-more', 'bt-take', 'bt-own', 'tw-hd-under'];
     const PER_MODE = ['title', 'date', 'tag', 'body', 'fs-text', 'fs-src', 'song', 'artist', 'sw-name', 'sw-en', 'sw-note', 'sw-after', 'sw-date', 'sw-url'];
     const state = { dlog: { icon: 'E7F6', items: [{ who: 'n', text: '' }, { who: 'g', text: '' }] }, vs: [{ k: '', s: '', n: '', g: '' }], drafts: {}, np: { who: 'g', ic: '#' }, mode: 'n_box', who: 'n', box: 'hs', wrap: '', orPos: {}, or: 'H', cwView: 'g', tweets: [], chat: [{ who: 'g', text: '' }, { who: 'n', text: '' }], bt: { who: 'g', qs: [{ q: '', a: [{ who: 'g', text: '' }, { who: 'n', text: '' }] }] } };
@@ -4272,6 +4285,11 @@ details.ck-row > summary span {
         `<div class="tl-it ${t.who}${t.lk ? ' lk' : ''}${t.pin ? ' pin' : ''}"><span class="tl-nm">${NAME[t.who]}</span><span class="tl-tm">${safe(t.time.trim())}</span><div class="tl-tx">${paragraphs(t.text, false)}${t.song && t.song.trim() ? `<mu>${safe(t.song.trim())}</mu>` : ''}</div>${tweetReplies(t)}</div>`;
 
     // 見出し（丸の中の日付＋線の上の題＋線の下の添え書き）。題が空なら入れない
+    const tlMore = () => {
+        const n = ($('tw-prev').value || '').replace(/\D/g, '');
+        return n ? `<a class="tl-mr" href="https://black.colorless.fyi/57/${n}" aria-label="ひとつ前の呟き"><i></i></a>` : '';
+    };
+
     const tlHead = () => {
         const v = (id) => $(id).value.trim();
         if (!v('tw-hd-title')) return '';
@@ -4465,6 +4483,10 @@ details.ck-row > summary span {
         // 固定は 1 つだけ。新しい呟きを固定したら、前の固定は外す
         if (pinHTML) tl.querySelectorAll(':scope > .tl-it.pin').forEach((e) => { e.classList.remove('pin'); tlPlace(tl, e); });
         tlInsert(tl, pinHTML, restHTML);
+        if (tlMore()) {
+            copy.querySelectorAll('.tl-mr').forEach((e) => e.remove());
+            tl.insertAdjacentHTML('afterend', tlMore());
+        }
         return copy.innerHTML;
     }
     const hasMerged = () => state.mode === 'tl' && !!(exRoot && exRoot.querySelector('.tl'));
@@ -5603,7 +5625,7 @@ details.ck-row > summary span {
     });
 
     // カーソルがタイムラインの行（またはそのすぐ下の空いた行）にあるときは、そのタイムラインに呟きを足す
-    const TL_LINE = /^<div class="tl-sep"><\/div><div class="tl">(.*)<\/div>$/;
+    const TL_LINE = /^<div class="tl-sep"><\/div><div class="tl">(.*)<\/div>(<a class="tl-mr"[^>]*><i><\/i><\/a>)?$/;
     function addToTimeline(items) {
         const t = $('body');
         const lines = t.value.split('\n');
@@ -5619,7 +5641,7 @@ details.ck-row > summary span {
             tlInsert(tl, '', items);
             inner = tl.innerHTML;
         }
-        lines[idx] = `<div class="tl-sep"></div><div class="tl">${inner}</div>`;
+        lines[idx] = `<div class="tl-sep"></div><div class="tl">${inner}</div>${tlMore() || m[2] || ''}`;
         t.value = lines.join('\n');
         const cursor = lines.slice(0, idx + 1).join('\n').length;
         t.focus();
@@ -5632,9 +5654,9 @@ details.ck-row > summary span {
     $('tw-insert').addEventListener('click', () => {
         const items = tlHead() + state.tweets.filter((t) => t.text.trim()).reverse().map(tweetItem).join('');
         if (!items) return;
-        if (!addToTimeline(items)) insertAtCursor(`<div class="tl-sep"></div><div class="tl">${items}</div>`, true);
+        if (!addToTimeline(items)) insertAtCursor(`<div class="tl-sep"></div><div class="tl">${items}</div>${tlMore()}`, true);
         state.tweets = [newTweet(state.who === 'g' ? 'g' : 'n')];
-        ['tw-hd-top', 'tw-hd-num', 'tw-hd-title', 'tw-hd-sub'].forEach((id) => { $(id).value = ''; });
+        ['tw-hd-top', 'tw-hd-num', 'tw-hd-title', 'tw-hd-sub', 'tw-prev'].forEach((id) => { $(id).value = ''; });
         drawTweets();
         save();
     });
@@ -6116,8 +6138,8 @@ details.ck-row > summary span {
                 if (merged) return merged;
                 if (!$('tl-wrap').checked) return items;
                 // デザインノートの箱を枠にするときは、箱の部品のあとにタイムラインを入れる（印は付けない）
-                if (state.tlFrame && BOX_PARTS[state.tlFrame] !== undefined) return `<div class="${state.tlFrame}">${BOX_PARTS[state.tlFrame]}<div class="tl-sep"></div><div class="tl">${items}</div></div>`;
-                return orPos() ? `<main><div class="dlc">${orTag(false)}<div class="tl-sep"></div><div class="tl">${items}</div></div></main>` : `<main><div class="tl-sep"></div><div class="tl">${items}</div></main>`;
+                if (state.tlFrame && BOX_PARTS[state.tlFrame] !== undefined) return `<div class="${state.tlFrame}">${BOX_PARTS[state.tlFrame]}<div class="tl-sep"></div><div class="tl">${items}</div>${tlMore()}</div>`;
+                return orPos() ? `<main><div class="dlc">${orTag(false)}<div class="tl-sep"></div><div class="tl">${items}</div>${tlMore()}</div></main>` : `<main><div class="tl-sep"></div><div class="tl">${items}</div>${tlMore()}</main>`;
             }
         }
     }
@@ -6291,6 +6313,7 @@ details.ck-row > summary span {
         // 呟きの印は、タイムラインの枠ごと作るときだけ（枠の後ろに置く）
         if (inTl) $('or-box').hidden = !$('tl-wrap').checked || hasMerged() || !!state.tlFrame;
         $('tl-frame-box').hidden = !inTl || !$('tl-wrap').checked || hasMerged();
+        $('tw-prev-box').hidden = inTl && !$('tl-wrap').checked && !hasMerged();
         document.querySelectorAll('#tl-frame button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tlFrame === (state.tlFrame || '')));
         $('or-ce').textContent = inTl ? '背景' : '真ん中';
         document.querySelectorAll('#or-pos button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.orPos === orPos()));

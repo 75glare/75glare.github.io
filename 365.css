@@ -8888,6 +8888,106 @@ main:has(.tl),
     }
 }
 
+/* =======================================
+    Timeline Older Link
+======================================= */
+.tl-mr {
+    display: block;
+    width: fit-content;
+    margin: 4px auto 0;
+    padding: 6px;
+    line-height: 1;
+    text-decoration: none;
+    background: none;
+}
+
+.tl-mr > i {
+    position: relative;
+    display: block;
+    width: 16px;
+    height: 16px;
+    opacity: 0.8;
+    animation: tl-mr-spin 1.6s linear infinite;
+    transition: opacity 0.4s ease;
+}
+
+.tl-mr:hover > i {
+    opacity: 1;
+}
+
+.tl-mr > i::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1.1px);
+    left: calc(50% - 1.1px);
+    width: 2.2px;
+    height: 2.2px;
+    border-radius: 50%;
+    box-shadow:
+        0.00px -6.20px 0 0.45px oklch(80% 0.03 236 / 0.74),
+        -3.10px -5.37px 0 0.38px oklch(80% 0.03 236 / 0.69),
+        -5.37px -3.10px 0 0.31px oklch(80% 0.03 236 / 0.64),
+        -6.20px -0.00px 0 0.25px oklch(80% 0.03 236 / 0.59),
+        -5.37px 3.10px 0 0.18px oklch(80% 0.03 236 / 0.54),
+        -3.10px 5.37px 0 0.11px oklch(80% 0.03 236 / 0.50),
+        -0.00px 6.20px 0 0.04px oklch(80% 0.03 236 / 0.45),
+        3.10px 5.37px 0 -0.03px oklch(80% 0.03 236 / 0.40),
+        5.37px 3.10px 0 -0.10px oklch(80% 0.03 236 / 0.35),
+        6.20px 0.00px 0 -0.16px oklch(80% 0.03 236 / 0.30),
+        5.37px -3.10px 0 -0.23px oklch(80% 0.03 236 / 0.26),
+        3.10px -5.37px 0 -0.30px oklch(80% 0.03 236 / 0.21);
+}
+
+@keyframes tl-mr-spin {
+    to {
+        rotate: 1turn;
+    }
+}
+
+.post:not(:has(~ .post)) div:has(> .tl):has(> .tl-mr) {
+    padding-bottom: 30px;
+}
+
+.post:has(~ .post) .tl-mr {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .tl {
+        max-height: 360px;
+    }
+
+    .tl-mr {
+        margin-top: -3px;
+    }
+
+    .tl-mr > i {
+        scale: 1.2;
+    }
+
+    .post:not(:has(~ .post)) div:has(> .tl):has(> .tl-mr) {
+        padding-bottom: 34px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tl-mr {
+        margin-top: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tl-mr > i {
+        animation: tl-mr-fade 2s ease-in-out infinite;
+    }
+}
+
+@keyframes tl-mr-fade {
+    50% {
+        opacity: 0.35;
+    }
+}
+
 .tl-it {
     position: relative;
     margin: 0;
