@@ -27482,7 +27482,7 @@ main details.bpk > summary::before {
 }
 
 .bpk[open] > summary > b::after {
-    content: "\2002—\2002 for the two of us";
+    content: "\2002—\2002 for both of us";
 }
 
 .bpk-no {
@@ -27611,7 +27611,7 @@ main details.bpk > summary::before {
     }
 
     .bpk > summary > b::after {
-        content: "\2002—\2002 for the two of us";
+        content: "\2002—\2002 for both of us";
     }
 
     .bpk-no {
@@ -29269,7 +29269,7 @@ main:has(> .bpk) > .ti-tr::after {
 }
 
 main:has(> .bpk) > .ti-tr .ic-tr::after {
-    content: "RA\00A0 05h\00A0 10m\2002 ·\2002 Dec\00A0 +04°\00A0 29′\2002 ·\2002 5\00A0 stars";
+    content: "RA\00A0 05h\00A0 10m\2002 ·\2002 Dec\00A0 +23°\00A0 45′\2002 ·\2002 5\00A0 stars";
     position: absolute;
     top: calc(var(--top) + var(--sz) + 9px);
     right: calc((var(--st) - var(--sz)) / 2);
@@ -29467,7 +29467,7 @@ main:has(> .bpk) > add:not(.pp-h):not(#_)::after {
     }
 
     .bpk > summary > b::after {
-        content: "\2002—\2002 for the two of us";
+        content: "\2002—\2002 for both of us";
     }
 
     .bpk > summary > .bpk-pp {
