@@ -29371,7 +29371,10 @@ main:has(> .bpk) > add:not(.pp-h):not(#_)::after {
 
 @media (max-width: 430px) {
     .bpk > summary > .bpk-no {
-        margin-left: -18.2px;
+        position: absolute;
+        top: 0.3px;
+        right: 2.1px;
+        margin: 0;
     }
 
     main details.bpk > summary::after {
