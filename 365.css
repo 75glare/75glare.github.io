@@ -8948,6 +8948,10 @@ main:has(.tl),
     padding-bottom: 30px;
 }
 
+:is(body:not(.page-pick) .post, .post:not(:has(~ .post))) main:has(> .tl):has(> .tl-mr) {
+    padding-bottom: 31px !important;
+}
+
 .page-pick .post:has(~ .post) .tl-mr {
     display: none;
 }
@@ -8958,7 +8962,7 @@ main:has(.tl),
     }
 
     .tl-mr {
-        margin-top: -3px;
+        margin-top: 4px;
     }
 
     .tl-mr > i {
@@ -8967,6 +8971,10 @@ main:has(.tl),
 
     :is(body:not(.page-pick) .post, .post:not(:has(~ .post))) div:has(> .tl):has(> .tl-mr) {
         padding-bottom: 34px;
+    }
+
+    :is(body:not(.page-pick) .post, .post:not(:has(~ .post))) main:has(> .tl):has(> .tl-mr) {
+        padding-bottom: 35px !important;
     }
 }
 
