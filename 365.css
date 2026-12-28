@@ -8944,11 +8944,11 @@ main:has(.tl),
     }
 }
 
-.post:not(:has(~ .post)) div:has(> .tl):has(> .tl-mr) {
+:is(body:not(.page-pick) .post, .post:not(:has(~ .post))) div:has(> .tl):has(> .tl-mr) {
     padding-bottom: 30px;
 }
 
-.post:has(~ .post) .tl-mr {
+.page-pick .post:has(~ .post) .tl-mr {
     display: none;
 }
 
@@ -8965,7 +8965,7 @@ main:has(.tl),
         scale: 1.2;
     }
 
-    .post:not(:has(~ .post)) div:has(> .tl):has(> .tl-mr) {
+    :is(body:not(.page-pick) .post, .post:not(:has(~ .post))) div:has(> .tl):has(> .tl-mr) {
         padding-bottom: 34px;
     }
 }
