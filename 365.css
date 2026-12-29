@@ -4820,6 +4820,13 @@ q {
     opacity: 0.8;
 }
 
+.tl :is(.tl-tx, .tl-cm > p > span) i[class^="ph"] {
+    margin: 0 0.12em;
+    vertical-align: -0.1em;
+    font-size: 1.15em;
+    line-height: 1;
+}
+
 :is(main, .g_box, .n_box) i[class^="ph"] {
     display: inline-block;
     vertical-align: -0.15em;
@@ -19791,17 +19798,17 @@ details.tc .tc-sub {
         linear-gradient(90deg, transparent calc(25% - 0.75px), oklch(88% 0.05 84 / 0.5) 25%, transparent calc(25% + 0.75px)) 0 0 / 100% 60px no-repeat,
         linear-gradient(90deg, transparent calc(75% - 0.75px), oklch(88% 0.05 84 / 0.5) 75%, transparent calc(75% + 0.75px)) 0 0 / 100% 60px no-repeat,
         linear-gradient(90deg, transparent calc(88% - 0.75px), oklch(88% 0.05 84 / 0.5) 88%, transparent calc(88% + 0.75px)) 0 0 / 100% 34px no-repeat,
-        linear-gradient(90deg, transparent calc(50% - 0.75px), oklch(90% 0.06 84 / 0.85) 50%, transparent calc(50% + 0.75px)) 0 100% / 100% calc(100% - 42px) no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 4.30px) 26px / 8.21px calc(100% - 26px) no-repeat,
-        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 4.30px) 26px / 8.21px calc(100% - 26px) no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 8.59px) 26px / 16.42px calc(100% - 26px) no-repeat,
-        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 8.59px) 26px / 16.42px calc(100% - 26px) no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 12.89px) 26px / 24.63px calc(100% - 26px) no-repeat,
-        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 12.89px) 26px / 24.63px calc(100% - 26px) no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 17.18px) 26px / 32.83px calc(100% - 26px) no-repeat,
-        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 17.18px) 26px / 32.83px calc(100% - 26px) no-repeat,
-        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 21.48px) 26px / 41.05px calc(100% - 26px) no-repeat,
-        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 21.48px) 26px / 41.05px calc(100% - 26px) no-repeat;
+        linear-gradient(90deg, transparent calc(50% - 0.75px), oklch(90% 0.06 84 / 0.85) 50%, transparent calc(50% + 0.75px)) 0 100% / 100% calc(100% - 21px) no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 4.30px) 21px / 8.21px calc(100% - 21px) no-repeat,
+        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 4.30px) 21px / 8.21px calc(100% - 21px) no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 8.59px) 21px / 16.42px calc(100% - 21px) no-repeat,
+        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 8.59px) 21px / 16.42px calc(100% - 21px) no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 12.89px) 21px / 24.63px calc(100% - 21px) no-repeat,
+        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 12.89px) 21px / 24.63px calc(100% - 21px) no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 17.18px) 21px / 32.83px calc(100% - 21px) no-repeat,
+        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 17.18px) 21px / 32.83px calc(100% - 21px) no-repeat,
+        linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 21.48px) 21px / 41.05px calc(100% - 21px) no-repeat,
+        linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 21.48px) 21px / 41.05px calc(100% - 21px) no-repeat;
 }
 
 .ob.xs .ob-ph::after {
@@ -19985,17 +19992,17 @@ details.tc .tc-sub {
             linear-gradient(90deg, transparent calc(71% - 0.75px), oklch(88% 0.05 84 / 0.5) 71%, transparent calc(71% + 0.75px)) 0 0 / 100% 22px no-repeat,
             linear-gradient(90deg, transparent calc(81% - 0.75px), oklch(88% 0.05 84 / 0.5) 81%, transparent calc(81% + 0.75px)) 0 0 / 100% 60px no-repeat,
             linear-gradient(90deg, transparent calc(91% - 0.75px), oklch(88% 0.05 84 / 0.5) 91%, transparent calc(91% + 0.75px)) 0 0 / 100% 34px no-repeat,
-            linear-gradient(90deg, transparent calc(50% - 0.75px), oklch(90% 0.06 84 / 0.85) 50%, transparent calc(50% + 0.75px)) 0 100% / 100% calc(100% - 42px) no-repeat,
-            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 6.14px) 26px / 11.73px calc(100% - 26px) no-repeat,
-            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 6.14px) 26px / 11.73px calc(100% - 26px) no-repeat,
-            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 12.27px) 26px / 23.45px calc(100% - 26px) no-repeat,
-            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 12.27px) 26px / 23.45px calc(100% - 26px) no-repeat,
-            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 18.41px) 26px / 35.18px calc(100% - 26px) no-repeat,
-            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 18.41px) 26px / 35.18px calc(100% - 26px) no-repeat,
-            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 24.55px) 26px / 46.91px calc(100% - 26px) no-repeat,
-            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 24.55px) 26px / 46.91px calc(100% - 26px) no-repeat,
-            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 30.68px) 26px / 58.63px calc(100% - 26px) no-repeat,
-            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 30.68px) 26px / 58.63px calc(100% - 26px) no-repeat;
+            linear-gradient(90deg, transparent calc(50% - 0.75px), oklch(90% 0.06 84 / 0.85) 50%, transparent calc(50% + 0.75px)) 0 100% / 100% calc(100% - 21px) no-repeat,
+            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 6.14px) 21px / 11.73px calc(100% - 21px) no-repeat,
+            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 6.14px) 21px / 11.73px calc(100% - 21px) no-repeat,
+            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 12.27px) 21px / 23.45px calc(100% - 21px) no-repeat,
+            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 12.27px) 21px / 23.45px calc(100% - 21px) no-repeat,
+            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 18.41px) 21px / 35.18px calc(100% - 21px) no-repeat,
+            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 18.41px) 21px / 35.18px calc(100% - 21px) no-repeat,
+            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 24.55px) 21px / 46.91px calc(100% - 21px) no-repeat,
+            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 24.55px) 21px / 46.91px calc(100% - 21px) no-repeat,
+            linear-gradient(to top right, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% + 30.68px) 21px / 58.63px calc(100% - 21px) no-repeat,
+            linear-gradient(to top left, transparent calc(50% - 0.5px), oklch(90% 0.06 84 / 0.8) 50%, transparent calc(50% + 0.5px)) calc(50% - 30.68px) 21px / 58.63px calc(100% - 21px) no-repeat;
     }
 
     .ob.xs .ob-ph::after {
