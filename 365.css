@@ -19782,9 +19782,25 @@ details.tc .tc-sub {
     top: 19.05%;
     height: 99.77%;
     border: 0;
-    border-top: 1px dashed color-mix(in srgb, var(--black) 14%, transparent);
+    border-top: 1px dotted color-mix(in srgb, var(--black) 26%, transparent);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     clip-path: inset(0 6% 0 6%);
+    -webkit-mask: radial-gradient(circle 6.5px at 6% 52.50%, transparent 6.5px, #000 7.1px),
+        radial-gradient(circle 7.0px at 20.67% 19.01%, transparent 7.0px, #000 7.6px),
+        radial-gradient(circle 7.5px at 35.33% 4.40%, transparent 7.5px, #000 8.1px),
+        radial-gradient(circle 11.0px at 50% 0.00%, transparent 11.0px, #000 11.6px),
+        radial-gradient(circle 7.5px at 64.67% 4.40%, transparent 7.5px, #000 8.1px),
+        radial-gradient(circle 7.0px at 79.33% 19.01%, transparent 7.0px, #000 7.6px),
+        radial-gradient(circle 6.5px at 94% 52.50%, transparent 6.5px, #000 7.1px);
+    -webkit-mask-composite: source-in;
+    mask: radial-gradient(circle 6.5px at 6% 52.50%, transparent 6.5px, #000 7.1px),
+        radial-gradient(circle 7.0px at 20.67% 19.01%, transparent 7.0px, #000 7.6px),
+        radial-gradient(circle 7.5px at 35.33% 4.40%, transparent 7.5px, #000 8.1px),
+        radial-gradient(circle 11.0px at 50% 0.00%, transparent 11.0px, #000 11.6px),
+        radial-gradient(circle 7.5px at 64.67% 4.40%, transparent 7.5px, #000 8.1px),
+        radial-gradient(circle 7.0px at 79.33% 19.01%, transparent 7.0px, #000 7.6px),
+        radial-gradient(circle 6.5px at 94% 52.50%, transparent 6.5px, #000 7.1px);
+    mask-composite: intersect;
 }
 
 .ob.xs .ob-ph > i {
@@ -19794,7 +19810,7 @@ details.tc .tc-sub {
     width: var(--s);
     height: var(--s);
     border-radius: 0;
-    background: radial-gradient(circle closest-side, oklch(99% 0.02 90 / 0.95) 0 15%, color-mix(in oklch, var(--lc) 60%, transparent) 34%, color-mix(in oklch, var(--lc) 20%, transparent) 62%, transparent);
+    background: radial-gradient(circle closest-side, oklch(100% 0 0) 0 11%, oklch(98% 0.02 90 / 0.95) 17%, color-mix(in oklch, var(--lc) 62%, transparent) 33%, color-mix(in oklch, var(--lc) 22%, transparent) 58%, transparent);
     box-shadow: none;
     opacity: var(--a);
 }
@@ -19829,18 +19845,33 @@ details.tc .tc-sub {
 }
 
 .ob.xs .ob-ph > i:nth-child(4) {
-    --s: 40px;
+    --s: 44px;
     --x: 50%;
     --t: 19.05%;
     --a: 1;
+    background: none;
+}
+
+.ob.xs .ob-ph > i:nth-child(4)::before {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+    background: linear-gradient(90deg, oklch(82% 0.09 230 / 0.55), oklch(92% 0.04 160 / 0.35) 50%, oklch(87% 0.09 84 / 0.55));
+    -webkit-mask: radial-gradient(circle closest-side, #000 0 18%, oklch(0% 0 0 / 0.45) 48%, transparent);
+    mask: radial-gradient(circle closest-side, #000 0 18%, oklch(0% 0 0 / 0.45) 48%, transparent);
+}
+
+.ob.xs .ob-ph > i:nth-child(4)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     background:
-        linear-gradient(90deg, transparent, oklch(99% 0.02 90 / 0.9) 46%, oklch(100% 0 0) 50%, oklch(99% 0.02 90 / 0.9) 54%, transparent) 50% 50% / 100% 1px no-repeat,
-        linear-gradient(transparent, oklch(99% 0.02 90 / 0.9) 46%, oklch(100% 0 0) 50%, oklch(99% 0.02 90 / 0.9) 54%, transparent) 50% 50% / 1px 100% no-repeat,
-        linear-gradient(90deg, transparent 30%, oklch(99% 0.02 90 / 0.5) 50%, transparent 70%) 50% 50% / 100% 3px no-repeat,
-        linear-gradient(transparent 30%, oklch(99% 0.02 90 / 0.5) 50%, transparent 70%) 50% 50% / 3px 100% no-repeat,
-        radial-gradient(circle, oklch(100% 0 0) 0 1.4px, oklch(94% 0.03 90) 2.4px, transparent 4px),
-        radial-gradient(circle at 42% 50%, oklch(82% 0.09 230 / 0.45), transparent 32%),
-        radial-gradient(circle at 58% 50%, oklch(87% 0.09 84 / 0.45), transparent 32%);
+        linear-gradient(transparent, oklch(99% 0.02 90 / 0.35) 30%, oklch(100% 0 0) 50%, oklch(99% 0.02 90 / 0.35) 70%, transparent) 50% 50% / 1px 100% no-repeat,
+        linear-gradient(transparent 22%, oklch(99% 0.02 90 / 0.45) 50%, transparent 78%) 50% 50% / 2.4px 100% no-repeat,
+        linear-gradient(90deg, transparent 18%, oklch(99% 0.02 90 / 0.35) 36%, oklch(100% 0 0) 50%, oklch(99% 0.02 90 / 0.35) 64%, transparent 82%) 50% 50% / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent 32%, oklch(99% 0.02 90 / 0.45) 50%, transparent 68%) 50% 50% / 100% 2.4px no-repeat,
+        radial-gradient(circle, oklch(100% 0 0) 0 1.5px, oklch(97% 0.03 88 / 0.9) 2.4px, transparent 4.2px);
 }
 
 .ob.xs .ob-ph > i:nth-child(5) {
@@ -19907,6 +19938,25 @@ details.tc .tc-sub {
 @media (min-width: 700px) {
     .ec.ob.xs:has(> details.ob-nt) .ob-ph > i {
         scale: 1.2;
+    }
+
+    .ec.ob.xs:has(> details.ob-nt) .ob-ph::before {
+        -webkit-mask: radial-gradient(circle 7.8px at 6% 52.50%, transparent 7.8px, #000 8.4px),
+            radial-gradient(circle 8.4px at 20.67% 19.01%, transparent 8.4px, #000 9.0px),
+            radial-gradient(circle 9.0px at 35.33% 4.40%, transparent 9.0px, #000 9.6px),
+            radial-gradient(circle 13.2px at 50% 0.00%, transparent 13.2px, #000 13.8px),
+            radial-gradient(circle 9.0px at 64.67% 4.40%, transparent 9.0px, #000 9.6px),
+            radial-gradient(circle 8.4px at 79.33% 19.01%, transparent 8.4px, #000 9.0px),
+            radial-gradient(circle 7.8px at 94% 52.50%, transparent 7.8px, #000 8.4px);
+        -webkit-mask-composite: source-in;
+        mask: radial-gradient(circle 7.8px at 6% 52.50%, transparent 7.8px, #000 8.4px),
+            radial-gradient(circle 8.4px at 20.67% 19.01%, transparent 8.4px, #000 9.0px),
+            radial-gradient(circle 9.0px at 35.33% 4.40%, transparent 9.0px, #000 9.6px),
+            radial-gradient(circle 13.2px at 50% 0.00%, transparent 13.2px, #000 13.8px),
+            radial-gradient(circle 9.0px at 64.67% 4.40%, transparent 9.0px, #000 9.6px),
+            radial-gradient(circle 8.4px at 79.33% 19.01%, transparent 8.4px, #000 9.0px),
+            radial-gradient(circle 7.8px at 94% 52.50%, transparent 7.8px, #000 8.4px);
+        mask-composite: intersect;
     }
 }
 
