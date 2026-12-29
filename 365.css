@@ -20339,7 +20339,7 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
 .lr-to > b {
     max-width: 30em;
     font: 400 12px/1.517 "ScopeLr", "Shippori Mincho", serif;
-    letter-spacing: 0.0583em;
+    letter-spacing: 0.14em;
     color: oklch(95% 0.014 88);
     text-shadow: none;
 }
@@ -21239,6 +21239,11 @@ details.mv[open] .ec.ob:not(.lt, .mo, .fw, .ms) .ob-ph > i:nth-child(4) {
     .dp.lr-or .lr-dl {
         top: 34px;
         scale: 0.78;
+        rotate: -20deg;
+    }
+
+    .dp.lr-or .lr-dl > b {
+        rotate: 20deg;
     }
 }
 
