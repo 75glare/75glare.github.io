@@ -1875,8 +1875,8 @@ details.ck-row > summary span {
         <div data-for="xm" id="xm-home"></div>
 
         <div data-for="ny" id="ny-home">
-            <p class="hint">夜の海のカードを押すと、空が明けて日が昇り、下に二人の言葉が出るよ。見た目は advent.css にあるので、読み込むタグも自動で付く。空けたところは薄く出ている字のまま入る。</p>
-            <div class="row"><div><p>年</p><input id="ny-y" type="text" autocomplete="off" inputmode="numeric"></div><div><p>日の出の時刻（右上に出る）</p><input id="ny-sr" type="text" autocomplete="off" inputmode="numeric" placeholder="06:51"></div></div>
+            <p class="hint">観測記録のカード。「First words」を押すと日が昇って、二人の言葉が出るよ。日の出の前後の時刻は自動で入る。見た目は advent.css にあるので、読み込むタグも自動で付く。空けたところは薄く出ている字のまま入る。</p>
+            <div class="row"><div><p>年</p><input id="ny-y" type="text" autocomplete="off" inputmode="numeric"></div><div><p>日の出の時刻</p><input id="ny-sr" type="text" autocomplete="off" inputmode="numeric" placeholder="06:51"></div></div>
             <div class="row"><div><p>五条の言葉</p><input id="ny-gs" type="text" autocomplete="off" placeholder="あけおめ！今年も七海の隣は僕の席ね。"></div><div><p>時刻</p><input id="ny-gt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:52"></div></div>
             <div class="row"><div><p>七海の言葉</p><input id="ny-ns" type="text" autocomplete="off" placeholder="明けましておめでとうございます。今年もよろしくお願いします。"></div><div><p>時刻</p><input id="ny-nt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:53"></div></div>
         </div>
@@ -3279,13 +3279,18 @@ details.ck-row > summary span {
     }
     $('ck-home').appendChild($('ck-section'));
 
-    // 初日の出：夜の海のカードを押すと日が昇って、二人の言葉が出る。見た目は advent.css
+    // 初日の出：観測記録のカード。First words を開くと日が昇る。見た目は advent.css
     const NY_Y = String(new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0));
     $('ny-y').placeholder = NY_Y;
     function nyHTML() {
         const v = (id) => safe($(id).value.trim()) || $(id).placeholder;
         const y = v('ny-y').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
-        return `<div class="ny"><div class="ny-tp"><b><span>01 / 01</span>First Light</b><span>Sunrise <em>${v('ny-sr')}</em></span></div><div class="ny-sb"><span>Daybreak — <em>Gojo &amp; Nanami</em></span><span>Tokyo 35.6°N</span></div><details class="ny-dt"><summary class="ny-cd"><i class="ny-sk"></i><i class="ny-st"></i><i class="ny-cl"></i><i class="ny-sn"></i><i class="ny-se"></i><span class="ny-ti"><b>${y}</b><small>Happy New Year</small></span><span class="ny-cn"><span>Day 001</span><span>Az 117°</span><span>Horizon</span><span>Open at dawn</span><span>Alt 0.5°</span></span></summary><div class="ny-tx"><div class="ny-hd"><b>First Words</b><span>Kept for <em>365</em> days</span></div><p class="g"><small><b>From Gojo</b><span>${v('ny-gt')}</span></small>${v('ny-gs')}</p><p class="n"><small><b>From Nanami</b><span>${v('ny-nt')}</span></small>${v('ny-ns')}</p></div></details><div class="ny-ft"><span>The first light, shared</span><span>${y} · 01 · 01</span></div></div>`;
+        const z = (t) => t.replace(/[０-９：]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+        const sr = z(v('ny-sr'));
+        const m = sr.match(/^(\d{1,2}):(\d{2})$/);
+        const at = (d) => { const t = (+m[1] * 60 + +m[2] + d + 1440) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+        const tm = m ? `<span>${at(-21)}</span><span>${sr} — sunrise</span><span>${at(19)}</span>` : `<span></span><span>${sr} — sunrise</span><span></span>`;
+        return `<div class="ec ob g sl"><div class="ec-hd">Observation log — New Year's Day</div><div class="ob-cd"><span class="ob-tp"><span>No.01</span><b>First light</b></span><span class="ob-ph"><b></b><b></b><b></b></span><span class="ob-tm">${tm}</span><span class="ob-fd"><span><small>Date</small>${y}.01.01</span><span><small>Place</small>By the sea</span><span><small>Observer</small>Both of us</span></span></div><details class="ob-nt"><summary>First words</summary><p class="g"><small><span>From Gojo</span><span>${z(v('ny-gt'))}</span></small>${v('ny-gs')}</p><p class="n"><small><span>From Nanami</span><span>${z(v('ny-nt'))}</span></small>${v('ny-ns')}</p></details></div>`;
     }
     fields.push('ny-y', 'ny-sr', 'ny-gs', 'ny-gt', 'ny-ns', 'ny-nt');
     fields.push(...[1, 2, 3, 4].flatMap((k) => ['d', 't', 'j', 'e', 's', 'r'].map((x) => `ck-${x}${k}`)), 'ck-ft');
@@ -6177,7 +6182,7 @@ details.ck-row > summary span {
         $('date').title = stale ? '今日の日付じゃないよ' : '';
         const html0 = build();
         // おみくじの見た目は advent.css にあるので、入っていれば読み込むタグを付ける
-        const html = (/<details class="omk /.test(html0) || html0.includes('<div class="ny">')) && !html0.includes(AD_LINK) ? AD_LINK + html0 : html0;
+        const html = (/<details class="omk /.test(html0) || html0.includes('<div class="ec ob g sl">')) && !html0.includes(AD_LINK) ? AD_LINK + html0 : html0;
         const PARTS = ['review', 'tl', 'sw', 'cw', 'rc'];
         const isPart = PARTS.includes(state.mode) && !(state.mode === 'tl' && $('tl-wrap').checked && !hasMerged()) || hasRvMerged() || hasSwMerged() || hasListMerged('dt') || hasListMerged('gf') || hasGmPasted();
         const withLinks = $('links').checked && !isPart && state.mode !== 'xm' && !((state.mode === 'n_box' || state.mode === 'g_box' || state.mode === 'box') && $('fs-src').value.trim()) && !nbOn();
