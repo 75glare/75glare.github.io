@@ -3163,6 +3163,11 @@ li.klee,
     vertical-align: baseline;
 }
 
+.g_box > p.klee {
+    line-height: inherit !important;
+    letter-spacing: var(--base-letter-spacing) !important;
+}
+
 na {
     margin: 0;
     padding: 2px 0;
