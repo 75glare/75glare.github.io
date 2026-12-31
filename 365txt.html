@@ -3159,7 +3159,7 @@ details.ck-row > summary span {
         $('lr-insert').addEventListener('click', () => cardCopy(lrHTML(), $('lr-insert'), $('lr-copy-box')));
     }
 
-    // おみくじ：細く折った紙を押すと開いて、運勢と 3 行が縦書きで出る。見た目は advent.css にあるので、入れると読み込むタグも付く
+    // おみくじ：水引で結んだ札を押すと紐がほどけて、運勢と 3 行が縦書きで出る。見た目は advent.css にあるので、入れると読み込むタグも付く
     const OM_EX = {
         g: { nm: '五条', fu: '大吉', it: [['待ち人', 'すでに隣にいる'], ['恋愛', '迷わず進め'], ['甘味', 'ほどほどに']] },
         n: { nm: '七海', fu: '吉', it: [['待ち人', '騒がしく来る'], ['恋愛', '手を離すな'], ['仕事', '定時で帰れ']] },
@@ -3167,7 +3167,7 @@ details.ck-row > summary span {
     state.omWho = 'both';
     $('st-section').insertAdjacentHTML('afterend', `
         <div id="om-section" hidden>
-            <p class="hint">細く折ったおみくじを押すと開いて、運勢と 3 行が縦書きで出るよ。二人分にすると二枚が並ぶ。紙の下の判子は名前の字。空けたところは薄く出ている字のまま入る。一言は 1 行 12 字くらいまで。</p>
+            <p class="hint">水引で結んだおみくじを押すと、紐がほどけて運勢と 3 行が縦書きで出るよ。二人分にするとスマホは縦、パソコンは横に二枚並ぶ。左下の判子は名前の字。空けたところは薄く出ている字のまま入る。一言は 8 字くらいまで（長いと二列になる）。</p>
             <div class="tools" id="om-who"><button type="button" data-v="both">二人分</button><button type="button" data-v="g">五条だけ</button><button type="button" data-v="n">七海だけ</button></div>
             ${['g', 'n'].map((w) => `<div id="om-${w}-f">
                 <p class="om-hd ${w}">${w === 'g' ? '五条' : '七海'}のおみくじ</p>

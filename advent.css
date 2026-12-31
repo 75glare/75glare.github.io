@@ -3152,8 +3152,32 @@ main.lib.xm .xm-tx .xm-om.gf {
     Omikuji
 ======================================= */
 
+details.omk {
+    --om-a: var(--nanami);
+    --om-c: color-mix(in srgb, var(--black) 78%, transparent);
+    --om-s: color-mix(in srgb, var(--black) 48%, transparent);
+    --om-l: oklch(100% 0 0 / 0.2);
+    --om-h: 212px;
+    --om-cord: linear-gradient(color-mix(in srgb, var(--om-a) 55%, transparent) 0 1px, transparent 0 4px, color-mix(in srgb, var(--om-a) 55%, transparent) 0);
+    position: relative;
+    max-width: 268px;
+    height: var(--om-h);
+    margin: 2.2em auto 2em;
+    border: 1px solid oklch(100% 0 0 / 0.1);
+    background: oklch(100% 0 0 / 0.015);
+    text-align: left;
+    overflow: hidden;
+}
+
+details.omk.g {
+    --om-a: var(--gjo);
+}
+
 details.omk > summary {
     all: unset;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
     display: block !important;
     cursor: pointer;
 }
@@ -3162,191 +3186,233 @@ details.omk > summary::-webkit-details-marker {
     display: none;
 }
 
+details.omk > summary::before,
+details.omk > summary::after {
+    content: "" !important;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: block;
+    width: 50%;
+    height: 100%;
+    margin: 0;
+    font-size: 0;
+    transition: none;
+    background: none;
+}
+
 details.omk > summary::before {
-    content: none !important;
+    left: 0;
+}
+
+details.omk > summary::after {
+    right: 0;
+}
+
+details.omk > summary > span {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 0;
+}
+
+details.omk > summary > span::before,
+details.omk > summary > small {
+    content: "";
+    position: absolute;
+    top: 50%;
+    height: 5px;
+    translate: 0 -50%;
+    font-size: 0;
+    background: var(--om-cord);
+}
+
+details.omk > summary > span::before {
+    left: 0;
+    right: calc(50% + 56px);
+}
+
+details.omk > summary > small {
+    left: calc(50% + 56px);
+    right: 0;
+}
+
+details.omk > summary > span::after {
+    content: "御神籤 · " attr(data-who);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    padding: 8px 12px 8px 14px;
+    border: 1px solid color-mix(in srgb, var(--om-a) 45%, transparent);
+    font: 400 11px/1 var(--klee-font);
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    color: var(--om-c);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    details.omk:not([open]) > summary:hover > span::after {
+        border-color: color-mix(in srgb, var(--om-a) 80%, transparent);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--om-a) 20%, transparent);
+    }
+}
+
+details.omk[open] > summary {
+    display: block !important;
+    pointer-events: none;
+}
+
+details.omk[open] > summary::before {
+    animation: none !important;
+}
+
+details.omk[open] > summary::after {
+    animation: none !important;
+}
+
+details.omk[open] > summary > span::before {
+    transform-origin: left center;
+    animation: omk-cord 0.6s cubic-bezier(0.55, 0, 0.45, 1) both;
+}
+
+details.omk[open] > summary > small {
+    transform-origin: right center;
+    animation: omk-cord 0.6s cubic-bezier(0.55, 0, 0.45, 1) both;
+}
+
+details.omk[open] > summary > span::after {
+    animation: omk-knot 0.4s ease-out 0.2s both;
 }
 
 details.omk::details-content {
     animation: none !important;
 }
 
-details.omk {
-    --pp: oklch(93% 0.02 85);
-    --ink: oklch(30% 0.03 60);
-    --red: oklch(52% 0.15 28);
-    margin: 2.4em auto 1em;
-    text-align: center;
-}
-
-details.omk > summary > span {
-    position: relative;
-    display: inline-block;
-    width: 46px;
-    height: 170px;
-    background: linear-gradient(90deg, oklch(0% 0 0 / 0.06), transparent 30% 70%, oklch(0% 0 0 / 0.08)), var(--pp);
-    box-shadow: 0 10px 24px oklch(0% 0 0 / 0.4);
-    rotate: -4deg;
-    transition: rotate 0.3s ease;
-}
-
-details.omk > summary > span::before {
-    content: "御神籤";
-    position: absolute;
-    top: 22px;
-    left: 50%;
-    translate: -50% 0;
-    writing-mode: vertical-rl;
-    font: 600 15px/1 var(--klee-font);
-    letter-spacing: 0.3em;
-    color: var(--ink);
-}
-
-details.omk > summary > span::after {
-    content: "";
-    position: absolute;
-    bottom: 18px;
-    left: 50%;
-    width: 18px;
-    height: 18px;
-    translate: -50% 0;
-    border: 1.5px solid var(--red);
-    border-radius: 3px;
-    opacity: 0.8;
-}
-
-details.omk > summary > span[data-who]::after {
-    content: attr(data-who);
-    width: auto;
-    height: auto;
-    padding: 4px 2px;
-    writing-mode: vertical-rl;
-    font: 600 10px/1 var(--klee-font);
-    letter-spacing: 0.1em;
-    color: var(--red);
-}
-
-details.omk > summary > small {
-    display: block;
-    margin-top: 1.4em;
-    font: 400 0.68em/1 var(--en-font);
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--black) 55%, transparent);
-}
-
-details.omk[open] > summary {
-    display: none !important;
+details.omk:not([open])::details-content {
+    display: none;
 }
 
 details.omk > div {
-    position: relative;
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: row-reverse;
-    justify-content: center;
     align-items: flex-start;
-    gap: 1.1em;
-    width: fit-content;
-    margin: 0 auto;
-    padding: 22px 26px;
-    background: var(--pp);
-    box-shadow: 0 12px 28px oklch(0% 0 0 / 0.45);
-    color: var(--ink);
-    transform-origin: right;
-    animation: omk-open 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    cursor: pointer;
+    padding: 22px 22px 20px;
+    color: var(--om-c);
 }
 
 details.omk > div > * {
     writing-mode: vertical-rl;
-    height: 11em;
+    margin: 0 !important;
 }
 
 details.omk > div > b {
-    height: auto;
-    font: 600 2.6em/1 var(--klee-font);
-    letter-spacing: 0.15em;
-    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: calc(var(--om-h) - 44px);
+    box-sizing: border-box;
+    margin-left: 16px !important;
+    padding-left: 16px;
+    border-left: 1px solid color-mix(in srgb, var(--om-a) 40%, transparent);
+    font: 600 30px/1 var(--klee-font);
+    letter-spacing: 0.2em;
+    color: var(--om-a);
+    animation: omk-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+details.omk > div > b::before {
+    content: "御神籤";
+    font: 400 10px/1 var(--klee-font);
+    letter-spacing: 0.4em;
+    color: var(--om-s);
 }
 
 details.omk > div > p {
-    margin: 0 !important;
+    height: calc(var(--om-h) - 44px);
+    box-sizing: border-box;
+    margin-left: 18px !important;
     padding: 0 !important;
-    font: 400 0.92em/1.9 var(--klee-font);
-    letter-spacing: 0.12em;
-    color: var(--ink);
+    font: 400 12.5px/1.6 var(--klee-font);
+    letter-spacing: 0.14em;
+    color: var(--om-c);
+    animation: omk-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+details.omk > div > p:nth-of-type(1) { animation-delay: 0.7s; }
+details.omk > div > p:nth-of-type(2) { animation-delay: 0.85s; }
+details.omk > div > p:nth-of-type(3) { animation-delay: 1s; }
 
 details.omk > div > p > i {
     font-style: normal;
-    font-weight: 600;
-    color: var(--red);
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    color: color-mix(in srgb, var(--om-a) 75%, transparent);
 }
 
 details.omk > div > small {
-    align-self: flex-end;
-    height: auto;
-    padding: 3px 1px;
-    border: 1.5px solid var(--red);
-    font: 600 0.8em/1 var(--klee-font);
-    letter-spacing: 0.2em;
-    color: var(--red);
-}
-
-@keyframes omk-open {
-    from {
-        opacity: 0;
-        scale: 0.15 1;
-    }
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    padding: 4px 3px;
+    border: 1px solid color-mix(in srgb, var(--om-a) 75%, transparent);
+    background: color-mix(in srgb, var(--om-a) 8%, transparent);
+    font: 600 10.5px/1 var(--klee-font);
+    letter-spacing: 0.1em;
+    color: var(--om-a);
+    rotate: -6deg;
+    animation: omk-seal 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 1.35s both;
 }
 
 .omk2 {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 1.4em 0.9em;
-    margin: 2.4em 0 1em;
+    display: grid;
+    gap: 12px;
+    max-width: 268px;
+    margin: 2.2em auto 2em;
 }
 
 .omk2 > details.omk {
+    width: 100%;
+    max-width: none;
     margin: 0;
 }
 
-.omk2 > details.omk.g > summary > span {
-    rotate: 4deg;
+@media (min-width: 700px) {
+    details.omk {
+        --om-h: 230px;
+        max-width: 280px;
+    }
+
+    .omk2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        max-width: 560px;
+    }
+
+    details.omk > div > p {
+        margin-left: 22px !important;
+        font-size: 13px;
+    }
 }
 
-.omk2 > details.omk > summary > small {
-    display: none;
-}
+@keyframes omk-cord { 70% { opacity: 1; } to { scale: 0 1; opacity: 0; } }
+@keyframes omk-knot { to { opacity: 0; scale: 0.92; } }
+@keyframes omk-up { from { opacity: 0; translate: 0 6px; } }
+@keyframes omk-seal { from { opacity: 0; scale: 1.6; } }
 
-.omk2 > details.omk > div {
-    gap: 0.35em;
-    padding: 14px 9px;
-}
-
-.omk2 > details.omk > div > b {
-    font-size: 1.8em;
-}
-
-.omk2 > details.omk > div > p {
-    height: 14em;
-    font-size: 0.84em;
-    line-height: 1.75;
-}
-
-.omk2::after {
-    content: "Tap to unfold";
-    flex-basis: 100%;
-    font: 400 0.68em/1 var(--en-font);
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    text-align: center;
-    color: color-mix(in srgb, var(--black) 55%, transparent);
-}
-
-.omk2:has(details[open])::after {
-    content: none;
+@media (prefers-reduced-motion: reduce) {
+    details.omk *,
+    details.omk *::before,
+    details.omk *::after,
+    details.omk > summary::before,
+    details.omk > summary::after {
+        animation-duration: 1ms !important;
+        animation-delay: 0s !important;
+    }
 }
 
 /* =======================================
