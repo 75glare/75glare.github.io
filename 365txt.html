@@ -1875,10 +1875,10 @@ details.ck-row > summary span {
         <div data-for="xm" id="xm-home"></div>
 
         <div data-for="ny" id="ny-home">
-            <p class="hint">観測記録のカード。「First words」を押すと日が昇って、二人の言葉が出るよ。日の出の前後の時刻は自動で入る。見た目は advent.css にあるので、読み込むタグも自動で付く。空けたところは薄く出ている字のまま入る。</p>
+            <p class="hint">観測記録のカード。「First words」を押すと日が昇って、二人の言葉が出るよ。日の出の前後の時刻は自動で入る。言葉は日記の本文と同じように改行できる。見た目は advent.css にあるので、読み込むタグも自動で付く。空けたところは薄く出ている字のまま入る。</p>
             <div class="row"><div><p>年</p><input id="ny-y" type="text" autocomplete="off" inputmode="numeric"></div><div><p>日の出の時刻</p><input id="ny-sr" type="text" autocomplete="off" inputmode="numeric" placeholder="06:51"></div></div>
-            <div class="row"><div><p>五条の言葉</p><input id="ny-gs" type="text" autocomplete="off" placeholder="あけおめ！今年も七海の隣は僕の席ね。"></div><div><p>時刻</p><input id="ny-gt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:52"></div></div>
-            <div class="row"><div><p>七海の言葉</p><input id="ny-ns" type="text" autocomplete="off" placeholder="明けましておめでとうございます。今年もよろしくお願いします。"></div><div><p>時刻</p><input id="ny-nt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:53"></div></div>
+            <div class="row"><div><p>五条の言葉</p><textarea id="ny-gs" class="short" placeholder="あけおめ！今年も七海の隣は僕の席ね。"></textarea></div><div><p>時刻</p><input id="ny-gt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:52"></div></div>
+            <div class="row"><div><p>七海の言葉</p><textarea id="ny-ns" class="short" placeholder="明けましておめでとうございます。今年もよろしくお願いします。"></textarea></div><div><p>時刻</p><input id="ny-nt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:53"></div></div>
         </div>
 
         <div data-for="review" id="rv-src-box">
