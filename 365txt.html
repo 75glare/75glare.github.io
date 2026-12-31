@@ -3017,6 +3017,8 @@ details.ck-row > summary span {
             <div class="tools" id="ec-nt"><button type="button" data-v="">カードの中に書く</button><button type="button" data-v="f">カードの下で折りたたむ</button></div>
             <p class="hint" id="ec-nt-hint">折りたたむ形は、Observer's note を押すとメモが開く。日記の箱の外にそのまま置く用で、日記の箱と同じ大きさのガラスになる。メモは日記の本文と同じ字で折り返すので、字数は気にしなくていい。</p>
             <div><p id="ec-text-lb">メモ（改行で行が分かれる。1 行 21 字くらいまで）</p><textarea id="ec-text" class="short" placeholder="例：暗くなった数分だけ、街が静かだった。"></textarea></div>
+            <div id="ec-na-box" hidden><p>七海の追記（空けると入らない）</p><textarea id="ec-na" class="short" placeholder="例：料理も喜んでもらえたようで安心しました。"></textarea></div>
+            <p class="hint" id="ec-na-hint" hidden>メモの下に、金の縦線と「ADDENDUM · K. NANAMI」の見出しが付いて入るよ。五条の記録に七海が書き足す用。字は日記の本文と同じ大きさで折り返す。</p>
             <p class="hint" id="ec-warn" hidden></p>
             <p class="hint" id="ec-copy-hint" hidden>このボタンでは、この部品だけがコピーされるよ。ノートの中には入れずに、投稿するときノートのいちばん下（最後の &lt;/div&gt; のあと）に続けて貼ってね。ノートの中だと狭くなって崩れる。</p>
             <div class="tools"><button type="button" id="ec-insert">この観測記録を入れる</button></div>
@@ -3056,13 +3058,17 @@ details.ck-row > summary span {
         const ex = EC_EX[st.ep];
         const ln = stLines('ec-text', [ex[8]]).map((l) => `<p>${l}</p>`).join('');
         const cls = ['ec', 'ob', stWho(), st.ep, st.ek].filter((x) => x).join(' ');
-        return `<div class="${cls}"><div class="ec-hd">${skyV('ec-hd')}</div><div class="ob-cd"><span class="ob-tp"><span>${skyV('ec-no')}</span><b>${skyV('ec-ti')}</b></span><span class="ob-ph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ob-tm"><span>${skyV('ec-t1')}</span><span>${skyV('ec-t2')}</span><span>${skyV('ec-t3')}</span></span><span class="ob-fd"><span><small>Date</small>${skyV('ec-dt')}</span><span><small>Place</small>${skyV('ec-pl')}</span><span><small>Observer</small>${skyV('ec-ob')}</span></span>${st.en ? '' : `<div class="ob-nt">${ln}</div>`}</div>${st.en ? `<details class="ob-nt"><summary>Observer's note</summary>${ln}</details>` : ''}</div>`;
+        const na = st.en ? flat($('ec-na').value).split('\n').map((x) => safe(x.trim())).filter((x) => x) : [];
+        const add = na.length ? `<p><na>${na.join('\n')}</na></p>` : '';
+        return `<div class="${cls}"><div class="ec-hd">${skyV('ec-hd')}</div><div class="ob-cd"><span class="ob-tp"><span>${skyV('ec-no')}</span><b>${skyV('ec-ti')}</b></span><span class="ob-ph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ob-tm"><span>${skyV('ec-t1')}</span><span>${skyV('ec-t2')}</span><span>${skyV('ec-t3')}</span></span><span class="ob-fd"><span><small>Date</small>${skyV('ec-dt')}</span><span><small>Place</small>${skyV('ec-pl')}</span><span><small>Observer</small>${skyV('ec-ob')}</span></span>${st.en ? '' : `<div class="ob-nt">${ln}</div>`}</div>${st.en ? `<details class="ob-nt"><summary>Observer's note</summary>${ln}${add}</details>` : ''}</div>`;
     }
     const showEc = () => {
         document.querySelectorAll('#ec-pic button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.ep));
         document.querySelectorAll('#ec-col button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.ek));
         document.querySelectorAll('#ec-nt button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.en));
         $('ec-nt-hint').hidden = !st.en;
+        $('ec-na-box').hidden = !st.en;
+        $('ec-na-hint').hidden = !st.en;
         $('ec-copy-hint').hidden = !st.en;
         $('ec-copy-box').hidden = true;
         $('ec-insert').textContent = st.en ? 'この観測記録をコピー' : 'この観測記録を入れる';
@@ -3470,7 +3476,7 @@ details.ck-row > summary span {
         'tc-title', 'tc-en', 'tc-nt', 'tc-to', 'tc-text', 'tc-fr',
         'ss-title', 'ss-en', 'ss-tz-g', 'ss-tz-gs', 'ss-tz-n', 'ss-tz-ns', 'ss-nt', 'ss-to', 'ss-fr', 'ss-text',
         'sc-text', 'sc-hd', 'sc-hn', 'sc-date', 'sc-place', 'sc-cap',
-        'ec-text', 'ec-no', 'ec-ti', 'ec-t1', 'ec-t2', 'ec-t3', 'ec-dt', 'ec-pl', 'ec-ob', 'ec-hd',
+        'ec-text', 'ec-no', 'ec-ti', 'ec-t1', 'ec-t2', 'ec-t3', 'ec-dt', 'ec-pl', 'ec-ob', 'ec-hd', 'ec-na',
         'fm-hd', 'fm-hn',
     ].filter((id) => $(id)));
     showCk();

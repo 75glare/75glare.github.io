@@ -19454,6 +19454,30 @@ details.tc .tc-sub {
     animation-delay: 0.08s;
 }
 
+.ec.ob > details.ob-nt br:has(+ na) {
+    display: none;
+}
+
+.ec.ob > details.ob-nt na {
+    display: block;
+    margin: 2.2em 0 1em;
+    padding: 0.2em 0 0.2em 1.3em;
+    border-left: 1px solid color-mix(in srgb, var(--nanami) 45%, transparent);
+    font-size: inherit !important;
+    line-height: inherit !important;
+}
+
+.ec.ob > details.ob-nt na::before {
+    content: "Addendum · K. Nanami";
+    display: block;
+    margin-bottom: 1.4em;
+    font: 300 0.69em/1 var(--en-font);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--nanami) 55%, var(--lb));
+    -webkit-text-stroke: 0;
+}
+
 @keyframes ob-nt-in {
     from {
         opacity: 0;
