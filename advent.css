@@ -3402,6 +3402,13 @@ details.omk.l,
     --om-h: var(--oh, 212px);
 }
 
+@media (max-width: 699px) {
+    details.omk.l > div,
+    .omk2.l > details.omk > div {
+        justify-content: center;
+    }
+}
+
 @media (min-width: 700px) {
     .omk2.l {
         grid-template-columns: 1fr;

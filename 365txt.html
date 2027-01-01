@@ -3205,13 +3205,13 @@ details.ck-row > summary span {
             return [1, 2, 3].map((k) => len(v('k' + k, E.it[k - 1][0])) * 0.93 + 1 + len(v('v' + k, E.it[k - 1][1])));
         });
         const cols = (ls, h, adv) => { const c = Math.floor((h - 44) / adv); return ls.reduce((n, l) => n + (l <= c ? 1 : Math.ceil((l + 0.5) / c)), 0); };
-        // 折り返した最後の列の字数（いちばん少ないもの）。2 字以下にならない高さを 230〜280px で探し、無ければいちばん多く残る高さ
+        // 折り返した最後の列の字数（いちばん少ないもの）。2 字以下にならない高さを 230〜340px で探し、無ければいちばん多く残る高さ
         const rest = (h) => { const c = (h - 44) / 12.54; return Math.min(...cards.flat().map((l) => (l + 0.5 <= c ? 99 : (l + 0.5) - (Math.ceil((l + 0.5) / c) - 1) * c))); };
         if (cards.every((ls) => cols(ls, 212, 12.54) <= 4 && cols(ls, 230, 12.54) <= 4)) return null;
         let oh = 240;
         while (oh < 600 && cards.some((ls) => cols(ls, oh, 12.54) > 4)) oh += 10;
         let ohp = 230;
-        for (let h = 230; h <= 280; h += 5) { if (rest(h) >= 3.5) { ohp = h; break; } if (rest(h) > rest(ohp)) ohp = h; }
+        for (let h = 230; h <= 340; h += 5) { if (rest(h) >= 3.5) { ohp = h; break; } if (rest(h) > rest(ohp)) ohp = h; }
         const ow = Math.min(480, Math.max(280, ...cards.map((ls) => Math.round(46 + 63 + cols(ls, ohp, 12.54) * 17.6 + 3 * 22 + 19))));
         return { oh, ohp, ow };
     }
@@ -3225,11 +3225,9 @@ details.ck-row > summary span {
     }
     function omHTML() {
         if (state.omWho === 'both') {
-            // 縦に並ぶので高さは一枚ずつ、幅は二枚そろえる
-            const a = omFit(['g']), b = omFit(['n']);
-            const ow = a || b ? Math.max(a?.ow || 280, b?.ow || 280) : 0;
-            const one = (w, f) => omOne(w, ow ? { oh: f?.oh || 212, ohp: f?.ohp || 230 } : null);
-            return `<div class="omk2${ow ? ' l' : ''}"${ow ? ` style="--ow: ${ow}px"` : ''}>${one('g', a)}${one('n', b)}</div>`;
+            // 二枚とも同じ高さと幅にそろえる
+            const f = omFit(['g', 'n']);
+            return `<div class="omk2${f ? ' l' : ''}"${omStyle(f)}>${omOne('g')}${omOne('n')}</div>`;
         }
         return omOne(state.omWho, omFit([state.omWho]));
     }
