@@ -3629,6 +3629,8 @@ details.omk.l,
 }
 
 .ec.ob.sl > details.ob-nt > p {
+    position: relative;
+    padding-bottom: 20px;
     font: 400 0.95em/2 var(--en-font);
     letter-spacing: 0.06em;
 }
@@ -3643,10 +3645,13 @@ details.omk.l,
 }
 
 .ec.ob.sl > details.ob-nt > p > small {
+    position: absolute;
+    right: 0;
+    bottom: 0;
     display: flex;
     align-items: baseline;
     gap: 1.1em;
-    margin: 0 0 6px;
+    margin: 0;
     font: 300 0.69em/1 var(--en-font);
     letter-spacing: 0.3em;
     text-transform: uppercase;
