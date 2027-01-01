@@ -3173,7 +3173,7 @@ details.ck-row > summary span {
     state.omWho = 'both';
     $('st-section').insertAdjacentHTML('afterend', `
         <div id="om-section" hidden>
-            <p class="hint">水引で結んだおみくじを押すと、紐がほどけて運勢と 3 行が縦書きで出るよ。二人分にするとスマホは縦、パソコンは横に二枚並ぶ。左下の判子は名前の字。空けたところは薄く出ている字のまま入る。一言は 8 字くらいまで（長いと二列になる）。</p>
+            <p class="hint">水引で結んだおみくじを押すと、紐がほどけて運勢と 3 行が縦書きで出るよ。二人分にするとスマホは縦、パソコンは横に二枚並ぶ。左下の判子は名前の字。空けたところは薄く出ている字のまま入る。一言が長いときは、おみくじが縦に長くなって収まる。</p>
             <div class="tools" id="om-who"><button type="button" data-v="both">二人分</button><button type="button" data-v="g">五条だけ</button><button type="button" data-v="n">七海だけ</button></div>
             ${['g', 'n'].map((w) => `<div id="om-${w}-f">
                 <p class="om-hd ${w}">${w === 'g' ? '五条' : '七海'}のおみくじ</p>
@@ -3195,16 +3195,43 @@ details.ck-row > summary span {
         showOm();
         save();
     });
-    function omOne(w) {
+    // 一言が長いと縦の列が増えて箱からはみ出すので、長いときだけ高さと幅を求める（足りるときは null）
+    // スマホは幅が決まっているので縦に伸ばす（--oh）。パソコンは横長の一枚にして縦に並べる（--ohp と --ow）
+    function omFit(ws) {
+        const len = (t) => [...t].reduce((n, ch) => n + (/[ -~]/.test(ch) ? 0.5 : 1), 0);
+        const cards = ws.map((w) => {
+            const v = (id, ex) => $(`om-${w}-${id}`).value.trim() || ex;
+            const E = OM_EX[w];
+            return [1, 2, 3].map((k) => len(v('k' + k, E.it[k - 1][0])) * 0.93 + 1 + len(v('v' + k, E.it[k - 1][1])));
+        });
+        const cols = (ls, h, adv) => { const c = Math.floor((h - 44) / adv); return ls.reduce((n, l) => n + (l <= c ? 1 : Math.ceil((l + 0.5) / c)), 0); };
+        // 折り返した最後の列の字数（いちばん少ないもの）。2 字以下にならない高さを 230〜280px で探し、無ければいちばん多く残る高さ
+        const rest = (h) => { const c = (h - 44) / 12.54; return Math.min(...cards.flat().map((l) => (l + 0.5 <= c ? 99 : (l + 0.5) - (Math.ceil((l + 0.5) / c) - 1) * c))); };
+        if (cards.every((ls) => cols(ls, 212, 12.54) <= 4 && cols(ls, 230, 12.54) <= 4)) return null;
+        let oh = 240;
+        while (oh < 600 && cards.some((ls) => cols(ls, oh, 12.54) > 4)) oh += 10;
+        let ohp = 230;
+        for (let h = 230; h <= 280; h += 5) { if (rest(h) >= 3.5) { ohp = h; break; } if (rest(h) > rest(ohp)) ohp = h; }
+        const ow = Math.min(480, Math.max(280, ...cards.map((ls) => Math.round(46 + 63 + cols(ls, ohp, 12.54) * 17.6 + 3 * 22 + 19))));
+        return { oh, ohp, ow };
+    }
+    const omStyle = (f) => (f ? ` style="--oh: ${f.oh}px; --ohp: ${f.ohp}px${f.ow ? `; --ow: ${f.ow}px` : ''}"` : '');
+    function omOne(w, f) {
         const v = (id, ex) => safe($(`om-${w}-${id}`).value.trim()) || ex;
         const E = OM_EX[w];
         const nm = v('nm', E.nm);
         const its = [1, 2, 3].map((k) => [v('k' + k, E.it[k - 1][0]), v('v' + k, E.it[k - 1][1])]);
-        return `<details class="omk ${w}"><summary><span data-who="${attr(nm)}"></span><small>Tap to unfold</small></summary><div><b>${v('fu', E.fu)}</b>${its.map(([a, b]) => `<p><i>${a}</i>　${b}</p>`).join('')}<small>${nm}</small></div></details>`;
+        return `<details class="omk ${w}${f ? ' l' : ''}"${omStyle(f)}><summary><span data-who="${attr(nm)}"></span><small>Tap to unfold</small></summary><div><b>${v('fu', E.fu)}</b>${its.map(([a, b]) => `<p><i>${a}</i>　${b}</p>`).join('')}<small>${nm}</small></div></details>`;
     }
     function omHTML() {
-        if (state.omWho === 'both') return `<div class="omk2">${omOne('g')}${omOne('n')}</div>`;
-        return omOne(state.omWho);
+        if (state.omWho === 'both') {
+            // 縦に並ぶので高さは一枚ずつ、幅は二枚そろえる
+            const a = omFit(['g']), b = omFit(['n']);
+            const ow = a || b ? Math.max(a?.ow || 280, b?.ow || 280) : 0;
+            const one = (w, f) => omOne(w, ow ? { oh: f?.oh || 212, ohp: f?.ohp || 230 } : null);
+            return `<div class="omk2${ow ? ' l' : ''}"${ow ? ` style="--ow: ${ow}px"` : ''}>${one('g', a)}${one('n', b)}</div>`;
+        }
+        return omOne(state.omWho, omFit([state.omWho]));
     }
     $('om-insert').addEventListener('click', () => insertAtCursor(omHTML(), true));
     fields.push(...['g', 'n'].flatMap((w) => ['nm', 'fu', 'k1', 'v1', 'k2', 'v2', 'k3', 'v3'].map((x) => `om-${w}-${x}`)));

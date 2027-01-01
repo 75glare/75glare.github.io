@@ -3337,7 +3337,7 @@ details.omk > div > p {
     box-sizing: border-box;
     margin-left: 18px !important;
     padding: 0 !important;
-    font: 400 12.5px/1.6 var(--klee-font);
+    font: 400 11px/1.6 var(--klee-font);
     letter-spacing: 0.14em;
     color: var(--om-c);
     animation: omk-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -3349,15 +3349,13 @@ details.omk > div > p:nth-of-type(3) { animation-delay: 1s; }
 
 details.omk > div > p > i {
     font-style: normal;
-    font-size: 10.5px;
+    font-size: 9.5px;
     letter-spacing: 0.2em;
     color: color-mix(in srgb, var(--om-a) 75%, transparent);
 }
 
 details.omk > div > small {
-    position: absolute;
-    left: 20px;
-    bottom: 20px;
+    align-self: flex-end;
     padding: 4px 3px;
     border: 1px solid color-mix(in srgb, var(--om-a) 75%, transparent);
     background: color-mix(in srgb, var(--om-a) 8%, transparent);
@@ -3395,7 +3393,25 @@ details.omk > div > small {
 
     details.omk > div > p {
         margin-left: 22px !important;
-        font-size: 13px;
+        font-size: 11px;
+    }
+}
+
+details.omk.l,
+.omk2.l > details.omk {
+    --om-h: var(--oh, 212px);
+}
+
+@media (min-width: 700px) {
+    .omk2.l {
+        grid-template-columns: 1fr;
+        max-width: var(--ow, 280px);
+    }
+
+    details.omk.l,
+    .omk2.l > details.omk {
+        --om-h: var(--ohp, 230px);
+        max-width: var(--ow, 280px);
     }
 }
 
@@ -3424,7 +3440,7 @@ details.omk > div > small {
     --hz: 82px;
     --sw: 44px;
     --sy: 8px;
-    --ri: 28px;
+    --ri: 25px;
     --ro: 66px;
     display: block;
     height: 124px;
@@ -3559,7 +3575,7 @@ details.omk > div > small {
         --hz: 96px;
         --sw: 56px;
         --sy: 10px;
-        --ri: 36px;
+        --ri: 31px;
         --ro: 84px;
         height: 150px;
     }
