@@ -26099,7 +26099,7 @@ body>span[style*="color"] {
     color: oklch(88% 0.018 235);
 }
 
-.on-this-day .anchor {
+.on-this-day :is(.anchor, .on-this-day-item > a) {
     position: absolute;
     right: 16px;
     bottom: 14px;
@@ -26107,7 +26107,7 @@ body>span[style*="color"] {
     text-shadow: none !important;
 }
 
-.on-this-day .anchor::after {
+.on-this-day :is(.anchor, .on-this-day-item > a)::after {
     content: "Read the page\2002\E092";
     font: 300 7.5px/1 "JostA", sans-serif, "Phosphor-Light";
     letter-spacing: 0.14em;
@@ -26352,7 +26352,7 @@ body:has(.an-bt) > .anniv {
     justify-content: center;
 
     &:has(+ .on-this-day) {
-        inset: auto 0 calc(50% - var(--sx));
+        inset: auto 0 calc(50% - var(--sx) + var(--ty, 0px));
         translate: none;
     }
 
@@ -26590,7 +26590,7 @@ body:has(.an-bt) > .on-this-day {
     }
 
     .anniv + & {
-        inset: calc(50% + var(--sx)) 0 auto;
+        inset: calc(50% + var(--sx) - var(--ty, 0px)) 0 auto;
         translate: none;
         border-top: 0;
     }
@@ -26614,18 +26614,77 @@ body:has(.an-bt) > .on-this-day {
         color: oklch(90% 0.02 82 / 0.88);
     }
 
-    .anchor {
+    :is(.anchor, .on-this-day-item > a) {
         bottom: 42px;
         padding: 6px 0;
         pointer-events: auto;
     }
 
-    .anchor::after {
+    :is(.anchor, .on-this-day-item > a)::after {
         content: "back to that night";
         font: 400 8px/17px var(--hd-font);
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--cd);
+    }
+}
+
+body .on-this-day:has(> :nth-child(2)) {
+    .on-this-day-item {
+        position: relative;
+        align-items: stretch;
+    }
+
+    .on-this-day-ago {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .on-this-day-item + .on-this-day-item .on-this-day-ago::before,
+    .on-this-day-item + .on-this-day-item .on-this-day-ago::after {
+        content: none;
+    }
+
+    .on-this-day-text {
+        align-self: center;
+        margin: 7px 22px 7px 0;
+    }
+
+    .on-this-day-item > a {
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0;
+        pointer-events: auto;
+    }
+
+    .on-this-day-item > a::after {
+        content: "\E092";
+        font: 11px/1 "Phosphor-Light";
+        letter-spacing: 0;
+        color: var(--cd, color-mix(in srgb, var(--ink) 72%, transparent));
+    }
+}
+
+body:has(.an-bt) > .on-this-day.on-this-day:has(> :nth-child(2)) {
+    padding-bottom: 50px;
+}
+
+body:has(.an-bt):has(> .on-this-day > :nth-child(2)) {
+    --ty: 17px;
+
+    &:has(> .on-this-day > :nth-child(3)) {
+        --ty: 40px;
+    }
+
+    &:has(> .on-this-day > :nth-child(4)) {
+        --ty: 64px;
+    }
+
+    &:has(> .on-this-day > :nth-child(5)) {
+        --ty: 87px;
     }
 }
 
@@ -27216,7 +27275,7 @@ body:has(.an-bt) > .anniv:not(:has(.anniv-today)) {
 
     &:has(+ .on-this-day) {
         --an-bot: linear-gradient(#0000, #0000);
-        inset: auto 0 calc(50% - var(--sx) - 10px);
+        inset: auto 0 calc(50% - var(--sx) - 10px + var(--ty, 0px));
         padding-bottom: 26px;
         border-bottom: 0;
         background: var(--an-top), radial-gradient(1.1px 7px at calc(50% - 104px) 130px, oklch(85% 0.075 84 / 0.9), oklch(85% 0.075 84 / 0.32) 35%, transparent),
@@ -27246,7 +27305,7 @@ body:has(.an-bt) > .on-this-day {
     background: var(--an-top), var(--an-bot), radial-gradient(ellipse 60% 34% at 0% 46%, oklch(40% 0.09 295 / 0.26), oklch(40% 0.09 295 / 0.1) 50%, transparent 80%), radial-gradient(ellipse 58% 32% at 100% 64%, oklch(42% 0.07 215 / 0.32), oklch(42% 0.07 215 / 0.12) 50%, transparent 80%), radial-gradient(ellipse 90% 40% at 50% 14%, oklch(32% 0.05 245 / 0.32), oklch(32% 0.05 245 / 0.15) 40%, oklch(32% 0.05 245 / 0.04) 70%, transparent 90%), linear-gradient(170deg, oklch(21% 0.05 256), oklch(17% 0.045 260) 70%, oklch(15% 0.04 262));
 
     .anniv:not(:has(.anniv-today)) + & {
-        inset: calc(50% + var(--sx) + 10px) 0 auto;
+        inset: calc(50% + var(--sx) + 10px - var(--ty, 0px)) 0 auto;
         border-top: 0;
         box-shadow: 0 14px 44px -12px oklch(8% 0.03 252 / 0.6);
         background: var(--an-bot), linear-gradient(170deg, oklch(18% 0.045 259), oklch(15% 0.04 262));
