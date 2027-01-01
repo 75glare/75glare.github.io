@@ -3268,7 +3268,6 @@ details.omk > summary > span::after {
 
 details.omk[open] > summary {
     display: block !important;
-    pointer-events: none;
 }
 
 details.omk[open] > summary::before {
