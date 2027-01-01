@@ -1877,8 +1877,8 @@ details.ck-row > summary span {
         <div data-for="ny" id="ny-home">
             <p class="hint">観測記録のカード。「First words」を押すと日が昇って、二人の言葉が出るよ。日の出の前後の時刻は自動で入る。言葉は日記の本文と同じように改行できる。見た目は advent.css にあるので、読み込むタグも自動で付く。空けたところは薄く出ている字のまま入る。</p>
             <div class="row"><div><p>年</p><input id="ny-y" type="text" autocomplete="off" inputmode="numeric"></div><div><p>日の出の時刻</p><input id="ny-sr" type="text" autocomplete="off" inputmode="numeric" placeholder="06:51"></div></div>
-            <div class="row"><div><p>五条の言葉</p><textarea id="ny-gs" class="short" placeholder="あけおめ！今年も七海の隣は僕の席ね。"></textarea></div><div><p>時刻</p><input id="ny-gt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:52"></div></div>
-            <div class="row"><div><p>七海の言葉</p><textarea id="ny-ns" class="short" placeholder="明けましておめでとうございます。今年もよろしくお願いします。"></textarea></div><div><p>時刻</p><input id="ny-nt" type="text" autocomplete="off" inputmode="numeric" placeholder="06:53"></div></div>
+            <div class="row"><div><p>五条の言葉</p><textarea id="ny-gs" class="short" placeholder="あけおめ！今年も七海の隣は僕の席ね。"></textarea></div></div>
+            <div class="row"><div><p>七海の言葉</p><textarea id="ny-ns" class="short" placeholder="明けましておめでとうございます。今年もよろしくお願いします。"></textarea></div></div>
         </div>
 
         <div data-for="review" id="rv-src-box">
@@ -3321,9 +3321,9 @@ details.ck-row > summary span {
         const m = sr.match(/^(\d{1,2}):(\d{2})$/);
         const at = (d) => { const t = (+m[1] * 60 + +m[2] + d + 1440) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
         const tm = m ? `<span>${at(-21)}</span><span>${sr} — sunrise</span><span>${at(19)}</span>` : `<span></span><span>${sr} — sunrise</span><span></span>`;
-        return `<div class="ec ob g sl"><div class="ec-hd">Observation log — New Year's Day</div><div class="ob-cd"><span class="ob-tp"><span>No.01</span><b>First light</b></span><span class="ob-ph"><b></b><b></b><b></b></span><span class="ob-tm">${tm}</span><span class="ob-fd"><span><small>Date</small>${y}.01.01</span><span><small>Place</small>By the sea</span><span><small>Observer</small>Both of us</span></span></div><details class="ob-nt"><summary>First words</summary><p class="g"><small><span>From Gojo</span><span>${z(v('ny-gt'))}</span></small>${v('ny-gs')}</p><p class="n"><small><span>From Nanami</span><span>${z(v('ny-nt'))}</span></small>${v('ny-ns')}</p></details></div>`;
+        return `<div class="ec ob g sl"><div class="ec-hd">Observation log — New Year's Day</div><div class="ob-cd"><span class="ob-tp"><span>No.01</span><b>First light</b></span><span class="ob-ph"><b></b><b></b><b></b></span><span class="ob-tm">${tm}</span><span class="ob-fd"><span><small>Date</small>${y}.01.01</span><span><small>Place</small>By the sea</span><span><small>Observer</small>Both of us</span></span></div><details class="ob-nt"><summary>First words</summary><p class="g"><small><span>From Gojo</span></small>${v('ny-gs')}</p><p class="n"><small><span>From Nanami</span></small>${v('ny-ns')}</p></details></div>`;
     }
-    fields.push('ny-y', 'ny-sr', 'ny-gs', 'ny-gt', 'ny-ns', 'ny-nt');
+    fields.push('ny-y', 'ny-sr', 'ny-gs', 'ny-ns');
     fields.push(...[1, 2, 3, 4].flatMap((k) => ['d', 't', 'j', 'e', 's', 'r'].map((x) => `ck-${x}${k}`)), 'ck-ft');
 
     // iPhone（ロック画面）：閉じているとロック画面（日付・時刻・通知）、押すとトークが開いて、下まで読むと最後の返事が届く

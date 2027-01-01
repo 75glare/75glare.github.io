@@ -3664,9 +3664,7 @@ details.omk.l,
 }
 
 .ec.ob.sl > details.ob-nt > p > small > span + span {
-    order: -1;
-    letter-spacing: 0.14em;
-    opacity: 0.75;
+    display: none;
 }
 
 .ec.ob.sl > details.ob-nt > p.g > small { color: oklch(77% 0.075 230); }
