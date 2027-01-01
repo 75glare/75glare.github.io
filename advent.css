@@ -3167,6 +3167,11 @@ details.omk {
     background: oklch(100% 0 0 / 0.015);
     text-align: left;
     overflow: hidden;
+    transition: height 0.7s cubic-bezier(0.45, 0, 0.2, 1) 0.1s;
+}
+
+details.omk:not([open]) {
+    height: 96px;
 }
 
 details.omk.g {
@@ -3211,7 +3216,7 @@ details.omk > summary::after {
 
 details.omk > summary > span {
     position: absolute;
-    top: 50%;
+    top: 48px;
     left: 0;
     right: 0;
     height: 0;
@@ -3234,6 +3239,7 @@ details.omk > summary > span::before {
 }
 
 details.omk > summary > small {
+    top: 48px;
     left: calc(50% + 56px);
     right: 0;
 }
@@ -3435,6 +3441,9 @@ details.omk.l,
     details.omk > summary::after {
         animation-duration: 1ms !important;
         animation-delay: 0s !important;
+    }
+    details.omk {
+        transition: none;
     }
 }
 
